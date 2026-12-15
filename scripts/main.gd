@@ -17,7 +17,7 @@ var loadout: LoadoutPanel
 var inventory: InventoryPanel
 var cards: CardPanel
 var event_panel: EventPanel
-var armory: ArmoryPanel
+var tree_panel: CrystalPanel
 var summary: RunSummaryPanel
 var first_wave_started := false
 var _run_gain := 0
@@ -40,9 +40,9 @@ func _ready() -> void:
 	event_panel = EventPanel.new()
 	add_child(event_panel)
 	event_panel.chosen.connect(_on_event_chosen)
-	armory = ArmoryPanel.new()
-	add_child(armory)
-	armory.setup(hero)
+	tree_panel = CrystalPanel.new()
+	add_child(tree_panel)
+	tree_panel.setup(hero)
 	summary = RunSummaryPanel.new()
 	add_child(summary)
 	summary.continue_requested.connect(_on_summary_continue)
@@ -244,7 +244,7 @@ func _input(event: InputEvent) -> void:
 			KEY_I:
 				inventory.toggle()
 			KEY_K:
-				armory.toggle()
+				tree_panel.toggle()
 			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7:
 				if cards.visible or event_panel.visible:
 					return

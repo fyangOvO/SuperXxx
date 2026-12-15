@@ -6,9 +6,7 @@ signal broken
 signal repaired
 signal collapse_failed
 
-const COLLAPSE_LIMIT := 30.0
 const REPAIR_RADIUS := 3.6
-const REPAIR_PER_SEC := 0.13
 
 var max_hp := 1200.0
 var hp := 1200.0
@@ -110,7 +108,7 @@ func reset() -> void:
 func repair_tick(delta: float) -> void:
 	if not is_broken:
 		return
-	repair_progress = minf(1.0, repair_progress + REPAIR_PER_SEC * delta)
+	repair_progress = minf(1.0, repair_progress + Balance.value("crystal_repair_per_sec") * delta)
 	if repair_progress >= 1.0:
 		is_broken = false
 		hp = max_hp * 0.35
@@ -123,7 +121,7 @@ func repair_tick(delta: float) -> void:
 
 func _break_down() -> void:
 	is_broken = true
-	collapse_left = COLLAPSE_LIMIT
+	collapse_left = Balance.value("crystal_collapse_time")
 	repair_progress = 0.0
 	_ring.visible = true
 	_mesh.scale = Vector3(1.0, 0.3, 1.0)

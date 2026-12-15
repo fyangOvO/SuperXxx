@@ -16,6 +16,11 @@ const BASE := {
 	"tower_limit": 4.0,
 	"tower_disable_time": 30.0,
 	"aura_heal": 0.0,
+	"crystal_shield": 0.0,
+	"crystal_collapse_time": 30.0,
+	"crystal_damage_taken": 0.0,
+	"tower_range": 12.0,
+	"essence_gain": 0.0,
 }
 
 ## 局內卡片加成，開新局時清空

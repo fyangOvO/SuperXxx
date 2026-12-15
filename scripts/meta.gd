@@ -110,8 +110,10 @@ func run_gain(waves_cleared: int, victory: bool, flawless: bool) -> Dictionary:
 
 
 ## 局末結算：把 run_gain 的總和寫入存檔，失敗也照清波數給。
+## 精華收益節點加成封頂 +30%。
 func finish_run(waves_cleared: int, victory: bool, flawless: bool) -> int:
 	var gain := int(run_gain(waves_cleared, victory, flawless)["total"])
+	gain = int(round(gain * (1.0 + minf(bonus_pct("essence_gain"), 0.30))))
 	essence += gain
 	last_gain = gain
 	best_wave = maxi(best_wave, waves_cleared)
