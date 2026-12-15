@@ -44,7 +44,7 @@ func _ready() -> void:
 	inventory.reset_reforges()
 	if Meta.has_feature("second_weapon"):
 		hero.bag.append(Equipment.roll("weapon", Meta.grade_cap(), _rng, Meta.affix_scale()))
-	hud.set_hint("空白鍵開始第一波　·　I 背包　·　K 軍械庫　·　水晶周圍已有 %d 座附屬箭塔" % towers.size())
+	hud.set_hint("第 1 局開局　·　空白鍵開波　·　I 背包　·　K 軍械庫　·　共 4 局 48 波")
 
 
 func _process(delta: float) -> void:
@@ -70,7 +70,7 @@ func _refresh_hud() -> void:
 		if tower.disabled:
 			down += 1
 	hud.set_crystal(crystal.hp, crystal.max_hp, crystal.is_broken)
-	hud.set_wave(waves.act_name(), maxi(waves.current_wave + 1, 1), waves.total_waves(), towers.size(), down)
+	hud.set_wave("%s　%s" % [waves.run_name(), waves.act_name()], maxi(waves.current_wave + 1, 1), waves.total_waves(), towers.size(), down)
 	hud.set_hero(hero.hp, hero.max_hp, hero.level, hero.xp / hero.xp_need, hero.alive, hero.respawn_left)
 
 
@@ -220,6 +220,7 @@ func _wire() -> void:
 	waves.wave_started.connect(_on_wave_started)
 	waves.wave_cleared.connect(_on_wave_cleared)
 	waves.all_cleared.connect(_on_all_cleared)
+	waves.ambush_requested.connect(_on_ambush_requested)
 
 
 # --- 輸入 -----------------------------------------------------------------
@@ -296,7 +297,7 @@ func _on_wave_started(index: int, _act: int, _total: int) -> void:
 	cam_rig.set_overview(false)
 	Music.set_battle(true)
 	Sfx.play("wave_start", -10.0)
-	hud.set_hint("第 %d 波來襲　·　守住水晶" % (index + 1))
+	hud.set_hint("%s · 第 %d 波來襲　·　守住水晶" % [waves.run_name(), index + 1])
 
 
 func _on_wave_cleared(_index: int, _act: int) -> void:
@@ -304,6 +305,8 @@ func _on_wave_cleared(_index: int, _act: int) -> void:
 	hero.add_xp(15.0)
 	state = State.PREP
 	cam_rig.set_overview(true)
+	if not waves.has_next():
+		return
 	inventory.reset_reforges()
 	_drop_equipment()
 	cards.show_cards(Cards.draw(3, _rng, waves.current_wave), waves.current_wave + 1)
@@ -371,8 +374,45 @@ func _drop_equipment() -> void:
 	hud.set_hint("掉落：%s　·　靠近撿起　·　空白鍵開始下一波" % item["name"])
 
 
+func _on_ambush_requested() -> void:
+	## 第 2 局第 6 波後：鹿王中途突襲，不計入波次進度。
+	_spawn_enemy(Enemy.BOSS, waves.edge_position(), float(WaveManager.RUN_HP_MULT[waves.run]), false)
+	Sfx.play("wave_start", -8.0)
+	hud.set_hint("巨角鹿王突襲！　·　擊倒牠再繼續")
+
+
 func _on_all_cleared() -> void:
-	_end_game("三幕全清 · 勝利", true)
+	## 一局打完：先結算這一局的精華，再決定開下一局或收尾。
+	var gain := Meta.finish_run(waves.total_waves(), true, crystal.hp >= crystal.max_hp - 0.5)
+	if not waves.next_run():
+		_end_game("森林戰役 · 全數通關", true, gain)
+		return
+	_begin_run(gain)
+
+
+func _begin_run(gain: int) -> void:
+	## 局與局之間完全不繼承：塔、卡片、等級、水晶狀態全部重置。
+	state = State.PREP
+	first_wave_started = false
+	Balance.reset_run()
+	Balance.apply_equipment(hero.loadout)
+	hero.level = 1
+	hero.xp = 0.0
+	hero.xp_need = 100.0
+	hero.alive = true
+	hero.global_position = Vector3(0, 0, 6)
+	hero.refresh_stats()
+	hero.hp = hero.max_hp
+	crystal.reset()
+	for tower in towers:
+		tower.reset()
+	loadout.setup(towers)
+	cards.visible = false
+	event_panel.visible = false
+	inventory.reset_reforges()
+	hud.hide_alert()
+	cam_rig.set_overview(true)
+	hud.set_hint("%s 開始（精華 +%d）　·　重新配置箭塔後按空白鍵開波" % [waves.run_name(), gain])
 
 
 func _on_crystal_broken() -> void:
@@ -388,13 +428,13 @@ func _on_collapse_failed() -> void:
 	_end_game("水晶崩解 · 失敗", false)
 
 
-func _end_game(title: String, won: bool) -> void:
+func _end_game(title: String, won: bool, gain: int = -1) -> void:
 	state = State.END
 	Music.set_battle(false)
 	Sfx.play("victory" if won else "defeat", -3.0)
 	hud.hide_alert()
-	var cleared := maxi(waves.current_wave, 0)
-	var gain := Meta.finish_run(cleared, won, won and crystal.hp >= crystal.max_hp - 0.5)
-	hud.show_end(title, "撐到第 %d 波　·　水晶精華 +%d　·　按 R 重新開始" % [maxi(waves.current_wave + 1, 1), gain])
+	if gain < 0:
+		gain = Meta.finish_run(maxi(waves.current_wave, 0), won, false)
+	hud.show_end(title, "%s　·　水晶精華 +%d　·　按 R 重新開始" % [waves.run_name(), gain])
 	get_tree().call_group("enemies", "set_physics_process", false)
 	hero.set_physics_process(false)

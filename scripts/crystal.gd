@@ -94,6 +94,19 @@ func take_damage(amount: float) -> void:
 		Sfx.play("crystal_hit", -12.0)
 
 
+func reset() -> void:
+	## 新的一局：滿血、未碎裂、停止崩解倒數。
+	max_hp = Balance.value("crystal_hp")
+	hp = max_hp
+	is_broken = false
+	collapse_left = 0.0
+	repair_progress = 0.0
+	_ring.visible = false
+	_mesh.scale = Vector3.ONE
+	_light.light_energy = 1.3
+	set_process(true)
+
+
 func repair_tick(delta: float) -> void:
 	if not is_broken:
 		return

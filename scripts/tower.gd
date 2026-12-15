@@ -146,3 +146,17 @@ func _revive() -> void:
 	_sprite.modulate = Color.WHITE
 	_shape.set_deferred("disabled", false)
 	revived.emit(self)
+
+
+func reset() -> void:
+	## 新的一局：滿血復活、模組清空，回到開局配置前。
+	disabled = false
+	disable_left = 0.0
+	element = ""
+	enhance = ""
+	max_hp = Balance.value("tower_hp")
+	hp = max_hp
+	_cd = 0.0
+	_sprite.modulate = Color.WHITE
+	_shape.set_deferred("disabled", false)
+	_apply_modules()
