@@ -10,7 +10,8 @@ func _init() -> void:
 	for file_name in names:
 		if not file_name.ends_with(".png"):
 			continue
-		if not (file_name.begins_with("body_") or file_name.begins_with("weapon_")):
+		if not (file_name.begins_with("body_") or file_name.begins_with("weapon_")
+				or file_name.begins_with("gear_") or file_name.begins_with("cape_")):
 			continue
 		var path := DIR + file_name
 		var image := Image.load_from_file(ProjectSettings.globalize_path(path))
