@@ -43,7 +43,9 @@ func _build_parts(skeleton: Skeleton3D, rig: Node3D) -> void:
 		skeleton.add_child(attach)
 		attach.owner = rig
 
-		var anchor: Vector2 = HeroRig.ANCHORS["S"][part_name]
+		var anchor: Vector2 = HeroRig.ANCHORS["S"].get(
+			part_name, HeroRig.ANCHORS["S"].get(HeroRig.BONE_PART.get(data[0], ""), Vector2(64, 122))
+		)
 		var sprite := Sprite3D.new()
 		sprite.name = "Sprite"
 		sprite.pixel_size = HeroRig.PIXEL_SIZE

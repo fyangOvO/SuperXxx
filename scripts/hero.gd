@@ -13,6 +13,13 @@ const BODY_PARTS := [
 	"torso", "arm_l", "arm_r", "forearm_l", "forearm_r", "head",
 ]
 
+## 7 部位裝備（頭/身/首飾/手×2/腿×2/護腿×2/鞋×2/披風），有圖才顯示。
+const GEAR_PARTS := [
+	"gear_head", "gear_body", "gear_neck", "gear_hand_l", "gear_hand_r",
+	"gear_leg_l", "gear_leg_r", "gear_shin_l", "gear_shin_r",
+	"gear_foot_l", "gear_foot_r", "cape",
+]
+
 const MELEE_RANGE := 2.8
 const MELEE_ARC := deg_to_rad(115.0)
 const MELEE_MULTIPLIER := 1.6
@@ -156,6 +163,7 @@ func _refresh_parts() -> void:
 		_rig.set_part("body", null)
 		var weapon_path := "res://assets/sprites/weapon_r_%s.png" % lookup
 		_rig.set_part("wield", load(weapon_path) if ResourceLoader.exists(weapon_path) else null)
+		_refresh_gear(lookup)
 		_was_moving = velocity.length() > 0.1
 		_rig.play("walk" if _was_moving else "idle")
 	else:
@@ -163,6 +171,13 @@ func _refresh_parts() -> void:
 			_rig.set_part(part_name, null)
 		var texture := _atlas_texture("walk", _facing)
 		_rig.set_part("body", texture, _frame_count(texture))
+
+
+func _refresh_gear(lookup: String) -> void:
+	## 7 部位裝備：有圖就穿上，沒圖就藏起來。圖名 gear_<部位>_<方向>.png。
+	for part_name in GEAR_PARTS:
+		var path := "res://assets/sprites/%s_%s.png" % [part_name, lookup]
+		_rig.set_part(part_name, load(path) if ResourceLoader.exists(path) else null)
 
 
 func _part_path(part_name: String, lookup: String) -> String:

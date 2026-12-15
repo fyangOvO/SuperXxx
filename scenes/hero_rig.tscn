@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" path="res://scripts/hero_rig.gd" id="1_aebce"]
 
-[node name="HeroRig" type="Node3D" unique_id=110564025]
+[node name="HeroRig" type="Node3D" unique_id=155810441]
 script = ExtResource("1_aebce")
 
-[node name="Skeleton3D" type="Skeleton3D" parent="." unique_id=98479812]
+[node name="Skeleton3D" type="Skeleton3D" parent="." unique_id=903345123]
 bones/0/name = "root"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.054, 0.792, 0)
@@ -119,10 +119,10 @@ bones/15/position = Vector3(0.018, -0.324, 0)
 bones/15/rotation = Quaternion(0, 0, 0, 1)
 bones/15/scale = Vector3(1, 1, 1)
 
-[node name="Attach_body" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1785346055]
+[node name="Attach_body" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1392957351]
 bone_name = "root"
 
-[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_body" unique_id=1561272803]
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_body" unique_id=1822966179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.054, 0.252, 0)
 visible = false
 pixel_size = 0.018
@@ -130,129 +130,141 @@ alpha_cut = 1
 texture_filter = 0
 render_priority = 5
 
-[node name="Attach_foot_l" type="BoneAttachment3D" parent="Skeleton3D" unique_id=929135138]
+[node name="Attach_cape" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1519513567]
+bone_name = "root"
+
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_cape" unique_id=150798211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.054, 0.252, 0)
+visible = false
+pixel_size = 0.018
+alpha_cut = 1
+texture_filter = 0
+
+[node name="Attach_foot_l" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1998769451]
 bone_name = "foot_l"
 
-[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_foot_l" unique_id=571379165]
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_foot_l" unique_id=53915323]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.054, 0.936, 0)
 visible = false
 pixel_size = 0.018
 alpha_cut = 1
 texture_filter = 0
+render_priority = 1
 
-[node name="Attach_foot_r" type="BoneAttachment3D" parent="Skeleton3D" unique_id=561624686]
+[node name="Attach_foot_r" type="BoneAttachment3D" parent="Skeleton3D" unique_id=882584107]
 bone_name = "foot_r"
 
-[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_foot_r" unique_id=1979468766]
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_foot_r" unique_id=1546480715]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.216, 0.936, 0)
 visible = false
 pixel_size = 0.018
 alpha_cut = 1
 texture_filter = 0
+render_priority = 1
 
-[node name="Attach_shin_l" type="BoneAttachment3D" parent="Skeleton3D" unique_id=32371210]
+[node name="Attach_shin_l" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1826658358]
 bone_name = "shin_l"
 
-[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_shin_l" unique_id=1119547277]
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_shin_l" unique_id=1666903565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.072, 0.612, 0)
 visible = false
 pixel_size = 0.018
 alpha_cut = 1
 texture_filter = 0
-render_priority = 1
+render_priority = 2
 
-[node name="Attach_shin_r" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1654149172]
+[node name="Attach_shin_r" type="BoneAttachment3D" parent="Skeleton3D" unique_id=506943221]
 bone_name = "shin_r"
 
-[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_shin_r" unique_id=1893053045]
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_shin_r" unique_id=1191081875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.612, 0)
 visible = false
 pixel_size = 0.018
 alpha_cut = 1
 texture_filter = 0
-render_priority = 1
+render_priority = 2
 
-[node name="Attach_thigh_l" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1588501557]
+[node name="Attach_thigh_l" type="BoneAttachment3D" parent="Skeleton3D" unique_id=2081931996]
 bone_name = "thigh_l"
 
-[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_thigh_l" unique_id=568198077]
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_thigh_l" unique_id=386587403]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.072, 0.252, 0)
 visible = false
 pixel_size = 0.018
 alpha_cut = 1
 texture_filter = 0
-render_priority = 2
+render_priority = 3
 
-[node name="Attach_thigh_r" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1021586176]
+[node name="Attach_thigh_r" type="BoneAttachment3D" parent="Skeleton3D" unique_id=158283974]
 bone_name = "thigh_r"
 
-[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_thigh_r" unique_id=410746670]
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_thigh_r" unique_id=798324746]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.252, 0)
 visible = false
 pixel_size = 0.018
 alpha_cut = 1
 texture_filter = 0
-render_priority = 2
+render_priority = 3
 
-[node name="Attach_torso" type="BoneAttachment3D" parent="Skeleton3D" unique_id=749356742]
+[node name="Attach_torso" type="BoneAttachment3D" parent="Skeleton3D" unique_id=470660345]
 bone_name = "chest"
 
-[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_torso" unique_id=1630450343]
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_torso" unique_id=943822826]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.054, -0.144, 0)
 visible = false
 pixel_size = 0.018
 alpha_cut = 1
 texture_filter = 0
-render_priority = 3
+render_priority = 4
 
-[node name="Attach_arm_l" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1019924802]
+[node name="Attach_arm_l" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1443826094]
 bone_name = "arm_l"
 
-[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_arm_l" unique_id=1274787063]
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_arm_l" unique_id=1944513177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.144, -0.432, 0)
 visible = false
 pixel_size = 0.018
 alpha_cut = 1
 texture_filter = 0
-render_priority = 3
+render_priority = 4
 
-[node name="Attach_arm_r" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1931711588]
+[node name="Attach_arm_r" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1334609958]
 bone_name = "arm_r"
 
-[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_arm_r" unique_id=640750180]
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_arm_r" unique_id=1476651095]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.216, -0.432, 0)
 visible = false
 pixel_size = 0.018
 alpha_cut = 1
 texture_filter = 0
-render_priority = 3
+render_priority = 4
 
-[node name="Attach_forearm_l" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1774916568]
+[node name="Attach_forearm_l" type="BoneAttachment3D" parent="Skeleton3D" unique_id=267560022]
 bone_name = "forearm_l"
 
-[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_forearm_l" unique_id=410689149]
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_forearm_l" unique_id=1472169378]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, -0.036, 0)
 visible = false
 pixel_size = 0.018
 alpha_cut = 1
 texture_filter = 0
-render_priority = 4
+render_priority = 5
 
-[node name="Attach_forearm_r" type="BoneAttachment3D" parent="Skeleton3D" unique_id=2110669629]
+[node name="Attach_forearm_r" type="BoneAttachment3D" parent="Skeleton3D" unique_id=389480846]
 bone_name = "forearm_r"
 
-[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_forearm_r" unique_id=183888886]
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_forearm_r" unique_id=1814617677]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.342, -0.036, 0)
 visible = false
 pixel_size = 0.018
 alpha_cut = 1
 texture_filter = 0
-render_priority = 4
+render_priority = 5
 
-[node name="Attach_head" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1053762399]
+[node name="Attach_head" type="BoneAttachment3D" parent="Skeleton3D" unique_id=541854020]
 bone_name = "head"
 
-[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_head" unique_id=1465950204]
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_head" unique_id=828937002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, -0.54, 0)
 visible = false
 pixel_size = 0.018
@@ -260,15 +272,136 @@ alpha_cut = 1
 texture_filter = 0
 render_priority = 6
 
-[node name="Attach_wield" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1041798826]
+[node name="Attach_gear_foot_l" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1471442419]
+bone_name = "foot_l"
+
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_gear_foot_l" unique_id=1307092702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.054, 0.936, 0)
+visible = false
+pixel_size = 0.018
+alpha_cut = 1
+texture_filter = 0
+render_priority = 10
+
+[node name="Attach_gear_foot_r" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1774159360]
+bone_name = "foot_r"
+
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_gear_foot_r" unique_id=1164118724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.216, 0.936, 0)
+visible = false
+pixel_size = 0.018
+alpha_cut = 1
+texture_filter = 0
+render_priority = 10
+
+[node name="Attach_gear_shin_l" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1128766563]
+bone_name = "shin_l"
+
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_gear_shin_l" unique_id=1102924410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.072, 0.612, 0)
+visible = false
+pixel_size = 0.018
+alpha_cut = 1
+texture_filter = 0
+render_priority = 11
+
+[node name="Attach_gear_shin_r" type="BoneAttachment3D" parent="Skeleton3D" unique_id=355067256]
+bone_name = "shin_r"
+
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_gear_shin_r" unique_id=1565973368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.612, 0)
+visible = false
+pixel_size = 0.018
+alpha_cut = 1
+texture_filter = 0
+render_priority = 11
+
+[node name="Attach_gear_leg_l" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1829060503]
+bone_name = "thigh_l"
+
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_gear_leg_l" unique_id=9047013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.072, 0.252, 0)
+visible = false
+pixel_size = 0.018
+alpha_cut = 1
+texture_filter = 0
+render_priority = 12
+
+[node name="Attach_gear_leg_r" type="BoneAttachment3D" parent="Skeleton3D" unique_id=128731299]
+bone_name = "thigh_r"
+
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_gear_leg_r" unique_id=1298540862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.252, 0)
+visible = false
+pixel_size = 0.018
+alpha_cut = 1
+texture_filter = 0
+render_priority = 12
+
+[node name="Attach_gear_body" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1852382647]
+bone_name = "chest"
+
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_gear_body" unique_id=830793219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.054, -0.144, 0)
+visible = false
+pixel_size = 0.018
+alpha_cut = 1
+texture_filter = 0
+render_priority = 16
+
+[node name="Attach_gear_neck" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1588260728]
+bone_name = "chest"
+
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_gear_neck" unique_id=2076129426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.054, -0.144, 0)
+visible = false
+pixel_size = 0.018
+alpha_cut = 1
+texture_filter = 0
+render_priority = 17
+
+[node name="Attach_gear_hand_l" type="BoneAttachment3D" parent="Skeleton3D" unique_id=380747688]
+bone_name = "forearm_l"
+
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_gear_hand_l" unique_id=647190159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, -0.036, 0)
+visible = false
+pixel_size = 0.018
+alpha_cut = 1
+texture_filter = 0
+render_priority = 18
+
+[node name="Attach_gear_hand_r" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1134804489]
+bone_name = "forearm_r"
+
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_gear_hand_r" unique_id=651706933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.342, -0.036, 0)
+visible = false
+pixel_size = 0.018
+alpha_cut = 1
+texture_filter = 0
+render_priority = 18
+
+[node name="Attach_gear_head" type="BoneAttachment3D" parent="Skeleton3D" unique_id=950534901]
+bone_name = "head"
+
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_gear_head" unique_id=887396241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, -0.54, 0)
+visible = false
+pixel_size = 0.018
+alpha_cut = 1
+texture_filter = 0
+render_priority = 20
+
+[node name="Attach_wield" type="BoneAttachment3D" parent="Skeleton3D" unique_id=1215210863]
 bone_name = "hand_r"
 
-[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_wield" unique_id=232442457]
+[node name="Sprite" type="Sprite3D" parent="Skeleton3D/Attach_wield" unique_id=487865880]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.396, 0)
 visible = false
 pixel_size = 0.018
 alpha_cut = 1
 texture_filter = 0
-render_priority = 8
+render_priority = 22
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=72687890]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1441582452]

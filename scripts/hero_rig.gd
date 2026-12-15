@@ -28,21 +28,34 @@ const BONES := {
 }
 
 ## 部件名 → [掛在哪根骨, 疊圖順序(越大越前面)]
+## 順序決定換裝時的遮擋關係：披風在最後面、武器在最前面。
 const PARTS := {
 	"body": ["root", 5],
-	"foot_l": ["foot_l", 0],
-	"foot_r": ["foot_r", 0],
-	"shin_l": ["shin_l", 1],
-	"shin_r": ["shin_r", 1],
-	"thigh_l": ["thigh_l", 2],
-	"thigh_r": ["thigh_r", 2],
-	"torso": ["chest", 3],
-	"arm_l": ["arm_l", 3],
-	"arm_r": ["arm_r", 3],
-	"forearm_l": ["forearm_l", 4],
-	"forearm_r": ["forearm_r", 4],
+	"cape": ["root", 0],
+	"foot_l": ["foot_l", 1],
+	"foot_r": ["foot_r", 1],
+	"shin_l": ["shin_l", 2],
+	"shin_r": ["shin_r", 2],
+	"thigh_l": ["thigh_l", 3],
+	"thigh_r": ["thigh_r", 3],
+	"torso": ["chest", 4],
+	"arm_l": ["arm_l", 4],
+	"arm_r": ["arm_r", 4],
+	"forearm_l": ["forearm_l", 5],
+	"forearm_r": ["forearm_r", 5],
 	"head": ["head", 6],
-	"wield": ["hand_r", 8],
+	"gear_foot_l": ["foot_l", 10],
+	"gear_foot_r": ["foot_r", 10],
+	"gear_shin_l": ["shin_l", 11],
+	"gear_shin_r": ["shin_r", 11],
+	"gear_leg_l": ["thigh_l", 12],
+	"gear_leg_r": ["thigh_r", 12],
+	"gear_body": ["chest", 16],
+	"gear_neck": ["chest", 17],
+	"gear_hand_l": ["forearm_l", 18],
+	"gear_hand_r": ["forearm_r", 18],
+	"gear_head": ["head", 20],
+	"wield": ["hand_r", 22],
 }
 
 ## 每個方向的關節釘點（圖上像素座標）；不同方向的關節位置不同，不能共用。
@@ -152,15 +165,16 @@ func set_direction(direction: String) -> void:
 	## 切方向時把「骨骼」本身移到該方向的關節，再把各部件的圖釘上去，
 	## 這樣每個方向的圖都會落在它原本畫好的位置上，旋轉軸也對。
 	var table: Dictionary = ANCHORS.get(direction, ANCHORS["S"])
-	for part_name in table:
+	for part_name in PARTS:
 		var sprite := part(part_name)
-		if sprite != null:
-			var anchor: Vector2 = table[part_name]
-			sprite.position = -Vector3(
-				(anchor.x - FRAME_PX * 0.5) * PIXEL_SIZE,
-				(FRAME_PX * 0.5 - anchor.y) * PIXEL_SIZE,
-				0.0
-			)
+		if sprite == null:
+			continue
+		var anchor := anchor_of(direction, part_name)
+		sprite.position = -Vector3(
+			(anchor.x - FRAME_PX * 0.5) * PIXEL_SIZE,
+			(FRAME_PX * 0.5 - anchor.y) * PIXEL_SIZE,
+			0.0
+		)
 
 	var placed := {}
 	for bone_name in BONES:
@@ -177,6 +191,15 @@ func set_direction(direction: String) -> void:
 			base = placed[parent]
 		_skeleton.set_bone_pose_position(index, point - base)
 		placed[index] = point
+
+
+func anchor_of(direction: String, part_name: String) -> Vector2:
+	## 裝備部件沒有自己的釘點，直接沿用它所掛骨頭對應的身體部件釘點。
+	var table: Dictionary = ANCHORS.get(direction, ANCHORS["S"])
+	if table.has(part_name):
+		return table[part_name]
+	var bone: String = PARTS.get(part_name, ["", 0])[0]
+	return table.get(BONE_PART.get(bone, ""), Vector2(FRAME_PX * 0.5, 122.0))
 
 
 func _pixel_to_world(point: Vector2) -> Vector3:
