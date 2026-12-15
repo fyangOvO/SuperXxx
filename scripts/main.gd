@@ -18,7 +18,9 @@ var inventory: InventoryPanel
 var cards: CardPanel
 var event_panel: EventPanel
 var armory: ArmoryPanel
+var summary: RunSummaryPanel
 var first_wave_started := false
+var _run_gain := 0
 var _rng := RandomNumberGenerator.new()
 
 
@@ -41,6 +43,9 @@ func _ready() -> void:
 	armory = ArmoryPanel.new()
 	add_child(armory)
 	armory.setup(hero)
+	summary = RunSummaryPanel.new()
+	add_child(summary)
+	summary.continue_requested.connect(_on_summary_continue)
 	inventory.reset_reforges()
 	if Meta.has_feature("second_weapon"):
 		hero.bag.append(Equipment.roll("weapon", Meta.grade_cap(), _rng, Meta.affix_scale()))
@@ -229,7 +234,10 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
 			KEY_SPACE:
-				_start_next_wave()
+				if summary.is_showing():
+					_on_summary_continue()
+				else:
+					_start_next_wave()
 			KEY_R:
 				if state == State.END:
 					get_tree().reload_current_scene()
@@ -249,7 +257,7 @@ func _input(event: InputEvent) -> void:
 func _start_next_wave() -> void:
 	if state != State.PREP:
 		return
-	if cards.visible or event_panel.visible:
+	if cards.visible or event_panel.visible or summary.is_showing():
 		return
 	if waves.start_next_wave():
 		first_wave_started = true
@@ -383,11 +391,23 @@ func _on_ambush_requested() -> void:
 
 func _on_all_cleared() -> void:
 	## 一局打完：先結算這一局的精華，再決定開下一局或收尾。
-	var gain := Meta.finish_run(waves.total_waves(), true, crystal.hp >= crystal.max_hp - 0.5)
+	var finished_name := waves.run_name()
+	var flawless := crystal.hp >= crystal.max_hp - 0.5
+	var parts := Meta.run_gain(waves.total_waves(), true, flawless)
+	var gain := Meta.finish_run(waves.total_waves(), true, flawless)
 	if not waves.next_run():
 		_end_game("森林戰役 · 全數通關", true, gain)
 		return
-	_begin_run(gain)
+	_run_gain = gain
+	Music.set_battle(false)
+	cam_rig.set_overview(true)
+	summary.show_summary(finished_name, parts, gain)
+
+
+func _on_summary_continue() -> void:
+	## 玩家看完結算，才真正重置並進入下一局。
+	summary.close()
+	_begin_run(_run_gain)
 
 
 func _begin_run(gain: int) -> void:

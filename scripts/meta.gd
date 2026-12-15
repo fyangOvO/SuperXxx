@@ -3,9 +3,8 @@ extends Node
 ## 存檔位置 user://meta.cfg，換裝置不會同步。
 
 const SAVE_PATH := "user://meta.cfg"
-const ESSENCE_PER_WAVE := 1
-const ESSENCE_WIN_BONUS := 6
-const ESSENCE_FLAWLESS_BONUS := 3
+const ESSENCE_WIN_BONUS := 4
+const ESSENCE_FLAWLESS_BONUS := 2
 
 var essence := 0
 var wins := 0
@@ -96,13 +95,23 @@ func bonus_pct(key: String) -> float:
 	return _sum(key + "_pct")
 
 
-## 局末結算：清波數 ×1、通關 +6、全程未破水晶 +3。失敗也照波數給。
+## 本局精華明細（不寫入存檔）。清波每 2 波 +1、通關 +4、全程未破水晶 +2。
+func run_gain(waves_cleared: int, victory: bool, flawless: bool) -> Dictionary:
+	var clear := maxi(waves_cleared, 0) / 2
+	var win := ESSENCE_WIN_BONUS if victory else 0
+	var perfect := ESSENCE_FLAWLESS_BONUS if flawless else 0
+	return {
+		"waves": maxi(waves_cleared, 0),
+		"clear": clear,
+		"win": win,
+		"flawless": perfect,
+		"total": clear + win + perfect,
+	}
+
+
+## 局末結算：把 run_gain 的總和寫入存檔，失敗也照清波數給。
 func finish_run(waves_cleared: int, victory: bool, flawless: bool) -> int:
-	var gain := maxi(waves_cleared, 0) * ESSENCE_PER_WAVE
-	if victory:
-		gain += ESSENCE_WIN_BONUS
-	if flawless:
-		gain += ESSENCE_FLAWLESS_BONUS
+	var gain := int(run_gain(waves_cleared, victory, flawless)["total"])
 	essence += gain
 	last_gain = gain
 	best_wave = maxi(best_wave, waves_cleared)
