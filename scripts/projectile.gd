@@ -3,16 +3,6 @@ extends Node3D
 ## 用距離判定命中的投射物；帶元素、可穿透、可擊退。
 
 const HOMING := 7.0
-const ELEMENT_COLORS := {
-	"": Color("#ffe08a"),
-	"火": Color("#ff7b3d"),
-	"冰": Color("#6fd3ff"),
-	"雷": Color("#ffe94d"),
-	"毒": Color("#8ee06a"),
-	"風": Color("#b8f2e6"),
-	"光": Color("#fff6c9"),
-	"暗": Color("#a06bff"),
-}
 
 var velocity := Vector3.ZERO
 var damage := 10.0
@@ -68,7 +58,7 @@ func launch(
 func _tint() -> void:
 	if _mat == null:
 		return
-	var color: Color = ELEMENT_COLORS.get(element, ELEMENT_COLORS[""])
+	var color: Color = Elements.color(element)
 	if not hits_enemies:
 		color = Color("#ff6b6b")
 	_mat.albedo_color = color
@@ -91,7 +81,7 @@ func _physics_process(delta: float) -> void:
 		if _hit.has(enemy):
 			continue
 		if global_position.distance_to(enemy.global_position + Vector3(0, 0.7, 0)) < 1.0:
-			enemy.take_damage(damage)
+			enemy.take_damage(damage, element)
 			if element != "" and enemy.has_method("apply_element"):
 				enemy.apply_element(element)
 			if knockback and enemy.has_method("knockback"):
@@ -99,7 +89,7 @@ func _physics_process(delta: float) -> void:
 			if element == "暗":
 				_heal_crystal(damage * 0.05)
 			Sfx.play("hit", -7.0)
-			Fx.impact(global_position, ELEMENT_COLORS.get(element, Color(1.0, 0.85, 0.5)))
+			Fx.impact(global_position, Elements.color(element))
 			if pierce > 0:
 				pierce -= 1
 				_hit.append(enemy)

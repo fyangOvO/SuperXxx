@@ -45,6 +45,11 @@ func value(key: String) -> float:
 	return (base + flat) * (1.0 + pct)
 
 
+func total_pct(key: String) -> float:
+	## 純百分比類的 key（暴擊、元素傷害）沒有基礎值，不能走 value()，要單獨讀。
+	return Meta.bonus_pct(key) + float(run_bonus.get(key, 0.0)) + float(equipment_pct.get(key, 0.0))
+
+
 func apply_equipment(slots: Dictionary) -> void:
 	## 全部重算：換裝時不會殘留上一件的加成。
 	equipment_flat.clear()

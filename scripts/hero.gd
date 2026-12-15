@@ -41,6 +41,7 @@ var arena_half := 24.0
 var camera: Camera3D
 var loadout := {}
 var bag: Array = []
+var element := Elements.NONE
 
 signal loadout_changed
 
@@ -281,7 +282,7 @@ func _melee() -> void:
 	Sfx.play("shoot", -4.0)
 	Fx.arc(global_position + Vector3(0, 0.06, 0), dir, MELEE_RANGE, MELEE_ARC)
 
-	var damage := base_damage * MELEE_MULTIPLIER + (level - 1) * 5.0
+	var damage := _damage(base_damage * MELEE_MULTIPLIER + (level - 1) * 5.0)
 	var hits := 0
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		var to: Vector3 = enemy.global_position - global_position
@@ -290,10 +291,12 @@ func _melee() -> void:
 			continue
 		if dir.angle_to(to) > MELEE_ARC * 0.5:
 			continue
-		enemy.take_damage(damage)
+		enemy.take_damage(damage, element)
+		if enemy.has_method("apply_element"):
+			enemy.apply_element(element)
 		if enemy.has_method("knockback"):
 			enemy.knockback(1.5, global_position)
-		Fx.impact(enemy.global_position + Vector3(0, 0.8, 0), Color(1.0, 0.95, 0.78), 1.1)
+		Fx.impact(enemy.global_position + Vector3(0, 0.8, 0), Elements.color(element), 1.1)
 		hits += 1
 
 	if hits > 0:
@@ -312,7 +315,7 @@ func _wave() -> void:
 		return
 	var shot := Projectile.new()
 	get_parent().add_child(shot)
-	shot.launch(origin, dir, PROJECTILE_SPEED, base_damage + (level - 1) * 4.0)
+	shot.launch(origin, dir, PROJECTILE_SPEED, _damage(base_damage + (level - 1) * 4.0), true, null, element)
 	Sfx.play("shoot", -5.0)
 	Fx.muzzle(origin, dir)
 	_recoil(dir)
@@ -322,6 +325,16 @@ func _wave() -> void:
 func _recoil(dir: Vector3) -> void:
 	## 劍氣後座：出劍瞬間人被推後一點點，補一點反作用力。
 	global_position -= dir.normalized() * 0.12
+
+
+func _damage(base: float) -> float:
+	## 元素加成只在有元素時套用；暴擊按暴擊率與暴擊傷害滾。
+	var value := base
+	if element != Elements.NONE:
+		value *= 1.0 + Balance.total_pct("element_damage")
+	if randf() < Balance.total_pct("crit_chance"):
+		value *= 1.5 + Balance.total_pct("crit_damage")
+	return value
 
 
 func _hit_stop(duration: float) -> void:

@@ -10,6 +10,7 @@ var _hero_label: Label
 var _hero_bar: ProgressBar
 var _xp_bar: ProgressBar
 var _hint: Label
+var _element_label: Label
 var _alert: VBoxContainer
 var _alert_title: Label
 var _alert_body: Label
@@ -79,9 +80,10 @@ func _ready() -> void:
 	bottom.add_child(_hero_bar)
 	_xp_bar = _bar(Color("#f7d24f"), 260.0, 8.0)
 	bottom.add_child(_xp_bar)
+	_element_label = _label("元素：無　·　1-7 切換", 17, Color("#dbe6f2"))
+	bottom.add_child(_element_label)
 	_hint = _label("", 18, Color("#dbe6f2"))
 	bottom.add_child(_hint)
-
 	# 水晶碎裂警報
 	var alert_center := CenterContainer.new()
 	alert_center.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -130,6 +132,11 @@ func set_wave(act_name: String, wave_no: int, total: int, tower_count: int, down
 		_quota_label.text = "附屬箭塔 %d 座（癱瘓 %d）" % [tower_count, down_count]
 	else:
 		_quota_label.text = "附屬箭塔 %d 座" % tower_count
+
+
+func set_element(element_name: String) -> void:
+	_element_label.text = "元素：%s（%s）　·　1-7 切換" % [element_name, Elements.STATUS.get(element_name, "")]
+	_element_label.add_theme_color_override("font_color", Elements.color(element_name))
 
 
 func set_hero(hp: float, max_hp: float, level: int, xp_ratio: float, alive: bool, respawn_left: float) -> void:

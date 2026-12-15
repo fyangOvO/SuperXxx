@@ -9,6 +9,8 @@ const SAPPER := 1
 const ELITE := 2
 
 var kind := GRUNT
+## 元素抗性：weak / normal / resist / immune，沒列到的都當 normal
+var resistances := {}
 var hp := 60.0
 var max_hp := 60.0
 var speed := 3.0
@@ -60,6 +62,7 @@ func setup(enemy_kind: int, hp_mult: float) -> void:
 			attack_interval = 1.0
 			xp_reward = 10.0
 			_sprite.texture = Art.GRUNT
+			resistances = {"火": "weak", "毒": "weak", "暗": "resist"}
 		SAPPER:
 			max_hp = 90.0
 			speed = 2.7
@@ -68,6 +71,7 @@ func setup(enemy_kind: int, hp_mult: float) -> void:
 			attack_interval = 1.2
 			xp_reward = 16.0
 			_sprite.texture = Art.SAPPER
+			resistances = {"雷": "weak", "冰": "resist", "火": "resist"}
 		ELITE:
 			max_hp = 320.0
 			speed = 2.2
@@ -76,6 +80,7 @@ func setup(enemy_kind: int, hp_mult: float) -> void:
 			attack_interval = 1.4
 			xp_reward = 60.0
 			_sprite.texture = Art.ELITE
+			resistances = {"光": "immune", "暗": "weak", "火": "resist", "冰": "weak"}
 	max_hp *= hp_mult
 	hp = max_hp
 	_sprite.pixel_size = 0.12 if kind == ELITE else 0.085
@@ -134,6 +139,8 @@ func _pick_target() -> Node3D:
 
 func apply_element(element_name: String) -> void:
 	match element_name:
+		"風":
+			knockback(0.9, global_position + Vector3(0, 0, 1))
 		"火":
 			_burn_left = 3.0
 			_burn_dps = 3.0
@@ -169,10 +176,17 @@ func _tick_status(delta: float) -> void:
 		take_damage(_poison_dps * delta)
 
 
-func take_damage(amount: float) -> void:
+func take_damage(amount: float, element_name := "") -> void:
 	if hp <= 0.0:
 		return
-	hp -= amount
+	var final_damage := amount
+	if element_name != "" and element_name != Elements.NONE:
+		final_damage *= Elements.multiplier(String(resistances.get(element_name, "normal")))
+		if final_damage <= 0.01:
+			_fx_cd = 0.12
+			Fx.spark(global_position + Vector3(0, 0.8, 0), Elements.color(element_name), 3)
+			return
+	hp -= final_damage
 	if _fx_cd <= 0.0:
 		_fx_cd = 0.12
 		Fx.flash(_sprite)

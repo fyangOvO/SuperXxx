@@ -228,6 +228,13 @@ func _input(event: InputEvent) -> void:
 					get_tree().reload_current_scene()
 			KEY_I:
 				inventory.toggle()
+			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7:
+				if cards.visible or event_panel.visible:
+					return
+				var index: int = event.keycode - KEY_1
+				hero.element = Elements.LIST[index]
+				hud.set_element(hero.element)
+				hud.set_hint("元素切換：%s（%s）" % [hero.element, Elements.STATUS.get(hero.element, "")])
 
 
 func _start_next_wave() -> void:
