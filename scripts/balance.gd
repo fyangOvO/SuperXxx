@@ -21,13 +21,51 @@ const BASE := {
 ## 局內卡片加成，開新局時清空
 var run_bonus := {}
 
+## 裝備詞條加成：固定值與百分比分開放，最後才在 value() 合併
+var equipment_flat := {}
+var equipment_pct := {}
+
+## 詞條 → 數值 key（詞條本身不直接當 key，避免跟既有 BASE 混在一起）
+const AFFIX_KEY := {
+	"damage_pct": "hero_damage", "attack_speed": "hero_fire_rate",
+	"hp_flat": "hero_hp", "move_speed": "hero_speed",
+	"armor": "hero_armor", "crit_chance": "crit_chance",
+	"crit_damage": "crit_damage", "element_damage": "element_damage",
+	"essence_gain": "essence_gain", "cooldown": "cooldown",
+}
+
+## 這些詞條是固定值，其餘都當百分比
+const AFFIX_FLAT := ["hp_flat", "armor"]
+
 
 func value(key: String) -> float:
 	var base := float(BASE.get(key, 0.0))
-	var flat := Meta.bonus_flat(key)
-	var pct := Meta.bonus_pct(key) + float(run_bonus.get(key, 0.0))
+	var flat := Meta.bonus_flat(key) + float(equipment_flat.get(key, 0.0))
+	var pct := Meta.bonus_pct(key) + float(run_bonus.get(key, 0.0)) + float(equipment_pct.get(key, 0.0))
 	return (base + flat) * (1.0 + pct)
+
+
+func apply_equipment(slots: Dictionary) -> void:
+	## 全部重算：換裝時不會殘留上一件的加成。
+	equipment_flat.clear()
+	equipment_pct.clear()
+	for slot_name in slots:
+		var item: Dictionary = slots[slot_name]
+		if item.is_empty():
+			continue
+		var affixes: Dictionary = item.get("affixes", {})
+		for affix in affixes:
+			var key: String = AFFIX_KEY.get(affix, affix)
+			var amount := float(affixes[affix])
+			if AFFIX_FLAT.has(affix):
+				equipment_flat[key] = float(equipment_flat.get(key, 0.0)) + amount
+			else:
+				equipment_pct[key] = float(equipment_pct.get(key, 0.0)) + amount / 100.0
+		if item.has("damage"):
+			equipment_flat["hero_damage"] = float(equipment_flat.get("hero_damage", 0.0)) + float(item["damage"])
 
 
 func reset_run() -> void:
 	run_bonus.clear()
+	equipment_flat.clear()
+	equipment_pct.clear()

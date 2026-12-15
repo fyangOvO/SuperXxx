@@ -39,6 +39,7 @@ var alive := true
 var respawn_left := 0.0
 var arena_half := 24.0
 var camera: Camera3D
+var loadout := {}
 
 var _melee_cd := 0.0
 var _wave_cd := 0.0
@@ -52,13 +53,27 @@ var _layered := false
 var _was_moving := false
 
 
-func _ready() -> void:
-	add_to_group("hero")
+func refresh_stats() -> void:
+	## 裝備或卡片變動後重算數值；血量按比例保留，避免穿裝備瞬間補滿或歸零。
+	var ratio := hp / maxf(max_hp, 1.0)
 	max_hp = Balance.value("hero_hp")
 	speed = Balance.value("hero_speed")
 	fire_rate = Balance.value("hero_fire_rate")
 	base_damage = Balance.value("hero_damage")
+	hp = clampf(max_hp * ratio, 1.0, max_hp)
+
+
+func equip(item: Dictionary) -> void:
+	## 撿到裝備：同槽直接替換，數值立即生效。
+	loadout[item["slot"]] = item
+	Balance.apply_equipment(loadout)
+	refresh_stats()
+
+
+func _ready() -> void:
+	add_to_group("hero")
 	respawn_time = Balance.value("hero_respawn")
+	refresh_stats()
 	hp = max_hp
 	var shape := CollisionShape3D.new()
 	var cap := CapsuleShape3D.new()

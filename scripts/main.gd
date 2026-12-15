@@ -3,6 +3,7 @@ extends Node3D
 
 const ARENA_HALF := 24.0
 const TOWER_RING_RADIUS := 6.5
+const DROP_SLOTS := ["weapon", "head", "body", "neck", "hand", "leg", "shin", "foot", "cape"]
 
 enum State { PREP, WAVE, END }
 
@@ -15,6 +16,7 @@ var waves: WaveManager
 var towers: Array[ArrowTower] = []
 var loadout: LoadoutPanel
 var first_wave_started := false
+var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
@@ -259,7 +261,21 @@ func _on_wave_cleared(_index: int, _act: int) -> void:
 	hero.add_xp(15.0)
 	state = State.PREP
 	cam_rig.set_overview(true)
-	hud.set_hint("本波清空　·　空白鍵開始下一波")
+	_drop_equipment()
+
+
+func _drop_equipment() -> void:
+	## 每波結束掉一件裝備，品級隨波次提升。
+	var grade := clampi(waves.current_wave / 3, 0, Equipment.GRADE_NAMES.size() - 1)
+	var item := Equipment.roll(DROP_SLOTS[_rng.randi_range(0, DROP_SLOTS.size() - 1)], grade, _rng)
+	var pickup := Pickup.new()
+	add_child(pickup)
+	var angle := _rng.randf_range(0.0, TAU)
+	var spot := hero.global_position + Vector3(cos(angle), 0, sin(angle)) * 3.0
+	var limit := ARENA_HALF - 1.5
+	pickup.global_position = Vector3(clampf(spot.x, -limit, limit), 0, clampf(spot.z, -limit, limit))
+	pickup.setup(item)
+	hud.set_hint("掉落：%s　·　靠近撿起　·　空白鍵開始下一波" % item["name"])
 
 
 func _on_all_cleared() -> void:
