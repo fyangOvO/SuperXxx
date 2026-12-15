@@ -16,6 +16,7 @@ var waves: WaveManager
 var towers: Array[ArrowTower] = []
 var loadout: LoadoutPanel
 var inventory: InventoryPanel
+var cards: CardPanel
 var first_wave_started := false
 var _rng := RandomNumberGenerator.new()
 
@@ -30,6 +31,9 @@ func _ready() -> void:
 	inventory = InventoryPanel.new()
 	add_child(inventory)
 	inventory.setup(hero)
+	cards = CardPanel.new()
+	add_child(cards)
+	cards.picked.connect(_on_card_picked)
 	hud.set_hint("空白鍵開始第一波　·　I 開背包　·　水晶周圍已有 %d 座附屬箭塔" % towers.size())
 
 
@@ -225,6 +229,8 @@ func _input(event: InputEvent) -> void:
 func _start_next_wave() -> void:
 	if state != State.PREP:
 		return
+	if cards.visible:
+		return
 	if waves.start_next_wave():
 		first_wave_started = true
 		state = State.WAVE
@@ -268,6 +274,16 @@ func _on_wave_cleared(_index: int, _act: int) -> void:
 	state = State.PREP
 	cam_rig.set_overview(true)
 	_drop_equipment()
+	cards.show_cards(Cards.draw(3, _rng, waves.current_wave), waves.current_wave + 1)
+
+
+func _on_card_picked(card: Dictionary) -> void:
+	cards.visible = false
+	for effect in card["effects"]:
+		var key: String = effect["key"]
+		Balance.run_bonus[key] = float(Balance.run_bonus.get(key, 0.0)) + float(effect["value"])
+	hero.refresh_stats()
+	hud.set_hint("獲得卡片：%s　·　空白鍵開始下一波" % card["name"])
 
 
 func _drop_equipment() -> void:
