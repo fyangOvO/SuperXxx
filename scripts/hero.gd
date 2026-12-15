@@ -45,6 +45,9 @@ var element := Elements.NONE
 
 signal loadout_changed
 
+var slow_mult := 1.0
+var slow_left := 0.0
+
 var _melee_cd := 0.0
 var _wave_cd := 0.0
 var _rig: HeroRig
@@ -116,6 +119,8 @@ func _physics_process(delta: float) -> void:
 			revive()
 		return
 
+	_tick_slow(delta)
+
 	var dir := Vector3.ZERO
 	if Input.is_physical_key_pressed(KEY_W):
 		dir.z -= 1.0
@@ -125,7 +130,7 @@ func _physics_process(delta: float) -> void:
 		dir.x -= 1.0
 	if Input.is_physical_key_pressed(KEY_D):
 		dir.x += 1.0
-	velocity = dir.normalized() * speed
+	velocity = dir.normalized() * speed * slow_mult
 	_apply_facing(dir)
 	move_and_slide()
 	_animate(delta)
@@ -348,6 +353,25 @@ func _shake(amount: float) -> void:
 	var rig := get_tree().get_first_node_in_group("camera_rig")
 	if rig != null and rig.has_method("shake"):
 		rig.shake(amount)
+
+
+func _tick_slow(delta: float) -> void:
+	## 蜘蛛網之類的減速，時間到自動恢復原速。
+	if slow_left <= 0.0:
+		return
+	slow_left = maxf(0.0, slow_left - delta)
+	if slow_left <= 0.0:
+		slow_mult = 1.0
+
+
+func apply_slow(mult: float, duration: float) -> void:
+	slow_mult = minf(slow_mult, mult)
+	slow_left = maxf(slow_left, duration)
+
+
+func push(direction: Vector3, distance: float) -> void:
+	## 被衝撞撞飛：直接位移，之後仍受場地邊界限制。
+	global_position += direction.normalized() * distance
 
 
 func take_damage(amount: float) -> void:

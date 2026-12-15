@@ -7,26 +7,23 @@ signal wave_started(index: int, act: int, total: int)
 signal wave_cleared(index: int, act: int)
 signal all_cleared()
 
-const GRUNT := 0
-const SAPPER := 1
-const ELITE := 2
 const ACT_NAMES := ["第一幕 · 巡獵", "第二幕 · 圍攻", "第三幕 · 首領"]
 const WAVES_PER_ACT := 4
 
-# 每波內容：[敵人種類, 數量]
+## 每波內容：[敵人種類, 數量]。沿用三幕制，只換成森林敵人。
 const WAVES := [
-	[[GRUNT, 6]],
-	[[GRUNT, 9]],
-	[[GRUNT, 13]],
-	[[GRUNT, 16]],
-	[[GRUNT, 14], [SAPPER, 2]],
-	[[SAPPER, 4], [GRUNT, 10]],
-	[[GRUNT, 18], [SAPPER, 4]],
-	[[SAPPER, 6], [GRUNT, 14], [ELITE, 1]],
-	[[ELITE, 1], [GRUNT, 20]],
-	[[ELITE, 2], [SAPPER, 6]],
-	[[GRUNT, 24], [SAPPER, 6], [ELITE, 2]],
-	[[ELITE, 4], [GRUNT, 20]],
+	[[Enemy.WOLF, 5]],
+	[[Enemy.WOLF, 4], [Enemy.BOAR, 2]],
+	[[Enemy.SWARM, 8]],
+	[[Enemy.WOLF, 5], [Enemy.FLOWER, 1]],
+	[[Enemy.BOAR, 4], [Enemy.SWARM, 6], [Enemy.SPIDER, 2]],
+	[[Enemy.WOLF, 6], [Enemy.SPIDER, 2], [Enemy.VINE, 2]],
+	[[Enemy.BOAR, 5], [Enemy.WOLF, 6], [Enemy.FLOWER, 2]],
+	[[Enemy.SWARM, 10], [Enemy.BOAR, 4], [Enemy.SPIDER, 2], [Enemy.VINE, 2]],
+	[[Enemy.BISON, 1], [Enemy.WOLF, 6]],
+	[[Enemy.CENTIPEDE, 4], [Enemy.SWARM, 8], [Enemy.SPIDER, 2]],
+	[[Enemy.BISON, 2], [Enemy.BOAR, 5], [Enemy.SPIDER, 3], [Enemy.VINE, 3], [Enemy.FLOWER, 2]],
+	[[Enemy.BOSS, 1], [Enemy.BISON, 2], [Enemy.WOLF, 10], [Enemy.SWARM, 8], [Enemy.CENTIPEDE, 4]],
 ]
 
 var current_wave := -1

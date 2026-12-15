@@ -250,16 +250,28 @@ func _start_next_wave() -> void:
 # --- 事件 -----------------------------------------------------------------
 
 func _on_spawn_requested(kind: int, position: Vector3, hp_mult: float) -> void:
+	_spawn_enemy(kind, position, hp_mult, true)
+
+
+func _spawn_enemy(kind: int, position: Vector3, hp_mult: float, counted: bool) -> Enemy:
 	var enemy := Enemy.new()
 	add_child(enemy)
 	enemy.global_position = position
+	enemy.counted = counted
 	enemy.setup(kind, hp_mult)
 	enemy.died.connect(_on_enemy_died)
+	enemy.summon_requested.connect(_on_summon_requested)
+	return enemy
+
+
+func _on_summon_requested(kind: int, position: Vector3, hp_mult: float) -> void:
+	_spawn_enemy(kind, position, hp_mult, false)
 
 
 func _on_enemy_died(enemy: Enemy) -> void:
 	hero.add_xp(enemy.xp_reward)
-	waves.on_enemy_died()
+	if enemy.counted:
+		waves.on_enemy_died()
 
 
 func _on_tower_destroyed(tower: ArrowTower) -> void:
