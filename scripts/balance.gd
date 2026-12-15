@@ -65,6 +65,19 @@ func apply_equipment(slots: Dictionary) -> void:
 			equipment_flat["hero_damage"] = float(equipment_flat.get("hero_damage", 0.0)) + float(item["damage"])
 
 
+func preview(slots: Dictionary, keys: Array) -> Dictionary:
+	## 試算「如果換成這套裝備」的數值，算完立刻還原，不會動到實際狀態。
+	var saved_flat := equipment_flat
+	var saved_pct := equipment_pct
+	apply_equipment(slots)
+	var result := {}
+	for key in keys:
+		result[key] = value(String(key))
+	equipment_flat = saved_flat
+	equipment_pct = saved_pct
+	return result
+
+
 func reset_run() -> void:
 	run_bonus.clear()
 	equipment_flat.clear()

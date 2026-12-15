@@ -9,13 +9,23 @@ const SLOT_NAMES := {
 	"hand": "手", "leg": "腿", "shin": "護腿", "foot": "鞋", "cape": "披風",
 }
 
+const COMPARE_KEYS := [
+	"hero_damage", "hero_hp", "hero_fire_rate", "hero_speed",
+	"crit_chance", "crit_damage", "hero_armor",
+]
+const COMPARE_NAMES := {
+	"hero_damage": "傷害", "hero_hp": "生命", "hero_fire_rate": "攻速",
+	"hero_speed": "移速", "crit_chance": "暴擊率", "crit_damage": "暴擊傷害",
+	"hero_armor": "護甲",
+}
+
 var hero: Hero
 var _root: Control
 var _panel: PanelContainer
 var _slots_box: VBoxContainer
 var _bag_box: VBoxContainer
 var _tip: PanelContainer
-var _tip_label: Label
+var _tip_label: RichTextLabel
 
 
 func _ready() -> void:
@@ -60,7 +70,13 @@ func _ready() -> void:
 	_tip.visible = false
 	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tip.add_theme_stylebox_override("panel", _style(Color(0.02, 0.03, 0.05, 0.97)))
-	_tip_label = _label("", 17, Color("#e6eefb"))
+	_tip_label = RichTextLabel.new()
+	_tip_label.bbcode_enabled = true
+	_tip_label.fit_content = true
+	_tip_label.scroll_active = false
+	_tip_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tip_label.custom_minimum_size.x = 300
+	_tip_label.add_theme_font_size_override("normal_font_size", 17)
 	_tip.add_child(_tip_label)
 	_root.add_child(_tip)
 
@@ -80,9 +96,8 @@ func toggle() -> void:
 		hide_tip()
 
 
-func show_tip(item: Dictionary) -> void:
-	_tip_label.text = describe(item)
-	_tip_label.add_theme_color_override("font_color", item["color"])
+func show_tip(item: Dictionary, compare := false) -> void:
+	_tip_label.text = describe(item, compare)
 	_tip.visible = true
 	_tip.reset_size()
 	var view := _root.get_viewport_rect().size
@@ -112,10 +127,11 @@ func refresh() -> void:
 		_bag_box.add_child(_row("", item, true))
 
 
-func describe(item: Dictionary) -> String:
-	## 完整詞條說明：品級、部位、武器傷害、每條詞條、神話效果。
+func describe(item: Dictionary, compare := false) -> String:
+	## 完整詞條說明；compare = true 時多一段「換上後」的數值差。
 	var lines: Array[String] = []
-	lines.append("%s　%s" % [item["grade_name"], item["name"]])
+	var head_color: String = (item["color"] as Color).to_html(false)
+	lines.append("[b][color=#%s]%s　%s[/color][/b]" % [head_color, item["grade_name"], item["name"]])
 	lines.append("部位：%s" % SLOT_NAMES.get(item["slot"], "?"))
 	if item.has("damage"):
 		lines.append("武器傷害 +%d（基礎）" % int(item["damage"]))
@@ -125,8 +141,37 @@ func describe(item: Dictionary) -> String:
 		var suffix := "" if affix in Balance.AFFIX_FLAT else "%"
 		lines.append("%s +%d%s" % [table["name"], amount, suffix])
 	if String(item["mythic"]) != "":
-		lines.append("神話：%s" % Equipment.MYTHIC_AFFIXES[item["mythic"]]["desc"])
+		lines.append("[color=#ffd166]神話：%s[/color]" % Equipment.MYTHIC_AFFIXES[item["mythic"]]["desc"])
+	if compare:
+		var diff := _compare_lines(item)
+		lines.append("")
+		lines.append("[color=#9fb3c8]── 換上後 ──[/color]")
+		if diff.is_empty():
+			lines.append("[color=#6f8194]數值沒有變化[/color]")
+		else:
+			lines.append_array(diff)
 	return "\n".join(lines)
+
+
+func _compare_lines(item: Dictionary) -> Array[String]:
+	## 用 Balance.preview 試算「現在的裝備」與「換上這件」的差，算完自動還原。
+	var before: Dictionary = Balance.preview(hero.loadout, COMPARE_KEYS)
+	var next_loadout: Dictionary = hero.loadout.duplicate()
+	next_loadout[item["slot"]] = item
+	var after: Dictionary = Balance.preview(next_loadout, COMPARE_KEYS)
+	var lines: Array[String] = []
+	for key in COMPARE_KEYS:
+		var old_value := float(before[key])
+		var new_value := float(after[key])
+		var delta := new_value - old_value
+		if absf(delta) < 0.5:
+			continue
+		var color := "#7ee08a" if delta > 0.0 else "#ff8f6b"
+		var mark := "▲" if delta > 0.0 else "▼"
+		lines.append("[color=%s]%s %d → %d　%s%d[/color]" % [
+			color, COMPARE_NAMES[key], int(old_value), int(new_value), mark, int(absf(delta)),
+		])
+	return lines
 
 
 func _row(slot_title: String, item: Dictionary, clickable: bool) -> Control:
@@ -145,7 +190,7 @@ func _row(slot_title: String, item: Dictionary, clickable: bool) -> Control:
 	if item.is_empty():
 		button.disabled = true
 		return button
-	button.mouse_entered.connect(func() -> void: show_tip(item))
+	button.mouse_entered.connect(func() -> void: show_tip(item, clickable))
 	button.mouse_exited.connect(hide_tip)
 	if clickable:
 		button.pressed.connect(func() -> void:
