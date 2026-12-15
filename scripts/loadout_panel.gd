@@ -27,7 +27,7 @@ func _ready() -> void:
 	var holder := MarginContainer.new()
 	holder.set_anchors_preset(Control.PRESET_FULL_RECT)
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.add_theme_constant_override("margin_bottom", 104)
+	holder.add_theme_constant_override("margin_bottom", 150)
 	root.add_child(holder)
 
 	var column := VBoxContainer.new()
@@ -125,6 +125,8 @@ func _refresh_labels() -> void:
 	for i in _towers.size():
 		var tower := _towers[i]
 		if i < _element_buttons.size():
-			_element_buttons[i].text = "元素：" + ("無" if tower.element == "" else tower.element)
+			var element_name := "無" if tower.element == "" else tower.element
+			_element_buttons[i].text = "元素：" + element_name
+			_element_buttons[i].add_theme_color_override("font_color", Elements.color(element_name))
 		if i < _enhance_buttons.size():
 			_enhance_buttons[i].text = "強化：" + ("無" if tower.enhance == "" else tower.enhance)

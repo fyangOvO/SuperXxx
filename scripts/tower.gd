@@ -79,6 +79,10 @@ func _apply_modules() -> void:
 			_shots = 2
 			_damage *= 0.7
 
+	## 有元素的塔吃全局元素傷害加成；傷害本身會被敵人抗性再乘一次。
+	if element != "" and element != Elements.NONE:
+		_damage *= 1.0 + Balance.total_pct("element_damage")
+
 
 func _physics_process(delta: float) -> void:
 	if disabled:

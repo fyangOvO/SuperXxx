@@ -13,7 +13,7 @@ const BASE := {
 	"tower_hp": 140.0,
 	"tower_damage": 12.0,
 	"tower_fire_rate": 1.0,
-	"tower_limit": 3.0,
+	"tower_limit": 4.0,
 	"tower_disable_time": 30.0,
 	"aura_heal": 0.0,
 }

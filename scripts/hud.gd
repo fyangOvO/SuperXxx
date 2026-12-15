@@ -33,7 +33,7 @@ func _ready() -> void:
 	margin.add_theme_constant_override("margin_left", 28)
 	margin.add_theme_constant_override("margin_top", 20)
 	margin.add_theme_constant_override("margin_right", 28)
-	margin.add_theme_constant_override("margin_bottom", 20)
+	margin.add_theme_constant_override("margin_bottom", 34)
 	root.add_child(margin)
 
 	var column := VBoxContainer.new()
@@ -74,14 +74,14 @@ func _ready() -> void:
 	var bottom := VBoxContainer.new()
 	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(bottom)
+	_element_label = _label("元素：無　·　1-7 切換", 17, Color("#dbe6f2"))
+	bottom.add_child(_element_label)
 	_hero_label = _label("英雄 Lv.1　100 / 100", 20, Color("#9fe8ff"))
 	bottom.add_child(_hero_label)
 	_hero_bar = _bar(Color("#4f8ff7"), 260.0)
 	bottom.add_child(_hero_bar)
 	_xp_bar = _bar(Color("#f7d24f"), 260.0, 8.0)
 	bottom.add_child(_xp_bar)
-	_element_label = _label("元素：無　·　1-7 切換", 17, Color("#dbe6f2"))
-	bottom.add_child(_element_label)
 	_hint = _label("", 18, Color("#dbe6f2"))
 	bottom.add_child(_hint)
 	# 水晶碎裂警報
