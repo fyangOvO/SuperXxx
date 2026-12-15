@@ -1,0 +1,15 @@
+背景音樂 — 全部 CC0 1.0（可商用、免署名、可修改）
+下載自 OpenGameArt。
+
+crystal_cave.mp3    Crystal Cave (song18)   https://opengameart.org/content/crystal-cave-song18
+creepy_forest.ogg   Creepy Forest (F)       https://opengameart.org/content/creepy-forest-f
+cave_theme.ogg      Cave Theme              https://opengameart.org/content/cave-theme
+field_of_dreams.mp3 The Field Of Dreams     https://opengameart.org/content/the-field-of-dreams
+
+目前接上的：
+  備戰／建造  → crystal_cave.mp3（-16 dB，循環）
+  開波戰鬥    → creepy_forest.ogg（-13 dB，循環）
+  切波時以 30 dB/秒 交叉淡入淡出
+
+備用（尚未接線）：cave_theme.ogg、field_of_dreams.mp3
+調音量請改 scripts/music.gd 的 CALM_DB / BATTLE_DB。

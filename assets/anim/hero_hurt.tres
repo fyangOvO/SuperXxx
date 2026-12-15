@@ -1,0 +1,32 @@
+[gd_resource type="Animation" format=3]
+
+[resource]
+length = 0.34
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton3D:root")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.05, 1, 0, 0, 0.1097783, 0.9939561, 0.14, 1, 0, 0, -0.034992855, 0.99938756, 0.34, 1, 0, 0, 0, 1)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton3D:spine")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.05, 1, 0, 0, 0.19866933, 0.9800666, 0.14, 1, 0, 0, -0.059964005, 0.99820054, 0.34, 1, 0, 0, 0, 1)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton3D:chest")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.05, 1, 0, 0, 0.12963414, 0.9915619, 0.14, 1, 0, 0, -0.039989334, 0.9992001, 0.34, 1, 0, 0, 0, 1)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skeleton3D:head")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.05, 1, 0, 0, 0.22310635, 0.9747941, 0.14, 1, 0, 0, -0.06994285, 0.997551, 0.34, 1, 0, 0, 0, 1)

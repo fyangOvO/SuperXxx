@@ -1,0 +1,17 @@
+# Godot 4 產生的快取與匯入資料，不進版控
+.godot/
+*.translation
+
+# 截圖預覽與臨時截圖腳本
+preview/
+capture_rig.gd
+capture_rig.tscn
+capture_test.gd
+capture_test.tscn
+
+# 系統檔
+.DS_Store
+Thumbs.db
+
+# 外部下載的 AI Skill（各自是獨立 repo，不併入本專案）
+.agents/

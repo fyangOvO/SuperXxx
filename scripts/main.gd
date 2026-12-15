@@ -1,0 +1,291 @@
+extends Node3D
+## 遊戲總控：場景搭建、狀態機、附屬箭塔、波次串接與鏡頭模式。
+
+const ARENA_HALF := 24.0
+const TOWER_RING_RADIUS := 6.5
+
+enum State { PREP, WAVE, END }
+
+var state := State.PREP
+var crystal: Crystal
+var hero: Hero
+var cam_rig: CameraRig
+var hud: Hud
+var waves: WaveManager
+var towers: Array[ArrowTower] = []
+var loadout: LoadoutPanel
+var first_wave_started := false
+
+
+func _ready() -> void:
+	Balance.reset_run()
+	_build_environment()
+	_build_arena()
+	_build_actors()
+	_wire()
+	_refresh_hud()
+	hud.set_hint("空白鍵開始第一波　·　水晶周圍已有 %d 座附屬箭塔" % towers.size())
+
+
+func _process(delta: float) -> void:
+	_refresh_hud()
+	if loadout != null:
+		loadout.visible = state == State.PREP and not first_wave_started
+	if crystal.is_broken and hero.alive:
+		if hero.global_position.distance_to(crystal.global_position) < Crystal.REPAIR_RADIUS:
+			crystal.repair_tick(delta)
+			hud.show_alert(
+				"水晶碎裂",
+				"修復中 %d%%　·　剩餘 %.1f 秒" % [int(crystal.repair_progress * 100.0), crystal.collapse_left]
+			)
+		else:
+			hud.show_alert("水晶碎裂", "站進金色圓圈修復　·　剩餘 %.1f 秒" % crystal.collapse_left)
+
+
+func _refresh_hud() -> void:
+	if crystal == null:
+		return
+	var down := 0
+	for tower in towers:
+		if tower.disabled:
+			down += 1
+	hud.set_crystal(crystal.hp, crystal.max_hp, crystal.is_broken)
+	hud.set_wave(waves.act_name(), maxi(waves.current_wave + 1, 1), waves.total_waves(), towers.size(), down)
+	hud.set_hero(hero.hp, hero.max_hp, hero.level, hero.xp / hero.xp_need, hero.alive, hero.respawn_left)
+
+
+# --- 場景搭建 -------------------------------------------------------------
+
+func _build_environment() -> void:
+	var world := WorldEnvironment.new()
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color("#0b1220")
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("#243449")
+	env.ambient_light_energy = 1.0
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.glow_enabled = true
+	env.glow_intensity = 0.3
+	env.fog_enabled = true
+	env.fog_light_color = Color("#1a2740")
+	env.fog_density = 0.012
+	world.environment = env
+	add_child(world)
+
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-52, -38, 0)
+	sun.light_color = Color("#ffe6c4")
+	sun.light_energy = 1.35
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 90.0
+	add_child(sun)
+
+
+func _build_arena() -> void:
+	var ground := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(ARENA_HALF * 2.0, ARENA_HALF * 2.0)
+	plane.subdivide_width = 8
+	plane.subdivide_depth = 8
+	ground.mesh = plane
+	var ground_mat := StandardMaterial3D.new()
+	ground_mat.albedo_texture = Art.GRASS
+	ground_mat.albedo_color = Color(0.62, 0.72, 0.6)
+	ground_mat.uv1_scale = Vector3(24, 24, 1)
+	ground_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	ground_mat.roughness = 1.0
+	ground.material_override = ground_mat
+	add_child(ground)
+
+	# 水晶基座
+	var platform := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 4.6
+	cyl.bottom_radius = 5.2
+	cyl.height = 0.5
+	cyl.radial_segments = 12
+	platform.mesh = cyl
+	platform.position.y = 0.25
+	var stone := StandardMaterial3D.new()
+	stone.albedo_color = Color("#5a6273")
+	stone.roughness = 0.9
+	platform.material_override = stone
+	add_child(platform)
+
+	# 邊界矮牆
+	var wall_mat := StandardMaterial3D.new()
+	wall_mat.albedo_color = Color("#2b3140")
+	wall_mat.roughness = 1.0
+	for i in 4:
+		var wall := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3(ARENA_HALF * 2.0 + 1.0, 1.4, 1.2) if i < 2 else Vector3(1.2, 1.4, ARENA_HALF * 2.0 + 1.0)
+		wall.mesh = box
+		wall.material_override = wall_mat
+		var sign_x := 0.0 if i < 2 else (1.0 if i == 2 else -1.0)
+		var sign_z := (1.0 if i == 0 else -1.0) if i < 2 else 0.0
+		wall.position = Vector3(sign_x * (ARENA_HALF + 0.6), 0.7, sign_z * (ARENA_HALF + 0.6))
+		add_child(wall)
+
+	# 散落石柱，做出 HD-2D 的層次感
+	var pillar_mat := StandardMaterial3D.new()
+	pillar_mat.albedo_color = Color("#4a5261")
+	pillar_mat.roughness = 0.95
+	var spots := [
+		Vector3(-13, 0, -11), Vector3(14, 0, -9), Vector3(-15, 0, 10),
+		Vector3(11, 0, 13), Vector3(-8, 0, -16), Vector3(17, 0, 4),
+	]
+	for spot in spots:
+		var pillar := MeshInstance3D.new()
+		var pm := CylinderMesh.new()
+		pm.top_radius = 0.6
+		pm.bottom_radius = 0.8
+		pm.height = 3.0
+		pm.radial_segments = 6
+		pillar.mesh = pm
+		pillar.material_override = pillar_mat
+		pillar.position = spot + Vector3(0, 1.5, 0)
+		pillar.rotation_degrees.y = (spot.x + spot.z) * 7.0
+		add_child(pillar)
+
+
+func _build_actors() -> void:
+	crystal = Crystal.new()
+	add_child(crystal)
+
+	hero = Hero.new()
+	add_child(hero)
+	hero.global_position = Vector3(0, 0, 6)
+	hero.arena_half = ARENA_HALF
+
+	cam_rig = CameraRig.new()
+	add_child(cam_rig)
+	cam_rig.target = hero
+	cam_rig.set_overview(true, true)
+	hero.camera = cam_rig.camera
+
+	hud = Hud.new()
+	add_child(hud)
+
+	waves = WaveManager.new()
+	waves.arena_half = ARENA_HALF
+	add_child(waves)
+
+	_spawn_towers()
+
+
+func _spawn_towers() -> void:
+	## 附屬箭塔：依局外塔座上限自動環繞水晶生成，不佔任何放置格。
+	var count := maxi(int(Balance.value("tower_limit")), 1)
+	for i in count:
+		var angle := TAU * float(i) / float(count)
+		var tower := ArrowTower.new()
+		add_child(tower)
+		tower.global_position = Vector3(cos(angle), 0.0, sin(angle)) * TOWER_RING_RADIUS
+		tower.destroyed.connect(_on_tower_destroyed)
+		tower.revived.connect(_on_tower_revived)
+		towers.append(tower)
+
+	loadout = LoadoutPanel.new()
+	add_child(loadout)
+	loadout.setup(towers)
+
+
+func _wire() -> void:
+	crystal.broken.connect(_on_crystal_broken)
+	crystal.repaired.connect(_on_crystal_repaired)
+	crystal.collapse_failed.connect(_on_collapse_failed)
+	waves.spawn_requested.connect(_on_spawn_requested)
+	waves.wave_started.connect(_on_wave_started)
+	waves.wave_cleared.connect(_on_wave_cleared)
+	waves.all_cleared.connect(_on_all_cleared)
+
+
+# --- 輸入 -----------------------------------------------------------------
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_SPACE:
+				_start_next_wave()
+			KEY_R:
+				if state == State.END:
+					get_tree().reload_current_scene()
+
+
+func _start_next_wave() -> void:
+	if state != State.PREP:
+		return
+	if waves.start_next_wave():
+		first_wave_started = true
+		state = State.WAVE
+
+
+# --- 事件 -----------------------------------------------------------------
+
+func _on_spawn_requested(kind: int, position: Vector3, hp_mult: float) -> void:
+	var enemy := Enemy.new()
+	add_child(enemy)
+	enemy.global_position = position
+	enemy.setup(kind, hp_mult)
+	enemy.died.connect(_on_enemy_died)
+
+
+func _on_enemy_died(enemy: Enemy) -> void:
+	hero.add_xp(enemy.xp_reward)
+	waves.on_enemy_died()
+
+
+func _on_tower_destroyed(tower: ArrowTower) -> void:
+	Sfx.play("tower_down", -6.0)
+	hud.set_hint("一座附屬箭塔癱瘓　·　%.0f 秒後自動修復" % tower.disable_left)
+
+
+func _on_tower_revived(_tower: ArrowTower) -> void:
+	Sfx.play("repair_done", -8.0)
+	hud.set_hint("附屬箭塔已修復　·　繼續守")
+
+
+func _on_wave_started(index: int, _act: int, _total: int) -> void:
+	cam_rig.set_overview(false)
+	Music.set_battle(true)
+	Sfx.play("wave_start", -10.0)
+	hud.set_hint("第 %d 波來襲　·　守住水晶" % (index + 1))
+
+
+func _on_wave_cleared(_index: int, _act: int) -> void:
+	Music.set_battle(false)
+	hero.add_xp(15.0)
+	state = State.PREP
+	cam_rig.set_overview(true)
+	hud.set_hint("本波清空　·　空白鍵開始下一波")
+
+
+func _on_all_cleared() -> void:
+	_end_game("三幕全清 · 勝利", true)
+
+
+func _on_crystal_broken() -> void:
+	hud.set_hint("水晶碎裂！快站進金色圓圈修復")
+
+
+func _on_crystal_repaired() -> void:
+	hud.hide_alert()
+	hud.set_hint("水晶已修復　·　繼續守")
+
+
+func _on_collapse_failed() -> void:
+	_end_game("水晶崩解 · 失敗", false)
+
+
+func _end_game(title: String, won: bool) -> void:
+	state = State.END
+	Music.set_battle(false)
+	Sfx.play("victory" if won else "defeat", -3.0)
+	hud.hide_alert()
+	var cleared := maxi(waves.current_wave, 0)
+	var gain := Meta.finish_run(cleared, won, won and crystal.hp >= crystal.max_hp - 0.5)
+	hud.show_end(title, "撐到第 %d 波　·　水晶精華 +%d　·　按 R 重新開始" % [maxi(waves.current_wave + 1, 1), gain])
+	get_tree().call_group("enemies", "set_physics_process", false)
+	hero.set_physics_process(false)

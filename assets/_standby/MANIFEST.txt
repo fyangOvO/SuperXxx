@@ -1,0 +1,46 @@
+備用素材庫（尚未接入遊戲）
+Godot 會整包忽略這個資料夾（.gdignore），要用的時候把檔案複製到 assets/sprites 或 assets/audio 再引用。
+
+================================================
+[字體] fonts/google/   授權：SIL Open Font License 1.1（可商用、可嵌入遊戲）
+------------------------------------------------
+silkscreen/Silkscreen-Regular.ttf   像素英數，適合標題、數字、冷卻時間
+pressstart2p/PressStart2P-Regular.ttf  8-bit 像素英數，只建議英文大標
+cinzel/Cinzel-Variable.ttf          奇幻襯線（英數），適合關卡名、幕次標題
+notosanstc/NotoSansTC-Variable.ttf  繁體中文可變字重，HUD 中文主力
+
+用法：Godot 4 直接載入 ttf 當 FontFile，或丟進 Theme.default_font。
+
+================================================
+[音效] sfx/rpg_sound_pack/   授權：CC0（Artistic Dude，免署名）
+220 個 wav，分類目錄：
+  magic/ spell/ swing/ sword-unsheathe/   → 施法、揮擊、拔劍
+  interface/                              → UI 點擊、確認、取消
+  items/                                  → 金幣、藥水、金屬撞擊、布料
+  monsters/                               → 怪物吼叫、死亡
+  misc/                                   → 雜項
+建議對應（之後接上時可直接照用）：
+  英雄射擊      swing2.wav
+  箭矢命中      metal-small1.wav
+  敵人死亡      mnstr1.wav（隨機挑 2-3 個）
+  水晶受擊      metal-ringing.wav
+  水晶碎裂      giant1.wav
+  修復完成      magic1.wav
+  蓋塔          wood-small.wav
+  UI 點擊       interface1.wav
+  結算金幣      coin.wav
+
+================================================
+[待補]
+------------------------------------------------
+1. Silver 字體（poppyworks.itch.io/silver）
+   itch.io 的下載要手動點按鈕、且授權頁需自行確認，這裡抓不到。
+   確定授權後把 ttf 放進 fonts/silver/ 即可。
+2. Freesound 音效
+   下載需要帳號或 API key，本環境無法取得。
+   已有 CC0 的 rpg_sound_pack，先用這套。
+3. 背景音樂
+   已補：4 首 CC0 曲目在 assets/audio/music（明細見該目錄 CREDITS.txt），
+   其中 crystal_cave 與 creepy_forest 已接上備戰／戰鬥切換。
+4. 箭矢/投射物精靈
+   Kenney Tiny Battle 沒有箭矢圖，需要另外找。
