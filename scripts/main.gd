@@ -15,6 +15,7 @@ var hud: Hud
 var waves: WaveManager
 var towers: Array[ArrowTower] = []
 var loadout: LoadoutPanel
+var inventory: InventoryPanel
 var first_wave_started := false
 var _rng := RandomNumberGenerator.new()
 
@@ -26,7 +27,10 @@ func _ready() -> void:
 	_build_actors()
 	_wire()
 	_refresh_hud()
-	hud.set_hint("空白鍵開始第一波　·　水晶周圍已有 %d 座附屬箭塔" % towers.size())
+	inventory = InventoryPanel.new()
+	add_child(inventory)
+	inventory.setup(hero)
+	hud.set_hint("空白鍵開始第一波　·　I 開背包　·　水晶周圍已有 %d 座附屬箭塔" % towers.size())
 
 
 func _process(delta: float) -> void:
@@ -214,6 +218,8 @@ func _input(event: InputEvent) -> void:
 			KEY_R:
 				if state == State.END:
 					get_tree().reload_current_scene()
+			KEY_I:
+				inventory.toggle()
 
 
 func _start_next_wave() -> void:

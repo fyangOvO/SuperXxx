@@ -6,6 +6,7 @@ const PICK_RANGE := 1.8
 
 var item := {}
 var _hero: Node3D
+var _showing := false
 
 
 func setup(data: Dictionary) -> void:
@@ -43,8 +44,28 @@ func _process(delta: float) -> void:
 		_hero = get_tree().get_first_node_in_group("hero")
 		return
 	if _hero.global_position.distance_to(global_position) < PICK_RANGE:
-		if _hero.has_method("equip"):
-			_hero.equip(item)
+		if _hero.has_method("pick_up"):
+			_hero.pick_up(item)
 		Sfx.play("hit", -4.0)
 		Fx.impact(global_position + Vector3(0, 0.6, 0), item["color"], 0.8)
 		queue_free()
+		return
+	_update_tip()
+
+
+func _update_tip() -> void:
+	## 滑鼠移到掉落物附近就顯示完整詞條。
+	var camera := get_viewport().get_camera_3d()
+	var panel := get_tree().get_first_node_in_group("inventory")
+	if camera == null or panel == null:
+		return
+	var point := global_position + Vector3(0, 0.7, 0)
+	if camera.is_position_behind(point):
+		return
+	var screen := camera.unproject_position(point)
+	if get_viewport().get_mouse_position().distance_to(screen) < 80.0:
+		panel.show_tip(item)
+		_showing = true
+	elif _showing:
+		panel.hide_tip()
+		_showing = false

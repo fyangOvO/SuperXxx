@@ -40,6 +40,9 @@ var respawn_left := 0.0
 var arena_half := 24.0
 var camera: Camera3D
 var loadout := {}
+var bag: Array = []
+
+signal loadout_changed
 
 var _melee_cd := 0.0
 var _wave_cd := 0.0
@@ -64,10 +67,25 @@ func refresh_stats() -> void:
 
 
 func equip(item: Dictionary) -> void:
-	## 撿到裝備：同槽直接替換，數值立即生效。
-	loadout[item["slot"]] = item
+	## 穿上裝備：同槽直接替換，被換下來的回到背包，數值立即生效。
+	var slot_name: String = item["slot"]
+	var previous: Dictionary = loadout.get(slot_name, {})
+	if not previous.is_empty() and previous != item and bag.size() < 24:
+		bag.append(previous)
+	bag.erase(item)
+	loadout[slot_name] = item
 	Balance.apply_equipment(loadout)
 	refresh_stats()
+	loadout_changed.emit()
+
+
+func pick_up(item: Dictionary) -> void:
+	## 撿到裝備：空槽直接穿，同槽已有就進背包等玩家自己換。
+	if loadout.has(item["slot"]) or bag.size() >= 24:
+		bag.append(item)
+		loadout_changed.emit()
+	else:
+		equip(item)
 
 
 func _ready() -> void:
