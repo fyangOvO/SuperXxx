@@ -17,6 +17,7 @@ var towers: Array[ArrowTower] = []
 var loadout: LoadoutPanel
 var inventory: InventoryPanel
 var cards: CardPanel
+var event_panel: EventPanel
 var first_wave_started := false
 var _rng := RandomNumberGenerator.new()
 
@@ -34,6 +35,9 @@ func _ready() -> void:
 	cards = CardPanel.new()
 	add_child(cards)
 	cards.picked.connect(_on_card_picked)
+	event_panel = EventPanel.new()
+	add_child(event_panel)
+	event_panel.chosen.connect(_on_event_chosen)
 	hud.set_hint("空白鍵開始第一波　·　I 開背包　·　水晶周圍已有 %d 座附屬箭塔" % towers.size())
 
 
@@ -229,7 +233,7 @@ func _input(event: InputEvent) -> void:
 func _start_next_wave() -> void:
 	if state != State.PREP:
 		return
-	if cards.visible:
+	if cards.visible or event_panel.visible:
 		return
 	if waves.start_next_wave():
 		first_wave_started = true
@@ -283,7 +287,45 @@ func _on_card_picked(card: Dictionary) -> void:
 		var key: String = effect["key"]
 		Balance.run_bonus[key] = float(Balance.run_bonus.get(key, 0.0)) + float(effect["value"])
 	hero.refresh_stats()
+	if waves.current_wave > 0 and _rng.randf() < 0.55:
+		event_panel.show_event(Events.draw(_rng))
+		return
 	hud.set_hint("獲得卡片：%s　·　空白鍵開始下一波" % card["name"])
+
+
+func _on_event_chosen(option: Dictionary) -> void:
+	event_panel.visible = false
+	_apply_effects(option["effects"])
+	hero.refresh_stats()
+	hud.set_hint("事件：%s　·　空白鍵開始下一波" % option["label"])
+
+
+func _apply_effects(effects: Array) -> void:
+	for effect in effects:
+		match String(effect["type"]):
+			"bonus":
+				var key: String = effect["key"]
+				Balance.run_bonus[key] = float(Balance.run_bonus.get(key, 0.0)) + float(effect["value"])
+			"crystal_pct":
+				var delta: float = crystal.max_hp * float(effect["value"])
+				if delta >= 0.0:
+					crystal.hp = minf(crystal.max_hp, crystal.hp + delta)
+				else:
+					crystal.take_damage(-delta)
+			"heal_full":
+				hero.hp = hero.max_hp
+			"gear":
+				hero.pick_up(Equipment.roll(_random_slot(), int(effect["grade"]), _rng))
+			"gamble_gear":
+				if _rng.randf() < 0.5:
+					hero.pick_up(Equipment.roll(_random_slot(), 4, _rng))
+				else:
+					crystal.take_damage(crystal.max_hp * 0.20)
+	_refresh_hud()
+
+
+func _random_slot() -> String:
+	return DROP_SLOTS[_rng.randi_range(0, DROP_SLOTS.size() - 1)]
 
 
 func _drop_equipment() -> void:
