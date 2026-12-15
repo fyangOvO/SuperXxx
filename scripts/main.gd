@@ -3,7 +3,6 @@ extends Node3D
 
 const ARENA_HALF := 24.0
 const TOWER_RING_RADIUS := 6.5
-const DROP_SLOTS := ["weapon", "head", "body", "neck", "hand", "leg", "shin", "foot", "cape"]
 
 enum State { PREP, WAVE, END }
 
@@ -18,6 +17,7 @@ var loadout: LoadoutPanel
 var inventory: InventoryPanel
 var cards: CardPanel
 var event_panel: EventPanel
+var armory: ArmoryPanel
 var first_wave_started := false
 var _rng := RandomNumberGenerator.new()
 
@@ -38,7 +38,13 @@ func _ready() -> void:
 	event_panel = EventPanel.new()
 	add_child(event_panel)
 	event_panel.chosen.connect(_on_event_chosen)
-	hud.set_hint("空白鍵開始第一波　·　I 開背包　·　水晶周圍已有 %d 座附屬箭塔" % towers.size())
+	armory = ArmoryPanel.new()
+	add_child(armory)
+	armory.setup(hero)
+	inventory.reset_reforges()
+	if Meta.has_feature("second_weapon"):
+		hero.bag.append(Equipment.roll("weapon", Meta.grade_cap(), _rng, Meta.affix_scale()))
+	hud.set_hint("空白鍵開始第一波　·　I 背包　·　K 軍械庫　·　水晶周圍已有 %d 座附屬箭塔" % towers.size())
 
 
 func _process(delta: float) -> void:
@@ -228,6 +234,8 @@ func _input(event: InputEvent) -> void:
 					get_tree().reload_current_scene()
 			KEY_I:
 				inventory.toggle()
+			KEY_K:
+				armory.toggle()
 			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7:
 				if cards.visible or event_panel.visible:
 					return
@@ -296,6 +304,7 @@ func _on_wave_cleared(_index: int, _act: int) -> void:
 	hero.add_xp(15.0)
 	state = State.PREP
 	cam_rig.set_overview(true)
+	inventory.reset_reforges()
 	_drop_equipment()
 	cards.show_cards(Cards.draw(3, _rng, waves.current_wave), waves.current_wave + 1)
 
@@ -334,23 +343,24 @@ func _apply_effects(effects: Array) -> void:
 			"heal_full":
 				hero.hp = hero.max_hp
 			"gear":
-				hero.pick_up(Equipment.roll(_random_slot(), int(effect["grade"]), _rng))
+				hero.pick_up(Equipment.roll(_random_slot(), mini(int(effect["grade"]), Meta.grade_cap()), _rng, Meta.affix_scale()))
 			"gamble_gear":
 				if _rng.randf() < 0.5:
-					hero.pick_up(Equipment.roll(_random_slot(), 4, _rng))
+					hero.pick_up(Equipment.roll(_random_slot(), Meta.grade_cap(), _rng, Meta.affix_scale()))
 				else:
 					crystal.take_damage(crystal.max_hp * 0.20)
 	_refresh_hud()
 
 
 func _random_slot() -> String:
-	return DROP_SLOTS[_rng.randi_range(0, DROP_SLOTS.size() - 1)]
+	var slots: Array = Meta.gear_slots()
+	return slots[_rng.randi_range(0, slots.size() - 1)]
 
 
 func _drop_equipment() -> void:
-	## 每波結束掉一件裝備，品級隨波次提升。
-	var grade := clampi(waves.current_wave / 3, 0, Equipment.GRADE_NAMES.size() - 1)
-	var item := Equipment.roll(DROP_SLOTS[_rng.randi_range(0, DROP_SLOTS.size() - 1)], grade, _rng)
+	## 每波結束掉一件裝備：品級隨波次提升，並且不能超過軍械庫上限。
+	var grade := mini(waves.current_wave / 3, Meta.grade_cap())
+	var item := Equipment.roll(_random_slot(), grade, _rng, Meta.affix_scale())
 	var pickup := Pickup.new()
 	add_child(pickup)
 	var angle := _rng.randf_range(0.0, TAU)

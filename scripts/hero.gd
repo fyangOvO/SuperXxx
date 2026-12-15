@@ -73,6 +73,8 @@ func refresh_stats() -> void:
 func equip(item: Dictionary) -> void:
 	## 穿上裝備：同槽直接替換，被換下來的回到背包，數值立即生效。
 	var slot_name: String = item["slot"]
+	if not Meta.has_gear_slot(slot_name):
+		return
 	var previous: Dictionary = loadout.get(slot_name, {})
 	if not previous.is_empty() and previous != item and bag.size() < 24:
 		bag.append(previous)
@@ -84,12 +86,28 @@ func equip(item: Dictionary) -> void:
 
 
 func pick_up(item: Dictionary) -> void:
-	## 撿到裝備：空槽直接穿，同槽已有就進背包等玩家自己換。
-	if loadout.has(item["slot"]) or bag.size() >= 24:
+	## 撿到裝備：槽位已解鎖且空著就直接穿，否則進背包等玩家自己換。
+	if not Meta.has_gear_slot(String(item["slot"])) or loadout.has(item["slot"]) or bag.size() >= 24:
 		bag.append(item)
 		loadout_changed.emit()
 	else:
 		equip(item)
+
+
+func replace_item(old: Dictionary, item: Dictionary) -> void:
+	## 重鑄後換掉同一件：裝備中的直接生效，背包裡的原地換掉。
+	var slot_name: String = old["slot"]
+	if loadout.get(slot_name, {}) == old:
+		loadout[slot_name] = item
+		Balance.apply_equipment(loadout)
+		refresh_stats()
+	else:
+		var index := bag.find(old)
+		if index >= 0:
+			bag[index] = item
+		else:
+			return
+	loadout_changed.emit()
 
 
 func _ready() -> void:

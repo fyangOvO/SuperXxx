@@ -68,6 +68,24 @@ func apply_equipment(slots: Dictionary) -> void:
 				equipment_pct[key] = float(equipment_pct.get(key, 0.0)) + amount / 100.0
 		if item.has("damage"):
 			equipment_flat["hero_damage"] = float(equipment_flat.get("hero_damage", 0.0)) + float(item["damage"])
+	_apply_set_bonus(slots)
+
+
+func _apply_set_bonus(slots: Dictionary) -> void:
+	## 軍械庫套裝 I：兩件同元素 → 元素傷害 +20%，同元素只算一次。
+	if not Meta.has_feature("set_bonus"):
+		return
+	var counts := {}
+	for slot_name in slots:
+		var item: Dictionary = slots[slot_name]
+		var element := String(item.get("element", ""))
+		if element == "":
+			continue
+		counts[element] = int(counts.get(element, 0)) + 1
+	for element in counts:
+		if int(counts[element]) >= 2:
+			equipment_pct["element_damage"] = float(equipment_pct.get("element_damage", 0.0)) + 0.2
+			return
 
 
 func preview(slots: Dictionary, keys: Array) -> Dictionary:

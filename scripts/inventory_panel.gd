@@ -26,6 +26,10 @@ var _slots_box: VBoxContainer
 var _bag_box: VBoxContainer
 var _tip: PanelContainer
 var _tip_label: RichTextLabel
+var _reforge_button: Button
+var _reforges := 0
+var _last_item := {}
+var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
@@ -65,6 +69,10 @@ func _ready() -> void:
 	_bag_box.custom_minimum_size.x = 380
 	_bag_box.add_theme_constant_override("separation", 4)
 	row.add_child(_bag_box)
+
+	_reforge_button = Button.new()
+	_reforge_button.pressed.connect(_reforge)
+	column.add_child(_reforge_button)
 
 	_tip = PanelContainer.new()
 	_tip.visible = false
@@ -114,6 +122,9 @@ func refresh() -> void:
 	for child in _slots_box.get_children():
 		child.queue_free()
 	for slot_name in SLOT_ORDER:
+		if not Meta.has_gear_slot(slot_name):
+			_slots_box.add_child(_locked_row(SLOT_NAMES[slot_name]))
+			continue
 		var item: Dictionary = hero.loadout.get(slot_name, {})
 		_slots_box.add_child(_row(SLOT_NAMES[slot_name], item, false))
 
@@ -122,9 +133,46 @@ func refresh() -> void:
 	_bag_box.add_child(_label("背包（%d / 24）　點一下穿上" % hero.bag.size(), 18, Color("#9fb3c8")))
 	if hero.bag.is_empty():
 		_bag_box.add_child(_label("空的　·　清空一波後會掉落裝備", 17, Color("#6f8194")))
+	else:
+		for item in hero.bag:
+			_bag_box.add_child(_row("", item, true))
+	_refresh_reforge()
+
+
+func reset_reforges() -> void:
+	_reforges = Meta.reforge_count()
+	_refresh_reforge()
+
+
+func _refresh_reforge() -> void:
+	if _reforge_button == null:
 		return
-	for item in hero.bag:
-		_bag_box.add_child(_row("", item, true))
+	_reforge_button.disabled = _reforges <= 0 or _last_item.is_empty()
+	_reforge_button.text = "重鑄（本波剩 %d 次）　·　先滑到要重鑄的裝備" % _reforges
+
+
+func _reforge() -> void:
+	## 重鑄只換詞條不換基底；軍械庫重鑄 II 會保留原本最高的那條。
+	if _reforges <= 0 or _last_item.is_empty():
+		return
+	var item := _last_item
+	var next := Equipment.reroll(item, _rng, Meta.affix_scale(), Meta.can_lock_affix())
+	_reforges -= 1
+	hero.replace_item(item, next)
+	_last_item = next
+	Sfx.play("ui_click", -10.0)
+	refresh()
+
+
+func _locked_row(title: String) -> Control:
+	var button := Button.new()
+	button.flat = true
+	button.disabled = true
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.text = "%s  （未解鎖 · 軍械庫）" % title
+	button.add_theme_font_size_override("font_size", 19)
+	button.add_theme_color_override("font_color", Color("#4a5a6b"))
+	return button
 
 
 func describe(item: Dictionary, compare := false) -> String:
@@ -133,6 +181,8 @@ func describe(item: Dictionary, compare := false) -> String:
 	var head_color: String = (item["color"] as Color).to_html(false)
 	lines.append("[b][color=#%s]%s　%s[/color][/b]" % [head_color, item["grade_name"], item["name"]])
 	lines.append("部位：%s" % SLOT_NAMES.get(item["slot"], "?"))
+	if item.has("element"):
+		lines.append("元素：%s" % item["element"])
 	if item.has("damage"):
 		lines.append("武器傷害 +%d（基礎）" % int(item["damage"]))
 	for affix in item["affixes"]:
@@ -190,7 +240,11 @@ func _row(slot_title: String, item: Dictionary, clickable: bool) -> Control:
 	if item.is_empty():
 		button.disabled = true
 		return button
-	button.mouse_entered.connect(func() -> void: show_tip(item, clickable))
+	button.mouse_entered.connect(func() -> void:
+		_last_item = item
+		show_tip(item, clickable)
+		_refresh_reforge()
+	)
 	button.mouse_exited.connect(hide_tip)
 	if clickable:
 		button.pressed.connect(func() -> void:

@@ -71,11 +71,11 @@ const SETS := {
 }
 
 
-static func roll(slot_name: String, grade: int, rng: RandomNumberGenerator) -> Dictionary:
-	## 抽一件裝備：基底 → 品級 → 詞條 → 組名字。grade 會被軍械庫上限夾住。
+static func roll(slot_name: String, grade: int, rng: RandomNumberGenerator, affix_scale := 1.0) -> Dictionary:
+	## 抽一件裝備：基底 → 品級 → 詞條 → 組名字。grade 由呼叫端先夾軍械庫上限。
 	var bases: Array = BASES.get(slot_name, ["未知"])
 	var g := clampi(grade, 0, GRADE_NAMES.size() - 1)
-	var picked := _pick_affixes(g, rng)
+	var picked := _pick_affixes(g, rng, affix_scale)
 	var base_name: String = bases[mini(g, bases.size() - 1)]
 	var result := {
 		"slot": slot_name,
@@ -85,6 +85,7 @@ static func roll(slot_name: String, grade: int, rng: RandomNumberGenerator) -> D
 		"base": base_name,
 		"affixes": picked,
 		"mythic": "",
+		"element": Elements.LIST[rng.randi_range(0, Elements.LIST.size() - 1)],
 		"name": "",
 	}
 	if g == GRADE_NAMES.size() - 1 and not picked.is_empty():
@@ -92,6 +93,37 @@ static func roll(slot_name: String, grade: int, rng: RandomNumberGenerator) -> D
 	result["name"] = full_name(result, rng)
 	if slot_name == "weapon":
 		result["damage"] = WEAPON_DAMAGE[g]
+	return result
+
+
+static func reroll(
+	item: Dictionary,
+	rng: RandomNumberGenerator,
+	affix_scale := 1.0,
+	lock_best := false
+) -> Dictionary:
+	## 重鑄：只換詞條不換基底；lock_best 時保留原本數值最高的那一條。
+	var picked := _pick_affixes(int(item["grade"]), rng, affix_scale)
+	var old: Dictionary = item["affixes"]
+	if lock_best and not old.is_empty():
+		var best_key := ""
+		var best_value := -1.0
+		for key in old:
+			if float(old[key]) > best_value:
+				best_value = float(old[key])
+				best_key = key
+		if not picked.has(best_key) and not picked.is_empty():
+			var drop_key := ""
+			var drop_value := 1e9
+			for key in picked:
+				if float(picked[key]) < drop_value:
+					drop_value = float(picked[key])
+					drop_key = key
+			picked.erase(drop_key)
+		picked[best_key] = float(old[best_key])
+	var result := item.duplicate(true)
+	result["affixes"] = picked
+	result["name"] = full_name(result, rng)
 	return result
 
 
@@ -114,7 +146,7 @@ static func damage(base: float, general_pct: float, type_pct: float, crit: float
 	return base * (1.0 + general_pct) * (1.0 + type_pct) * crit * weakness
 
 
-static func _pick_affixes(grade: int, rng: RandomNumberGenerator) -> Dictionary:
+static func _pick_affixes(grade: int, rng: RandomNumberGenerator, affix_scale := 1.0) -> Dictionary:
 	var keys: Array = AFFIXES.keys()
 	keys.shuffle()
 	var picked := {}
@@ -124,5 +156,5 @@ static func _pick_affixes(grade: int, rng: RandomNumberGenerator) -> Dictionary:
 		var table: Dictionary = AFFIXES[key]
 		var low: int = table["min"][grade]
 		var high: int = table["max"][grade]
-		picked[key] = float(rng.randi_range(low, high))
+		picked[key] = maxf(1.0, roundf(float(rng.randi_range(low, high)) * affix_scale))
 	return picked

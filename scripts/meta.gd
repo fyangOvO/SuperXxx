@@ -48,6 +48,46 @@ func has_feature(feature: String) -> bool:
 	return false
 
 
+# --- 軍械庫（第九主幹）-----------------------------------------------------
+
+const BASE_GEAR_SLOTS := ["weapon"]
+const LOCKABLE_GEAR_SLOTS := ["head", "body", "foot", "hand", "leg", "shin", "neck", "cape"]
+
+
+func has_gear_slot(slot_name: String) -> bool:
+	return BASE_GEAR_SLOTS.has(slot_name) or has_feature("gear_" + slot_name)
+
+
+func gear_slots() -> Array:
+	## 目前解鎖的槽位；武器永遠開放，其餘靠軍械庫逐段解鎖。
+	var slots := BASE_GEAR_SLOTS.duplicate()
+	for slot_name in LOCKABLE_GEAR_SLOTS:
+		if has_feature("gear_" + slot_name):
+			slots.append(slot_name)
+	return slots
+
+
+func grade_cap() -> int:
+	## 可掉落的最高品級索引（0 = 只能普通）。
+	var cap := 0
+	for i in 4:
+		if has_feature("grade_%d" % (i + 1)):
+			cap = i + 1
+	return cap
+
+
+func affix_scale() -> float:
+	return 1.0 + bonus_pct("affix_scale")
+
+
+func reforge_count() -> int:
+	return 1 if has_feature("reforge") else 0
+
+
+func can_lock_affix() -> bool:
+	return has_feature("reforge_lock")
+
+
 func bonus_flat(key: String) -> float:
 	return _sum(key + "_flat")
 
