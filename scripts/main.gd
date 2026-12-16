@@ -205,6 +205,7 @@ func _build_actors() -> void:
 
 	waves = WaveManager.new()
 	waves.arena_half = ARENA_HALF
+	waves.campaign_path = ThemeCatalog.selected_campaign_path()
 	add_child(waves)
 
 	_spawn_towers()
@@ -438,10 +439,10 @@ func _drop_equipment() -> void:
 
 
 func _on_ambush_requested() -> void:
-	## 第 2 局第 6 波後：鹿王中途突襲，不計入波次進度。
-	_spawn_enemy(Enemy.BOSS, waves.edge_position(), float(WaveManager.RUN_HP_MULT[waves.run]), false)
+	## 主題資料指定的首領突襲，不計入波次進度。
+	_spawn_enemy(waves.boss_ambush_kind(), waves.edge_position(), waves.run_hp_multiplier(), false)
 	Sfx.play("wave_start", -8.0)
-	hud.set_hint("巨角鹿王突襲！　·　擊倒牠再繼續")
+	hud.set_hint("%s突襲！　·　擊倒牠再繼續" % waves.boss_ambush_label())
 
 
 func _on_all_cleared() -> void:
@@ -451,7 +452,7 @@ func _on_all_cleared() -> void:
 	var parts := Meta.run_gain(waves.total_waves(), true, flawless)
 	var gain := Meta.finish_run(waves.total_waves(), true, flawless)
 	if not waves.next_run():
-		_end_game("森林戰役 · 全數通關", true, gain)
+		_end_game("%s戰役 · 全數通關" % waves.campaign_display_name(), true, gain)
 		return
 	_run_gain = gain
 	Music.set_battle(false)

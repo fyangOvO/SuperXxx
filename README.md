@@ -31,6 +31,8 @@ Godot 4.7 / GDScript 的俯視角守塔 × 生存肉鴿 demo。玩家在水晶�
 
 - 主場景：`scenes/main.tscn`
 - 遊戲流程：`scripts/main.gd`
+- 主題目錄：`data/themes/index.json`、`scripts/theme_catalog.gd`
+- 森林戰役資料：`data/themes/modern_forest/campaign.json`
 - 設計與開發計劃：`design/dev-plan.md`
 - 水晶成長：`design/crystal-tree.md`
 - 英雄成長：`design/hero-meta.md`

@@ -1,0 +1,11 @@
+{
+  "default_theme_id": "modern_forest",
+  "themes": [
+    {
+      "id": "modern_forest",
+      "display_name": "現代世界 · 森林",
+      "campaign_path": "res://data/themes/modern_forest/campaign.json",
+      "enabled": true
+    }
+  ]
+}

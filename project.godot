@@ -13,6 +13,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 Sfx="*res://scripts/sfx.gd"
 Music="*res://scripts/music.gd"
 Meta="*res://scripts/meta.gd"
+ThemeCatalog="*res://scripts/theme_catalog.gd"
 Balance="*res://scripts/balance.gd"
 Fx="*res://scripts/fx.gd"
 
