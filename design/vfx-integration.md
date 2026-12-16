@@ -4,9 +4,9 @@
 
 ## 結論
 
-**適合本專案，建議按戰鬥語義逐項接入。** 專案是 3D 地形 + 像素角色，現有 `Fx` 以 3D mesh、shader quad 與 CPUParticles3D 程式生成效果。MagicPixel 預設庫提供逐格像素動畫，能補足武器揮擊、元素命中、掉落等手繪輪廓；它不會自動成為 Godot 的 GPU/CPU 粒子系統，應作為短生命週期動畫 Sprite3D 使用，環境循環特效再考慮 GPUParticles3D。
+**適合本專案，建議按戰鬥用途逐項接入。** 正式方向是高精度像素畫、俯視 2.5D；MagicPixel 的像素特效可作為技能、武器、命中與掉落效果來源，前提是實際素材的像素密度、色票和輪廓簇符合 [統一美術方向](art-direction.md)。現有 `Fx` 以 3D mesh、shader quad 與 CPUParticles3D 程式生成效果。逐格序列適合作短生命週期的 Sprite3D；環境循環特效再考慮 GPUParticles3D。
 
-網站目前描述約 200 個預設特效，支援調整 palette、size、speed，並標示預設效果需 MagicPixel 帳戶使用。網站另有動畫/精靈表匯出說明。正式放進專案前，需從帳戶匯出實際 PNG/動畫資料，核對該預設效果的使用條款，並保留來源/授權紀錄。本工作區目前沒有這些匯出素材，因此尚未把網頁預覽圖或外部素材複製進遊戲。
+網站目前描述提供多種預設特效與調整/匯出能力。正式放進專案前，需從帳戶匯出實際 PNG/動畫資料，核對素材授權，並在遊戲畫面確認像素密度、palette、縮放和可讀性。本工作區目前沒有這些匯出素材，因此尚未把網頁預覽圖或外部素材複製進遊戲。
 
 ## 建議對應
 
@@ -24,20 +24,20 @@
 
 ## Godot 接入規格
 
-1. 匯出透明背景的逐格 PNG Sprite Sheet；保留每格寬高、列數、幀數、FPS 與動畫是否循環的資訊。若匯出 ZIP JSON，先確認其 atlas 格式，再轉成 Godot `SpriteFrames` 或對應區域表。
+1. 匯出透明背景的逐格 PNG Sprite Sheet；保留每格寬高、列數、幀數、FPS 與動畫是否循環的資訊。若匯出 ZIP JSON，先確認 atlas 格式，再轉成 Godot `SpriteFrames` 或對應區域表。
 2. 一次性效果用 `AnimatedSprite3D` 或 `Sprite3D` atlas 播放器，播完自動釋放；在世界座標定位，面向目前相機或固定朝上，避免遮住地面命中資訊。
-3. 貼圖使用 nearest filter；縮放採整數像素倍數。維持角色原生像素密度，不用平滑縮放、模糊或過量 Bloom。
-4. 元素變色優先選網站 palette 變體或少量離散色調，不把同一張素材拉成連續漸層，避免失去像素邊緣。
+3. 貼圖使用 nearest filter；縮放優先整數倍率，維持角色原生像素密度；不要加模糊或過量 Bloom。
+4. 元素特效優先用同一素材的 palette 變體或少量離散色調，保持像素簇輪廓和全域色票。
 5. 做低/高同屏效果壓力檢視；對小怪連續命中限制同位置重播，循環特效以節點數和距離裁切控制成本。
 
-專案 `Fx` 已加上可選的 `register_sprite_sheet()` / `play_sprite_effect()` 接口：逐列等格 PNG 可註冊為 AnimatedSprite3D，採 nearest filter 和相機 billboard，一次性動畫會在播完後釋放。`Fx.arc()`、`Fx.muzzle()`、`Fx.impact()` 會優先播放 `slash`、`muzzle_flash`、`hit`；裝備拾取、敵人死亡、水晶碎裂會優先找 `gem_burst`、`explosion`、`shatter`。素材尚未註冊時，各入口保留原本 shader/CPU 粒子 fallback。若匯出使用非等格或多段 clip，需依匯出 JSON 做 atlas 對應後再播放；此接口不假設未確認的 JSON schema。
+專案 `Fx` 已加上可選的 `register_sprite_sheet()` / `play_sprite_effect()` 接口：逐列等格 PNG 可註冊為 AnimatedSprite3D，採 nearest filter 和相機 billboard，一次性動畫會在播完後釋放。`Fx.arc()`、`Fx.muzzle()`、`Fx.impact()` 會優先播放 `slash`、`muzzle_flash`、`hit`；裝備拾取、敵人死亡、水晶碎裂會優先找 `gem_burst`、`explosion`、`shatter`。素材尚未註冊時，各入口保留 shader/CPU 粒子 fallback。若匯出使用非等格或多段 clip，需依匯出 JSON 做 atlas 對應後再播放；此接口不假設未確認的 JSON schema。
 
 ## 整合狀態
 
 - 已盤點適配用途，對應到現有戰鬥入口。
 - 專案現有程式特效仍保留為即時 fallback；外部素材匯出後逐個替換，避免素材缺失時技能無回饋。
 - 待取得素材：Slash、Wind blades、Hit、Element projectile/impact、Shatter、Gem burst、Explosion、Heal/Sparkle。
-- 驗收：近戰/劍氣朝向正確、命中點對齊、像素不糊、敵人密集時不遮畫面、播完節點釋放、切換素材不改變戰鬥數值。
+- 驗收：近戰/劍氣朝向正確、命中點對齊、像素簇與色票符合全域美術、敵人密集時不遮畫面、播完節點釋放、切換素材不改變戰鬥數值。
 
 ## 參考來源
 
