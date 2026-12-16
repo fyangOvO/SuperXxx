@@ -1,6 +1,77 @@
 extends Node
 ## 程式化的打擊回饋：槍口閃光、命中衝擊環、火花、受擊閃白。不需要任何貼圖素材。
 
+## 可選外部 Sprite Sheet 特效。未註冊或素材格式不符時，呼叫端照常使用程式化 fallback。
+var _sprite_effects: Dictionary = {}
+
+
+func register_sprite_sheet(
+	effect_name: String,
+	texture: Texture2D,
+	frame_size: Vector2i,
+	frame_count: int,
+	fps := 24.0,
+	pixel_size := 0.018,
+	loop := false
+) -> bool:
+	## 註冊等格、逐列排列的透明 PNG。MagicPixel 匯出圖可按實際單格尺寸註冊。
+	if texture == null or frame_size.x <= 0 or frame_size.y <= 0 or frame_count <= 0 or fps <= 0.0:
+		return false
+	if texture.get_width() % frame_size.x != 0 or texture.get_height() % frame_size.y != 0:
+		return false
+	var columns := texture.get_width() / frame_size.x
+	var rows := texture.get_height() / frame_size.y
+	if frame_count > columns * rows:
+		return false
+
+	var frames := SpriteFrames.new()
+	frames.add_animation("effect")
+	frames.set_animation_speed("effect", fps)
+	frames.set_animation_loop("effect", loop)
+	for index in frame_count:
+		var frame := AtlasTexture.new()
+		frame.atlas = texture
+		frame.region = Rect2(
+			float((index % columns) * frame_size.x),
+			float((index / columns) * frame_size.y),
+			float(frame_size.x),
+			float(frame_size.y)
+		)
+		frames.add_frame("effect", frame)
+	_sprite_effects[effect_name] = {"frames": frames, "pixel_size": pixel_size, "loop": loop}
+	return true
+
+
+func play_sprite_effect(
+	effect_name: String,
+	position: Vector3,
+	scale := 1.0,
+	tint := Color.WHITE,
+	rotation := 0.0
+) -> AnimatedSprite3D:
+	## 在世界座標播放 billboard 動畫。一次性動畫播完自動釋放；循環動畫由呼叫端管理。
+	var data: Dictionary = _sprite_effects.get(effect_name, {})
+	if data.is_empty():
+		return null
+	var world := get_tree().current_scene
+	if world == null:
+		return null
+	var sprite := AnimatedSprite3D.new()
+	sprite.sprite_frames = data["frames"]
+	sprite.animation = "effect"
+	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	sprite.pixel_size = float(data["pixel_size"])
+	sprite.modulate = tint
+	sprite.scale = Vector3.ONE * maxf(scale, 0.01)
+	sprite.rotation.z = rotation
+	world.add_child(sprite)
+	sprite.global_position = position
+	if not bool(data["loop"]):
+		sprite.animation_finished.connect(sprite.queue_free)
+	sprite.play("effect")
+	return sprite
+
 const FLASH_SHADER := """
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, depth_test_disabled, cull_disabled, shadows_disabled;
@@ -59,6 +130,15 @@ void fragment() {
 
 func arc(origin: Vector3, dir: Vector3, radius: float, spread: float) -> void:
 	## 近戰扇形刀光：貼在地面掃過去的亮弧，不遮住角色。
+	var projected_angle := 0.0
+	var camera := get_viewport().get_camera_3d()
+	if camera != null:
+		var camera_basis := camera.global_transform.basis
+		var screen_dir := Vector2(dir.dot(camera_basis.x), dir.dot(camera_basis.y))
+		if screen_dir.length_squared() > 0.001:
+			projected_angle = screen_dir.angle()
+	if play_sprite_effect("slash", origin, 1.0, Color.WHITE, projected_angle) != null:
+		return
 	var material := ShaderMaterial.new()
 	var shader := Shader.new()
 	shader.code = ARC_SHADER
@@ -92,6 +172,8 @@ func muzzle(origin: Vector3, dir: Vector3, color := Color(1.0, 0.92, 0.62)) -> v
 	if flat.length() < 0.01:
 		flat = Vector3(0.0, 0.0, 1.0)
 	var position := origin + Vector3(0, 0.30, 0) + flat.normalized() * 0.85
+	if play_sprite_effect("muzzle_flash", position, 1.0, color) != null:
+		return
 	_quad(position, 0.35, 1.0, 0.11, color, FLASH_SHADER)
 	var light := OmniLight3D.new()
 	light.light_color = color
@@ -105,6 +187,8 @@ func muzzle(origin: Vector3, dir: Vector3, color := Color(1.0, 0.92, 0.62)) -> v
 
 func impact(position: Vector3, color := Color(1.0, 0.85, 0.5), strength := 1.0) -> void:
 	## 命中衝擊：一圈向外擴散的亮環 + 中央閃光，遠看也抓得到。
+	if play_sprite_effect("hit", position, strength, color) != null:
+		return
 	_quad(position, 0.6 * strength, 2.6 * strength, 0.22, color, RING_SHADER)
 	_quad(position, 0.35 * strength, 1.0 * strength, 0.12, color, FLASH_SHADER)
 	spark(position, color, int(9 * strength))

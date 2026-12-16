@@ -8,18 +8,6 @@ const IDLE_FPS := 6.0
 const FRAME_PX := 128
 
 ## 分部件骨架身體：這 12 片齊了就用骨骼模式，缺任何一片就退回單張逐幀圖。
-const BODY_PARTS := [
-	"foot_l", "foot_r", "shin_l", "shin_r", "thigh_l", "thigh_r",
-	"torso", "arm_l", "arm_r", "forearm_l", "forearm_r", "head",
-]
-
-## 7 部位裝備（頭/身/首飾/手×2/腿×2/護腿×2/鞋×2/披風），有圖才顯示。
-const GEAR_PARTS := [
-	"gear_head", "gear_body", "gear_neck", "gear_hand_l", "gear_hand_r",
-	"gear_leg_l", "gear_leg_r", "gear_shin_l", "gear_shin_r",
-	"gear_foot_l", "gear_foot_r", "cape",
-]
-
 const MELEE_RANGE := 2.8
 const MELEE_ARC := deg_to_rad(115.0)
 const MELEE_MULTIPLIER := 1.6
@@ -207,38 +195,14 @@ func _animate(delta: float) -> void:
 func _refresh_parts() -> void:
 	## 12 片分部件圖齊了走骨架模式；缺一片就退回單張逐幀圖，保證遊戲永遠能跑。
 	var lookup := "E" if _facing == "W" else _facing
-	_rig.set_direction(lookup)
-	_layered = true
-	for part_name in BODY_PARTS:
-		if not ResourceLoader.exists(_part_path(part_name, lookup)):
-			_layered = false
-			break
-
+	_layered = _rig.apply_character_skin(lookup)
 	if _layered:
-		for part_name in BODY_PARTS:
-			_rig.set_part(part_name, load(_part_path(part_name, lookup)))
-		_rig.set_part("body", null)
-		var weapon_path := "res://assets/sprites/weapon_r_%s.png" % lookup
-		_rig.set_part("wield", load(weapon_path) if ResourceLoader.exists(weapon_path) else null)
-		_refresh_gear(lookup)
 		_was_moving = velocity.length() > 0.1
 		_rig.play("walk" if _was_moving else "idle")
 	else:
-		for part_name in BODY_PARTS:
-			_rig.set_part(part_name, null)
+		_rig.hide_character_parts()
 		var texture := _atlas_texture("walk", _facing)
 		_rig.set_part("body", texture, _frame_count(texture))
-
-
-func _refresh_gear(lookup: String) -> void:
-	## 7 部位裝備：有圖就穿上，沒圖就藏起來。圖名 gear_<部位>_<方向>.png。
-	for part_name in GEAR_PARTS:
-		var path := "res://assets/sprites/%s_%s.png" % [part_name, lookup]
-		_rig.set_part(part_name, load(path) if ResourceLoader.exists(path) else null)
-
-
-func _part_path(part_name: String, lookup: String) -> String:
-	return "res://assets/sprites/body_%s_%s.png" % [part_name, lookup]
 
 
 func _has_atlas(action: String) -> bool:
@@ -364,6 +328,9 @@ func _hit_stop(duration: float) -> void:
 	## 命中瞬間把時間放慢一點，讓打擊有重量。
 	Engine.time_scale = 0.12
 	await get_tree().create_timer(duration * 0.12, true, false, true).timeout
+	## 暫停時由主流程持有 time_scale；命中停頓不可搶先恢復遊戲。
+	if get_parent().get("_paused") == true:
+		return
 	Engine.time_scale = 1.0
 
 

@@ -25,6 +25,8 @@ func can_unlock(id: String) -> bool:
 	var node := CrystalTree.node_data(id)
 	if node.is_empty() or is_unlocked(id):
 		return false
+	if not bool(node.get("implemented", true)):
+		return false
 	var require: String = node.get("requires", "")
 	if require != "" and not is_unlocked(require):
 		return false

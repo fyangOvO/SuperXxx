@@ -111,6 +111,7 @@ func _node_button(id: String) -> Control:
 	var cost := int(node.get("cost", 0))
 	var unlocked := Meta.is_unlocked(id)
 	var available := Meta.can_unlock(id)
+	var implemented := bool(node.get("implemented", true))
 	var color := Color("#7ee08a")
 	if not unlocked:
 		color = Color("#ffd166") if available else Color("#6f8194")
@@ -119,10 +120,11 @@ func _node_button(id: String) -> Control:
 	button.flat = true
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.custom_minimum_size = Vector2(780, 0)
+	var status := "已解鎖" if unlocked else ("尚未推出" if not implemented else "%d 精華" % cost)
 	button.text = "　%s　·　%s　·　%s" % [
 		String(node.get("name", id)),
 		String(node.get("desc", "")),
-		"已解鎖" if unlocked else "%d 精華" % cost,
+		status,
 	]
 	button.add_theme_font_size_override("font_size", 16)
 	button.add_theme_color_override("font_color", color)

@@ -127,4 +127,5 @@ func _break_down() -> void:
 	_mesh.scale = Vector3(1.0, 0.3, 1.0)
 	_light.light_energy = 0.4
 	Sfx.play("crystal_break", -2.0)
+	Fx.play_sprite_effect("shatter", global_position + Vector3(0.0, 2.0, 0.0), 1.5, Color.WHITE)
 	broken.emit()

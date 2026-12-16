@@ -6,10 +6,12 @@ var _crystal_label: Label
 var _crystal_bar: ProgressBar
 var _wave_label: Label
 var _quota_label: Label
+var _troop_label: Label
 var _hero_label: Label
 var _hero_bar: ProgressBar
 var _xp_bar: ProgressBar
 var _hint: Label
+var _controls: Label
 var _element_label: Label
 var _alert: VBoxContainer
 var _alert_title: Label
@@ -17,6 +19,7 @@ var _alert_body: Label
 var _end_panel: PanelContainer
 var _end_title: Label
 var _end_body: Label
+var _pause_panel: PanelContainer
 
 
 func _ready() -> void:
@@ -65,6 +68,12 @@ func _ready() -> void:
 	_quota_label = _label("附屬箭塔 3", 20, Color("#c9d6e4"))
 	_quota_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	right.add_child(_quota_label)
+	_troop_label = _label("守軍 0 / 0", 18, Color("#9ec9ff"))
+	_troop_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	right.add_child(_troop_label)
+	_controls = _label("WASD 移動\n左鍵近戰　右鍵元素技\n1–7 切元素　空白 開波\nI 背包　K 水晶樹　Esc 暫停", 16, Color("#dbe6f2"))
+	_controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	right.add_child(_controls)
 
 	var middle := Control.new()
 	middle.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -117,6 +126,18 @@ func _ready() -> void:
 	_end_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	end_box.add_child(_end_body)
 
+	var pause_center := CenterContainer.new()
+	pause_center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	pause_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(pause_center)
+	_pause_panel = PanelContainer.new()
+	_pause_panel.visible = false
+	_pause_panel.add_theme_stylebox_override("panel", _pause_style())
+	pause_center.add_child(_pause_panel)
+	var pause_text := _label("已暫停\n\n按 Esc 返回遊戲", 30, Color("#ffe9a8"))
+	pause_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_pause_panel.add_child(pause_text)
+
 
 func set_crystal(hp: float, max_hp: float, broken: bool) -> void:
 	_crystal_label.text = "水晶塔 %d / %d" % [int(hp), int(max_hp)]
@@ -132,6 +153,11 @@ func set_wave(act_name: String, wave_no: int, total: int, tower_count: int, down
 		_quota_label.text = "附屬箭塔 %d 座（癱瘓 %d）" % [tower_count, down_count]
 	else:
 		_quota_label.text = "附屬箭塔 %d 座" % tower_count
+
+
+func set_troops(alive_count: int, capacity: int) -> void:
+	_troop_label.visible = capacity > 0
+	_troop_label.text = "守軍 %d / %d" % [alive_count, capacity]
 
 
 func set_element(element_name: String) -> void:
@@ -173,6 +199,10 @@ func hide_end() -> void:
 	_end_panel.visible = false
 
 
+func set_paused(paused: bool) -> void:
+	_pause_panel.visible = paused
+
+
 func _make_theme() -> Theme:
 	var theme := Theme.new()
 	var font: Font = load("res://assets/fonts/NotoSansTC-Variable.ttf")
@@ -208,3 +238,13 @@ func _bar(color: Color, width: float, height := 16.0) -> ProgressBar:
 	bar.add_theme_stylebox_override("fill", fill)
 	bar.add_theme_stylebox_override("background", back)
 	return bar
+
+
+func _pause_style() -> StyleBoxFlat:
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(0.035, 0.055, 0.085, 0.96)
+	box.set_corner_radius_all(12)
+	box.set_content_margin_all(36)
+	box.border_color = Color("#7aa6c9")
+	box.set_border_width_all(2)
+	return box

@@ -308,7 +308,24 @@ func _pick_target() -> Node3D:
 		var tower := _nearest_tower(9.0)
 		if tower != null:
 			return tower
+	var guard := _nearest_guard(8.0)
+	if guard != null:
+		return guard
 	return get_tree().get_first_node_in_group("crystal")
+
+
+func _nearest_guard(max_distance: float) -> Node3D:
+	var best: Node3D
+	var best_distance := max_distance
+	for node in get_tree().get_nodes_in_group("allied_troops"):
+		if not is_instance_valid(node) or not node.get("alive"):
+			continue
+		var distance := global_position.distance_to(node.global_position)
+		var guard_radius := minf(max_distance, float(node.get("taunt_radius")))
+		if distance < best_distance and distance <= guard_radius:
+			best = node as Node3D
+			best_distance = distance
+	return best
 
 
 func _pick_ranged_target() -> Node3D:
@@ -407,7 +424,9 @@ func take_damage(amount: float, element_name := "") -> void:
 		_summoned = true
 		_summon_pack()
 	if hp <= 0.0:
-		Fx.impact(global_position + Vector3(0, 0.8, 0), Color(1.0, 0.45, 0.35), 1.3)
+		var effect_position := global_position + Vector3(0, 0.8, 0)
+		if Fx.play_sprite_effect("explosion", effect_position, 1.15, Color(1.0, 0.75, 0.65)) == null:
+			Fx.impact(effect_position, Color(1.0, 0.45, 0.35), 1.3)
 		Sfx.play("enemy_die", -7.0)
 		died.emit(self)
 		queue_free()

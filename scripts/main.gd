@@ -13,6 +13,7 @@ var cam_rig: CameraRig
 var hud: Hud
 var waves: WaveManager
 var towers: Array[ArrowTower] = []
+var barracks: Array[Barracks] = []
 var loadout: LoadoutPanel
 var inventory: InventoryPanel
 var cards: CardPanel
@@ -20,6 +21,7 @@ var event_panel: EventPanel
 var tree_panel: CrystalPanel
 var summary: RunSummaryPanel
 var first_wave_started := false
+var _paused := false
 var _run_gain := 0
 var _rng := RandomNumberGenerator.new()
 
@@ -53,6 +55,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if state == State.PREP:
+		_sync_barracks()
 	_refresh_hud()
 	if loadout != null:
 		loadout.visible = state == State.PREP and not first_wave_started
@@ -77,6 +81,12 @@ func _refresh_hud() -> void:
 	hud.set_crystal(crystal.hp, crystal.max_hp, crystal.is_broken)
 	hud.set_wave("%s　%s" % [waves.run_name(), waves.act_name()], maxi(waves.current_wave + 1, 1), waves.total_waves(), towers.size(), down)
 	hud.set_hero(hero.hp, hero.max_hp, hero.level, hero.xp / hero.xp_need, hero.alive, hero.respawn_left)
+	var troop_count := 0
+	var troop_capacity := 0
+	for barrack in barracks:
+		troop_count += barrack.alive_count()
+		troop_capacity += barrack.troop_capacity
+	hud.set_troops(troop_count, troop_capacity)
 
 
 # --- 場景搭建 -------------------------------------------------------------
@@ -217,6 +227,44 @@ func _spawn_towers() -> void:
 	loadout.setup(towers)
 
 
+func _sync_barracks() -> void:
+	## 兵營只在局外解鎖後出現；容量與補員時間由水晶樹升級即時更新。
+	var desired := 0
+	if Meta.has_feature("barrack_1"):
+		desired = 1
+	if Meta.has_feature("barrack_2"):
+		desired = 2
+	var capacity := 1
+	if Meta.has_feature("barrack_troops_1"):
+		capacity = 2
+	if Meta.has_feature("barrack_troops_2"):
+		capacity = 3
+	var respawn := 8.0
+	if Meta.has_feature("barrack_respawn_1"):
+		respawn = 5.0
+	if Meta.has_feature("barrack_respawn_2"):
+		respawn = 3.0
+	for barrack in barracks:
+		barrack.configure(
+			capacity, respawn,
+			Meta.has_feature("unit_sword"), Meta.has_feature("unit_sword_mastery"),
+			Meta.has_feature("barrack_hp_1"), Meta.has_feature("barrack_hp_2")
+		)
+	while barracks.size() < desired:
+		var index := barracks.size()
+		var angle := TAU * float(index) / float(maxi(desired, 1)) - PI * 0.5
+		var barrack := Barracks.new()
+		barrack.set_index(index)
+		barrack.configure(
+			capacity, respawn,
+			Meta.has_feature("unit_sword"), Meta.has_feature("unit_sword_mastery"),
+			Meta.has_feature("barrack_hp_1"), Meta.has_feature("barrack_hp_2")
+		)
+		barrack.position = Vector3(cos(angle), 0.0, sin(angle)) * 9.5
+		add_child(barrack)
+		barracks.append(barrack)
+
+
 func _wire() -> void:
 	crystal.broken.connect(_on_crystal_broken)
 	crystal.repaired.connect(_on_crystal_repaired)
@@ -232,6 +280,13 @@ func _wire() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_ESCAPE and state != State.END:
+			_paused = not _paused
+			Engine.time_scale = 0.0 if _paused else 1.0
+			hud.set_paused(_paused)
+			return
+		if _paused:
+			return
 		match event.keycode:
 			KEY_SPACE:
 				if summary.is_showing():
@@ -413,6 +468,9 @@ func _on_summary_continue() -> void:
 func _begin_run(gain: int) -> void:
 	## 局與局之間完全不繼承：塔、卡片、等級、水晶狀態全部重置。
 	state = State.PREP
+	_paused = false
+	Engine.time_scale = 1.0
+	hud.set_paused(false)
 	first_wave_started = false
 	Balance.reset_run()
 	Balance.apply_equipment(hero.loadout)
@@ -426,6 +484,8 @@ func _begin_run(gain: int) -> void:
 	crystal.reset()
 	for tower in towers:
 		tower.reset()
+	for barrack in barracks:
+		barrack.reset()
 	loadout.setup(towers)
 	cards.visible = false
 	event_panel.visible = false
@@ -450,6 +510,9 @@ func _on_collapse_failed() -> void:
 
 func _end_game(title: String, won: bool, gain: int = -1) -> void:
 	state = State.END
+	_paused = false
+	Engine.time_scale = 1.0
+	hud.set_paused(false)
 	Music.set_battle(false)
 	Sfx.play("victory" if won else "defeat", -3.0)
 	hud.hide_alert()

@@ -6,6 +6,15 @@ extends Node3D
 
 const PIXEL_SIZE := 0.018
 const FRAME_PX := 128
+const BODY_PARTS := [
+	"foot_l", "foot_r", "shin_l", "shin_r", "thigh_l", "thigh_r",
+	"torso", "arm_l", "arm_r", "forearm_l", "forearm_r", "head",
+]
+const GEAR_PARTS := [
+	"gear_head", "gear_body", "gear_neck", "gear_hand_l", "gear_hand_r",
+	"gear_leg_l", "gear_leg_r", "gear_shin_l", "gear_shin_r",
+	"gear_foot_l", "gear_foot_r", "cape",
+]
 
 ## 骨骼名 → [父骨, 相對父骨的位移]
 const BONES := {
@@ -139,6 +148,45 @@ func set_part(part_name: String, texture: Texture2D, hframes := 1) -> Sprite3D:
 	sprite.frame = 0
 	sprite.visible = texture != null
 	return sprite
+
+
+func apply_character_skin(direction: String, tint := Color.WHITE, show_weapon := true) -> bool:
+	## 共用人形骨架素材載入：玩家與守軍使用同一組關節、分件命名和方向規格。
+	set_direction(direction)
+	for part_name in BODY_PARTS:
+		if not ResourceLoader.exists(_body_part_path(part_name, direction)):
+			hide_character_parts()
+			return false
+	for part_name in BODY_PARTS:
+		set_part(part_name, load(_body_part_path(part_name, direction)))
+	set_part("body", null)
+	var weapon_path := "res://assets/sprites/weapon_r_%s.png" % direction
+	set_part("wield", load(weapon_path) if show_weapon and ResourceLoader.exists(weapon_path) else null)
+	for part_name in GEAR_PARTS:
+		var path := "res://assets/sprites/%s_%s.png" % [part_name, direction]
+		set_part(part_name, load(path) if ResourceLoader.exists(path) else null)
+	set_character_tint(tint)
+	return true
+
+
+func hide_character_parts() -> void:
+	for part_name in BODY_PARTS:
+		set_part(part_name, null)
+	for part_name in GEAR_PARTS:
+		set_part(part_name, null)
+	set_part("wield", null)
+
+
+func set_character_tint(tint: Color) -> void:
+	for child in _skeleton.get_children():
+		if child is BoneAttachment3D:
+			var sprite := child.get_node_or_null("Sprite") as Sprite3D
+			if sprite != null:
+				sprite.modulate = tint
+
+
+func _body_part_path(part_name: String, direction: String) -> String:
+	return "res://assets/sprites/body_%s_%s.png" % [part_name, direction]
 
 
 func set_flip(flip: bool) -> void:

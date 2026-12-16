@@ -218,27 +218,27 @@ const NODES := [
 	},
 	{
 		"id": "barrack_sword_1", "name": "劍士", "cost": 3, "requires": "root",
-		"desc": "近戰高血坦", "effects": {}, "grants": ["unit_sword"],
+		"desc": "守軍生命 +30%、攻擊 +25%", "effects": {}, "grants": ["unit_sword"],
 	},
 	{
 		"id": "barrack_sword_2", "name": "劍士·嘲諷", "cost": 6, "requires": "barrack_sword_1",
-		"desc": "嘲諷吸引敵人", "effects": {}, "grants": ["unit_sword_mastery"],
+		"desc": "生命/攻擊再 +20%，攔截範圍擴大", "effects": {}, "grants": ["unit_sword_mastery"],
 	},
 	{
 		"id": "barrack_archer_1", "name": "弓手", "cost": 4, "requires": "root",
-		"desc": "遠程輸出", "effects": {}, "grants": ["unit_archer"],
+		"desc": "遠程輸出（後續版本）", "effects": {}, "grants": ["unit_archer"], "implemented": false,
 	},
 	{
 		"id": "barrack_archer_2", "name": "弓手·穿透", "cost": 7, "requires": "barrack_archer_1",
-		"desc": "穿透射擊", "effects": {}, "grants": ["unit_archer_mastery"],
+		"desc": "穿透射擊（後續版本）", "effects": {}, "grants": ["unit_archer_mastery"], "implemented": false,
 	},
 	{
 		"id": "barrack_spear_1", "name": "槍兵", "cost": 4, "requires": "root",
-		"desc": "同時攔 2 人", "effects": {}, "grants": ["unit_spear"],
+		"desc": "同時攔 2 人（後續版本）", "effects": {}, "grants": ["unit_spear"], "implemented": false,
 	},
 	{
 		"id": "barrack_spear_2", "name": "槍兵·攔 3", "cost": 7, "requires": "barrack_spear_1",
-		"desc": "同時攔 3 人", "effects": {}, "grants": ["unit_spear_mastery"],
+		"desc": "同時攔 3 人（後續版本）", "effects": {}, "grants": ["unit_spear_mastery"], "implemented": false,
 	},
 	{
 		"id": "barrack_hp_1", "name": "兵營本體 I", "cost": 3, "requires": "root",
@@ -246,7 +246,7 @@ const NODES := [
 	},
 	{
 		"id": "barrack_hp_2", "name": "兵營本體 II", "cost": 5, "requires": "barrack_hp_1",
-		"desc": "兵 HP +35%", "effects": {}, "grants": ["barrack_hp_2"],
+		"desc": "兵 HP 再 +35%", "effects": {}, "grants": ["barrack_hp_2"],
 	},
 
 	# --- 主幹四：光環（13 節點）---

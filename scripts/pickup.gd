@@ -47,7 +47,9 @@ func _process(delta: float) -> void:
 		if _hero.has_method("pick_up"):
 			_hero.pick_up(item)
 		Sfx.play("hit", -4.0)
-		Fx.impact(global_position + Vector3(0, 0.6, 0), item["color"], 0.8)
+		var effect_position := global_position + Vector3(0, 0.6, 0)
+		if Fx.play_sprite_effect("gem_burst", effect_position, 1.0, item["color"]) == null:
+			Fx.impact(effect_position, item["color"], 0.8)
 		queue_free()
 		return
 	_update_tip()
