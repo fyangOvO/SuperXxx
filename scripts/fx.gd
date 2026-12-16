@@ -3,6 +3,54 @@ extends Node
 
 ## 可選外部 Sprite Sheet 特效。未註冊或素材格式不符時，呼叫端照常使用程式化 fallback。
 var _sprite_effects: Dictionary = {}
+const SPRITE_EFFECT_MANIFEST := "res://data/vfx/manifest.json"
+
+
+func _ready() -> void:
+	load_sprite_effect_manifest(SPRITE_EFFECT_MANIFEST)
+
+
+func load_sprite_effect_manifest(path: String) -> int:
+	## 載入 VFX 工具匯出的精靈表清單；單項素材缺失時保留程式化 fallback。
+	if not FileAccess.file_exists(path):
+		return 0
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if typeof(parsed) != TYPE_DICTIONARY:
+		push_warning("Fx: invalid sprite effect manifest: %s" % path)
+		return 0
+	if int(parsed.get("format_version", 0)) != 1:
+		push_warning("Fx: unsupported sprite effect manifest version: %s" % path)
+		return 0
+	var definitions: Variant = parsed.get("effects", {})
+	if typeof(definitions) != TYPE_DICTIONARY:
+		push_warning("Fx: manifest 'effects' must be an object: %s" % path)
+		return 0
+
+	var loaded_count := 0
+	for effect_key in definitions:
+		var effect_name := str(effect_key)
+		var definition: Variant = definitions[effect_key]
+		if typeof(definition) != TYPE_DICTIONARY or not bool(definition.get("enabled", true)):
+			continue
+		var texture_path := str(definition.get("path", ""))
+		if texture_path.is_empty() or not ResourceLoader.exists(texture_path):
+			push_warning("Fx: sprite sheet missing for '%s': %s" % [effect_name, texture_path])
+			continue
+		var frame_size_data: Variant = definition.get("frame_size", [])
+		if typeof(frame_size_data) != TYPE_ARRAY or frame_size_data.size() != 2:
+			push_warning("Fx: invalid frame_size for '%s'" % effect_name)
+			continue
+		var texture := load(texture_path) as Texture2D
+		var frame_size := Vector2i(int(frame_size_data[0]), int(frame_size_data[1]))
+		var frame_count := int(definition.get("frame_count", 0))
+		var fps := float(definition.get("fps", 24.0))
+		var pixel_size := float(definition.get("pixel_size", 0.018))
+		var loop := bool(definition.get("loop", false))
+		if register_sprite_sheet(effect_name, texture, frame_size, frame_count, fps, pixel_size, loop):
+			loaded_count += 1
+		else:
+			push_warning("Fx: invalid sprite sheet definition for '%s'" % effect_name)
+	return loaded_count
 
 
 func register_sprite_sheet(
@@ -14,7 +62,7 @@ func register_sprite_sheet(
 	pixel_size := 0.018,
 	loop := false
 ) -> bool:
-	## 註冊等格、逐列排列的透明 PNG。MagicPixel 匯出圖可按實際單格尺寸註冊。
+	## 註冊等格、逐列排列的透明 PNG。Anormal/MagicPixel 匯出圖可按實際單格尺寸註冊。
 	if texture == null or frame_size.x <= 0 or frame_size.y <= 0 or frame_count <= 0 or fps <= 0.0:
 		return false
 	if texture.get_width() % frame_size.x != 0 or texture.get_height() % frame_size.y != 0:

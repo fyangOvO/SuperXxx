@@ -10,7 +10,7 @@
 |---|---|
 | 人形共用骨架 | `scenes/hero_rig.tscn` + `scripts/hero_rig.gd` 的 Skeleton3D；英雄與守軍共用同一骨架、部件命名、動畫庫和方向錨點 |
 | 部件 | `body_*` 12 個身體分件；裝備使用 `gear_*` 覆蓋分件；武器掛 `wield` |
-| 方向 | 南 `S`、北 `N`、東 `E`；西向共用東向素材水平翻轉 |
+| 方向 | 目標 8 向：原畫 `S/SE/E/NE/N`；`SW/W/NW` 可由 `SE/E/NE` 翻轉，逐項檢查裝備/武器方向；目前程式僅有 `S/N/E` 錨點，需補 `SE/NE` |
 | 基準圖 | 每個部件 128×128 像素透明 PNG，關節點對齊 `HeroRig.ANCHORS`；禁止裁切掉空白畫布造成錨點漂移 |
 | 畫面呈現 | 高精度像素畫、俯視斜角 2.5D；nearest filter、整數倍率優先，保持全素材相同像素密度 |
 | 動畫 | `idle`、`walk`、`attack_melee`、`attack_wave`、`hurt`、`guard`、`dead`；新增動作需命名一致並補進 Skeleton/AnimationLibrary |
@@ -23,7 +23,7 @@
 
 | 優先 | 素材組 | 數量/變體 | 骨架/規格 | 必要動畫/狀態 | 對應場景或檔案 | 狀態 |
 |---|---|---|---|---|---|---|
-| P0 | 英雄戰士身體 | 12 分件 × S/N/E；W 翻轉 | HeroRig 128px 基準 | idle、walk、近戰、劍氣、受擊、格擋、倒地 | `assets/sprites/body_*`、`assets/anim/hero_*.tres` | 現有，需整體美術 polish |
+| P0 | 英雄戰士身體 | 12 分件 × 5 原畫方向；其餘 3 向翻轉/特製 | HeroRig 128px 基準；需補 `NE/SE` 錨點 | 8 向 idle、walk、近戰、劍氣、受擊、格擋、倒地 | `assets/sprites/body_*`、`assets/anim/hero_*.tres` | 現有 3 向，待補 8 向並統一美術 |
 | P0 | 守軍劍士 | 共用 12 分件；藍色陣營識別 | HeroRig，同錨點 | idle、walk、攻擊、受擊、倒地 | `scripts/guard_soldier.gd` | 佔位，現以英雄骨架著色 |
 | P0 | 水晶/基座 | 核心 1、基座 1、修復圈 1 | 像素貼圖/mesh；統一像素密度與色階 | 常態脈動、碎裂、修復、復原 | `scripts/crystal.gd` | 佔位 mesh |
 | P0 | 箭塔 | 主體 1、塔箭 1、模組圖示 7+4 | 靜態結構；模組以材質/掛件分層 | 待機、瞄準、射擊、癱瘓、復原 | `scripts/tower.gd`、`assets/sprites/tower_arrow.png` | 佔位 |

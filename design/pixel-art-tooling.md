@@ -10,6 +10,7 @@
 | [PixelLab](https://www.pixellab.ai/) | 角色多方向/動作、敵人、場景和 tileset 概念 | **第一候選生成器**；先用同一角色測方向與動畫穩定度 |
 | [Retro Diffusion](https://retrodiffusion.ai/) | 小角色、武器/裝備圖示、像素特效、palette 草稿 | **小型素材候選**；輸出逐項人工清稿 |
 | [MagicPixel 粒子特效](https://magicpixel.art/particles) | Slash、Hit、Wind、Shatter、Gem burst 等戰鬥特效 | **特效來源候選**；先確認匯出、授權、像素密度並接入現有 `Fx` |
+| [Anormal VFX Pix](https://github.com/AlanUncommon/anormal-vfx-pix) | 曲線/時間軸設計的大招、複合技能，以及 PNG 精靈表/WAV 輸出 | **技能特效製作工作台**；匯出圖像經 `data/vfx/manifest.json` 接入，工作台本身不作 Godot 執行時依賴 |
 | [SpriteLab](https://www.sprite-lab.com/) / [SpriteCook](https://www.spritecook.ai/) | 同主題角色、道具、動畫/圖集候選稿 | **A/B 比較候選**；用一個森林小怪包與 PixelLab 比較一致性 |
 | [Ludo.ai Sprite Generator](https://ludo.ai/tools/sprite-animation) / [AutoSprite](https://www.autosprite.io/) | 單張角色轉動作序列、快速預覽 | **動畫參考工具**；檢查幀間像素爬動、腳底和樞軸 |
 | [LlamaGen PixelBox](https://llamagen.ai/lv/game/pixel-box)、[SpriteGen.io](https://spritegen.io/)、[SpriteGen.ai](https://spritegen.ai/) | 像素角色、動畫和圖集候選 | **備選比較**；產品名稱相近但服務不同，先確認匯出格式 |
@@ -42,7 +43,7 @@
 ## 生成提示詞母版
 
 ```text
-高精度像素遊戲美術，俯視斜角 2.5D 奇幻戰場；清晰像素簇與階梯邊緣，非平滑手繪縮圖；
+高精度像素遊戲美術，等角斜角 2.5D 奇幻戰場，角色 8 向；清晰像素簇與階梯邊緣，非平滑手繪縮圖；
 深藍灰、冷青綠、苔蘚綠為主，舊金和水晶冰藍作局部焦點；左上冷色主光，以有限色階表現材質；
 遵循專案統一像素密度、輪廓、鏡頭和色票；在實際遊戲尺寸下仍清楚；
 主體：[英雄/守軍/小怪/Boss/裝備/技能/水晶/兵營/場景/UI]；主題：[填入]；方向/動作：[填入]；
@@ -54,5 +55,6 @@
 - [PixelLab](https://www.pixellab.ai/) / [文件](https://www.pixellab.ai/docs)
 - [Retro Diffusion](https://retrodiffusion.ai/) / [Aseprite](https://www.aseprite.org/)
 - [MagicPixel 粒子特效](https://magicpixel.art/particles) / [精靈表匯出](https://magicpixel.art/sprite-sheet-generator) / [服務條款](https://magicpixel.art/tos)
+- [Anormal VFX Pix](https://github.com/AlanUncommon/anormal-vfx-pix)：MIT；第三方程式和素材依其 `NOTICE.md` 分別確認。
 - [Ludo.ai](https://ludo.ai/docs/game-asset-generation)、[SpriteLab](https://www.sprite-lab.com/terms)、[SpriteCook](https://www.spritecook.ai/docs)
 - [Scenario 常見問題](https://help.scenario.com/articles/1129045411-frequently-asked-questions-faq)、[Layer](https://layer.ai/)

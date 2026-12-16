@@ -38,7 +38,9 @@ Godot 4.7 / GDScript 的俯視角守塔 × 生存肉鴿 demo。玩家在水晶�
 - 英雄成長：`design/hero-meta.md`
 - 裝備設計：`design/equipment.md`
 - 特效庫適配評估：`design/vfx-integration.md`
+- 特效匯入清單：`data/vfx/manifest.json`
 - 統一美術方向：`design/art-direction.md`
+- 主線英雄 8 向像素樣板 Pilot：`pixel_chars/hero_swordswoman_hq_iso8/PILOT.md`
 - 美術素材總表與骨架規格：`design/art-asset-register.md`
 - 像素美術生成工具與交付流程：`design/pixel-art-tooling.md`
 - 主題版本與共用玩法架構：`design/theme-roadmap.md`

@@ -6,7 +6,7 @@
 
 2026-12-16：森林 4 局 × 12 波已從 `WaveManager` 常數移到 `data/themes/modern_forest/campaign.json`，`ThemeCatalog` 從 `data/themes/index.json` 提供預設主題和戰役路徑。目前目錄只開放森林，主題選擇 UI、水晶/兵營外觀和技能/裝備池尚未接入。這次結構變更尚未跑 Godot 實機驗收。
 
-美術方向已鎖定為**高精度像素畫 + 俯視斜角 2.5D**。使用者提供的暗色地圖只借用構圖與冷暗奇幻氣氛，正式素材改用同一像素簇、像素密度、色票和光源規則。現有 Kenney/程式佔位圖仍待統一替換，不代表美術已完成。
+本版美術方向採**高精度像素畫 + 等角斜角 2.5D + 角色 8 向**。使用者提供的暗色地圖只借用構圖與冷暗奇幻氣氛，正式素材改用同一像素簇、像素密度、色票和光源規則。現有 Kenney/程式佔位圖仍待統一替換；`HeroRig` 目前只有 S/N/E 錨點，需補 NE/SE 後才能接完整 8 向人形素材。
 
 統一風格與像素輸出見 [art-direction.md](art-direction.md)；素材狀態見 [art-asset-register.md](art-asset-register.md)。人形單位沿用 `HeroRig` 骨架與分件錨點，非人形生物用物種骨架，但沿用相同動畫狀態命名與像素規格。
 
