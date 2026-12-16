@@ -12,7 +12,7 @@
 | 部件 | `body_*` 12 個身體分件；裝備使用 `gear_*` 覆蓋分件；武器掛 `wield` |
 | 方向 | 目標 8 向：原畫 `S/SE/E/NE/N`；`SW/W/NW` 可由 `SE/E/NE` 翻轉，逐項檢查裝備/武器方向；目前程式僅有 `S/N/E` 錨點，需補 `SE/NE` |
 | 基準圖 | 每個部件 128×128 像素透明 PNG，關節點對齊 `HeroRig.ANCHORS`；禁止裁切掉空白畫布造成錨點漂移 |
-| 畫面呈現 | 高精度像素畫、俯視斜角 2.5D；nearest filter、整數倍率優先，保持全素材相同像素密度 |
+| 畫面呈現 | 高精度像素畫、等角斜角 2.5D、角色 8 向；nearest filter、整數倍率優先，保持全素材相同像素密度 |
 | 動畫 | `idle`、`walk`、`attack_melee`、`attack_wave`、`hurt`、`guard`、`dead`；新增動作需命名一致並補進 Skeleton/AnimationLibrary |
 | 骨架例外 | 四足、節肢、植物等非人形生物可以有物種專用 Skeleton3D，但仍用逐部件骨骼動畫；不可為了省事再新增整張精靈圖角色動畫作正式素材 |
 | 色彩角色 | 全域深藍灰/冷青/苔綠；英雄、守軍、敵人靠剪影/徽記/明度和受控輔助色識別；特效與 UI 色票依 [art-direction.md](art-direction.md) |
