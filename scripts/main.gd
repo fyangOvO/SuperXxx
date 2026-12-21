@@ -21,6 +21,7 @@ var cards: CardPanel
 var event_panel: EventPanel
 var tree_panel: CrystalPanel
 var summary: RunSummaryPanel
+var theme_select: ThemeSelectPanel
 var first_wave_started := false
 var _paused := false
 var _run_gain := 0
@@ -52,10 +53,15 @@ func _ready() -> void:
 	summary = RunSummaryPanel.new()
 	add_child(summary)
 	summary.continue_requested.connect(_on_summary_continue)
+	theme_select = ThemeSelectPanel.new()
+	add_child(theme_select)
+	theme_select.theme_chosen.connect(_on_theme_chosen)
 	inventory.reset_reforges()
 	if Meta.has_feature("second_weapon"):
 		hero.bag.append(Equipment.roll("weapon", Meta.grade_cap(), _rng, Meta.affix_scale()))
 	hud.set_hint("第 1 局開局　·　空白鍵開波　·　I 背包　·　K 軍械庫　·　共 4 局 48 波")
+	# 多主題時先彈選擇面板；單主題（當前森林）直接進戰役
+	theme_select.show_if_multiple()
 
 
 func _process(delta: float) -> void:
@@ -231,9 +237,11 @@ func _input(event: InputEvent) -> void:
 			Engine.time_scale = 0.0 if _paused else 1.0
 			hud.set_paused(_paused)
 			return
-		if _paused:
-			return
-		match event.keycode:
+	if _paused:
+		return
+	if theme_select != null and theme_select.is_showing():
+		return
+	match event.keycode:
 			KEY_SPACE:
 				if summary.is_showing():
 					_on_summary_continue()
@@ -434,6 +442,21 @@ func _begin_run(gain: int) -> void:
 	hud.hide_alert()
 	cam_rig.set_overview(true)
 	hud.set_hint("%s 開始（精華 +%d）　·　重新配置箭塔後按空白鍵開波" % [waves.run_name(), gain])
+
+
+func _on_theme_chosen(theme_id: String) -> void:
+	## 主題選擇：切換 campaign 並重置戰役。波次未開始時才允許切換。
+	if first_wave_started:
+		return
+	if not ThemeCatalog.select_theme(theme_id):
+		return
+	var path := ThemeCatalog.campaign_path_for(theme_id)
+	if not waves.reload_campaign(path):
+		hud.set_hint("主題載入失敗：%s" % ThemeCatalog.theme_display_name(theme_id))
+		return
+	Balance.reset_run()
+	hud.set_hint("%s 開始（%s）　·　空白鍵開波　·　I 背包　·　K 軍械庫" % [
+		ThemeCatalog.theme_display_name(theme_id), waves.campaign_display_name()])
 
 
 func _on_crystal_broken() -> void:

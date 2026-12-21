@@ -62,6 +62,17 @@ func available_theme_ids() -> Array[String]:
 	return result
 
 
+func theme_display_name(theme_id: String) -> String:
+	## 主題選擇 UI 用：回傳可讀顯示名，找不到時回退 ID。
+	if not _themes.has(theme_id):
+		return theme_id
+	return String(_themes[theme_id].get("display_name", theme_id))
+
+
+func theme_count() -> int:
+	return available_theme_ids().size()
+
+
 func select_theme(theme_id: String) -> bool:
 	if not _themes.has(theme_id) or not bool(_themes[theme_id].get("enabled", false)):
 		return false

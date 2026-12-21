@@ -50,6 +50,24 @@ func _ready() -> void:
 	_load_campaign()
 
 
+func reload_campaign(path: String) -> bool:
+	## 主題切換用：換戰役資料並重置進度指針。失敗時保留原戰役。
+	if path.is_empty() or path == campaign_path:
+		return false
+	var previous_path := campaign_path
+	campaign_path = path
+	if not _load_campaign():
+		campaign_path = previous_path
+		_load_campaign()  # 回滾到原戰役
+		return false
+	run = 0
+	current_wave = -1
+	alive = 0
+	spawning = false
+	act = 0
+	return true
+
+
 func _load_campaign() -> bool:
 	if not FileAccess.file_exists(campaign_path):
 		return _campaign_error("找不到戰役資料：%s" % campaign_path)
