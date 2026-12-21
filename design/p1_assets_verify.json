@@ -1,0 +1,429 @@
+{
+ "root": "C:\\Users\\11265\\Doubao\\chats\\2026-12-18\\new-chat-2\\art_delivery\\p1",
+ "verdict": "PASS",
+ "main_colors_from_elements_gd": {
+  "wind": "#8CF2B2",
+  "fire": "#FF8C40",
+  "ice": "#8CD9FF",
+  "lightning": "#FFEB66",
+  "poison": "#B2FF73",
+  "holy": "#FFFAB8",
+  "dark": "#9E73E6"
+ },
+ "checks": [
+  {
+   "name": "14 effects in manifest",
+   "ok": true,
+   "detail": "14"
+  },
+  {
+   "name": "main hex == elements.gd (independent calc)",
+   "ok": true,
+   "detail": "all match"
+  },
+  {
+   "name": "all 14 assets pass independent metrics",
+   "ok": true,
+   "detail": "fails="
+  },
+  {
+   "name": "7 shot + 7 impact",
+   "ok": true,
+   "detail": "shot=7, impact=7"
+  }
+ ],
+ "assets": [
+  {
+   "key": "dark_impact",
+   "element": "dark",
+   "size": [
+    576,
+    96
+   ],
+   "expected": [
+    576,
+    96
+   ],
+   "frames": 6,
+   "loop": false,
+   "max_col": 8,
+   "min_adj": 0.6796,
+   "max_iso": 0.00182,
+   "oop": 0,
+   "min_pose": 0.9129,
+   "drift": 2.49,
+   "wdiff": 80.7,
+   "hdiff": 80.9,
+   "nose": true,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "dark_shot",
+   "element": "dark",
+   "size": [
+    384,
+    64
+   ],
+   "expected": [
+    384,
+    64
+   ],
+   "frames": 6,
+   "loop": true,
+   "max_col": 9,
+   "min_adj": 0.6887,
+   "max_iso": 0.00155,
+   "oop": 0,
+   "min_pose": 0.4142,
+   "drift": 0.87,
+   "wdiff": 2.0,
+   "hdiff": 3.6,
+   "nose": true,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "fire_impact",
+   "element": "fire",
+   "size": [
+    576,
+    96
+   ],
+   "expected": [
+    576,
+    96
+   ],
+   "frames": 6,
+   "loop": false,
+   "max_col": 7,
+   "min_adj": 0.7934,
+   "max_iso": 0.00203,
+   "oop": 0,
+   "min_pose": 0.7374,
+   "drift": 3.96,
+   "wdiff": 64.4,
+   "hdiff": 63.5,
+   "nose": true,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "fire_shot",
+   "element": "fire",
+   "size": [
+    384,
+    64
+   ],
+   "expected": [
+    384,
+    64
+   ],
+   "frames": 6,
+   "loop": true,
+   "max_col": 6,
+   "min_adj": 0.5944,
+   "max_iso": 0.0024,
+   "oop": 0,
+   "min_pose": 0.4862,
+   "drift": 0.61,
+   "wdiff": 0.0,
+   "hdiff": 2.6,
+   "nose": true,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "holy_impact",
+   "element": "holy",
+   "size": [
+    576,
+    96
+   ],
+   "expected": [
+    576,
+    96
+   ],
+   "frames": 6,
+   "loop": false,
+   "max_col": 8,
+   "min_adj": 0.7224,
+   "max_iso": 0.00123,
+   "oop": 0,
+   "min_pose": 0.2783,
+   "drift": 25.17,
+   "wdiff": 14.8,
+   "hdiff": 1.2,
+   "nose": true,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "holy_shot",
+   "element": "holy",
+   "size": [
+    384,
+    64
+   ],
+   "expected": [
+    384,
+    64
+   ],
+   "frames": 6,
+   "loop": true,
+   "max_col": 7,
+   "min_adj": 0.6485,
+   "max_iso": 0.0029,
+   "oop": 0,
+   "min_pose": 0.2482,
+   "drift": 0.33,
+   "wdiff": 2.3,
+   "hdiff": 0.0,
+   "nose": true,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "ice_impact",
+   "element": "ice",
+   "size": [
+    576,
+    96
+   ],
+   "expected": [
+    576,
+    96
+   ],
+   "frames": 6,
+   "loop": false,
+   "max_col": 5,
+   "min_adj": 0.6329,
+   "max_iso": 0.00519,
+   "oop": 0,
+   "min_pose": 0.9409,
+   "drift": 0.69,
+   "wdiff": 50.7,
+   "hdiff": 54.5,
+   "nose": true,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "ice_shot",
+   "element": "ice",
+   "size": [
+    384,
+    64
+   ],
+   "expected": [
+    384,
+    64
+   ],
+   "frames": 6,
+   "loop": true,
+   "max_col": 7,
+   "min_adj": 0.7674,
+   "max_iso": 0.0013,
+   "oop": 0,
+   "min_pose": 0.0858,
+   "drift": 0.12,
+   "wdiff": 2.0,
+   "hdiff": 0.0,
+   "nose": true,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "lightning_impact",
+   "element": "lightning",
+   "size": [
+    576,
+    96
+   ],
+   "expected": [
+    576,
+    96
+   ],
+   "frames": 6,
+   "loop": false,
+   "max_col": 5,
+   "min_adj": 0.6,
+   "max_iso": 0.0,
+   "oop": 0,
+   "min_pose": 0.7816,
+   "drift": 0.0,
+   "wdiff": 55.4,
+   "hdiff": 56.5,
+   "nose": true,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "lightning_shot",
+   "element": "lightning",
+   "size": [
+    384,
+    64
+   ],
+   "expected": [
+    384,
+    64
+   ],
+   "frames": 6,
+   "loop": true,
+   "max_col": 5,
+   "min_adj": 0.7279,
+   "max_iso": 0.0,
+   "oop": 0,
+   "min_pose": 0.5116,
+   "drift": 1.54,
+   "wdiff": 0.0,
+   "hdiff": 0.0,
+   "nose": true,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "poison_impact",
+   "element": "poison",
+   "size": [
+    576,
+    96
+   ],
+   "expected": [
+    576,
+    96
+   ],
+   "frames": 6,
+   "loop": false,
+   "max_col": 6,
+   "min_adj": 0.7246,
+   "max_iso": 0.0,
+   "oop": 0,
+   "min_pose": 0.8193,
+   "drift": 5.91,
+   "wdiff": 69.7,
+   "hdiff": 75.3,
+   "nose": true,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "poison_shot",
+   "element": "poison",
+   "size": [
+    384,
+    64
+   ],
+   "expected": [
+    384,
+    64
+   ],
+   "frames": 6,
+   "loop": true,
+   "max_col": 8,
+   "min_adj": 0.6334,
+   "max_iso": 0.00608,
+   "oop": 0,
+   "min_pose": 0.3983,
+   "drift": 1.12,
+   "wdiff": 2.0,
+   "hdiff": 2.6,
+   "nose": true,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "wind_impact",
+   "element": "wind",
+   "size": [
+    576,
+    96
+   ],
+   "expected": [
+    576,
+    96
+   ],
+   "frames": 6,
+   "loop": false,
+   "max_col": 5,
+   "min_adj": 0.6505,
+   "max_iso": 0.00571,
+   "oop": 0,
+   "min_pose": 0.9374,
+   "drift": 2.16,
+   "wdiff": 59.8,
+   "hdiff": 55.7,
+   "nose": true,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "wind_shot",
+   "element": "wind",
+   "size": [
+    384,
+    64
+   ],
+   "expected": [
+    384,
+    64
+   ],
+   "frames": 6,
+   "loop": true,
+   "max_col": 7,
+   "min_adj": 0.7308,
+   "max_iso": 0.00183,
+   "oop": 0,
+   "min_pose": 0.3049,
+   "drift": 0.93,
+   "wdiff": 0.0,
+   "hdiff": 0.0,
+   "nose": true,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  }
+ ]
+}
