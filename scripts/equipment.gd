@@ -12,6 +12,14 @@ const GRADE_COLORS := [
 const AFFIX_COUNT := [1, 2, 3, 4, 4]
 const WEAPON_DAMAGE := [6.0, 9.0, 13.0, 18.0, 26.0]
 
+## W1 武器外型：variant_code → 中文基底名。與 hero.gd WEAPON_VARIANTS /
+## 武器層檔名 gear_weapon_<code>_<action>_<DIR>.png 一致。
+## 外型與品級解耦：品級(grade) 決定數值，外型(variant) 決定外觀，兩者獨立隨機。
+const WEAPON_VARIANTS := {
+	"shortsword": "短劍", "tachi": "太刀", "rapier": "細劍",
+	"waraxe": "戰斧", "mace": "釘錘", "scimitar": "彎刀",
+}
+
 ## 槽位 → 基底名稱（由低到高）
 const BASES := {
 	"weapon": ["短劍", "長劍", "太刀", "細劍", "符文劍"],
@@ -77,12 +85,19 @@ static func roll(slot_name: String, grade: int, rng: RandomNumberGenerator, affi
 	var g := clampi(grade, 0, GRADE_NAMES.size() - 1)
 	var picked := _pick_affixes(g, rng, affix_scale)
 	var base_name: String = bases[mini(g, bases.size() - 1)]
+	## W1：武器外型與品級解耦，隨機選一個 variant_code 決定外觀。
+	var variant_code := ""
+	if slot_name == "weapon":
+		var codes := WEAPON_VARIANTS.keys()
+		variant_code = String(codes[rng.randi_range(0, codes.size() - 1)])
+		base_name = String(WEAPON_VARIANTS[variant_code])
 	var result := {
 		"slot": slot_name,
 		"grade": g,
 		"grade_name": GRADE_NAMES[g],
 		"color": GRADE_COLORS[g],
 		"base": base_name,
+		"variant": variant_code,
 		"affixes": picked,
 		"mythic": "",
 		"element": Elements.LIST[rng.randi_range(0, Elements.LIST.size() - 1)],

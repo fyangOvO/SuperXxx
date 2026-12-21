@@ -1,26 +1,22 @@
 class_name Hero
-extends CharacterBody3D
+extends Node2D
 ## 玩家唯一直接操控的單位：WASD 走位、滑鼠瞄準射擊、升級、倒下倒數重生。
+## 路線 B：world_pos 存邏輯座標 (x,z)，global_position = iso(world_pos)。
+## 8 向 WASD 按螢幕方向反解（plan §3.4），滑鼠瞄准用 Iso.mouse_to_world。
 
 const PROJECTILE_SPEED := 42.0
 const WALK_FPS := 11.0
 const IDLE_FPS := 6.0
-## 8 向順時針：atan2(x, z)，0=S，+45=SE…；正向仍走分件骨架，斜向退整圖原畫。
 const FACINGS_8 := ["S", "SE", "E", "NE", "N", "NW", "W", "SW"]
-const FRAME_PX := 128           ## 舊規格幀寬（1024×128 = 8 幀）
-const FRAME_PX_HIRES := 512     ## 新規格幀寬（4096×576 = 8 幀 8 向原畫）
-const HIRES_MIN_HEIGHT := 512   ## 圖高超過此值視為新規格
-const HERO_WORLD_HEIGHT := 2.304 ## 舊規格整圖高換算(128×0.018)，只用於 128 級回落
-## 2K 英雄表（hero_swordswoman_8dir_walk）：角色內容 y 62..518、腳底基線 y=518。
-## 角色視覺身高沿用舊規格 122px×0.018=2.196 世界單位，避免換素材後角色忽大忽小。
+const FRAME_PX := 128
+const FRAME_PX_HIRES := 512
+const HIRES_MIN_HEIGHT := 512
 const HIRES_BASELINE_Y := 518.0
 const HIRES_CONTENT_PX := 456.0
-const HERO_CONTENT_HEIGHT := 2.196
-## body 幀中心在無 offset 時的世界高度：root 0.792 + (78-64)×0.018 = 1.044。
-const HERO_RIG_CENTER_Y := 1.044
-
-## 8 向整圖動作表（SE 先行）：attack 8f@18fps / hurt 8f@12fps / dead 8f@10fps（末幀保持）。
 const ACTION_FPS := {"attack": 18.0, "hurt": 12.0, "dead": 10.0}
+## W1 武器外型 variant_code（與 equipment.gd WEAPON_VARIANTS / 武器層檔名一致）
+const WEAPON_VARIANTS := ["shortsword", "tachi", "rapier", "waraxe", "mace", "scimitar"]
+const WEAPON_ACTIONS := ["walk", "idle", "attack", "hurt", "dead"]  ## 武器層覆蓋的 5 動作
 const MELEE_RANGE := 2.8
 const MELEE_ARC := deg_to_rad(115.0)
 const MELEE_MULTIPLIER := 1.6
@@ -39,7 +35,8 @@ var xp_need := 100.0
 var alive := true
 var respawn_left := 0.0
 var arena_half := 24.0
-var camera: Camera3D
+var camera: Camera2D
+var world_pos := Vector2.ZERO
 var loadout := {}
 var bag: Array = []
 var element := Elements.NONE
@@ -52,8 +49,8 @@ var slow_left := 0.0
 var _melee_cd := 0.0
 var _wave_cd := 0.0
 var _rig: HeroRig
-var _sprite: Sprite3D
-var _aim := Vector3(0, 0, 1)
+var _sprite: Sprite2D
+var _aim := Vector2(0, -1)    ## world 方向
 var _walk_anim := 0.0
 var _facing := "S"
 var _atlas_cache := {}
@@ -63,9 +60,13 @@ var _action := ""
 var _action_time := 0.0
 var _action_fps := 0.0
 
+## W1 雙層合成：_weapon_variant 為空表示走原含劍版（向後相容）。
+var _weapon_variant := ""
+var _weapon_overlay_tex: Texture2D
+var _overlay_cache := {}
+
 
 func refresh_stats() -> void:
-	## 裝備或卡片變動後重算數值；血量按比例保留，避免穿裝備瞬間補滿或歸零。
 	var ratio := hp / maxf(max_hp, 1.0)
 	max_hp = Balance.value("hero_hp")
 	speed = Balance.value("hero_speed")
@@ -75,7 +76,6 @@ func refresh_stats() -> void:
 
 
 func equip(item: Dictionary) -> void:
-	## 穿上裝備：同槽直接替換，被換下來的回到背包，數值立即生效。
 	var slot_name: String = item["slot"]
 	if not Meta.has_gear_slot(slot_name):
 		return
@@ -86,11 +86,11 @@ func equip(item: Dictionary) -> void:
 	loadout[slot_name] = item
 	Balance.apply_equipment(loadout)
 	refresh_stats()
+	_load_weapon_variant()
 	loadout_changed.emit()
 
 
 func pick_up(item: Dictionary) -> void:
-	## 撿到裝備：槽位已解鎖且空著就直接穿，否則進背包等玩家自己換。
 	if not Meta.has_gear_slot(String(item["slot"])) or loadout.has(item["slot"]) or bag.size() >= 24:
 		bag.append(item)
 		loadout_changed.emit()
@@ -99,12 +99,12 @@ func pick_up(item: Dictionary) -> void:
 
 
 func replace_item(old: Dictionary, item: Dictionary) -> void:
-	## 重鑄後換掉同一件：裝備中的直接生效，背包裡的原地換掉。
 	var slot_name: String = old["slot"]
-	if loadout.get(slot_name, {}) == old:
+	if loadout.get(slot_name) == old:
 		loadout[slot_name] = item
 		Balance.apply_equipment(loadout)
 		refresh_stats()
+		_load_weapon_variant()
 	else:
 		var index := bag.find(old)
 		if index >= 0:
@@ -119,19 +119,18 @@ func _ready() -> void:
 	respawn_time = Balance.value("hero_respawn")
 	refresh_stats()
 	hp = max_hp
-	var shape := CollisionShape3D.new()
-	var cap := CapsuleShape3D.new()
-	cap.radius = 0.35
-	cap.height = 1.2
-	shape.shape = cap
-	shape.position.y = 0.6
-	add_child(shape)
-
-	var rig: HeroRig = load("res://scenes/hero_rig.tscn").instantiate()
+	global_position = Iso.to_screen(world_pos)
+	var rig: HeroRig = load("res://scenes/hero_rig.tscn").instantiate() as HeroRig
 	_rig = rig
 	add_child(_rig)
 	_sprite = _rig.part("body")
+	_load_weapon_variant()
 	_refresh_parts()
+
+
+func set_world_pos(p: Vector2) -> void:
+	world_pos = p
+	global_position = Iso.to_screen(p)
 
 
 func _physics_process(delta: float) -> void:
@@ -141,29 +140,25 @@ func _physics_process(delta: float) -> void:
 		if respawn_left <= 0.0:
 			revive()
 		return
-
 	_tick_slow(delta)
 
-	var dir := Vector3.ZERO
-	if Input.is_physical_key_pressed(KEY_W):
-		dir.z -= 1.0
-	if Input.is_physical_key_pressed(KEY_S):
-		dir.z += 1.0
-	if Input.is_physical_key_pressed(KEY_A):
-		dir.x -= 1.0
-	if Input.is_physical_key_pressed(KEY_D):
-		dir.x += 1.0
-	velocity = dir.normalized() * speed * slow_mult
-	_apply_facing(dir)
-	move_and_slide()
-	_animate(delta)
-	var limit := arena_half - 1.0
-	global_position = Vector3(
-		clampf(global_position.x, -limit, limit),
-		0.0,
-		clampf(global_position.z, -limit, limit)
+	## 8 向 WASD：按螢幕方向反解到 world 方向
+	var dir := Iso.wasd_to_world(
+		Input.is_physical_key_pressed(KEY_W),
+		Input.is_physical_key_pressed(KEY_S),
+		Input.is_physical_key_pressed(KEY_A),
+		Input.is_physical_key_pressed(KEY_D)
 	)
+	if dir.length_squared() > 0.0:
+		dir = dir.normalized()
+		world_pos += dir * speed * slow_mult * delta
+		_apply_facing(dir)
+	var limit := arena_half - 1.0
+	world_pos.x = clampf(world_pos.x, -limit, limit)
+	world_pos.y = clampf(world_pos.y, -limit, limit)
+	global_position = Iso.to_screen(world_pos)
 
+	_animate(delta)
 	_update_aim()
 	_melee_cd = maxf(0.0, _melee_cd - delta)
 	_wave_cd = maxf(0.0, _wave_cd - delta)
@@ -173,15 +168,8 @@ func _physics_process(delta: float) -> void:
 		_wave()
 
 
-func _apply_facing(dir: Vector3) -> void:
-	if dir.length() < 0.01:
-		return
-	## 8 向：atan2(x,z) 得 -PI..PI(-S→SE→E…)，+PI 後 mod 8 得索引；@ 22.5° 為扇區邊界。
-	var angle := atan2(dir.x, dir.z)
-	var index := int(round((angle / TAU) * 8.0)) % 8
-	if index < 0:
-		index += 8
-	var next: String = FACINGS_8[index]
+func _apply_facing(dir: Vector2) -> void:
+	var next := Iso.facing(dir)
 	if next == _facing:
 		return
 	_facing = next
@@ -189,43 +177,44 @@ func _apply_facing(dir: Vector3) -> void:
 
 
 func _animate(delta: float) -> void:
-	var moving := velocity.length() > 0.1
+	var moving := Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_S) \
+		or Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_D)
 	if _action != "":
 		_action_time += delta
 		_advance_action()
 		if _action == "dead":
 			return
-		var frames := float(_sprite.hframes)
+		var frames := float(_sprite.hframes) if _sprite != null else 1.0
 		if _action_time < frames / maxf(_action_fps, 1.0):
 			return
-		## 單次動作播完：落回行走/待機（下面照常換表並重置相位）。
 		_action = ""
 		_action_time = 0.0
 		_walk_anim = 0.0
+		_refresh_weapon_overlay()  ## 動作結束回到 idle/walk 武器層
 	if _layered:
 		if moving != _was_moving:
 			_was_moving = moving
 			_rig.play("walk" if moving else "idle")
 		return
-	var texture := _atlas_texture("walk" if moving else "idle", _facing)
-	if _sprite.texture != texture:
+	var cur_action := "walk" if moving else "idle"
+	var texture := _atlas_texture(cur_action, _facing)
+	if _sprite != null and _sprite.texture != texture:
 		_apply_body_texture(texture)
 		_walk_anim = 0.0
 	if moving != _was_moving:
 		_was_moving = moving
 		_walk_anim = 0.0
-	if _sprite.hframes <= 1:
-		_sprite.frame = 0
+		_refresh_weapon_overlay()  ## walk↔idle 切換武器層
+	if _sprite == null or _sprite.hframes <= 1:
 		return
 	if not moving and not _has_atlas("idle"):
-		_sprite.frame = 0
+		_set_frame(0)
 		return
 	_walk_anim += delta * (WALK_FPS if moving else IDLE_FPS)
-	_sprite.frame = int(_walk_anim) % _sprite.hframes
+	_set_frame(int(_walk_anim) % _sprite.hframes)
 
 
 func _play_action(action: String) -> bool:
-	## 整圖動作狀態機：dead > hurt > attack；缺表時回傳 false，由呼叫方走舊骨架。
 	if not _has_atlas("walk") or not _has_atlas(action):
 		return false
 	if _action == "dead":
@@ -238,17 +227,17 @@ func _play_action(action: String) -> bool:
 	_action_time = 0.0
 	_action_fps = float(ACTION_FPS.get(action, 12.0))
 	_apply_body_texture(_atlas_texture(action, _facing))
+	_refresh_weapon_overlay()  ## 切到 attack/hurt/dead 對應武器層
 	return true
 
 
 func _advance_action() -> void:
 	if _sprite == null or _sprite.hframes <= 1:
 		return
-	_sprite.frame = mini(int(_action_time * _action_fps), _sprite.hframes - 1)
+	_set_frame(mini(int(_action_time * _action_fps), _sprite.hframes - 1))
 
 
 func _tick_dead(delta: float) -> void:
-	## 倒下期間 _physics_process 提前返回，這裡單獨推進 death 表到末幀並停住。
 	if _action != "dead":
 		return
 	_action_time += delta
@@ -256,13 +245,11 @@ func _tick_dead(delta: float) -> void:
 
 
 func _refresh_parts() -> void:
-	## 8 向整圖原畫優先：當前方向有整圖 walk 表就走整圖（不翻轉、不疊分件骨架）。
-	## 否則回落：正向 12 片分件齊走骨架，斜向退整圖。
 	if _has_atlas("walk"):
 		_layered = false
 		_rig.set_flip(false)
 		_rig.hide_character_parts()
-		_was_moving = velocity.length() > 0.1
+		_was_moving = false
 		_walk_anim = 0.0
 		if _action != "" and _has_atlas(_action):
 			_apply_body_texture(_atlas_texture(_action, _facing))
@@ -271,12 +258,13 @@ func _refresh_parts() -> void:
 			_action = ""
 			_action_time = 0.0
 			_apply_body_texture(_atlas_texture("walk", _facing))
+		_refresh_weapon_overlay()  ## 轉向時武器層換對應方向
 		return
 	var rig_facing := "E" if _facing == "W" else _facing
 	_layered = _rig.apply_character_skin(rig_facing)
 	_rig.set_flip(not _layered and _facing == "W")
 	if _layered:
-		_was_moving = velocity.length() > 0.1
+		_was_moving = false
 		_rig.play("walk" if _was_moving else "idle")
 	else:
 		_rig.hide_character_parts()
@@ -288,11 +276,61 @@ func _has_atlas(action: String) -> bool:
 
 
 func _atlas_path(action: String, facing: String) -> String:
+	## W1：只有裝備了武器(variant 非空)時 body 才用無劍底板 + 武器層；
+	## 無武器/武器層動作(attack_wave)回落原含劍版，避免空手。
+	if _weapon_variant != "" and WEAPON_ACTIONS.has(action):
+		var nosword := "res://assets/sprites/hero_%s_nosword_%s.png" % [action, facing]
+		if ResourceLoader.exists(nosword):
+			return nosword
 	return "res://assets/sprites/hero_%s_%s.png" % [action, facing]
 
 
+func _weapon_path(action: String, facing: String) -> String:
+	return "res://assets/sprites/gear_weapon_%s_%s_%s.png" % [_weapon_variant, action, facing]
+
+
+func _load_weapon_variant() -> void:
+	## 從武器槽 item 的 variant 欄位讀外型；無效則清空（走含劍版）。
+	var weapon: Dictionary = loadout.get("weapon", {})
+	var v := String(weapon.get("variant", ""))
+	if v != "" and WEAPON_VARIANTS.has(v):
+		_weapon_variant = v
+	else:
+		_weapon_variant = ""
+	_overlay_cache.clear()
+	_atlas_cache.clear()  ## body 貼圖快取也含新舊含劍/無劍版本，需失效
+	## variant 改變會讓 _atlas_path 結果改變（含劍↔無劍），需重刷 body。
+	if is_instance_valid(_rig) and is_instance_valid(_sprite):
+		_refresh_parts()
+	else:
+		_refresh_weapon_overlay()
+
+
+func _weapon_overlay_texture(action: String, facing: String) -> Texture2D:
+	if _weapon_variant == "" or not WEAPON_ACTIONS.has(action):
+		return null  ## attack_wave 等動作無武器層，回落含劍版
+	var key := _weapon_variant + "_" + action + "_" + facing
+	if _overlay_cache.has(key):
+		return _overlay_cache[key]
+	var path := _weapon_path(action, facing)
+	var texture: Texture2D = load(path) if ResourceLoader.exists(path) else null
+	_overlay_cache[key] = texture
+	return texture
+
+
+func _refresh_weapon_overlay() -> void:
+	if _weapon_variant == "":
+		_rig.set_weapon_overlay(null)
+		_weapon_overlay_tex = null
+		return
+	var action := _action if _action != "" else ("walk" if _was_moving else "idle")
+	var texture := _weapon_overlay_texture(action, _facing)
+	_weapon_overlay_tex = texture
+	_rig.set_weapon_overlay(texture, _frame_count(texture) if texture != null else 1)
+	_rig.sync_weapon_frame(_sprite.frame if _sprite != null else 0)
+
+
 func _atlas_texture(action: String, facing: String) -> Texture2D:
-	## 8 向原名查找；缺素材退回同方向 walk，再退回朝南 walk，最後退回內建佔位圖。
 	var key := action + "_" + facing
 	if _atlas_cache.has(key):
 		return _atlas_cache[key]
@@ -313,20 +351,17 @@ func _try_load(action: String, facing: String) -> Texture2D:
 
 
 func _apply_body_texture(texture: Texture2D) -> void:
-	## 整圖逐幀：2K 表按角色內容高標定 pixel_size，並把腳底基線 y=518 對到世界 y=0；
-	## 舊 128 表沿用 0.018 口徑。
-	var hires := texture != null and texture.get_height() > HIRES_MIN_HEIGHT
-	var sprite := _rig.set_part("body", texture, _frame_count(texture))
-	if sprite == null or texture == null:
+	if _sprite == null or texture == null:
 		return
-	if hires:
-		var px := HERO_CONTENT_HEIGHT / HIRES_CONTENT_PX
-		sprite.pixel_size = px
-		var center_y := (HIRES_BASELINE_Y - float(texture.get_height()) * 0.5) * px
-		sprite.offset = Vector2(0.0, (center_y - HERO_RIG_CENTER_Y) / px)
-	else:
-		sprite.pixel_size = HERO_WORLD_HEIGHT / float(texture.get_height())
-		sprite.offset = Vector2.ZERO
+	_rig.set_part("body", texture, _frame_count(texture))
+	_rig.sync_weapon_frame(0)
+
+
+func _set_frame(frame: int) -> void:
+	if _sprite == null:
+		return
+	_sprite.frame = frame
+	_rig.sync_weapon_frame(frame)
 
 
 func _frame_count(texture: Texture2D) -> int:
@@ -341,37 +376,29 @@ func _frame_count(texture: Texture2D) -> int:
 func _update_aim() -> void:
 	if camera == null:
 		return
-	var mouse := get_viewport().get_mouse_position()
-	var from := camera.project_ray_origin(mouse)
-	var normal := camera.project_ray_normal(mouse)
-	if absf(normal.y) < 0.001:
+	var mouse_world := Iso.mouse_to_world(camera, get_viewport().get_mouse_position())
+	var dir := mouse_world - world_pos
+	if dir.length_squared() < 0.01:
 		return
-	var t := -from.y / normal.y
-	if t <= 0.0:
-		return
-	_aim = from + normal * t
+	_aim = dir.normalized()
 
 
 func _melee() -> void:
-	## 左鍵：身前扇形揮砍。命中多個敵人、帶擊退，命中時做頓幀與震屏。
 	_melee_cd = MELEE_COOLDOWN
 	if not _play_action("attack"):
 		_rig.play("attack_melee")
-	var origin := global_position + Vector3(0, 0.75, 0)
-	var dir := _aim - origin
-	dir.y = 0.0
+	var dir := _aim
 	if dir.length() < 0.05:
 		return
-	dir = dir.normalized()
-	global_position += dir * 0.22
+	world_pos += dir * 0.22
+	global_position = Iso.to_screen(world_pos)
 	Sfx.play("shoot", -4.0)
-	Fx.arc(global_position + Vector3(0, 0.06, 0), dir, MELEE_RANGE, MELEE_ARC)
+	Fx.arc(world_pos, dir, MELEE_RANGE, MELEE_ARC)
 
 	var damage := _damage(base_damage * MELEE_MULTIPLIER + (level - 1) * 5.0)
 	var hits := 0
 	for enemy in get_tree().get_nodes_in_group("enemies"):
-		var to: Vector3 = enemy.global_position - global_position
-		to.y = 0.0
+		var to: Vector2 = enemy.world_pos - world_pos
 		if to.length() > MELEE_RANGE or to.length() < 0.01:
 			continue
 		if dir.angle_to(to) > MELEE_ARC * 0.5:
@@ -380,54 +407,53 @@ func _melee() -> void:
 		if enemy.has_method("apply_element"):
 			enemy.apply_element(element)
 		if enemy.has_method("knockback"):
-			enemy.knockback(1.5, global_position)
-		Fx.impact(enemy.global_position + Vector3(0, 0.8, 0), Elements.color(element), 1.1)
+			enemy.knockback(1.5, world_pos)
+		if _last_crit:
+			Fx.play_sprite_effect("critical_hit", enemy.world_pos, 1.0, Color.WHITE)
+		Fx.impact(enemy.world_pos, Elements.color(element), 1.1)
 		hits += 1
-
 	if hits > 0:
 		_hit_stop(0.06)
 		_shake(0.28)
 
 
 func _wave() -> void:
-	## 右鍵：從劍尖砍出一道劍氣，飛行中命中敵人。
 	_wave_cd = 1.0 / fire_rate
 	if not _play_action("attack"):
 		_rig.play("attack_wave")
-	var origin := global_position + Vector3(0, 0.75, 0)
-	var dir := _aim - origin
-	dir.y = 0.0
+	var dir := _aim
 	if dir.length() < 0.05:
 		return
 	var shot := Projectile.new()
 	get_parent().add_child(shot)
-	shot.launch(origin, dir, PROJECTILE_SPEED, _damage(base_damage + (level - 1) * 4.0), true, null, element)
+	shot.launch(world_pos, dir, PROJECTILE_SPEED, _damage(base_damage + (level - 1) * 4.0), true, null, element)
 	Sfx.play("shoot", -5.0)
-	Fx.muzzle(origin, dir)
+	Fx.muzzle(world_pos, dir)
 	_recoil(dir)
 	_shake(0.09)
 
 
-func _recoil(dir: Vector3) -> void:
-	## 劍氣後座：出劍瞬間人被推後一點點，補一點反作用力。
-	global_position -= dir.normalized() * 0.12
+func _recoil(dir: Vector2) -> void:
+	world_pos -= dir.normalized() * 0.12
+	global_position = Iso.to_screen(world_pos)
+
+
+var _last_crit := false
 
 
 func _damage(base: float) -> float:
-	## 元素加成只在有元素時套用；暴擊按暴擊率與暴擊傷害滾。
 	var value := base
 	if element != Elements.NONE:
 		value *= 1.0 + Balance.total_pct("element_damage")
-	if randf() < Balance.total_pct("crit_chance"):
+	_last_crit = randf() < Balance.total_pct("crit_chance")
+	if _last_crit:
 		value *= 1.5 + Balance.total_pct("crit_damage")
 	return value
 
 
 func _hit_stop(duration: float) -> void:
-	## 命中瞬間把時間放慢一點，讓打擊有重量。
 	Engine.time_scale = 0.12
 	await get_tree().create_timer(duration * 0.12, true, false, true).timeout
-	## 暫停時由主流程持有 time_scale；命中停頓不可搶先恢復遊戲。
 	if get_parent().get("_paused") == true:
 		return
 	Engine.time_scale = 1.0
@@ -440,7 +466,6 @@ func _shake(amount: float) -> void:
 
 
 func _tick_slow(delta: float) -> void:
-	## 蜘蛛網之類的減速，時間到自動恢復原速。
 	if slow_left <= 0.0:
 		return
 	slow_left = maxf(0.0, slow_left - delta)
@@ -453,9 +478,9 @@ func apply_slow(mult: float, duration: float) -> void:
 	slow_left = maxf(slow_left, duration)
 
 
-func push(direction: Vector3, distance: float) -> void:
-	## 被衝撞撞飛：直接位移，之後仍受場地邊界限制。
-	global_position += direction.normalized() * distance
+func push(direction: Vector2, distance: float) -> void:
+	world_pos += direction.normalized() * distance
+	global_position = Iso.to_screen(world_pos)
 
 
 func take_damage(amount: float) -> void:
@@ -477,7 +502,7 @@ func take_damage(amount: float) -> void:
 func revive() -> void:
 	alive = true
 	hp = max_hp * 0.5
-	global_position = Vector3(0, 0, 5)
+	set_world_pos(Vector2(0, 5))
 	_action = ""
 	_action_time = 0.0
 	_walk_anim = 0.0
@@ -487,7 +512,8 @@ func revive() -> void:
 		_rig.set_flip(false)
 		_rig.hide_character_parts()
 		_apply_body_texture(_atlas_texture("idle", _facing))
-		_sprite.frame = 0
+		_set_frame(0)
+		_refresh_weapon_overlay()
 	else:
 		_rig.play("idle")
 

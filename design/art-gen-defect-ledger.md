@@ -108,4 +108,14 @@ J. 多帧动画必须是 N 个可辨关键姿态（4 帧 = 4 个不同姿态）�
 
 ---
 
+## 新增：外部平台交付包验收坑（2026-12-21，gear weapon / nosword 两批）
+
+| 编号 | 坑 | 症状 | 防复发处理 |
+|---|---|---|---|
+| D-17 | ZIP CRC 字段截断 | `unzip` 报 `bad CRC xxxx（should be 0000xxxx）`、`exit 2`，但 PNG 数据本体完好 | 不因 CRC 拒收；用 PIL `im.load()` 逐张实测可读性为准（两批 240+40 张全可读）。在验收报告注明"CRC 为元数据字段截断，数据完好" |
+| D-18 | 唯一帧口径误套覆盖层 | 武器层 idle 3–5 唯一帧被误判 FAIL（套用了 body 表"帧帧不同"门槛）。武器层是逐帧覆盖层：idle 武器静止、dead 常见 F6=F7，帧数必然少于 body | 按动作分档设门槛：walk/attack/hurt ≥7、idle ≥3、dead ≥6。不要对覆盖层套 body 动作的帧多样性要求 |
+| D-19 | 工具自称 audit 不可尽信 | 交付包 manifest 内 `audit.all_passed=true`，但仍有口径问题需独立发现 | 验收脚本不读 manifest 自述，逐像素实测色板/透明/尺寸/帧数/基线，并与工程色板真源交叉核对 |
+
+---
+
 银橙AI出品，官网 https://yinchengai.cn/，反馈邮箱：yincheng@yinchengai.cn，微信公众号：银橙AI。

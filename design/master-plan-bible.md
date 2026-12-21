@@ -114,6 +114,7 @@
 | 色票/光向 | 夜幕蓝灰/石板蓝/苔绿/冷青/冰蓝/旧金/暖棕红；左上 315° 冷光 | `art-direction.md` |
 | 角色架构 | 双轨：分件 512×512 + 整图 1024×1024，8 向全原画 | `art-gen-spec-v2-hires.md` |
 | 换装 | gear 9 栏 × 8 向，全保留 | 同上 |
+| 武器外型（W1） | 无剑底板 40 表 + 武器层 240 表（6 武器×5 动作×8 向）已接入引擎，双层合成；外型与品级解耦、战斧/钉锤/弯刀入掉落池 | `acceptance-report-gear-weapon.md`、`acceptance-report-hero-nosword.md` |
 | 敌人 | 8 种 + 首領，全态逐帧 | 同上 |
 | 地砖 | 64×32 等角，≥3 变体 | 同上 |
 | 生成工具 | PixelLab/pixellab MCP + Aseprite 清稿 + MagicPixel VFX | `pixel-art-tooling.md` |
