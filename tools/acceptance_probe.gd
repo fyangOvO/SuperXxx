@@ -146,7 +146,11 @@ func run() -> void:
 		crystal.call("take_damage", float(crystal.get("max_hp")) + 1.0)
 		await get_tree().process_frame
 		_check("清單4-水晶碎裂", bool(crystal.get("is_broken")) and _crystal_broken_seen > 0, "is_broken=%s" % str(crystal.get("is_broken")))
-		hero.global_position = crystal.global_position
+		## 路線 B：雙坐標約定，同時設 world_pos（修復判定讀它）與 global_position（渲染）
+		if hero.has_method("set_world_pos") and crystal.get("world_pos") != null:
+			hero.call("set_world_pos", crystal.get("world_pos"))
+		else:
+			hero.global_position = crystal.global_position
 		var guard2 := 0
 		while bool(crystal.get("is_broken")) and guard2 < 600:
 			Main_probe_tick(_main)

@@ -116,9 +116,26 @@ def get_weap(key):
     return weap_rows[key]
 
 
-weap_appear_cn, weap_appear_en = get_weap("外觀（短劍，預設）")
 weap_align_cn, weap_align_en = get_weap("專屬對位")
 weap_neg_cn, weap_neg_en = get_weap("專屬反向")
+weap_underlay_cn, weap_underlay_en = get_weap("底圖（weapon 專用，必讀）")
+
+# ---------- §8.1 武器變體外觀表（6 種）----------
+# 表頭：variant_code | 中文名 | EN name | 外觀描述（中） | Appearance (EN) | 裝備系統對應
+weap_sec_81 = weap_sec.split("### 8.2")[0]
+weap_variants = {}
+for line in weap_sec_81.splitlines():
+    if not line.startswith("| "):
+        continue
+    cells = [cell(c) for c in line.strip().strip("|").split("|")]
+    if len(cells) < 6 or cells[0] in ("variant_code", "---") or not re.fullmatch(r"[a-z]+", cells[0]):
+        continue
+    weap_variants[cells[0]] = {
+        "cn": cells[1], "en": cells[2], "desc_cn": cells[3], "desc_en": cells[4], "sys": cells[5],
+    }
+assert len(weap_variants) == 6, "expected 6 weapon variants, got " + str(len(weap_variants))
+WEAPON_ORDER = ["shortsword", "tachi", "rapier", "waraxe", "mace", "scimitar"]
+assert set(weap_variants) == set(WEAPON_ORDER), "weapon variant mismatch"
 
 DIRS = ["S", "SE", "E", "NE", "N", "NW", "W", "SW"]
 
@@ -160,6 +177,7 @@ lines.append("")
 lines.append("## 用法")
 lines.append("")
 lines.append("1. 工具掛**本體表同幀**作底圖：`design/reference/hero_8dir_walk/hero_walk_<DIR>.png`（或對應動作表）；覆蓋層重繪幅度低，只改裝備不改本體。")
+lines.append("   - **weapon 槽例外**：必須掛**無劍底板** `design/reference/hero_8dir_nosword/assets/sprites/hero_<動作>_nosword_<DIR>.png` 作底圖；掛含劍版會畫出雙劍。含劍版只可作角度參考。")
 lines.append("2. 中文：整段複製「① 中文正向」＋「② 中文反向」；英文：整段複製「③ English positive」＋「④ English negative」。")
 lines.append("3. 一次只出 1 槽 × 1 動作 × 1 方向；產出後跑量化再接入。")
 lines.append("4. ⛔ 標「待底圖」的 attack_wave 組不可產圖——須先有劍氣 body 表 `hero_attack_wave_<DIR>.png`。")
@@ -228,30 +246,39 @@ slot_keys = [k for k in req if k in slots]
 if "weapon" in req:
     slot_keys.append("weapon")
 
+# 展開為 (skey, variant_code, variant_cn, variant_en, desc_cn, desc_en) 工作項；
+# weapon 展開成 6 種武器，其餘槽各一項。
+jobs = []
 for skey in slot_keys:
     if skey == "weapon":
-        variant_cn, variant_en = "短劍", "short sword"
-        slot_desc_cn, slot_desc_en = weap_appear_cn, weap_appear_en
-        extra_cn = "\n\n" + weap_align_cn
-        extra_en = "\n\n" + weap_align_en
+        for code in WEAPON_ORDER:
+            w = weap_variants[code]
+            jobs.append((skey, code, w["cn"], w["en"], w["desc_cn"], w["desc_en"]))
+    else:
+        s = slots[skey]
+        vcn, ven = s["variant"].split(" / ")
+        jobs.append((skey, skey, vcn, ven, s["cn"], s["en"]))
+
+for skey, variant_code, variant_cn, variant_en, slot_desc_cn, slot_desc_en in jobs:
+    if skey == "weapon":
+        extra_cn = "\n\n【底圖】" + weap_underlay_cn + "\n\n" + weap_align_cn
+        extra_en = "\n\n[UNDERLAY] " + weap_underlay_en + "\n\n" + weap_align_en
         x_cn, x_en = weap_neg_cn, weap_neg_en
         prefix_cn, prefix_en = "武器覆蓋層 gear_weapon", "weapon overlay gear_weapon"
     else:
-        s = slots[skey]
-        variant_cn, variant_en = s["variant"].split(" / ")
-        slot_desc_cn = s["cn"]
-        slot_desc_en = s["en"]
         extra_cn = extra_en = ""
         x_cn = x_en = ""
         prefix_cn, prefix_en = "裝備覆蓋層 gear_" + skey, "equipment overlay gear_" + skey
 
     lines.append("# " + prefix_cn + " · " + variant_cn + "（" + prefix_en + " · " + variant_en + "）")
     lines.append("")
-    lines.append("> 檔名：`gear_%s_<variant>_<action>_<DIR>.png`（weapon 與無劍底板配套）。每組 4 段，中文成塊、英文成塊。" % ("weapon" if skey == "weapon" else skey))
+    lines.append("> 檔名：`gear_%s_%s_<action>_<DIR>.png`（variant=`%s`）。每組 4 段，中文成塊、英文成塊。" % (skey, variant_code if skey == "weapon" else "<variant>", variant_code))
     lines.append("")
-    lines.append("| 槽 | 變體 | 可選變體 |")
-    lines.append("|---|---|---|")
-    lines.append("| %s | %s / %s | %s |" % (skey, variant_cn, variant_en, slots[skey]["opts"] if skey in slots else "短劍/長劍/太刀/細劍/符文劍"))
+    lines.append("| 槽 | 變體 | variant_code | 裝備系統對應 |")
+    lines.append("|---|---|---|---|")
+    lines.append("| %s | %s / %s | %s | %s |" % (
+        skey, variant_cn, variant_en, variant_code,
+        weap_variants[variant_code]["sys"] if skey == "weapon" else "—"))
     lines.append("")
 
     for d in DIRS:
@@ -269,19 +296,36 @@ for skey in slot_keys:
             }
             content_cn = "【裝備】%s：%s" % (variant_cn, slot_desc_cn)
             content_en = "[EQUIPMENT] %s: %s" % (variant_en, slot_desc_en)
-            cn_pos = pos_cn.rstrip() + "\n\n" + content_cn + "\n\n" + fill("【動作對位】" + acts[a]["cn"], {}) + extra_cn + "\n\n" + facing_cn(d)
-            en_pos = pos_en.rstrip() + "\n\n" + content_en + "\n\n" + ("[MOTION ALIGNMENT] " + acts[a]["en"]) + extra_en + "\n\n" + facing_en(d)
+            base_cn, base_en = pos_cn, pos_en
+            cn_facing, en_facing = facing_cn(d), facing_en(d)
+            if skey == "weapon":
+                # W1：公共塊與方向句中的「本體表底圖」對 weapon 一律改為無劍底板，
+                # 避免與 §八 專屬底圖段自相矛盾、平台照公共塊畫出雙劍。
+                base_cn = base_cn.replace("以本體表同幀為底圖疊上去畫", "以無劍底板同幀為底圖疊上去畫")
+                base_en = base_en.replace("Use the same-frame body sheet as the underlay.",
+                                          "Use the same-frame no-sword base as the underlay.")
+                cn_facing = cn_facing.replace("裝備機位須與本體表", "裝備機位須與無劍底板")
+                en_facing = en_facing.replace("Equipment camera must exactly match the body sheet",
+                                              "Equipment camera must exactly match the no-sword base")
+            cn_pos = base_cn.rstrip() + "\n\n" + content_cn + "\n\n" + fill("【動作對位】" + acts[a]["cn"], {}) + extra_cn + "\n\n" + cn_facing
+            en_pos = base_en.rstrip() + "\n\n" + content_en + "\n\n" + ("[MOTION ALIGNMENT] " + acts[a]["en"]) + extra_en + "\n\n" + en_facing
             cn_neg = neg_cn.rstrip() + ("\n" + x_cn if x_cn else "")
             en_neg = neg_en.rstrip() + ("\n" + x_en if x_en else "")
 
-            lines.append('<a id="%s-%s-%s"></a>' % (skey, d.lower(), a))
+            lines.append('<a id="%s-%s-%s-%s"></a>' % (skey, variant_code, d.lower(), a))
             lines.append("")
             lines.append("## %d. %s · %s · %s · %s%s" % (n, skey, d, variant_cn, a, warn))
             lines.append("")
             lines.append("| 項 | 值 |")
             lines.append("|---|---|")
-            lines.append("| 參考底圖（機位/設計/對位） | `design/reference/hero_8dir_walk/hero_%s_%s.png` 同幀 |" % ("attack_wave" if a == "attack_wave" else a, d))
-            lines.append("| 輸出 | `gear_%s_%s_%s_%s.png`，4096×576×8 幀、64 色、基線 y=518 |" % (skey, skey, a, d))
+            if skey == "weapon":
+                # W1：武器覆蓋層必須以無劍底板為底圖，掛含劍版會畫出雙劍
+                underlay = "`design/reference/hero_8dir_nosword/assets/sprites/hero_%s_nosword_%s.png` 同幀（無劍底板）" % ("attack_wave" if a == "attack_wave" else a, d)
+                lines.append("| 參考底圖（無劍底板，必用） | %s |" % underlay)
+                lines.append("| 角度參考（僅供對位，勿當底圖） | `design/reference/hero_8dir_walk/hero_%s_%s.png` 同幀 |" % ("attack_wave" if a == "attack_wave" else a, d))
+            else:
+                lines.append("| 參考底圖（機位/設計/對位） | `design/reference/hero_8dir_walk/hero_%s_%s.png` 同幀 |" % ("attack_wave" if a == "attack_wave" else a, d))
+            lines.append("| 輸出 | `gear_%s_%s_%s_%s.png`，4096×576×8 幀、64 色、基線 y=518 |" % (skey, variant_code, a, d))
             lines.append("")
             lines.append("### 中文（Chinese）")
             lines.append("")

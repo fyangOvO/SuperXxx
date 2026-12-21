@@ -1,0 +1,623 @@
+{
+ "root": "C:\\Users\\11265\\Doubao\\chats\\2026-12-18\\new-chat-2\\art_delivery\\p0",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "all 25 assets pass independent metrics",
+   "ok": true,
+   "detail": "fails="
+  },
+  {
+   "name": "group counts 6/5/8/6",
+   "ok": true,
+   "detail": "{'crystal': 6, 'tower': 5, 'vfx': 8, 'mob': 6}"
+  }
+ ],
+ "assets": [
+  {
+   "group": "crystal",
+   "key": "crystal_idle",
+   "size": [
+    128,
+    192
+   ],
+   "expected": [
+    128,
+    192
+   ],
+   "frames": 1,
+   "max_col": 18,
+   "budget": 56,
+   "min_adj": 0.863,
+   "max_iso": 0.0,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "crystal",
+   "key": "crystal_pulse",
+   "size": [
+    512,
+    192
+   ],
+   "expected": [
+    512,
+    192
+   ],
+   "frames": 4,
+   "max_col": 18,
+   "budget": 56,
+   "min_adj": 0.8598,
+   "max_iso": 0.0007,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "crystal",
+   "key": "crystal_base",
+   "size": [
+    128,
+    64
+   ],
+   "expected": [
+    128,
+    64
+   ],
+   "frames": 1,
+   "max_col": 17,
+   "budget": 56,
+   "min_adj": 0.7367,
+   "max_iso": 0.0032,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "crystal",
+   "key": "crystal_ring",
+   "size": [
+    256,
+    128
+   ],
+   "expected": [
+    256,
+    128
+   ],
+   "frames": 1,
+   "max_col": 16,
+   "budget": 56,
+   "min_adj": 0.7864,
+   "max_iso": 0.0046,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "crystal",
+   "key": "crystal_broken",
+   "size": [
+    1024,
+    192
+   ],
+   "expected": [
+    1024,
+    192
+   ],
+   "frames": 8,
+   "max_col": 20,
+   "budget": 56,
+   "min_adj": 0.803,
+   "max_iso": 0.0049,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "crystal",
+   "key": "crystal_repair",
+   "size": [
+    1024,
+    128
+   ],
+   "expected": [
+    1024,
+    128
+   ],
+   "frames": 4,
+   "max_col": 23,
+   "budget": 56,
+   "min_adj": 0.7788,
+   "max_iso": 0.0047,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "tower",
+   "key": "tower_body",
+   "size": [
+    128,
+    160
+   ],
+   "expected": [
+    128,
+    160
+   ],
+   "frames": 1,
+   "max_col": 19,
+   "budget": 56,
+   "min_adj": 0.8099,
+   "max_iso": 0.0012,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "tower",
+   "key": "tower_top_4dir",
+   "size": [
+    384,
+    64
+   ],
+   "expected": [
+    384,
+    64
+   ],
+   "frames": 4,
+   "max_col": 16,
+   "budget": 56,
+   "min_adj": 0.6793,
+   "max_iso": 0.0,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "tower",
+   "key": "tower_arrow",
+   "size": [
+    96,
+    32
+   ],
+   "expected": [
+    96,
+    32
+   ],
+   "frames": 3,
+   "max_col": 13,
+   "budget": 56,
+   "min_adj": 0.6278,
+   "max_iso": 0.0,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "tower",
+   "key": "module_icons",
+   "size": [
+    384,
+    128
+   ],
+   "expected": [
+    384,
+    128
+   ],
+   "frames": 11,
+   "max_col": 16,
+   "budget": 24,
+   "min_adj": 0.8354,
+   "max_iso": 0.0068,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "tower",
+   "key": "tower_disabled",
+   "size": [
+    128,
+    160
+   ],
+   "expected": [
+    128,
+    160
+   ],
+   "frames": 1,
+   "max_col": 10,
+   "budget": 56,
+   "min_adj": 0.7921,
+   "max_iso": 0.0016,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "vfx",
+   "key": "slash",
+   "size": [
+    1024,
+    128
+   ],
+   "expected": [
+    1024,
+    128
+   ],
+   "frames": 8,
+   "max_col": 8,
+   "budget": 40,
+   "min_adj": 0.7669,
+   "max_iso": 0.0035,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "vfx",
+   "key": "muzzle_flash",
+   "size": [
+    256,
+    64
+   ],
+   "expected": [
+    256,
+    64
+   ],
+   "frames": 4,
+   "max_col": 6,
+   "budget": 40,
+   "min_adj": 0.6173,
+   "max_iso": 0.01,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "vfx",
+   "key": "hit",
+   "size": [
+    384,
+    64
+   ],
+   "expected": [
+    384,
+    64
+   ],
+   "frames": 6,
+   "max_col": 4,
+   "budget": 40,
+   "min_adj": 0.6341,
+   "max_iso": 0.0301,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "vfx",
+   "key": "critical_hit",
+   "size": [
+    1024,
+    128
+   ],
+   "expected": [
+    1024,
+    128
+   ],
+   "frames": 8,
+   "max_col": 5,
+   "budget": 40,
+   "min_adj": 0.6975,
+   "max_iso": 0.0092,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "vfx",
+   "key": "explosion",
+   "size": [
+    1024,
+    128
+   ],
+   "expected": [
+    1024,
+    128
+   ],
+   "frames": 8,
+   "max_col": 6,
+   "budget": 40,
+   "min_adj": 0.8937,
+   "max_iso": 0.0,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "vfx",
+   "key": "big_explosion",
+   "size": [
+    1920,
+    192
+   ],
+   "expected": [
+    1920,
+    192
+   ],
+   "frames": 10,
+   "max_col": 9,
+   "budget": 40,
+   "min_adj": 0.8764,
+   "max_iso": 0.0001,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "vfx",
+   "key": "shatter",
+   "size": [
+    1536,
+    192
+   ],
+   "expected": [
+    1536,
+    192
+   ],
+   "frames": 8,
+   "max_col": 5,
+   "budget": 40,
+   "min_adj": 0.7852,
+   "max_iso": 0.0,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "vfx",
+   "key": "gem_burst",
+   "size": [
+    384,
+    64
+   ],
+   "expected": [
+    384,
+    64
+   ],
+   "frames": 6,
+   "max_col": 7,
+   "budget": 40,
+   "min_adj": 0.7587,
+   "max_iso": 0.0,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "mob",
+   "key": "mob_claw",
+   "size": [
+    576,
+    96
+   ],
+   "expected": [
+    576,
+    96
+   ],
+   "frames": 6,
+   "max_col": 6,
+   "budget": 72,
+   "min_adj": 0.6253,
+   "max_iso": 0.0233,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "mob",
+   "key": "mob_charge",
+   "size": [
+    768,
+    96
+   ],
+   "expected": [
+    768,
+    96
+   ],
+   "frames": 6,
+   "max_col": 13,
+   "budget": 72,
+   "min_adj": 0.723,
+   "max_iso": 0.0019,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "mob",
+   "key": "mob_web",
+   "size": [
+    576,
+    96
+   ],
+   "expected": [
+    576,
+    96
+   ],
+   "frames": 6,
+   "max_col": 6,
+   "budget": 72,
+   "min_adj": 0.639,
+   "max_iso": 0.0159,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "mob",
+   "key": "mob_spit",
+   "size": [
+    576,
+    96
+   ],
+   "expected": [
+    576,
+    96
+   ],
+   "frames": 6,
+   "max_col": 5,
+   "budget": 72,
+   "min_adj": 0.7739,
+   "max_iso": 0.0051,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "mob",
+   "key": "mob_root",
+   "size": [
+    768,
+    128
+   ],
+   "expected": [
+    768,
+    128
+   ],
+   "frames": 6,
+   "max_col": 9,
+   "budget": 72,
+   "min_adj": 0.708,
+   "max_iso": 0.0018,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "group": "mob",
+   "key": "mob_stomp",
+   "size": [
+    1536,
+    128
+   ],
+   "expected": [
+    1536,
+    128
+   ],
+   "frames": 8,
+   "max_col": 10,
+   "budget": 72,
+   "min_adj": 0.9076,
+   "max_iso": 0.0005,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  }
+ ],
+ "groups": {
+  "crystal": {
+   "assets": 6,
+   "passed": 6,
+   "max_col": 23,
+   "min_adj": 0.7367,
+   "max_iso": 0.0049
+  },
+  "tower": {
+   "assets": 5,
+   "passed": 5,
+   "max_col": 19,
+   "min_adj": 0.6278,
+   "max_iso": 0.0068
+  },
+  "vfx": {
+   "assets": 8,
+   "passed": 8,
+   "max_col": 9,
+   "min_adj": 0.6173,
+   "max_iso": 0.0301
+  },
+  "mob": {
+   "assets": 6,
+   "passed": 6,
+   "max_col": 13,
+   "min_adj": 0.6253,
+   "max_iso": 0.0233
+  }
+ }
+}

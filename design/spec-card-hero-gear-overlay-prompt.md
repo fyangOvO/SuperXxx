@@ -172,13 +172,28 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 ## 八、武器覆蓋層（`weapon` 槽）專用段
 
 > W1 下武器不是畫在含劍 body 上，而是畫在 §三 的無劍底板上。武器覆蓋層提示詞＝§4.1/4.2 公共塊＋本段＋§六動作段＋§七方向句。
+> **武器選型（2026-12-21 用戶定案）**：混合近戰 6 種——短劍/太刀/細劍/戰斧/釘錘/彎刀，全部單手揮砍姿態，可共用現有 40 張無劍底板逐幀對位；不採弓/法杖/盾（動作語義不符，須重出底板）。
+
+### 8.1 武器變體外觀表（6 種，逐幀對位無劍底板）
+
+> 每種武器的握柄都必須落在無劍底板補好的右手上，挥劍 F0–F7 角度與原含劍版一致；只換武器形制，其餘硬約束不變。描述已按 64 色板與角色畫風寫好。
+
+| variant_code | 中文名 | EN name | 外觀描述（中） | Appearance (EN) | 裝備系統對應 |
+|---|---|---|---|---|---|
+| shortsword | 短劍 | short sword | 銀色直劍，劍身約 4px 寬、長約 56px，金色十字護手與棕色纏柄；右手單手握持角度逐幀對位；只用色板內銀／金／棕階 | Straight silver blade about 4 px wide and 56 px long, gold crossguard and brown wrapped grip; right-hand single-grip angle aligned frame-by-frame; palette silver/gold/brown only | ✅ 短劍（既有） |
+| tachi | 太刀 | tachi | 微微內彎的細長刀身，長約 64px，銀亮刀鋒帶一道深色刃紋；黑色菱格柄卷、金色菱形鍔；單手握柄下段，挥砍角度對位 | Slightly inward-curved slender blade about 64 px long, bright silver edge with a dark hamon line; black diamond-wrapped grip, gold diamond guard; single-hand grip at lower handle, swing aligned | ✅ 太刀（既有） |
+| rapier | 細劍 | rapier | 極細長直劍身，長約 68px、寬約 2px，銀色；小巧弧形護手與細纏柄；刺擊與挥砍都以右手單手對位 | Very thin straight blade about 68 px long and 2 px wide, silver; small curved guard and slim wrapped grip; thrust and swing both aligned to the right hand | ✅ 細劍（既有） |
+| waraxe | 戰斧 | war axe | 單手戰斧，深棕木柄約 42px，頂端半月形銀灰斧刃約 20px 寬，棕灰配色；斧刃朝前，挥砍弧度與原劍一致 | One-handed war axe, dark brown wooden haft about 42 px, crescent silver-gray axe head about 20 px wide, brown/gray; edge facing forward, swing arc matches the original sword | ⚠️ 新增基底 |
+| mace | 釘錘 | mace | 單手釘錘，深灰短柄約 42px，頂端銀灰錘頭約 16px 見方帶 4–6 枚短釘；深灰金屬階，挥砍質量感與原劍一致 | One-handed mace, dark gray short haft about 42 px, silver-gray head about 16 px square with 4–6 short spikes; dark gray metal steps, swing weight matches the original sword | ⚠️ 新增基底 |
+| scimitar | 彎刀 | scimitar | 向外彎的弧刀，長約 58px，銀亮刀鋒、刀背較厚；銅色半月護手與棕色纏柄；單手握持，挥砍角度對位 | Outward-curved scimitar about 58 px long, bright silver edge with thicker spine; bronze crescent guard and brown wrapped grip; single-hand grip, swing aligned | ⚠️ 新增基底 |
+
+### 8.2 武器專用硬約束（所有變體共用）
 
 | 項 | 中 | EN |
 |---|---|---|
-| 外觀（短劍，預設） | 銀色直劍，劍身約 4px 寬、長約 56px，金色十字護手與棕色纏柄；右手握持角度逐幀對位；只用色板內銀／金／棕階 | Straight silver blade about 4 px wide and 56 px long, gold crossguard and brown wrapped grip; right-hand grip angle aligned frame-by-frame; palette silver/gold/brown only |
-| 可選變體 | 短劍/長劍/太刀/細劍/符文劍 | short sword/long sword/tachi/rapier/rune blade |
-| 專屬對位 | 劍柄必須落在無劍底板補好的右手上；挥劍 F0–F7 角度與原含劍版一致（可拿原表作角度參考但不要畫出原劍）；不得出現兩把劍 | Hilt must land on the restored right hand of the no-sword base; swing angles F0–F7 match the original sword-bearing sheet (use it as angle reference but do not draw the original sword); never two swords |
-| 專屬反向 | 禁止劍脫離右手、禁止畫出原劍造成雙劍、禁止劍身出畫/彎曲/發光、禁止改握持角度 | no sword leaving the right hand, no original sword drawn (no double sword), no blade out of canvas/bent/glowing, no changed grip angle |
+| 底圖（weapon 專用，必讀） | 以**無劍底板** `hero_<動作>_nosword_<DIR>.png` 同幀為底圖疊上去畫；**不得以含劍本體表為底圖**（會畫出第二把劍）。含劍版僅可作挥劍角度參考，不可當底圖 | Use the **no-sword base** `hero_<action>_nosword_<DIR>.png` as the same-frame underlay; **never use the sword-bearing body sheet as underlay** (it would produce a second sword). The sword-bearing sheet may only be an angle reference, never the underlay |
+| 專屬對位 | 武器握柄必須落在無劍底板補好的右手上；挥砍 F0–F7 角度與原含劍版一致（可拿原表作角度參考但不要畫出原武器）；不得出現兩件武器 | Weapon grip must land on the restored right hand of the no-sword base; swing angles F0–F7 match the original sword-bearing sheet (use it as angle reference but do not draw the original weapon); never two weapons |
+| 專屬反向 | 禁止武器脫離右手、禁止畫出原劍造成雙武器、禁止武器出畫/彎曲變形/發光、禁止改握持角度、禁止畫成弓/法杖/盾等動作語義不符的武器 | no weapon leaving the right hand, no original sword drawn (no double weapon), no weapon out of canvas/bent-deformed/glowing, no changed grip angle, no bow/staff/shield or other action-semantics mismatch |
 
 ---
 

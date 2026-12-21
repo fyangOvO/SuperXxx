@@ -1,6 +1,7 @@
 class_name GuardSoldier
-extends CharacterBody3D
+extends Node2D
 ## 兵營守軍：用玩家共用的 HeroRig 骨架，守在水晶周圍攔截敵人。
+## 路線 B：world_pos 邏輯座標，home_position 也用 world 座標。
 
 signal died(soldier: GuardSoldier)
 
@@ -15,7 +16,8 @@ var max_hp := MAX_HP
 var damage := DAMAGE
 var taunt_radius := 5.5
 var alive := true
-var home_position := Vector3.ZERO
+var home_position := Vector2.ZERO
+var world_pos := Vector2.ZERO
 var skin_tint := Color("#9ec9ff")
 var spawn_slot := -1
 
@@ -27,7 +29,7 @@ var _facing := "S"
 
 
 func setup(
-	home: Vector3,
+	home: Vector2,
 	tint := Color("#9ec9ff"),
 	sword_training := false,
 	sword_mastery := false,
@@ -50,13 +52,7 @@ func apply_upgrade(sword_training: bool, sword_mastery: bool, hp_training_1: boo
 
 func _ready() -> void:
 	add_to_group("allied_troops")
-	var shape := CollisionShape3D.new()
-	var capsule := CapsuleShape3D.new()
-	capsule.radius = 0.3
-	capsule.height = 1.1
-	shape.shape = capsule
-	shape.position.y = 0.55
-	add_child(shape)
+	global_position = Iso.to_screen(world_pos)
 	_rig = load("res://scenes/hero_rig.tscn").instantiate() as HeroRig
 	add_child(_rig)
 	if _rig.apply_character_skin(_facing, skin_tint):
@@ -65,33 +61,34 @@ func _ready() -> void:
 		_rig.set_part("body", Art.HERO_WALK, 1)
 
 
+func set_world_pos(p: Vector2) -> void:
+	world_pos = p
+	global_position = Iso.to_screen(p)
+
+
 func _physics_process(delta: float) -> void:
 	if not alive:
 		return
 	_attack_cd = maxf(0.0, _attack_cd - delta)
 	_attack_anim_left = maxf(0.0, _attack_anim_left - delta)
 	var target := _pick_guard_target()
-	var move_dir := Vector3.ZERO
+	var move_dir := Vector2.ZERO
 	if target != null:
-		var to := target.global_position - global_position
-		to.y = 0.0
+		var to: Vector2 = target.world_pos - world_pos
 		if to.length() <= ATTACK_RANGE:
 			if _attack_cd <= 0.0:
 				_attack_cd = 0.9
 				_attack_anim_left = 0.28
 				target.take_damage(damage, Elements.NONE)
-				Fx.impact(target.global_position + Vector3(0, 0.75, 0), Color("#9ec9ff"), 0.55)
+				Fx.impact(target.world_pos, Color("#9ec9ff"), 0.55)
 		else:
 			move_dir = to.normalized()
 	else:
-		var home_delta := home_position - global_position
-		home_delta.y = 0.0
+		var home_delta := home_position - world_pos
 		if home_delta.length() > 1.3:
 			move_dir = home_delta.normalized()
-
-	velocity = move_dir * MOVE_SPEED
-	move_and_slide()
-	global_position.y = 0.0
+	world_pos += move_dir * MOVE_SPEED * delta
+	global_position = Iso.to_screen(world_pos)
 	if move_dir.length_squared() > 0.01:
 		_face(move_dir)
 	_set_animation("attack_melee" if _attack_anim_left > 0.0 else ("walk" if move_dir.length_squared() > 0.01 else "idle"))
@@ -108,28 +105,28 @@ func take_damage(amount: float, _element := "") -> void:
 
 
 func _pick_guard_target() -> Enemy:
-	var crystal := get_tree().get_first_node_in_group("crystal") as Node3D
+	var crystal := get_tree().get_first_node_in_group("crystal")
 	var best: Enemy
 	var best_distance := GUARD_RADIUS
 	for node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as Enemy
 		if enemy == null or enemy.hp <= 0.0:
 			continue
-		if crystal != null and enemy.global_position.distance_to(crystal.global_position) > GUARD_RADIUS:
+		if crystal != null and enemy.world_pos.distance_to(crystal.world_pos) > GUARD_RADIUS:
 			continue
-		var distance := global_position.distance_to(enemy.global_position)
+		var distance := world_pos.distance_to(enemy.world_pos)
 		if distance < best_distance:
 			best = enemy
 			best_distance = distance
 	return best
 
 
-func _face(dir: Vector3) -> void:
+func _face(dir: Vector2) -> void:
 	var next := _facing
-	if absf(dir.x) > absf(dir.z):
+	if absf(dir.x) > absf(dir.y):
 		next = "E" if dir.x >= 0.0 else "W"
 	else:
-		next = "S" if dir.z >= 0.0 else "N"
+		next = "S" if dir.y >= 0.0 else "N"
 	if next == _facing:
 		return
 	_facing = next

@@ -1,4 +1,313 @@
 {
-  "format_version": 1,
-  "effects": {}
+ "format_version": 1,
+ "effects": {
+  "slash": {
+   "enabled": true,
+   "path": "res://assets/fx/slash.png",
+   "frame_size": [
+    128,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "source": "art_delivery/p0/vfx/slash.png",
+   "duration_s": 0.333,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "colours_max": 8,
+   "note": "hero melee arc, sweeps upper-right -> lower-left"
+  },
+  "muzzle_flash": {
+   "enabled": true,
+   "path": "res://assets/fx/muzzle_flash.png",
+   "frame_size": [
+    64,
+    64
+   ],
+   "frame_count": 4,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "source": "art_delivery/p0/vfx/muzzle_flash.png",
+   "duration_s": 0.167,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "colours_max": 6,
+   "note": "arrow tower / sword-qi release flash"
+  },
+  "hit": {
+   "enabled": true,
+   "path": "res://assets/fx/hit.png",
+   "frame_size": [
+    64,
+    64
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "source": "art_delivery/p0/vfx/hit.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "colours_max": 4,
+   "note": "normal hit spark, warm-white core #FFF4D0"
+  },
+  "critical_hit": {
+   "enabled": true,
+   "path": "res://assets/fx/critical_hit.png",
+   "frame_size": [
+    128,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "source": "art_delivery/p0/vfx/critical_hit.png",
+   "duration_s": 0.333,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "colours_max": 5,
+   "note": "critical hit star-burst with old-gold ring"
+  },
+  "explosion": {
+   "enabled": true,
+   "path": "res://assets/fx/explosion.png",
+   "frame_size": [
+    128,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "source": "art_delivery/p0/vfx/explosion.png",
+   "duration_s": 0.333,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "colours_max": 6,
+   "note": "small mob death explosion (ember ramp -> smoke)"
+  },
+  "big_explosion": {
+   "enabled": true,
+   "path": "res://assets/fx/big_explosion.png",
+   "frame_size": [
+    192,
+    192
+   ],
+   "frame_count": 10,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "source": "art_delivery/p0/vfx/big_explosion.png",
+   "duration_s": 0.417,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "colours_max": 9,
+   "note": "boss / big explosion with shock rings, debris & smoke"
+  },
+  "shatter": {
+   "enabled": true,
+   "path": "res://assets/fx/shatter.png",
+   "frame_size": [
+    192,
+    192
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "source": "art_delivery/p0/vfx/shatter.png",
+   "duration_s": 0.333,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "colours_max": 5,
+   "note": "crystal break: ice-blue shards flying outward + dust"
+  },
+  "gem_burst": {
+   "enabled": true,
+   "path": "res://assets/fx/gem_burst.png",
+   "frame_size": [
+    64,
+    64
+   ],
+   "frame_count": 6,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": true,
+   "source": "art_delivery/p0/vfx/gem_burst.png",
+   "duration_s": 0.5,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "colours_max": 7,
+   "note": "loop pickup sparkle: old-gold motes + 1 step ice blue, seamless 6-frame loop"
+  },
+  "mob_claw": {
+   "frame_size": [
+    96,
+    96
+   ],
+   "frame_count": 6,
+   "fps": 16,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "sheet_size": [
+    576,
+    96
+   ],
+   "source": "art_delivery/p0/mob/mob_claw.png",
+   "duration_s": 0.375,
+   "colours_max": 6,
+   "note": "3 curved diagonal claw marks upper-left -> lower-right, warm white + slate blue, ice-blue hit accent",
+   "enabled": true,
+   "path": "res://assets/mob/mob_claw.png",
+   "pixel_size": 0.018
+  },
+  "mob_charge": {
+   "frame_size": [
+    128,
+    96
+   ],
+   "frame_count": 6,
+   "fps": 16,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "sheet_size": [
+    768,
+    96
+   ],
+   "source": "art_delivery/p0/mob/mob_charge.png",
+   "duration_s": 0.375,
+   "colours_max": 13,
+   "note": "dust trail (moss green + slate blue) + speed lines + front gold/cream starburst",
+   "enabled": true,
+   "path": "res://assets/mob/mob_charge.png",
+   "pixel_size": 0.018
+  },
+  "mob_web": {
+   "frame_size": [
+    96,
+    96
+   ],
+   "frame_count": 6,
+   "fps": 16,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "sheet_size": [
+    576,
+    96
+   ],
+   "source": "art_delivery/p0/mob/mob_web.png",
+   "duration_s": 0.375,
+   "colours_max": 6,
+   "note": "parabolic iso web thread (ice white) -> sticky splat web",
+   "enabled": true,
+   "path": "res://assets/mob/mob_web.png",
+   "pixel_size": 0.018
+  },
+  "mob_spit": {
+   "frame_size": [
+    96,
+    96
+   ],
+   "frame_count": 6,
+   "fps": 16,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "sheet_size": [
+    576,
+    96
+   ],
+   "source": "art_delivery/p0/mob/mob_spit.png",
+   "duration_s": 0.375,
+   "colours_max": 5,
+   "note": "acid glob #A8E673 arc -> impact splash -> <=2px corrosion stain",
+   "enabled": true,
+   "path": "res://assets/mob/mob_spit.png",
+   "pixel_size": 0.018
+  },
+  "mob_root": {
+   "frame_size": [
+    128,
+    128
+   ],
+   "frame_count": 6,
+   "fps": 14,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "sheet_size": [
+    768,
+    128
+   ],
+   "source": "art_delivery/p0/mob/mob_root.png",
+   "duration_s": 0.429,
+   "colours_max": 9,
+   "note": "moss vines 5-step ramp + deep night outline, sprout -> grab -> recede",
+   "enabled": true,
+   "path": "res://assets/mob/mob_root.png",
+   "pixel_size": 0.018
+  },
+  "mob_stomp": {
+   "frame_size": [
+    192,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 16,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "sheet_size": [
+    1536,
+    128
+   ],
+   "source": "art_delivery/p0/mob/mob_stomp.png",
+   "duration_s": 0.5,
+   "colours_max": 10,
+   "note": "concentric iso shock rings (old gold + slate blue) + rocks + tumbling leaves",
+   "enabled": true,
+   "path": "res://assets/mob/mob_stomp.png",
+   "pixel_size": 0.018
+  }
+ },
+ "notes": [
+  "drop-in for data/vfx/manifest.json (format_version 1): copy PNGs to assets/fx/ then merge 'effects'",
+  "sheets are tightly packed single-row strips, equal cells, no padding; nearest filter, integer scaling preferred"
+ ]
 }

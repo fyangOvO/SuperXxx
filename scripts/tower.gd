@@ -1,7 +1,7 @@
 class_name ArrowTower
-extends StaticBody3D
+extends Node2D
 ## 附屬箭塔：自動索敵射擊；被打爆後癱瘓，倒數結束自動修復。
-## 每座塔有一個元素槽與一個強化槽，數值由 Balance + 模組決定。
+## 路線 B：world_pos 邏輯座標，Sprite2D 視覺。
 
 signal destroyed(tower: ArrowTower)
 signal revived(tower: ArrowTower)
@@ -15,6 +15,7 @@ var hp := 100.0
 var max_hp := 100.0
 var disabled := false
 var disable_left := 0.0
+var world_pos := Vector2.ZERO
 
 var _cd := 0.0
 var _damage := 11.0
@@ -22,32 +23,58 @@ var _fire_rate := 1.6
 var _shots := 1
 var _pierce := 0
 var _knockback := false
-var _sprite: Sprite3D
-var _shape: CollisionShape3D
+const TEX_BODY := "res://assets/tower/tower_body.png"
+const TEX_TOP := "res://assets/tower/tower_top_4dir.png"
+const TEX_DISABLED := "res://assets/tower/tower_disabled.png"
+const TEX_ARROW := "res://assets/tower/tower_arrow.png"
+
+var _sprite: Sprite2D       ## 塔身（正常/癱瘓切換）
+var _top: AnimatedSprite2D  ## 4 向塔頂旋轉層（S/E/N/W）
 
 
 func _ready() -> void:
 	add_to_group("towers")
-	_shape = CollisionShape3D.new()
-	var box := BoxShape3D.new()
-	box.size = Vector3(1.0, 2.2, 1.0)
-	_shape.shape = box
-	_shape.position.y = 1.1
-	add_child(_shape)
-
-	_sprite = Sprite3D.new()
-	_sprite.texture = Art.TOWER
-	_sprite.pixel_size = 0.15
-	_sprite.offset = Vector2(0, 8)
-	_sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	_sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	_sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	_sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	global_position = Iso.to_screen(world_pos)
+	_sprite = Sprite2D.new()
+	_sprite.texture = load(TEX_BODY) as Texture2D
+	_sprite.centered = false
+	_sprite.offset = Vector2(-64, -144)  ## 貼圖 (64,144) 腳底落在 world 點
+	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_sprite)
+
+	## 塔頂 4 向層：S,E,N,W 四格，每格 96×64；安装座 (48,42) 對齊 body (64,49)。
+	var top_tex := load(TEX_TOP) as Texture2D
+	var top_frames := SpriteFrames.new()
+	if top_frames.has_animation("default"):
+		top_frames.remove_animation("default")
+	top_frames.add_animation("dir")
+	for i in 4:
+		var at := AtlasTexture.new()
+		at.atlas = top_tex
+		at.region = Rect2(float(i * 96), 0.0, 96.0, 64.0)
+		top_frames.add_frame("dir", at)
+	_top = AnimatedSprite2D.new()
+	_top.sprite_frames = top_frames
+	_top.animation = "dir"
+	_top.frame = 0
+	_top.centered = false
+	## top 左上角 = body 左上角 + (16,7)；body 左上角在 (-64,-144)。
+	_top.offset = Vector2(-64 + 16, -144 + 7)
+	_top.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_top.z_index = 1
+	add_child(_top)
 
 	max_hp = Balance.value("tower_hp")
 	hp = max_hp
 	_apply_modules()
+
+
+func _face_target(dir: Vector2) -> void:
+	## 由 world 方向選 S/E/N/W 塔頂幀。等角下 x＞0 偏 E，y＞0 偏 S。
+	if absf(dir.x) >= absf(dir.y):
+		_top.frame = 1 if dir.x > 0.0 else 3   ## E / W
+	else:
+		_top.frame = 2 if dir.y < 0.0 else 0   ## N / S
 
 
 func setup(element_name: String, enhance_name: String) -> void:
@@ -56,13 +83,17 @@ func setup(element_name: String, enhance_name: String) -> void:
 	_apply_modules()
 
 
+func set_world_pos(p: Vector2) -> void:
+	world_pos = p
+	global_position = Iso.to_screen(p)
+
+
 func _apply_modules() -> void:
 	_damage = Balance.value("tower_damage")
 	_fire_rate = Balance.value("tower_fire_rate")
 	_shots = 1
 	_pierce = 0
 	_knockback = false
-
 	match element:
 		"風":
 			_fire_rate *= 1.2
@@ -78,8 +109,6 @@ func _apply_modules() -> void:
 		"數量":
 			_shots = 2
 			_damage *= 0.7
-
-	## 有元素的塔吃全局元素傷害加成；傷害本身會被敵人抗性再乘一次。
 	if element != "" and element != Elements.NONE:
 		_damage *= 1.0 + Balance.total_pct("element_damage")
 
@@ -90,7 +119,6 @@ func _physics_process(delta: float) -> void:
 		if disable_left <= 0.0:
 			_revive()
 		return
-
 	_cd = maxf(0.0, _cd - delta)
 	if _cd > 0.0:
 		return
@@ -98,25 +126,25 @@ func _physics_process(delta: float) -> void:
 	if target == null:
 		return
 	_cd = 1.0 / _fire_rate
-	var origin := global_position + Vector3(0, 1.5, 0)
-	var dir := target.global_position - origin
-	dir.y = 0.0
+	var origin := world_pos
+	var dir: Vector2 = target.world_pos - origin
 	if dir.length() < 0.05:
 		return
+	_face_target(dir)
 	for i in _shots:
 		var spread := 0.0 if i == 0 else (0.12 if i % 2 == 1 else -0.12)
-		var shot_dir := dir.normalized().rotated(Vector3.UP, spread)
+		var shot_dir := dir.normalized().rotated(spread)
 		var shot := Projectile.new()
 		get_parent().add_child(shot)
 		shot.launch(origin, shot_dir, PROJECTILE_SPEED, _damage, true, target, element, _pierce, _knockback)
 	Sfx.play("tower_shoot", -9.0, 1.12)
 
 
-func _nearest_enemy() -> Node3D:
-	var best: Node3D = null
+func _nearest_enemy() -> Node2D:
+	var best: Node2D = null
 	var best_dist := RANGE
 	for enemy in get_tree().get_nodes_in_group("enemies"):
-		var d := global_position.distance_to(enemy.global_position)
+		var d := world_pos.distance_to(enemy.world_pos)
 		if d < best_dist:
 			best_dist = d
 			best = enemy
@@ -135,21 +163,20 @@ func _disable() -> void:
 	disabled = true
 	hp = 0.0
 	disable_left = Balance.value("tower_disable_time")
-	_sprite.modulate = Color(0.45, 0.45, 0.5, 0.85)
-	_shape.set_deferred("disabled", true)
+	_sprite.texture = load(TEX_DISABLED) as Texture2D
+	_top.visible = false
 	destroyed.emit(self)
 
 
 func _revive() -> void:
 	disabled = false
 	hp = max_hp
-	_sprite.modulate = Color.WHITE
-	_shape.set_deferred("disabled", false)
+	_sprite.texture = load(TEX_BODY) as Texture2D
+	_top.visible = true
 	revived.emit(self)
 
 
 func reset() -> void:
-	## 新的一局：滿血復活、模組清空，回到開局配置前。
 	disabled = false
 	disable_left = 0.0
 	element = ""
@@ -157,6 +184,7 @@ func reset() -> void:
 	max_hp = Balance.value("tower_hp")
 	hp = max_hp
 	_cd = 0.0
-	_sprite.modulate = Color.WHITE
-	_shape.set_deferred("disabled", false)
+	_sprite.texture = load(TEX_BODY) as Texture2D
+	_top.visible = true
+	_top.frame = 0
 	_apply_modules()

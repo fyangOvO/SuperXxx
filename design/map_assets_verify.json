@@ -1,0 +1,590 @@
+{
+ "root": "C:\\Users\\11265\\Doubao\\chats\\2026-12-18\\new-chat-2",
+ "checks": [
+  {
+   "name": "atlas size 440x168",
+   "ok": true,
+   "detail": "(440, 168)"
+  },
+  {
+   "name": "24 tiles all PASS",
+   "ok": true,
+   "detail": "fails="
+  },
+  {
+   "name": "seam_check 256x128",
+   "ok": true,
+   "detail": "(256, 128)"
+  },
+  {
+   "name": "seam no internal hole",
+   "ok": true,
+   "detail": "holes=0"
+  },
+  {
+   "name": "21 objects PASS",
+   "ok": true,
+   "detail": "fails="
+  },
+  {
+   "name": "rune_ring alpha binary",
+   "ok": true,
+   "detail": "[0, 255]"
+  },
+  {
+   "name": "spawn_marker alpha binary",
+   "ok": true,
+   "detail": "[0, 255]"
+  },
+  {
+   "name": "atlas alpha binary",
+   "ok": true,
+   "detail": "[0, 255]"
+  },
+  {
+   "name": "all object alpha binary",
+   "ok": true,
+   "detail": "count=21"
+  }
+ ],
+ "verdict": "PASS",
+ "tiles": [
+  {
+   "name": "grass_light_a",
+   "colours": 16,
+   "adj_diff": 5.18,
+   "big_jump": 0.0368,
+   "same_adj": 0.7441,
+   "isolated": 0.0,
+   "block": 27,
+   "pass_": true
+  },
+  {
+   "name": "grass_light_b",
+   "colours": 16,
+   "adj_diff": 5.39,
+   "big_jump": 0.0466,
+   "same_adj": 0.7201,
+   "isolated": 0.0,
+   "block": 25,
+   "pass_": true
+  },
+  {
+   "name": "grass_light_c",
+   "colours": 18,
+   "adj_diff": 6.35,
+   "big_jump": 0.043,
+   "same_adj": 0.6694,
+   "isolated": 0.0,
+   "block": 26,
+   "pass_": true
+  },
+  {
+   "name": "grass_mid_a",
+   "colours": 16,
+   "adj_diff": 5.07,
+   "big_jump": 0.0389,
+   "same_adj": 0.7027,
+   "isolated": 0.0,
+   "block": 18,
+   "pass_": true
+  },
+  {
+   "name": "grass_mid_b",
+   "colours": 18,
+   "adj_diff": 5.63,
+   "big_jump": 0.0435,
+   "same_adj": 0.7011,
+   "isolated": 0.0,
+   "block": 30,
+   "pass_": true
+  },
+  {
+   "name": "grass_mid_c",
+   "colours": 16,
+   "adj_diff": 4.55,
+   "big_jump": 0.0143,
+   "same_adj": 0.7073,
+   "isolated": 0.0,
+   "block": 26,
+   "pass_": true
+  },
+  {
+   "name": "grass_dark_a",
+   "colours": 17,
+   "adj_diff": 5.59,
+   "big_jump": 0.0328,
+   "same_adj": 0.7114,
+   "isolated": 0.0,
+   "block": 28,
+   "pass_": true
+  },
+  {
+   "name": "grass_dark_b",
+   "colours": 19,
+   "adj_diff": 4.88,
+   "big_jump": 0.0292,
+   "same_adj": 0.7421,
+   "isolated": 0.0,
+   "block": 25,
+   "pass_": true
+  },
+  {
+   "name": "grass_dark_c",
+   "colours": 16,
+   "adj_diff": 5.44,
+   "big_jump": 0.0297,
+   "same_adj": 0.6899,
+   "isolated": 0.0,
+   "block": 20,
+   "pass_": true
+  },
+  {
+   "name": "wetstone_a",
+   "colours": 18,
+   "adj_diff": 6.17,
+   "big_jump": 0.0578,
+   "same_adj": 0.6955,
+   "isolated": 0.0,
+   "block": 18,
+   "pass_": true
+  },
+  {
+   "name": "wetstone_b",
+   "colours": 19,
+   "adj_diff": 6.49,
+   "big_jump": 0.0435,
+   "same_adj": 0.7119,
+   "isolated": 0.0,
+   "block": 22,
+   "pass_": true
+  },
+  {
+   "name": "wetstone_c",
+   "colours": 17,
+   "adj_diff": 6.67,
+   "big_jump": 0.0645,
+   "same_adj": 0.7288,
+   "isolated": 0.0,
+   "block": 19,
+   "pass_": true
+  },
+  {
+   "name": "dirt_a",
+   "colours": 18,
+   "adj_diff": 3.92,
+   "big_jump": 0.0174,
+   "same_adj": 0.7405,
+   "isolated": 0.0,
+   "block": 29,
+   "pass_": true
+  },
+  {
+   "name": "dirt_b",
+   "colours": 16,
+   "adj_diff": 4.38,
+   "big_jump": 0.0246,
+   "same_adj": 0.7257,
+   "isolated": 0.0,
+   "block": 30,
+   "pass_": true
+  },
+  {
+   "name": "dirt_c",
+   "colours": 18,
+   "adj_diff": 4.75,
+   "big_jump": 0.0154,
+   "same_adj": 0.6796,
+   "isolated": 0.0,
+   "block": 26,
+   "pass_": true
+  },
+  {
+   "name": "leaf_a",
+   "colours": 19,
+   "adj_diff": 5.44,
+   "big_jump": 0.0322,
+   "same_adj": 0.6827,
+   "isolated": 0.0,
+   "block": 28,
+   "pass_": true
+  },
+  {
+   "name": "leaf_b",
+   "colours": 21,
+   "adj_diff": 6.92,
+   "big_jump": 0.0558,
+   "same_adj": 0.6653,
+   "isolated": 0.0,
+   "block": 29,
+   "pass_": true
+  },
+  {
+   "name": "leaf_c",
+   "colours": 16,
+   "adj_diff": 5.87,
+   "big_jump": 0.0363,
+   "same_adj": 0.6714,
+   "isolated": 0.0,
+   "block": 21,
+   "pass_": true
+  },
+  {
+   "name": "gravel_a",
+   "colours": 17,
+   "adj_diff": 5.77,
+   "big_jump": 0.0404,
+   "same_adj": 0.7006,
+   "isolated": 0.0,
+   "block": 32,
+   "pass_": true
+  },
+  {
+   "name": "gravel_b",
+   "colours": 16,
+   "adj_diff": 5.07,
+   "big_jump": 0.0128,
+   "same_adj": 0.6965,
+   "isolated": 0.0,
+   "block": 26,
+   "pass_": true
+  },
+  {
+   "name": "gravel_c",
+   "colours": 16,
+   "adj_diff": 4.81,
+   "big_jump": 0.0225,
+   "same_adj": 0.7114,
+   "isolated": 0.0,
+   "block": 24,
+   "pass_": true
+  },
+  {
+   "name": "path_corner_a",
+   "colours": 16,
+   "adj_diff": 5.64,
+   "big_jump": 0.0481,
+   "same_adj": 0.7073,
+   "isolated": 0.0,
+   "block": 26,
+   "pass_": true
+  },
+  {
+   "name": "path_corner_b",
+   "colours": 16,
+   "adj_diff": 4.93,
+   "big_jump": 0.045,
+   "same_adj": 0.741,
+   "isolated": 0.0,
+   "block": 32,
+   "pass_": true
+  },
+  {
+   "name": "path_corner_c",
+   "colours": 16,
+   "adj_diff": 6.44,
+   "big_jump": 0.065,
+   "same_adj": 0.695,
+   "isolated": 0.0,
+   "block": 26,
+   "pass_": true
+  }
+ ],
+ "objects": [
+  {
+   "name": "grass_a",
+   "size": [
+    128,
+    128
+   ],
+   "colours": 9,
+   "adj_diff": 13.38,
+   "big_jump": 0.2183,
+   "same_adj": 0.6954,
+   "isolated": 0.0313,
+   "pass_": true
+  },
+  {
+   "name": "grass_b",
+   "size": [
+    128,
+    128
+   ],
+   "colours": 10,
+   "adj_diff": 8.22,
+   "big_jump": 0.0768,
+   "same_adj": 0.6595,
+   "isolated": 0.0153,
+   "pass_": true
+  },
+  {
+   "name": "grass_c",
+   "size": [
+    128,
+    128
+   ],
+   "colours": 9,
+   "adj_diff": 16.83,
+   "big_jump": 0.258,
+   "same_adj": 0.6523,
+   "isolated": 0.0336,
+   "pass_": true
+  },
+  {
+   "name": "bush_a",
+   "size": [
+    128,
+    128
+   ],
+   "colours": 14,
+   "adj_diff": 8.98,
+   "big_jump": 0.0867,
+   "same_adj": 0.6796,
+   "isolated": 0.0025,
+   "pass_": true
+  },
+  {
+   "name": "bush_b",
+   "size": [
+    128,
+    128
+   ],
+   "colours": 14,
+   "adj_diff": 6.77,
+   "big_jump": 0.0721,
+   "same_adj": 0.7292,
+   "isolated": 0.0028,
+   "pass_": true
+  },
+  {
+   "name": "bush_c",
+   "size": [
+    128,
+    128
+   ],
+   "colours": 15,
+   "adj_diff": 12.96,
+   "big_jump": 0.1616,
+   "same_adj": 0.6402,
+   "isolated": 0.0047,
+   "pass_": true
+  },
+  {
+   "name": "vine_a",
+   "size": [
+    192,
+    192
+   ],
+   "colours": 12,
+   "adj_diff": 12.35,
+   "big_jump": 0.1867,
+   "same_adj": 0.6318,
+   "isolated": 0.0223,
+   "pass_": true
+  },
+  {
+   "name": "vine_b",
+   "size": [
+    128,
+    128
+   ],
+   "colours": 13,
+   "adj_diff": 15.55,
+   "big_jump": 0.1888,
+   "same_adj": 0.5931,
+   "isolated": 0.0277,
+   "pass_": true
+  },
+  {
+   "name": "vine_c",
+   "size": [
+    192,
+    192
+   ],
+   "colours": 14,
+   "adj_diff": 9.39,
+   "big_jump": 0.1161,
+   "same_adj": 0.7135,
+   "isolated": 0.0173,
+   "pass_": true
+  },
+  {
+   "name": "mushroom_a",
+   "size": [
+    128,
+    128
+   ],
+   "colours": 24,
+   "adj_diff": 8.79,
+   "big_jump": 0.108,
+   "same_adj": 0.8111,
+   "isolated": 0.0026,
+   "pass_": true
+  },
+  {
+   "name": "mushroom_b",
+   "size": [
+    128,
+    128
+   ],
+   "colours": 22,
+   "adj_diff": 11.94,
+   "big_jump": 0.1313,
+   "same_adj": 0.7071,
+   "isolated": 0.003,
+   "pass_": true
+  },
+  {
+   "name": "mushroom_c",
+   "size": [
+    128,
+    128
+   ],
+   "colours": 20,
+   "adj_diff": 8.86,
+   "big_jump": 0.0891,
+   "same_adj": 0.7846,
+   "isolated": 0.0043,
+   "pass_": true
+  },
+  {
+   "name": "pillar_a",
+   "size": [
+    192,
+    192
+   ],
+   "colours": 15,
+   "adj_diff": 6.3,
+   "big_jump": 0.0765,
+   "same_adj": 0.8243,
+   "isolated": 0.0005,
+   "pass_": true
+  },
+  {
+   "name": "pillar_b",
+   "size": [
+    192,
+    192
+   ],
+   "colours": 23,
+   "adj_diff": 7.43,
+   "big_jump": 0.0791,
+   "same_adj": 0.7808,
+   "isolated": 0.0016,
+   "pass_": true
+  },
+  {
+   "name": "pillar_c",
+   "size": [
+    192,
+    192
+   ],
+   "colours": 19,
+   "adj_diff": 5.85,
+   "big_jump": 0.0625,
+   "same_adj": 0.8171,
+   "isolated": 0.0018,
+   "pass_": true
+  },
+  {
+   "name": "log_a",
+   "size": [
+    192,
+    192
+   ],
+   "colours": 20,
+   "adj_diff": 7.07,
+   "big_jump": 0.0806,
+   "same_adj": 0.7484,
+   "isolated": 0.0019,
+   "pass_": true
+  },
+  {
+   "name": "log_b",
+   "size": [
+    192,
+    192
+   ],
+   "colours": 21,
+   "adj_diff": 10.05,
+   "big_jump": 0.086,
+   "same_adj": 0.6723,
+   "isolated": 0.0025,
+   "pass_": true
+  },
+  {
+   "name": "log_c",
+   "size": [
+    192,
+    192
+   ],
+   "colours": 19,
+   "adj_diff": 6.26,
+   "big_jump": 0.0745,
+   "same_adj": 0.7803,
+   "isolated": 0.001,
+   "pass_": true
+  },
+  {
+   "name": "flower_a",
+   "size": [
+    128,
+    128
+   ],
+   "colours": 19,
+   "adj_diff": 16.98,
+   "big_jump": 0.1582,
+   "same_adj": 0.6992,
+   "isolated": 0.0131,
+   "pass_": true
+  },
+  {
+   "name": "flower_b",
+   "size": [
+    128,
+    128
+   ],
+   "colours": 19,
+   "adj_diff": 12.08,
+   "big_jump": 0.1724,
+   "same_adj": 0.6602,
+   "isolated": 0.0121,
+   "pass_": true
+  },
+  {
+   "name": "flower_c",
+   "size": [
+    128,
+    128
+   ],
+   "colours": 16,
+   "adj_diff": 10.79,
+   "big_jump": 0.1447,
+   "same_adj": 0.6854,
+   "isolated": 0.013,
+   "pass_": true
+  }
+ ],
+ "rune_ring": {
+  "size": [
+   256,
+   128
+  ],
+  "colours": 26,
+  "adj_diff": 8.7,
+  "big_jump": 0.1171,
+  "same_adj": 0.7428,
+  "isolated": 0.0029
+ },
+ "spawn_marker": {
+  "size": [
+   128,
+   64
+  ],
+  "colours": 10,
+  "adj_diff": 23.84,
+  "big_jump": 0.3259,
+  "same_adj": 0.621,
+  "isolated": 0.0157
+ }
+}

@@ -1,0 +1,1397 @@
+{
+ "palette": "pal3 discrete ladders (see palette_notes.md)",
+ "tile_ref": {
+  "w": 64,
+  "h": 32
+ },
+ "light": "upper-left 315deg cold key light",
+ "outline": "#17212B 1px lit side / 2px shade side (outward ring)",
+ "shadow": "1-2px flattened ellipse hugging the base (night ramp)",
+ "objects": [
+  {
+   "name": "grass_a",
+   "cls": "grass",
+   "cls_cn": "草丛",
+   "file": "objects/grass_a.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (base of tuft)",
+   "bbox": [
+    42,
+    43,
+    86,
+    122
+   ],
+   "content_px": [
+    45,
+    80
+   ],
+   "metrics": {
+    "colours": 9,
+    "adj_diff": 13.38,
+    "big_jump": 0.2183,
+    "same_adj": 0.695,
+    "isolated": 0.0313,
+    "fill": 0.102,
+    "inner_adj_diff": 10.25,
+    "inner_big_jump": 0.1715,
+    "inner_colours": 8,
+    "inner_same_adj": 0.775
+   }
+  },
+  {
+   "name": "grass_b",
+   "cls": "grass",
+   "cls_cn": "草丛",
+   "file": "objects/grass_b.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (mound base)",
+   "bbox": [
+    16,
+    52,
+    112,
+    122
+   ],
+   "content_px": [
+    97,
+    71
+   ],
+   "metrics": {
+    "colours": 10,
+    "adj_diff": 8.22,
+    "big_jump": 0.0768,
+    "same_adj": 0.66,
+    "isolated": 0.0153,
+    "fill": 0.255,
+    "inner_adj_diff": 6.54,
+    "inner_big_jump": 0.0501,
+    "inner_colours": 9,
+    "inner_same_adj": 0.69
+   }
+  },
+  {
+   "name": "grass_c",
+   "cls": "grass",
+   "cls_cn": "草丛",
+   "file": "objects/grass_c.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    66,
+    119
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (fan base)",
+   "bbox": [
+    13,
+    31,
+    116,
+    121
+   ],
+   "content_px": [
+    104,
+    91
+   ],
+   "metrics": {
+    "colours": 9,
+    "adj_diff": 16.83,
+    "big_jump": 0.258,
+    "same_adj": 0.652,
+    "isolated": 0.0336,
+    "fill": 0.24,
+    "inner_adj_diff": 14.21,
+    "inner_big_jump": 0.2115,
+    "inner_colours": 8,
+    "inner_same_adj": 0.711
+   }
+  },
+  {
+   "name": "bush_a",
+   "cls": "bush",
+   "cls_cn": "灌木",
+   "file": "objects/bush_a.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    62,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (stem base)",
+   "bbox": [
+    10,
+    38,
+    118,
+    122
+   ],
+   "content_px": [
+    109,
+    85
+   ],
+   "metrics": {
+    "colours": 14,
+    "adj_diff": 8.98,
+    "big_jump": 0.0867,
+    "same_adj": 0.68,
+    "isolated": 0.0025,
+    "fill": 0.442,
+    "inner_adj_diff": 8.7,
+    "inner_big_jump": 0.0838,
+    "inner_colours": 13,
+    "inner_same_adj": 0.696
+   }
+  },
+  {
+   "name": "bush_b",
+   "cls": "bush",
+   "cls_cn": "灌木",
+   "file": "objects/bush_b.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    80,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (stem base)",
+   "bbox": [
+    12,
+    26,
+    116,
+    122
+   ],
+   "content_px": [
+    105,
+    97
+   ],
+   "metrics": {
+    "colours": 14,
+    "adj_diff": 6.77,
+    "big_jump": 0.0721,
+    "same_adj": 0.729,
+    "isolated": 0.0028,
+    "fill": 0.39,
+    "inner_adj_diff": 6.45,
+    "inner_big_jump": 0.0686,
+    "inner_colours": 13,
+    "inner_same_adj": 0.75
+   }
+  },
+  {
+   "name": "bush_c",
+   "cls": "bush",
+   "cls_cn": "灌木",
+   "file": "objects/bush_c.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    82,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (stem base)",
+   "bbox": [
+    9,
+    34,
+    119,
+    122
+   ],
+   "content_px": [
+    111,
+    89
+   ],
+   "metrics": {
+    "colours": 15,
+    "adj_diff": 12.96,
+    "big_jump": 0.1616,
+    "same_adj": 0.64,
+    "isolated": 0.0047,
+    "fill": 0.411,
+    "inner_adj_diff": 9.29,
+    "inner_big_jump": 0.1036,
+    "inner_colours": 14,
+    "inner_same_adj": 0.683
+   }
+  },
+  {
+   "name": "vine_a",
+   "cls": "vine",
+   "cls_cn": "藤蔓",
+   "file": "objects/vine_a.png",
+   "size": [
+    192,
+    192
+   ],
+   "canvas": [
+    192,
+    192
+   ],
+   "anchor": [
+    76,
+    183
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "top-center (hangs from branch/wall)",
+   "bbox": [
+    58,
+    27,
+    133,
+    185
+   ],
+   "content_px": [
+    76,
+    159
+   ],
+   "metrics": {
+    "colours": 12,
+    "adj_diff": 12.35,
+    "big_jump": 0.1867,
+    "same_adj": 0.632,
+    "isolated": 0.0223,
+    "fill": 0.146,
+    "inner_adj_diff": 10.25,
+    "inner_big_jump": 0.1618,
+    "inner_colours": 11,
+    "inner_same_adj": 0.694
+   }
+  },
+  {
+   "name": "vine_b",
+   "cls": "vine",
+   "cls_cn": "藤蔓",
+   "file": "objects/vine_b.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    80,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (ground creeper)",
+   "bbox": [
+    8,
+    97,
+    120,
+    122
+   ],
+   "content_px": [
+    113,
+    26
+   ],
+   "metrics": {
+    "colours": 13,
+    "adj_diff": 15.55,
+    "big_jump": 0.1888,
+    "same_adj": 0.593,
+    "isolated": 0.0277,
+    "fill": 0.088,
+    "inner_adj_diff": 12.94,
+    "inner_big_jump": 0.1532,
+    "inner_colours": 12,
+    "inner_same_adj": 0.643
+   }
+  },
+  {
+   "name": "vine_c",
+   "cls": "vine",
+   "cls_cn": "藤蔓",
+   "file": "objects/vine_c.png",
+   "size": [
+    192,
+    192
+   ],
+   "canvas": [
+    192,
+    192
+   ],
+   "anchor": [
+    80,
+    184
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (coiled stem base)",
+   "bbox": [
+    61,
+    19,
+    131,
+    186
+   ],
+   "content_px": [
+    71,
+    168
+   ],
+   "metrics": {
+    "colours": 14,
+    "adj_diff": 9.39,
+    "big_jump": 0.1161,
+    "same_adj": 0.713,
+    "isolated": 0.0173,
+    "fill": 0.189,
+    "inner_adj_diff": 8.42,
+    "inner_big_jump": 0.1009,
+    "inner_colours": 13,
+    "inner_same_adj": 0.745
+   }
+  },
+  {
+   "name": "mushroom_a",
+   "cls": "mushroom",
+   "cls_cn": "蘑菇",
+   "file": "objects/mushroom_a.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    78,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (stem foot)",
+   "bbox": [
+    14,
+    27,
+    114,
+    122
+   ],
+   "content_px": [
+    101,
+    96
+   ],
+   "metrics": {
+    "colours": 24,
+    "adj_diff": 8.79,
+    "big_jump": 0.108,
+    "same_adj": 0.811,
+    "isolated": 0.0026,
+    "fill": 0.349,
+    "inner_adj_diff": 7.34,
+    "inner_big_jump": 0.0974,
+    "inner_colours": 23,
+    "inner_same_adj": 0.842
+   }
+  },
+  {
+   "name": "mushroom_b",
+   "cls": "mushroom",
+   "cls_cn": "蘑菇",
+   "file": "objects/mushroom_b.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    63,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (stem cluster foot)",
+   "bbox": [
+    35,
+    12,
+    93,
+    122
+   ],
+   "content_px": [
+    59,
+    111
+   ],
+   "metrics": {
+    "colours": 22,
+    "adj_diff": 11.94,
+    "big_jump": 0.1313,
+    "same_adj": 0.707,
+    "isolated": 0.003,
+    "fill": 0.223,
+    "inner_adj_diff": 10.11,
+    "inner_big_jump": 0.116,
+    "inner_colours": 21,
+    "inner_same_adj": 0.738
+   }
+  },
+  {
+   "name": "mushroom_c",
+   "cls": "mushroom",
+   "cls_cn": "蘑菇",
+   "file": "objects/mushroom_c.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    60,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (stem foot)",
+   "bbox": [
+    20,
+    26,
+    107,
+    122
+   ],
+   "content_px": [
+    88,
+    97
+   ],
+   "metrics": {
+    "colours": 20,
+    "adj_diff": 8.86,
+    "big_jump": 0.0891,
+    "same_adj": 0.785,
+    "isolated": 0.0043,
+    "fill": 0.315,
+    "inner_adj_diff": 7.35,
+    "inner_big_jump": 0.0725,
+    "inner_colours": 19,
+    "inner_same_adj": 0.814
+   }
+  },
+  {
+   "name": "pillar_a",
+   "cls": "pillar",
+   "cls_cn": "石柱",
+   "file": "objects/pillar_a.png",
+   "size": [
+    192,
+    192
+   ],
+   "canvas": [
+    192,
+    192
+   ],
+   "anchor": [
+    98,
+    184
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (plinth foot)",
+   "bbox": [
+    56,
+    18,
+    136,
+    186
+   ],
+   "content_px": [
+    81,
+    169
+   ],
+   "metrics": {
+    "colours": 15,
+    "adj_diff": 6.3,
+    "big_jump": 0.0765,
+    "same_adj": 0.824,
+    "isolated": 0.0005,
+    "fill": 0.269,
+    "inner_adj_diff": 5.62,
+    "inner_big_jump": 0.0699,
+    "inner_colours": 14,
+    "inner_same_adj": 0.84
+   }
+  },
+  {
+   "name": "pillar_b",
+   "cls": "pillar",
+   "cls_cn": "石柱",
+   "file": "objects/pillar_b.png",
+   "size": [
+    192,
+    192
+   ],
+   "canvas": [
+    192,
+    192
+   ],
+   "anchor": [
+    96,
+    184
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (altar foot)",
+   "bbox": [
+    29,
+    89,
+    163,
+    186
+   ],
+   "content_px": [
+    135,
+    98
+   ],
+   "metrics": {
+    "colours": 23,
+    "adj_diff": 7.43,
+    "big_jump": 0.0791,
+    "same_adj": 0.781,
+    "isolated": 0.0016,
+    "fill": 0.237,
+    "inner_adj_diff": 6.21,
+    "inner_big_jump": 0.0678,
+    "inner_colours": 22,
+    "inner_same_adj": 0.797
+   }
+  },
+  {
+   "name": "pillar_c",
+   "cls": "pillar",
+   "cls_cn": "石柱",
+   "file": "objects/pillar_c.png",
+   "size": [
+    192,
+    192
+   ],
+   "canvas": [
+    192,
+    192
+   ],
+   "anchor": [
+    96,
+    184
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (monolith foot)",
+   "bbox": [
+    65,
+    12,
+    127,
+    186
+   ],
+   "content_px": [
+    63,
+    175
+   ],
+   "metrics": {
+    "colours": 19,
+    "adj_diff": 5.85,
+    "big_jump": 0.0625,
+    "same_adj": 0.817,
+    "isolated": 0.0018,
+    "fill": 0.222,
+    "inner_adj_diff": 4.87,
+    "inner_big_jump": 0.0523,
+    "inner_colours": 18,
+    "inner_same_adj": 0.835
+   }
+  },
+  {
+   "name": "log_a",
+   "cls": "log",
+   "cls_cn": "倒木",
+   "file": "objects/log_a.png",
+   "size": [
+    192,
+    192
+   ],
+   "canvas": [
+    192,
+    192
+   ],
+   "anchor": [
+    71,
+    184
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (log underside)",
+   "bbox": [
+    13,
+    76,
+    179,
+    186
+   ],
+   "content_px": [
+    167,
+    111
+   ],
+   "metrics": {
+    "colours": 20,
+    "adj_diff": 7.07,
+    "big_jump": 0.0806,
+    "same_adj": 0.748,
+    "isolated": 0.0019,
+    "fill": 0.307,
+    "inner_adj_diff": 6.6,
+    "inner_big_jump": 0.0745,
+    "inner_colours": 19,
+    "inner_same_adj": 0.76
+   }
+  },
+  {
+   "name": "log_b",
+   "cls": "log",
+   "cls_cn": "倒木",
+   "file": "objects/log_b.png",
+   "size": [
+    192,
+    192
+   ],
+   "canvas": [
+    192,
+    192
+   ],
+   "anchor": [
+    46,
+    184
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (log underside)",
+   "bbox": [
+    21,
+    71,
+    171,
+    186
+   ],
+   "content_px": [
+    151,
+    116
+   ],
+   "metrics": {
+    "colours": 21,
+    "adj_diff": 10.05,
+    "big_jump": 0.086,
+    "same_adj": 0.672,
+    "isolated": 0.0025,
+    "fill": 0.181,
+    "inner_adj_diff": 9.46,
+    "inner_big_jump": 0.0759,
+    "inner_colours": 20,
+    "inner_same_adj": 0.689
+   }
+  },
+  {
+   "name": "log_c",
+   "cls": "log",
+   "cls_cn": "倒木",
+   "file": "objects/log_c.png",
+   "size": [
+    192,
+    192
+   ],
+   "canvas": [
+    192,
+    192
+   ],
+   "anchor": [
+    86,
+    184
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (hollow log base)",
+   "bbox": [
+    25,
+    64,
+    167,
+    186
+   ],
+   "content_px": [
+    143,
+    123
+   ],
+   "metrics": {
+    "colours": 19,
+    "adj_diff": 6.26,
+    "big_jump": 0.0745,
+    "same_adj": 0.78,
+    "isolated": 0.001,
+    "fill": 0.325,
+    "inner_adj_diff": 6.37,
+    "inner_big_jump": 0.0728,
+    "inner_colours": 18,
+    "inner_same_adj": 0.775
+   }
+  },
+  {
+   "name": "flower_a",
+   "cls": "flower",
+   "cls_cn": "花",
+   "file": "objects/flower_a.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    68,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (stem foot)",
+   "bbox": [
+    30,
+    55,
+    97,
+    122
+   ],
+   "content_px": [
+    68,
+    68
+   ],
+   "metrics": {
+    "colours": 19,
+    "adj_diff": 16.98,
+    "big_jump": 0.1582,
+    "same_adj": 0.699,
+    "isolated": 0.0131,
+    "fill": 0.176,
+    "inner_adj_diff": 16.36,
+    "inner_big_jump": 0.127,
+    "inner_colours": 18,
+    "inner_same_adj": 0.765
+   }
+  },
+  {
+   "name": "flower_b",
+   "cls": "flower",
+   "cls_cn": "花",
+   "file": "objects/flower_b.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    62,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (stem foot)",
+   "bbox": [
+    45,
+    28,
+    82,
+    122
+   ],
+   "content_px": [
+    38,
+    95
+   ],
+   "metrics": {
+    "colours": 19,
+    "adj_diff": 12.08,
+    "big_jump": 0.1724,
+    "same_adj": 0.66,
+    "isolated": 0.0121,
+    "fill": 0.091,
+    "inner_adj_diff": 7.85,
+    "inner_big_jump": 0.118,
+    "inner_colours": 18,
+    "inner_same_adj": 0.732
+   }
+  },
+  {
+   "name": "flower_c",
+   "cls": "flower",
+   "cls_cn": "花",
+   "file": "objects/flower_c.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (patch centre)",
+   "bbox": [
+    8,
+    51,
+    120,
+    122
+   ],
+   "content_px": [
+    113,
+    72
+   ],
+   "metrics": {
+    "colours": 16,
+    "adj_diff": 10.79,
+    "big_jump": 0.1447,
+    "same_adj": 0.685,
+    "isolated": 0.013,
+    "fill": 0.263,
+    "inner_adj_diff": 8.3,
+    "inner_big_jump": 0.1027,
+    "inner_colours": 15,
+    "inner_same_adj": 0.718
+   }
+  }
+ ],
+ "object_count": 21,
+ "variants": {
+  "grass": 3,
+  "bush": 3,
+  "vine": 3,
+  "mushroom": 3,
+  "pillar": 3,
+  "log": 3,
+  "flower": 3
+ },
+ "tileset": {
+  "file": "tileset_atlas.png",
+  "tile_w": 64,
+  "tile_h": 32,
+  "cols": 6,
+  "rows": 4,
+  "gutter": 8,
+  "margin": 8,
+  "size": [
+   440,
+   168
+  ],
+  "cell_origin": "x = 8 + c*(64+8), y = 8 + r*(32+8)",
+  "tiles": [
+   {
+    "name": "grass_light_a",
+    "grid": [
+     0,
+     0
+    ],
+    "colours": 16,
+    "adj_diff": 5.18,
+    "big_jump": 0.0368,
+    "same_adj": 0.744,
+    "isolated": 0.0,
+    "block": [
+     23,
+     27
+    ],
+    "pass": true
+   },
+   {
+    "name": "grass_light_b",
+    "grid": [
+     1,
+     0
+    ],
+    "colours": 16,
+    "adj_diff": 5.39,
+    "big_jump": 0.0466,
+    "same_adj": 0.72,
+    "isolated": 0.0,
+    "block": [
+     25,
+     20
+    ],
+    "pass": true
+   },
+   {
+    "name": "grass_light_c",
+    "grid": [
+     2,
+     0
+    ],
+    "colours": 18,
+    "adj_diff": 6.35,
+    "big_jump": 0.043,
+    "same_adj": 0.669,
+    "isolated": 0.0,
+    "block": [
+     25,
+     26
+    ],
+    "pass": true
+   },
+   {
+    "name": "grass_mid_a",
+    "grid": [
+     3,
+     0
+    ],
+    "colours": 16,
+    "adj_diff": 5.07,
+    "big_jump": 0.0389,
+    "same_adj": 0.703,
+    "isolated": 0.0,
+    "block": [
+     18,
+     17
+    ],
+    "pass": true
+   },
+   {
+    "name": "grass_mid_b",
+    "grid": [
+     4,
+     0
+    ],
+    "colours": 18,
+    "adj_diff": 5.63,
+    "big_jump": 0.0435,
+    "same_adj": 0.701,
+    "isolated": 0.0,
+    "block": [
+     19,
+     30
+    ],
+    "pass": true
+   },
+   {
+    "name": "grass_mid_c",
+    "grid": [
+     5,
+     0
+    ],
+    "colours": 16,
+    "adj_diff": 4.55,
+    "big_jump": 0.0143,
+    "same_adj": 0.707,
+    "isolated": 0.0,
+    "block": [
+     26,
+     15
+    ],
+    "pass": true
+   },
+   {
+    "name": "grass_dark_a",
+    "grid": [
+     0,
+     1
+    ],
+    "colours": 17,
+    "adj_diff": 5.59,
+    "big_jump": 0.0328,
+    "same_adj": 0.711,
+    "isolated": 0.0,
+    "block": [
+     28,
+     26
+    ],
+    "pass": true
+   },
+   {
+    "name": "grass_dark_b",
+    "grid": [
+     1,
+     1
+    ],
+    "colours": 19,
+    "adj_diff": 4.88,
+    "big_jump": 0.0292,
+    "same_adj": 0.742,
+    "isolated": 0.0,
+    "block": [
+     23,
+     25
+    ],
+    "pass": true
+   },
+   {
+    "name": "grass_dark_c",
+    "grid": [
+     2,
+     1
+    ],
+    "colours": 16,
+    "adj_diff": 5.44,
+    "big_jump": 0.0297,
+    "same_adj": 0.69,
+    "isolated": 0.0,
+    "block": [
+     17,
+     20
+    ],
+    "pass": true
+   },
+   {
+    "name": "wetstone_a",
+    "grid": [
+     3,
+     1
+    ],
+    "colours": 18,
+    "adj_diff": 6.17,
+    "big_jump": 0.0578,
+    "same_adj": 0.695,
+    "isolated": 0.0,
+    "block": [
+     18,
+     18
+    ],
+    "pass": true
+   },
+   {
+    "name": "wetstone_b",
+    "grid": [
+     4,
+     1
+    ],
+    "colours": 19,
+    "adj_diff": 6.49,
+    "big_jump": 0.0435,
+    "same_adj": 0.712,
+    "isolated": 0.0,
+    "block": [
+     22,
+     18
+    ],
+    "pass": true
+   },
+   {
+    "name": "wetstone_c",
+    "grid": [
+     5,
+     1
+    ],
+    "colours": 17,
+    "adj_diff": 6.67,
+    "big_jump": 0.0645,
+    "same_adj": 0.729,
+    "isolated": 0.0,
+    "block": [
+     17,
+     19
+    ],
+    "pass": true
+   },
+   {
+    "name": "dirt_a",
+    "grid": [
+     0,
+     2
+    ],
+    "colours": 18,
+    "adj_diff": 3.92,
+    "big_jump": 0.0174,
+    "same_adj": 0.741,
+    "isolated": 0.0,
+    "block": [
+     28,
+     29
+    ],
+    "pass": true
+   },
+   {
+    "name": "dirt_b",
+    "grid": [
+     1,
+     2
+    ],
+    "colours": 16,
+    "adj_diff": 4.38,
+    "big_jump": 0.0246,
+    "same_adj": 0.726,
+    "isolated": 0.0,
+    "block": [
+     30,
+     19
+    ],
+    "pass": true
+   },
+   {
+    "name": "dirt_c",
+    "grid": [
+     2,
+     2
+    ],
+    "colours": 18,
+    "adj_diff": 4.75,
+    "big_jump": 0.0154,
+    "same_adj": 0.68,
+    "isolated": 0.0,
+    "block": [
+     26,
+     23
+    ],
+    "pass": true
+   },
+   {
+    "name": "leaf_a",
+    "grid": [
+     3,
+     2
+    ],
+    "colours": 19,
+    "adj_diff": 5.44,
+    "big_jump": 0.0322,
+    "same_adj": 0.683,
+    "isolated": 0.0,
+    "block": [
+     28,
+     24
+    ],
+    "pass": true
+   },
+   {
+    "name": "leaf_b",
+    "grid": [
+     4,
+     2
+    ],
+    "colours": 21,
+    "adj_diff": 6.92,
+    "big_jump": 0.0558,
+    "same_adj": 0.665,
+    "isolated": 0.0,
+    "block": [
+     29,
+     17
+    ],
+    "pass": true
+   },
+   {
+    "name": "leaf_c",
+    "grid": [
+     5,
+     2
+    ],
+    "colours": 16,
+    "adj_diff": 5.87,
+    "big_jump": 0.0363,
+    "same_adj": 0.671,
+    "isolated": 0.0,
+    "block": [
+     21,
+     17
+    ],
+    "pass": true
+   },
+   {
+    "name": "gravel_a",
+    "grid": [
+     0,
+     3
+    ],
+    "colours": 17,
+    "adj_diff": 5.77,
+    "big_jump": 0.0404,
+    "same_adj": 0.701,
+    "isolated": 0.0,
+    "block": [
+     32,
+     21
+    ],
+    "pass": true
+   },
+   {
+    "name": "gravel_b",
+    "grid": [
+     1,
+     3
+    ],
+    "colours": 16,
+    "adj_diff": 5.07,
+    "big_jump": 0.0128,
+    "same_adj": 0.697,
+    "isolated": 0.0,
+    "block": [
+     26,
+     25
+    ],
+    "pass": true
+   },
+   {
+    "name": "gravel_c",
+    "grid": [
+     2,
+     3
+    ],
+    "colours": 16,
+    "adj_diff": 4.81,
+    "big_jump": 0.0225,
+    "same_adj": 0.711,
+    "isolated": 0.0,
+    "block": [
+     24,
+     23
+    ],
+    "pass": true
+   },
+   {
+    "name": "path_corner_a",
+    "grid": [
+     3,
+     3
+    ],
+    "colours": 16,
+    "adj_diff": 5.64,
+    "big_jump": 0.0481,
+    "same_adj": 0.707,
+    "isolated": 0.0,
+    "block": [
+     26,
+     26
+    ],
+    "pass": true
+   },
+   {
+    "name": "path_corner_b",
+    "grid": [
+     4,
+     3
+    ],
+    "colours": 16,
+    "adj_diff": 4.93,
+    "big_jump": 0.045,
+    "same_adj": 0.741,
+    "isolated": 0.0,
+    "block": [
+     32,
+     22
+    ],
+    "pass": true
+   },
+   {
+    "name": "path_corner_c",
+    "grid": [
+     5,
+     3
+    ],
+    "colours": 16,
+    "adj_diff": 6.44,
+    "big_jump": 0.065,
+    "same_adj": 0.695,
+    "isolated": 0.0,
+    "block": [
+     26,
+     15
+    ],
+    "pass": true
+   }
+  ],
+  "pitch": "origin(i,j) = (32*(i-j), 16*(i+j))"
+ },
+ "seam_check": {
+  "file": "seam_check.png",
+  "size": [
+   256,
+   128
+  ],
+  "preview_4x": "seam_check@4x.png",
+  "grid": "4x4 grass tiles (64x32 each), native 1:1",
+  "holes": 0
+ },
+ "focus_overlays": {
+  "rune_ring": {
+   "file": "rune_ring.png",
+   "size": [
+    256,
+    128
+   ],
+   "footprint_tiles": "4x4 diamond",
+   "anchor": "centre",
+   "offset": [
+    128,
+    64
+   ]
+  },
+  "spawn_marker": {
+   "file": "spawn_marker.png",
+   "size": [
+    128,
+    64
+   ],
+   "footprint_tiles": "2x2 diamond",
+   "anchor": "centre",
+   "offset": [
+    64,
+    32
+   ]
+  }
+ },
+ "composites": {
+  "objects_on_tiles": {
+   "file": "objects_on_tiles.png",
+   "size": [
+    940,
+    620
+   ],
+   "scale": "1:1",
+   "field": "12x12 tiles"
+  },
+  "scale_contact": {
+   "file": "scale_contact.png",
+   "size": [
+    940,
+    620
+   ],
+   "scale": "1:1",
+   "same_as": "objects_on_tiles.png"
+  },
+  "focus_overlay_composite": {
+   "file": "focus_overlay_composite.png",
+   "size": [
+    960,
+    640
+   ],
+   "scale": "1:1",
+   "field": "12x12 tiles"
+  }
+ },
+ "palette_notes": "README.md"
+}

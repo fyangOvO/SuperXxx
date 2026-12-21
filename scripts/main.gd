@@ -1,5 +1,6 @@
-extends Node3D
+extends Node2D
 ## 遊戲總控：場景搭建、狀態機、附屬箭塔、波次串接與鏡頭模式。
+## 路線 B：2D 等角 TileMapLayer 地形 + y-sort 單位層，戰鬥邏輯與數值完全不變。
 
 const ARENA_HALF := 24.0
 const TOWER_RING_RADIUS := 6.5
@@ -25,10 +26,13 @@ var _paused := false
 var _run_gain := 0
 var _rng := RandomNumberGenerator.new()
 
+var ground_layer: TileMapLayer
+var actor_layer: Node2D
+var fx_layer: Node2D
+
 
 func _ready() -> void:
 	Balance.reset_run()
-	_build_environment()
 	_build_arena()
 	_build_actors()
 	_wire()
@@ -61,7 +65,7 @@ func _process(delta: float) -> void:
 	if loadout != null:
 		loadout.visible = state == State.PREP and not first_wave_started
 	if crystal.is_broken and hero.alive:
-		if hero.global_position.distance_to(crystal.global_position) < Crystal.REPAIR_RADIUS:
+		if hero.world_pos.distance_to(crystal.world_pos) < Crystal.REPAIR_RADIUS:
 			crystal.repair_tick(delta)
 			hud.show_alert(
 				"水晶碎裂",
@@ -91,107 +95,50 @@ func _refresh_hud() -> void:
 
 # --- 場景搭建 -------------------------------------------------------------
 
-func _build_environment() -> void:
-	var world := WorldEnvironment.new()
-	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("#0b1220")
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("#243449")
-	env.ambient_light_energy = 1.0
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.glow_enabled = true
-	env.glow_intensity = 0.3
-	env.fog_enabled = true
-	env.fog_light_color = Color("#1a2740")
-	env.fog_density = 0.012
-	world.environment = env
-	add_child(world)
-
-	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-52, -38, 0)
-	sun.light_color = Color("#ffe6c4")
-	sun.light_energy = 1.35
-	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 90.0
-	add_child(sun)
-
-
 func _build_arena() -> void:
-	var ground := MeshInstance3D.new()
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(ARENA_HALF * 2.0, ARENA_HALF * 2.0)
-	plane.subdivide_width = 8
-	plane.subdivide_depth = 8
-	ground.mesh = plane
-	var ground_mat := StandardMaterial3D.new()
-	ground_mat.albedo_texture = Art.GRASS
-	ground_mat.albedo_color = Color(0.62, 0.72, 0.6)
-	ground_mat.uv1_scale = Vector3(24, 24, 1)
-	ground_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	ground_mat.roughness = 1.0
-	ground.material_override = ground_mat
-	add_child(ground)
+	## 分層：地面 TileMapLayer（不 y-sort）/ 單位層（y-sort）/ 特效層。
+	ground_layer = TileMapLayer.new()
+	ground_layer.name = "GroundLayer"
+	ground_layer.tile_set = IsoTerrain.build_tile_set()
+	ground_layer.z_index = -10
+	add_child(ground_layer)
+	IsoTerrain.fill_arena(ground_layer, int(ARENA_HALF))
 
-	# 水晶基座
-	var platform := MeshInstance3D.new()
-	var cyl := CylinderMesh.new()
-	cyl.top_radius = 4.6
-	cyl.bottom_radius = 5.2
-	cyl.height = 0.5
-	cyl.radial_segments = 12
-	platform.mesh = cyl
-	platform.position.y = 0.25
-	var stone := StandardMaterial3D.new()
-	stone.albedo_color = Color("#5a6273")
-	stone.roughness = 0.9
-	platform.material_override = stone
-	add_child(platform)
+	actor_layer = Node2D.new()
+	actor_layer.name = "ActorLayer"
+	actor_layer.y_sort_enabled = true
+	add_child(actor_layer)
 
-	# 邊界矮牆
-	var wall_mat := StandardMaterial3D.new()
-	wall_mat.albedo_color = Color("#2b3140")
-	wall_mat.roughness = 1.0
-	for i in 4:
-		var wall := MeshInstance3D.new()
-		var box := BoxMesh.new()
-		box.size = Vector3(ARENA_HALF * 2.0 + 1.0, 1.4, 1.2) if i < 2 else Vector3(1.2, 1.4, ARENA_HALF * 2.0 + 1.0)
-		wall.mesh = box
-		wall.material_override = wall_mat
-		var sign_x := 0.0 if i < 2 else (1.0 if i == 2 else -1.0)
-		var sign_z := (1.0 if i == 0 else -1.0) if i < 2 else 0.0
-		wall.position = Vector3(sign_x * (ARENA_HALF + 0.6), 0.7, sign_z * (ARENA_HALF + 0.6))
-		add_child(wall)
+	fx_layer = Node2D.new()
+	fx_layer.name = "FxLayer"
+	fx_layer.y_sort_enabled = true
+	fx_layer.z_index = 50
+	add_child(fx_layer)
 
-	# 散落石柱，做出 HD-2D 的層次感
-	var pillar_mat := StandardMaterial3D.new()
-	pillar_mat.albedo_color = Color("#4a5261")
-	pillar_mat.roughness = 0.95
-	var spots := [
-		Vector3(-13, 0, -11), Vector3(14, 0, -9), Vector3(-15, 0, 10),
-		Vector3(11, 0, 13), Vector3(-8, 0, -16), Vector3(17, 0, 4),
-	]
-	for spot in spots:
-		var pillar := MeshInstance3D.new()
-		var pm := CylinderMesh.new()
-		pm.top_radius = 0.6
-		pm.bottom_radius = 0.8
-		pm.height = 3.0
-		pm.radial_segments = 6
-		pillar.mesh = pm
-		pillar.material_override = pillar_mat
-		pillar.position = spot + Vector3(0, 1.5, 0)
-		pillar.rotation_degrees.y = (spot.x + spot.z) * 7.0
-		add_child(pillar)
+	## 焦點層（符文圈 / 出生口）進地面之上、單位之下
+	var focus := Node2D.new()
+	focus.name = "FocusLayer"
+	focus.z_index = -5
+	add_child(focus)
+	IsoTerrain.build_focus(focus)
+	var decor := IsoTerrain.scatter_decor(focus, int(ARENA_HALF))
+	print("[MAIN] iso arena built: tiles=%d decor=%d" % [ground_layer.get_used_cells().size(), decor])
+
+
+func _place_static_units() -> void:
+	## 靜態單位（水晶/塔/兵營）進 y-sort 層，腳底原點對齊 world 投影。
+	var crystal_node := Crystal.new()
+	actor_layer.add_child(crystal_node)
+	crystal_node.set_world_pos(Vector2.ZERO)
+	crystal = crystal_node
 
 
 func _build_actors() -> void:
-	crystal = Crystal.new()
-	add_child(crystal)
+	_place_static_units()
 
 	hero = Hero.new()
-	add_child(hero)
-	hero.global_position = Vector3(0, 0, 6)
+	actor_layer.add_child(hero)
+	hero.set_world_pos(Vector2(0, 6))
 	hero.arena_half = ARENA_HALF
 
 	cam_rig = CameraRig.new()
@@ -212,13 +159,12 @@ func _build_actors() -> void:
 
 
 func _spawn_towers() -> void:
-	## 附屬箭塔：依局外塔座上限自動環繞水晶生成，不佔任何放置格。
 	var count := maxi(int(Balance.value("tower_limit")), 1)
 	for i in count:
 		var angle := TAU * float(i) / float(count)
 		var tower := ArrowTower.new()
-		add_child(tower)
-		tower.global_position = Vector3(cos(angle), 0.0, sin(angle)) * TOWER_RING_RADIUS
+		actor_layer.add_child(tower)
+		tower.set_world_pos(Vector2(cos(angle), sin(angle)) * TOWER_RING_RADIUS)
 		tower.destroyed.connect(_on_tower_destroyed)
 		tower.revived.connect(_on_tower_revived)
 		towers.append(tower)
@@ -229,7 +175,6 @@ func _spawn_towers() -> void:
 
 
 func _sync_barracks() -> void:
-	## 兵營只在局外解鎖後出現；容量與補員時間由水晶樹升級即時更新。
 	var desired := 0
 	if Meta.has_feature("barrack_1"):
 		desired = 1
@@ -261,8 +206,8 @@ func _sync_barracks() -> void:
 			Meta.has_feature("unit_sword"), Meta.has_feature("unit_sword_mastery"),
 			Meta.has_feature("barrack_hp_1"), Meta.has_feature("barrack_hp_2")
 		)
-		barrack.position = Vector3(cos(angle), 0.0, sin(angle)) * 9.5
-		add_child(barrack)
+		barrack.set_world_pos(Vector2(cos(angle), sin(angle)) * 9.5)
+		actor_layer.add_child(barrack)
 		barracks.append(barrack)
 
 
@@ -322,14 +267,14 @@ func _start_next_wave() -> void:
 
 # --- 事件 -----------------------------------------------------------------
 
-func _on_spawn_requested(kind: int, position: Vector3, hp_mult: float) -> void:
+func _on_spawn_requested(kind: int, position: Vector2, hp_mult: float) -> void:
 	_spawn_enemy(kind, position, hp_mult, true)
 
 
-func _spawn_enemy(kind: int, position: Vector3, hp_mult: float, counted: bool) -> Enemy:
+func _spawn_enemy(kind: int, position: Vector2, hp_mult: float, counted: bool) -> Enemy:
 	var enemy := Enemy.new()
-	add_child(enemy)
-	enemy.global_position = position
+	actor_layer.add_child(enemy)
+	enemy.set_world_pos(position)
 	enemy.counted = counted
 	enemy.setup(kind, hp_mult)
 	enemy.died.connect(_on_enemy_died)
@@ -337,7 +282,7 @@ func _spawn_enemy(kind: int, position: Vector3, hp_mult: float, counted: bool) -
 	return enemy
 
 
-func _on_summon_requested(kind: int, position: Vector3, hp_mult: float) -> void:
+func _on_summon_requested(kind: int, position: Vector2, hp_mult: float) -> void:
 	_spawn_enemy(kind, position, hp_mult, false)
 
 
@@ -425,28 +370,25 @@ func _random_slot() -> String:
 
 
 func _drop_equipment() -> void:
-	## 每波結束掉一件裝備：品級隨波次提升，並且不能超過軍械庫上限。
 	var grade := mini(waves.current_wave / 3, Meta.grade_cap())
 	var item := Equipment.roll(_random_slot(), grade, _rng, Meta.affix_scale())
 	var pickup := Pickup.new()
-	add_child(pickup)
+	actor_layer.add_child(pickup)
 	var angle := _rng.randf_range(0.0, TAU)
-	var spot := hero.global_position + Vector3(cos(angle), 0, sin(angle)) * 3.0
+	var spot := hero.world_pos + Vector2(cos(angle), sin(angle)) * 3.0
 	var limit := ARENA_HALF - 1.5
-	pickup.global_position = Vector3(clampf(spot.x, -limit, limit), 0, clampf(spot.z, -limit, limit))
+	pickup.set_world_pos(Vector2(clampf(spot.x, -limit, limit), clampf(spot.y, -limit, limit)))
 	pickup.setup(item)
 	hud.set_hint("掉落：%s　·　靠近撿起　·　空白鍵開始下一波" % item["name"])
 
 
 func _on_ambush_requested() -> void:
-	## 主題資料指定的首領突襲，不計入波次進度。
 	_spawn_enemy(waves.boss_ambush_kind(), waves.edge_position(), waves.run_hp_multiplier(), false)
 	Sfx.play("wave_start", -8.0)
 	hud.set_hint("%s突襲！　·　擊倒牠再繼續" % waves.boss_ambush_label())
 
 
 func _on_all_cleared() -> void:
-	## 一局打完：先結算這一局的精華，再決定開下一局或收尾。
 	var finished_name := waves.run_name()
 	var flawless := crystal.hp >= crystal.max_hp - 0.5
 	var parts := Meta.run_gain(waves.total_waves(), true, flawless)
@@ -461,13 +403,11 @@ func _on_all_cleared() -> void:
 
 
 func _on_summary_continue() -> void:
-	## 玩家看完結算，才真正重置並進入下一局。
 	summary.close()
 	_begin_run(_run_gain)
 
 
 func _begin_run(gain: int) -> void:
-	## 局與局之間完全不繼承：塔、卡片、等級、水晶狀態全部重置。
 	state = State.PREP
 	_paused = false
 	Engine.time_scale = 1.0
@@ -479,7 +419,7 @@ func _begin_run(gain: int) -> void:
 	hero.xp = 0.0
 	hero.xp_need = 100.0
 	hero.alive = true
-	hero.global_position = Vector3(0, 0, 6)
+	hero.set_world_pos(Vector2(0, 6))
 	hero.refresh_stats()
 	hero.hp = hero.max_hp
 	crystal.reset()

@@ -25,11 +25,11 @@
 |---|---|---|---|---|---|---|
 | P0 | 英雄戰士身體 | **8 向整圖 walk 2K + 全 8 向 idle/attack/hurt/dead 32 表已接入**（`hero_<action>_<DIR>.png` 4096×576×8幀，64 色，基線 y=518）；12 分件骨架僅作無表時回落 | 整圖：`pixel_size=0.004816`、`offset.y=13.2`、`flip=false`；8 向原名查找 | 8 向 walk + 8 向 × 4 動作（全 32 表）已接入（2026-12-18 17:41）；hurt 全向 8 幀 4096×576；整圖不疊 gear 分件；授權待補 | `assets/sprites/hero_walk_*.png`、`hero_{idle,attack,hurt,dead}_{S,SE,E,NE,N,NW,W,SW}.png`、`design/reference/hero_8dir_actions/`、`design/reference/hero_8dir_walk/`、`design/spec-card-hero-actions.md`、`design/art-review-hero-se-actions-v1.md` | 8 向 walk 與全向動作已上線（見驗收欄）；略過骨架 gear 疊圖 |
 | P0 | 守軍劍士 | 共用 12 分件；藍色陣營識別 | HeroRig，同錨點 | idle、walk、攻擊、受擊、倒地 | `scripts/guard_soldier.gd` | 佔位，現以英雄骨架著色 |
-| P0 | 水晶/基座 | 核心 1、基座 1、修復圈 1 | 像素貼圖/mesh；統一像素密度與色階 | 常態脈動、碎裂、修復、復原 | `scripts/crystal.gd` | 佔位 mesh |
-| P0 | 箭塔 | 主體 1、塔箭 1、模組圖示 7+4 | 靜態結構；模組以材質/掛件分層 | 待機、瞄準、射擊、癱瘓、復原 | `scripts/tower.gd`、`assets/sprites/tower_arrow.png` | 佔位 |
+| P0 | 水晶/基座 | 核心 1、基座 1、修復圈 1 | 像素貼圖/mesh；統一像素密度與色階 | 常態脈動、碎裂、修復、復原 | `scripts/crystal.gd`、`assets/crystal/*.png` | **已接入**（2026-12-21 P0：pulse 4 幀 / broken 8 幀 / 基座 / 符文圈 / 修復層；見 p0 驗收報告） |
+| P0 | 箭塔 | 主體 1、塔箭 1、模組圖示 7+4 | 靜態結構；模組以材質/掛件分層 | 待機、瞄準、射擊、癱瘓、復原 | `scripts/tower.gd`、`assets/tower/*.png` | **已接入**（2026-12-21 P0：主體 + 4 向塔頂 + 癱瘓態 + 11 模組圖示；塔箭發射物仍程序色塊） |
 | P0 | 兵營 | 建築 1、旗幟/徽記 1 | 靜態結構；守軍沿用 HeroRig | 待機、受損、解鎖提示 | `scripts/barracks.gd` | mesh 佔位 |
 | P0 | 森林敵人 | 8 種 + 巨角鹿王 | 每種按物種 Skeleton3D；共享行走/攻擊/受擊狀態規則（森林狼目前為整圖逐幀過渡稿，見下方接收記錄） | idle、move、attack、special、hurt、death；首領另有登場/階段 | `scripts/enemy.gd`、`assets/sprites/enemy_*.png`、`assets/sprites/wolf_idle.png`、`assets/sprites/wolf_walk.png` | 佔位全身圖；**森林狼已接入正式整圖精靈表（pixellab v3 過渡稿）**，其餘 7 種 + 首領仍佔位 |
-| P0 | 核心戰鬥 VFX | Slash、Wind blades、Hit、Muzzle flash、Shatter、Explosion | 透明像素逐格 PNG；Sprite3D billboard；nearest | 一次性，首尾幀/播放速度資料齊全 | `scripts/fx.gd` | 程式 fallback；待素材匯出 |
+| P0 | 核心戰鬥 VFX | Slash、Wind blades、Hit、Hit暴擊、Muzzle flash、Shatter、Explosion、大爆炸、Gem burst | 透明像素逐格 PNG；AnimatedSprite2D；nearest | 一次性，首尾幀/播放速度資料齊全 | `scripts/fx.gd`、`data/vfx/manifest.json`、`assets/fx/*.png`、`assets/mob/*.png` | **已接入**（2026-12-21 P0：8 核心 VFX + 6 小怪攻擊特效＝14 key 全部註冊；程式特效降為 fallback）；Wind blades 元素彈道仍佔位 |
 | P1 | 元素 VFX | Fire、Ice、Lightning、Poison、Wind、Holy、Dark | 每元素 1 彈道 + 1 命中；共享尺寸/幀速 | 火焰、冰碎、雷擊、毒霧、風刃、聖光、暗影 | `scripts/projectile.gd`、`scripts/elements.gd` | 程式色彩佔位 |
 | P1 | 守軍職業 | 劍士、弓手、槍兵各 1 套外觀 | 同 HeroRig；弓/槍武器掛 `wield` | 共用基礎動作；弓加拉弓/射擊，槍加突刺 | barrack tree unlocks | 待製作；目前只實作劍士玩法 |
 | P1 | 英雄裝備外觀 | 9 欄位 × 已解鎖品級；頭、身、頸、手、腿、護腿、鞋、披風、武器 | `gear_<slot>_<direction>.png` 覆蓋骨架掛點 | 待機時輪廓不穿插；武器依手部錨點 | `scripts/equipment.gd`、`scripts/hero_rig.gd` | 部分佔位/缺圖隱藏 |
@@ -150,3 +150,27 @@
 | 工作量 | 1 變體：8 覆蓋槽 384 + 無劍底板 48 + 武器層 48 = **480 張 4096×576 表**；每多 1 變體 +384（覆蓋）/ +48（武器） |
 | 前置依賴 | `attack_wave` body 表 0 張（劍氣素材未提供），相關 10 組 × 8 向 = 80 張覆蓋/底板標「⛔ 待底圖」，禁止產圖；本波先做 5 動作 400 張 |
 | 現況 | 待用户定各槽變體（預設每槽第 1 項）、提供素材與授權、劍氣 8 表到齊；引擎接入（`hero.gd` gear 層/幀同步/W1 切換）排隊中，本輪未改程式 |
+
+### 2026-12-21 · 現代森林地形素材驗收與落地（terrain v1）
+
+| 項目 | 內容 |
+|---|---|
+| 來源 | `C:\Users\11265\Doubao\chats\2026-12-18\new-chat-2`（Doubao seedream 源圖 + Python 確定性後處理）；無付費素材、無 AI 訓練條款衝突 |
+| 內容 | 24 格 64×32 等角地磚圖集（440×168、gutter/margin=8）+ 7 類×3 變體=21 件地表物件 + 符文石圈 256×128 + 出生口 128×64 + manifest/README |
+| 落地 | `assets/terrain/`（27 檔 228 KiB），Godot 4.7.2 `--editor --quit` 匯入完成 |
+| 驗收 | `tools/verify_map_assets.py` 獨立複測 9 項全 PASS（色數 16–21、相鄰色差 3.92–6.92、同色率 66–74%、孤立 0%、破洞 0、alpha 二值）；原始數據 `design/map_assets_verify.json`；報告 `design/map-terrain-acceptance.md` |
+| 引擎驗證 | `tools/terrain_probe.tscn/.gd` 離屏實機：atlas 24 格、29×29 菱形 841 格、21 物件全落位、四角投影命中、無腳本錯；截圖 `design/reference/map_terrain_v1/ingame_{overview,focus}.png` |
+| 主線接入 | **路線 B 已完成（2026-12-21）**：`main.gd` 已改 Node2D + TileMapLayer，24 格圖集鋪 2401 格菱形場地、40 件裝飾、焦點層全部接入；29 PASS / 0 FAIL，見 `design/route-b-final-report.md`。回退點 git tag `route-b-pre-refactor` |
+| 狀態 | **已驗收、已落地、引擎驗證通過；主線已接入路線 B 2D 等角 TileMapLayer** |
+
+### 2026-12-21 · P0 核心素材驗收與接入（水晶塔 / 箭塔 / 戰鬥 VFX / 小怪攻擊）
+
+| 項目 | 內容 |
+|---|---|
+| 來源 | `C:\Users\11265\Doubao\chats\2026-12-18\new-chat-2\art_delivery\p0`（程序化高精度像素流水線，與地磚 v1 同一色票/畫風基線）；對應提示詞 `design/prompts-p0-core-assets.md` |
+| 內容 | 水晶 6 圖（idle/pulse 4 幀/基座/符文圈/broken 8 幀/repair 4 幀）+ 箭塔 5 圖（主體/4 向塔頂/塔箭/11 模組圖示/癱瘓）+ 核心 VFX 8 套（slash/muzzle/hit/crit/explosion/big/shatter/gem）+ 小怪攻擊 6 套（claw/charge/web/spit/root/stomp）= 25 張 |
+| 落地 | `assets/{crystal,tower,fx,mob}/`（25 檔 397 KiB）；VFX 清單合併進 `data/vfx/manifest.json`（14 effects）；Godot 4.7.2 匯入完成 |
+| 驗收 | `tools/verify_p0_assets.py` 獨立複測（逐幀重算 + 重建色票集合查越界）25/25 PASS：色數水晶 16–23/塔 10–19/VFX 4–9/小怪 5–13 全在預算內，同色率最低 0.617、孤立最高 3.01%、alpha 二值、**0 表外色**；原始數據 `design/p0_assets_verify.json`；報告 `design/p0-core-assets-acceptance.md` |
+| 引擎驗證 | `tools/p0_assets_probe.tscn/.gd` 25/25 PASS（14 key 註冊/播放、水晶 pulse↔broken 切換、塔 4 向+癱瘓）；主場景 0 SCRIPT ERROR；戰鬥閉環探針 29 PASS/0 FAIL 未退化；離屏截圖 `design/reference/p0_core_assets/` |
+| 主線接入 | `crystal.gd`/`tower.gd`/`enemy.gd`/`hero.gd` 換成真貼圖；`fx.gd` 無需改動、開機自動註冊；戰鬥數值零改動。回退點 git tag `route-b-p0-pre-assets` |
+| 狀態 | **已驗收、已落地、已接入主線、引擎驗證通過** |

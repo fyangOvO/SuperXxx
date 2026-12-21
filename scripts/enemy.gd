@@ -1,12 +1,10 @@
 class_name Enemy
-extends CharacterBody3D
-## 森林戰役：8 種敵人 + 首領巨角鹿王。
-## 佔位美術沿用 3 張免費圖，靠色調與大小區分；正式圖出來後換掉 Art 裡的同名檔案即可。
-## 行為分四類：衝水晶、週期衝撞、定點遠程、定點抓人。
+extends Node2D
+## 森林戰役：8 種敵人 + 首領巨角鹿王。行為分四類：衝水晶、週期衝撞、定點遠程、定點抓人。
+## 路線 B：world_pos 邏輯座標，global_position = iso(world_pos)，全部距離判定用 world_pos。
 
 signal died(enemy: Enemy)
-## 首領召喚增援，由 main 負責生成（不計入波次進度）。
-signal summon_requested(kind: int, position: Vector3, hp_mult: float)
+signal summon_requested(kind: int, position: Vector2, hp_mult: float)
 
 const WOLF := 0
 const BOAR := 1
@@ -21,34 +19,27 @@ const BOSS := 8
 const WEB_SLOW := 0.55
 const WEB_SLOW_TIME := 3.0
 const CHARGE_SPEED := 2.6
-## 森林狼整圖逐幀：橫向精靈表（768×768/幀，hframes=幀數）。
 const WOLF_IDLE_FPS := 5.0
 const WOLF_WALK_FPS := 8.0
 const WOLF_ATTACK_FPS := 12.0
 const WOLF_HURT_FPS := 12.0
 const WOLF_DEATH_FPS := 10.0
-## 動作停留時間（秒）：攻擊 0.45、受擊 0.25；死亡 = 幀數/fps + 緩衝。
 const WOLF_ATTACK_TIME := 0.45
 const WOLF_HURT_TIME := 0.25
 const WOLF_DEATH_BUFFER := 0.15
-## 狼身約 296px 高 → 1.0 世界單位；畫布 768px。
-const WOLF_PIXEL_SIZE := 1.0 / 296.0
-## 幀內腳底基線 y=660；畫布中心 384 → 上移 276px 讓腳落在地面 y=0。
-const WOLF_OFFSET_Y := 660.0 - 384.0
+const WOLF_SCALE := 0.22          ## 768 幀 → 約 169px
+const WOLF_OFFSET_Y := -55.0      ## 腳底對齊（幀高 768，基線 y=660 → 中心偏移 -276×scale）
 const WOLF_ANIM_IDLE := 0
 const WOLF_ANIM_WALK := 1
 const WOLF_ANIM_ATTACK := 2
 const WOLF_ANIM_HURT := 3
 const WOLF_ANIM_DEATH := 4
-## 額外動作精靈表（可選）：生成後放進 assets/sprites/ 即自動生效；缺表時回落 idle/walk。
 const WOLF_ATTACK_PATH := "res://assets/sprites/wolf_attack.png"
 const WOLF_HURT_PATH := "res://assets/sprites/wolf_hurt.png"
 const WOLF_DEATH_PATH := "res://assets/sprites/wolf_death.png"
 
 var kind := WOLF
-## 只有波次生成的敵人計入波次進度；首領召喚的不算。
 var counted := true
-## 元素抗性：weak / normal / resist / immune，沒列到的都當 normal。
 var resistances := {}
 var hp := 60.0
 var max_hp := 60.0
@@ -57,16 +48,17 @@ var damage := 10.0
 var attack_range := 1.9
 var attack_interval := 1.0
 var xp_reward := 10.0
+var world_pos := Vector2.ZERO
 
 var _cd := 0.0
 var _special_cd := 0.0
 var _dash_left := 0.0
-var _dash_dir := Vector3.ZERO
+var _dash_dir := Vector2.ZERO
 var _trampled := false
 var _summoned := false
 var _hp_mult := 1.0
-var _sprite: Sprite3D
-var _capsule: CapsuleShape3D
+var _sprite: Sprite2D
+var _collide_radius := 0.35
 var _stun_left := 0.0
 var _slow_left := 0.0
 var _slow_mult := 1.0
@@ -75,7 +67,6 @@ var _burn_dps := 0.0
 var _poison_left := 0.0
 var _poison_dps := 0.0
 var _fx_cd := 0.0
-## 整圖逐幀動畫（目前僅森林狼使用）。
 var _wolf := false
 var _wolf_anim := WOLF_ANIM_IDLE
 var _wolf_frames := 8
@@ -86,26 +77,21 @@ var _wolf_death_tex: Texture2D
 var _attack_left := 0.0
 var _hurt_left := 0.0
 var _dying := false
+var _velocity := Vector2.ZERO
 
 
 func _ready() -> void:
 	add_to_group("enemies")
-	_capsule = CapsuleShape3D.new()
-	_capsule.radius = 0.35
-	_capsule.height = 1.1
-	var shape := CollisionShape3D.new()
-	shape.shape = _capsule
-	shape.position.y = 0.55
-	add_child(shape)
-
-	_sprite = Sprite3D.new()
-	_sprite.pixel_size = 0.085
-	_sprite.offset = Vector2(0, 8)
-	_sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	_sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	_sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	_sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	global_position = Iso.to_screen(world_pos)
+	_sprite = Sprite2D.new()
+	_sprite.centered = true
+	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_sprite)
+
+
+func set_world_pos(p: Vector2) -> void:
+	world_pos = p
+	global_position = Iso.to_screen(p)
 
 
 func setup(enemy_kind: int, hp_mult: float) -> void:
@@ -114,39 +100,39 @@ func setup(enemy_kind: int, hp_mult: float) -> void:
 	match kind:
 		WOLF:
 			_stats(50.0, 4.4, 9.0, 2.0, 0.9, 10.0)
-			_look_wolf(0.32, 0.9)
+			_look_wolf(0.32)
 			resistances = {"雷": "weak", "毒": "resist"}
 		BOAR:
 			_stats(120.0, 2.9, 14.0, 2.0, 1.1, 16.0)
-			_look(Art.GRUNT, Color(1.0, 0.72, 0.55), 0.098, 0.42, 1.2)
+			_look(Art.GRUNT, Color(1.0, 0.72, 0.55), 0.5)
 			resistances = {"火": "weak", "風": "resist"}
 		BISON:
 			_stats(380.0, 1.9, 26.0, 2.2, 1.3, 40.0)
-			_look(Art.SAPPER, Color(0.70, 0.72, 0.82), 0.135, 0.55, 1.5)
+			_look(Art.SAPPER, Color(0.70, 0.72, 0.82), 0.75)
 			resistances = {"毒": "weak", "冰": "resist"}
 		SWARM:
 			_stats(16.0, 5.6, 4.0, 1.6, 0.7, 4.0)
-			_look(Art.GRUNT, Color(1.0, 0.92, 0.45), 0.05, 0.18, 0.5)
+			_look(Art.GRUNT, Color(1.0, 0.92, 0.45), 0.3)
 			resistances = {"火": "weak", "毒": "immune"}
 		SPIDER:
 			_stats(85.0, 3.0, 8.0, 7.5, 2.8, 14.0)
-			_look(Art.GRUNT, Color(0.86, 0.62, 1.0), 0.082, 0.34, 0.95)
+			_look(Art.GRUNT, Color(0.86, 0.62, 1.0), 0.48)
 			resistances = {"光": "weak", "毒": "resist"}
 		CENTIPEDE:
 			_stats(140.0, 2.6, 11.0, 2.0, 1.0, 12.0)
-			_look(Art.SAPPER, Color(0.65, 1.0, 0.66), 0.075, 0.34, 0.9)
+			_look(Art.SAPPER, Color(0.65, 1.0, 0.66), 0.45)
 			resistances = {"冰": "weak", "雷": "resist"}
 		FLOWER:
 			_stats(150.0, 0.0, 14.0, 11.0, 2.2, 12.0)
-			_look(Art.SAPPER, Color(1.0, 0.58, 0.85), 0.105, 0.4, 1.0)
+			_look(Art.SAPPER, Color(1.0, 0.58, 0.85), 0.6)
 			resistances = {"火": "weak", "毒": "resist"}
 		VINE:
 			_stats(130.0, 0.0, 7.0, 4.5, 0.6, 10.0)
-			_look(Art.SAPPER, Color(0.50, 0.90, 0.55), 0.09, 0.38, 0.9)
+			_look(Art.SAPPER, Color(0.50, 0.90, 0.55), 0.52)
 			resistances = {"火": "weak", "冰": "resist"}
 		BOSS:
 			_stats(1400.0, 2.1, 45.0, 2.6, 1.3, 150.0)
-			_look(Art.ELITE, Color(1.0, 0.86, 0.55), 0.2, 0.8, 2.0)
+			_look(Art.ELITE, Color(1.0, 0.86, 0.55), 1.1)
 			resistances = {"毒": "weak", "暗": "weak", "火": "resist", "冰": "resist"}
 	max_hp *= hp_mult
 	hp = max_hp
@@ -161,16 +147,14 @@ func _stats(hp_value: float, move_speed: float, hit_damage: float, reach: float,
 	xp_reward = xp
 
 
-func _look(texture: Texture2D, tint: Color, pixel: float, radius: float, height: float) -> void:
+func _look(texture: Texture2D, tint: Color, scale: float) -> void:
 	_sprite.texture = texture
 	_sprite.modulate = tint
-	_sprite.pixel_size = pixel
-	_capsule.radius = radius
-	_capsule.height = height
+	_sprite.scale = Vector2(scale, scale)
+	_sprite.offset = Vector2(0, -8)
 
 
-func _look_wolf(radius: float, height: float) -> void:
-	## 正式整圖精靈表：保持原色（不染色），腳底基線對齊地面。
+func _look_wolf(radius: float) -> void:
 	_wolf = true
 	_anim_time = 0.0
 	_wolf_attack_tex = _optional_texture(WOLF_ATTACK_PATH)
@@ -178,10 +162,9 @@ func _look_wolf(radius: float, height: float) -> void:
 	_wolf_death_tex = _optional_texture(WOLF_DEATH_PATH)
 	_play_wolf_anim(WOLF_ANIM_IDLE)
 	_sprite.modulate = Color.WHITE
-	_sprite.pixel_size = WOLF_PIXEL_SIZE
+	_sprite.scale = Vector2(WOLF_SCALE, WOLF_SCALE)
 	_sprite.offset = Vector2(0, WOLF_OFFSET_Y)
-	_capsule.radius = radius
-	_capsule.height = height
+	_collide_radius = radius
 
 
 func _optional_texture(path: String) -> Texture2D:
@@ -208,7 +191,6 @@ func _play_wolf_anim(anim: int) -> void:
 		anim = WOLF_ANIM_IDLE
 	_wolf_anim = anim
 	_sprite.texture = tex
-	## 方幀精靈表：幀數 = 寬 / 高。
 	_wolf_frames = maxi(1, int(tex.get_width() / maxi(1, tex.get_height())))
 	_sprite.hframes = _wolf_frames
 	_sprite.vframes = 1
@@ -225,10 +207,8 @@ func _begin_wolf_death() -> void:
 	_dying = true
 	_attack_left = 0.0
 	_hurt_left = 0.0
-	velocity = Vector3.ZERO
+	_velocity = Vector2.ZERO
 	remove_from_group("enemies")
-	collision_layer = 0
-	collision_mask = 0
 	_play_wolf_anim(WOLF_ANIM_DEATH)
 	_sprite.modulate = Color.WHITE
 	Sfx.play("enemy_die", -7.0)
@@ -257,7 +237,7 @@ func _animate_wolf(delta: float) -> void:
 		_anim_time += delta
 		_sprite.frame = mini(int(_anim_time * WOLF_ATTACK_FPS), _wolf_frames - 1)
 		return
-	var walking := velocity.length() > 0.1
+	var walking := _velocity.length() > 0.1
 	if walking:
 		_play_wolf_anim(WOLF_ANIM_WALK)
 		_anim_time += delta
@@ -279,7 +259,7 @@ func _physics_process(delta: float) -> void:
 	_cd = maxf(0.0, _cd - delta)
 	_special_cd = maxf(0.0, _special_cd - delta)
 	if _stun_left > 0.0:
-		velocity = Vector3.ZERO
+		_velocity = Vector2.ZERO
 		_animate_wolf(delta)
 		return
 	match kind:
@@ -295,37 +275,32 @@ func _physics_process(delta: float) -> void:
 	_animate_wolf(delta)
 
 
-# --- 行為 -----------------------------------------------------------------
-
-func _tick_walker(_delta: float) -> void:
+func _tick_walker(delta: float) -> void:
 	var target := _pick_target()
 	if target == null:
 		return
-	var to := target.global_position - global_position
-	to.y = 0.0
+	var to: Vector2 = target.world_pos - world_pos
 	if to.length() > attack_range:
-		velocity = to.normalized() * speed * _slow_mult * _rage_mult()
-		move_and_slide()
-		global_position.y = 0.0
+		_velocity = to.normalized() * speed * _slow_mult * _rage_mult()
+		world_pos += _velocity * delta
+		global_position = Iso.to_screen(world_pos)
 		_face(to)
 	else:
-		velocity = Vector3.ZERO
+		_velocity = Vector2.ZERO
 		_hit_target(target)
 
 
 func _tick_charger(delta: float) -> void:
-	## 野豬與鹿王：拉開距離後直線衝撞，撞到英雄會把人撞飛。
 	var target := _pick_target()
 	if target == null:
 		return
-	var to := target.global_position - global_position
-	to.y = 0.0
+	var to: Vector2 = target.world_pos - world_pos
 	var dist := to.length()
 	if _dash_left > 0.0:
 		_dash_left = maxf(0.0, _dash_left - delta)
-		velocity = _dash_dir * speed * CHARGE_SPEED
-		move_and_slide()
-		global_position.y = 0.0
+		_velocity = _dash_dir * speed * CHARGE_SPEED
+		world_pos += _velocity * delta
+		global_position = Iso.to_screen(world_pos)
 		_trample()
 		return
 	if dist > attack_range and dist < 9.0 and _special_cd <= 0.0:
@@ -337,32 +312,29 @@ func _tick_charger(delta: float) -> void:
 	_tick_walker(delta)
 
 
-func _tick_spider(_delta: float) -> void:
-	## 停在離水晶 7 單位處，定期朝英雄吐網。
+func _tick_spider(delta: float) -> void:
 	var crystal := get_tree().get_first_node_in_group("crystal")
 	if crystal == null:
 		return
-	var to: Vector3 = crystal.global_position - global_position
-	to.y = 0.0
+	var to: Vector2 = crystal.world_pos - world_pos
 	if to.length() > 7.0:
-		velocity = to.normalized() * speed * _slow_mult
-		move_and_slide()
-		global_position.y = 0.0
+		_velocity = to.normalized() * speed * _slow_mult
+		world_pos += _velocity * delta
+		global_position = Iso.to_screen(world_pos)
 		_face(to)
 	else:
-		velocity = Vector3.ZERO
+		_velocity = Vector2.ZERO
 	var hero := _find_hero()
 	if hero == null or not hero.alive or _special_cd > 0.0:
 		return
-	if global_position.distance_to(hero.global_position) > 10.0:
+	if world_pos.distance_to(hero.world_pos) > 10.0:
 		return
 	_special_cd = attack_interval
-	_spit(hero, WEB_SLOW, WEB_SLOW_TIME, Color("#c9a6ff"), 16.0, damage * 0.5)
+	_spit(hero, WEB_SLOW, WEB_SLOW_TIME, Color("#c9a6ff"), 16.0, damage * 0.5, "mob_web")
 
 
 func _tick_siege(delta: float) -> void:
-	## 定點敵人：食人花吐種子打塔與水晶，藤蔓把英雄往自己身上拉。
-	velocity = Vector3.ZERO
+	_velocity = Vector2.ZERO
 	if kind == VINE:
 		_tick_vine(delta)
 		return
@@ -379,26 +351,31 @@ func _tick_vine(delta: float) -> void:
 	var hero := _find_hero()
 	if hero == null or not hero.alive:
 		return
-	var to := hero.global_position - global_position
-	to.y = 0.0
+	var to: Vector2 = hero.world_pos - world_pos
 	if to.length() > attack_range or to.length() < 0.8:
 		return
-	hero.global_position -= to.normalized() * 1.5 * delta
+	hero.world_pos -= to.normalized() * 1.5 * delta
+	hero.global_position = Iso.to_screen(hero.world_pos)
 	if _cd <= 0.0:
 		_cd = attack_interval
 		hero.take_damage(damage)
+		_fx("mob_root", hero.world_pos, Color.WHITE, 1.0)
 
 
 func _tick_hero_contact() -> void:
-	## 貼到英雄身邊就順手補一刀，避免敵人只顧著打水晶。
 	var hero := _find_hero()
 	if hero == null or not hero.alive or _cd > 0.0:
 		return
-	if global_position.distance_to(hero.global_position) > 1.5:
+	if world_pos.distance_to(hero.world_pos) > 1.5:
 		return
 	_cd = attack_interval
 	hero.take_damage(damage * 0.6)
 	_wolf_trigger_attack()
+
+
+func _fx(effect: String, world: Vector2, tint := Color.WHITE, scale := 1.0) -> bool:
+	## 貼圖特效優先；未註冊時由上層 fallback 程序特效。
+	return Fx.play_sprite_effect(effect, world, scale, tint) != null
 
 
 func _trample() -> void:
@@ -407,42 +384,42 @@ func _trample() -> void:
 	var hero := _find_hero()
 	if hero == null or not hero.alive:
 		return
-	if global_position.distance_to(hero.global_position) > 1.8:
+	if world_pos.distance_to(hero.world_pos) > 1.8:
 		return
 	_trampled = true
 	hero.take_damage(damage * 1.3)
 	hero.push(_dash_dir, 1.8)
 	_shake(0.45)
-	Fx.impact(hero.global_position + Vector3(0, 0.7, 0), Color("#ffb56b"), 0.9)
+	if not _fx("mob_charge", world_pos + _dash_dir, Color.WHITE, 1.0):
+		Fx.impact(hero.world_pos, Color("#ffb56b"), 0.9)
 
 
-func _hit_target(target: Node3D) -> void:
+func _hit_target(target: Node2D) -> void:
 	if _cd > 0.0:
 		return
 	_cd = attack_interval
 	if target.has_method("take_damage"):
 		target.take_damage(damage)
+	if kind == SWARM or kind == SPIDER or kind == CENTIPEDE:
+		_fx("mob_claw", world_pos, Color.WHITE, 1.0)
 	_wolf_trigger_attack()
 
 
-func _spit(target: Node3D, slow_mult: float, slow_time: float, tint: Color, shot_speed: float, dmg: float) -> void:
+func _spit(target: Node2D, slow_mult: float, slow_time: float, tint: Color, shot_speed: float, dmg: float, effect := "mob_spit") -> void:
 	var shot := EnemyShot.new()
 	get_parent().add_child(shot)
-	shot.launch(global_position + Vector3(0, 0.8, 0), target, shot_speed, dmg, slow_mult, slow_time, tint)
+	shot.launch(world_pos, target, shot_speed, dmg, slow_mult, slow_time, tint)
+	_fx(effect, world_pos, Color.WHITE, 0.9)
 	Sfx.play("shoot", -16.0, 0.62)
 
 
 func _rage_mult() -> float:
-	## 蜈蚣：血越少跑越快。
 	if kind != CENTIPEDE:
 		return 1.0
 	return 1.0 + (1.0 - hp / maxf(max_hp, 1.0)) * 0.9
 
 
-# --- 目標 -----------------------------------------------------------------
-
-func _pick_target() -> Node3D:
-	## 定點敵人（食人花、藤蔓）各自在 _tick_siege 裡挑目標，不會走到這裡。
+func _pick_target() -> Node2D:
 	if kind == BISON:
 		var tower := _nearest_tower(9.0)
 		if tower != null:
@@ -450,38 +427,38 @@ func _pick_target() -> Node3D:
 	var guard := _nearest_guard(8.0)
 	if guard != null:
 		return guard
-	return get_tree().get_first_node_in_group("crystal")
+	return get_tree().get_first_node_in_group("crystal") as Node2D
 
 
-func _nearest_guard(max_distance: float) -> Node3D:
-	var best: Node3D
+func _nearest_guard(max_distance: float) -> Node2D:
+	var best: Node2D
 	var best_distance := max_distance
 	for node in get_tree().get_nodes_in_group("allied_troops"):
 		if not is_instance_valid(node) or not node.get("alive"):
 			continue
-		var distance := global_position.distance_to(node.global_position)
+		var distance := world_pos.distance_to(node.world_pos)
 		var guard_radius := minf(max_distance, float(node.get("taunt_radius")))
 		if distance < best_distance and distance <= guard_radius:
-			best = node as Node3D
+			best = node as Node2D
 			best_distance = distance
 	return best
 
 
-func _pick_ranged_target() -> Node3D:
+func _pick_ranged_target() -> Node2D:
 	var best := _nearest_tower(attack_range)
 	if best != null:
 		return best
 	var crystal := get_tree().get_first_node_in_group("crystal")
-	if crystal != null and global_position.distance_to(crystal.global_position) < attack_range:
+	if crystal != null and world_pos.distance_to(crystal.world_pos) < attack_range:
 		return crystal
 	return null
 
 
-func _nearest_tower(radius: float) -> Node3D:
-	var best: Node3D = null
+func _nearest_tower(radius: float) -> Node2D:
+	var best: Node2D = null
 	var best_dist := radius
 	for tower in get_tree().get_nodes_in_group("towers"):
-		var d := global_position.distance_to(tower.global_position)
+		var d := world_pos.distance_to(tower.world_pos)
 		if d < best_dist:
 			best_dist = d
 			best = tower
@@ -492,7 +469,7 @@ func _find_hero() -> Hero:
 	return get_tree().get_first_node_in_group("hero") as Hero
 
 
-func _face(to: Vector3) -> void:
+func _face(to: Vector2) -> void:
 	if absf(to.x) > 0.05:
 		_sprite.flip_h = to.x < 0.0
 
@@ -503,12 +480,10 @@ func _shake(amount: float) -> void:
 		rig.shake(amount)
 
 
-# --- 元素與狀態 -----------------------------------------------------------
-
 func apply_element(element_name: String) -> void:
 	match element_name:
 		"風":
-			knockback(0.9, global_position + Vector3(0, 0, 1))
+			knockback(0.9, world_pos + Vector2(0, -1))
 		"火":
 			_burn_left = 3.0
 			_burn_dps = 3.0
@@ -522,12 +497,12 @@ func apply_element(element_name: String) -> void:
 			_poison_dps = 2.0
 
 
-func knockback(distance: float, from: Vector3) -> void:
-	var dir := global_position - from
-	dir.y = 0.0
+func knockback(distance: float, from: Vector2) -> void:
+	var dir := world_pos - from
 	if dir.length() < 0.01:
 		return
-	global_position += dir.normalized() * distance
+	world_pos += dir.normalized() * distance
+	global_position = Iso.to_screen(world_pos)
 
 
 func _tick_status(delta: float) -> void:
@@ -552,17 +527,16 @@ func take_damage(amount: float, element_name := "") -> void:
 		final_damage *= Elements.multiplier(String(resistances.get(element_name, "normal")))
 		if final_damage <= 0.01:
 			_fx_cd = 0.12
-			Fx.spark(global_position + Vector3(0, 0.8, 0), Elements.color(element_name), 3)
+			Fx.spark(world_pos, Elements.color(element_name), 3)
 			return
 	hp -= final_damage
-	## 受擊動畫：只認實質傷害（≥1），排除燃燒/中毒每幀小跳；受擊打斷攻擊動作。
 	if _wolf and hp > 0.0 and final_damage >= 1.0 and _hurt_left <= 0.0 and _wolf_hurt_tex != null:
 		_hurt_left = WOLF_HURT_TIME
 		_attack_left = 0.0
 	if _fx_cd <= 0.0:
 		_fx_cd = 0.12
 		Fx.flash(_sprite)
-		Fx.spark(global_position + Vector3(0, 0.8, 0), Color(1.0, 0.85, 0.5), 6)
+		Fx.spark(world_pos, Color(1.0, 0.85, 0.5), 6)
 	if kind == BOSS and not _summoned and hp > 0.0 and hp <= max_hp * 0.3:
 		_summoned = true
 		_summon_pack()
@@ -570,19 +544,20 @@ func take_damage(amount: float, element_name := "") -> void:
 		if _wolf and _wolf_death_tex != null:
 			_begin_wolf_death()
 			return
-		var effect_position := global_position + Vector3(0, 0.8, 0)
-		if Fx.play_sprite_effect("explosion", effect_position, 1.15, Color(1.0, 0.75, 0.65)) == null:
-			Fx.impact(effect_position, Color(1.0, 0.45, 0.35), 1.3)
+		var death_fx := "big_explosion" if kind == BOSS else "explosion"
+		var death_scale := 1.6 if kind == BOSS else 1.15
+		if Fx.play_sprite_effect(death_fx, world_pos, death_scale, Color(1.0, 0.75, 0.65)) == null:
+			Fx.impact(world_pos, Color(1.0, 0.45, 0.35), 1.3)
 		Sfx.play("enemy_die", -7.0)
 		died.emit(self)
 		queue_free()
 
 
 func _summon_pack() -> void:
-	## 鹿王血量掉到 30% 時召喚 4 匹野狼。
 	for i in 4:
 		var angle := TAU * float(i) / 4.0
-		var offset := Vector3(cos(angle), 0.0, sin(angle)) * 2.6
-		summon_requested.emit(WOLF, global_position + offset, _hp_mult)
-	Fx.impact(global_position + Vector3(0, 1.0, 0), Color("#ffcf6b"), 1.8)
+		var offset := Vector2(cos(angle), sin(angle)) * 2.6
+		summon_requested.emit(WOLF, world_pos + offset, _hp_mult)
+	if not _fx("mob_stomp", world_pos, Color.WHITE, 1.3):
+		Fx.impact(world_pos, Color("#ffcf6b"), 1.8)
 	Sfx.play("wave_start", -12.0)

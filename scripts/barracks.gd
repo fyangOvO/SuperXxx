@@ -1,6 +1,7 @@
 class_name Barracks
-extends Node3D
+extends Node2D
 ## 局外解鎖的兵營：產生少量守軍，守軍陣亡後按倒數補位。
+## 路線 B：world_pos 邏輯座標，建築本體用 Polygon2D 畫方塊。
 
 signal troop_count_changed
 
@@ -12,6 +13,7 @@ var sword_training := false
 var sword_mastery := false
 var hp_training_1 := false
 var hp_training_2 := false
+var world_pos := Vector2.ZERO
 var _troops: Array[GuardSoldier] = []
 var _occupied_slots := {}
 var _spawn_left := 0.0
@@ -19,12 +21,9 @@ var _index := 0
 
 
 func configure(
-	capacity: int,
-	respawn_time: float,
-	has_sword_training := false,
-	has_sword_mastery := false,
-	has_hp_training_1 := false,
-	has_hp_training_2 := false
+	capacity: int, respawn_time: float,
+	has_sword_training := false, has_sword_mastery := false,
+	has_hp_training_1 := false, has_hp_training_2 := false
 ) -> void:
 	troop_capacity = maxi(capacity, 1)
 	respawn_seconds = maxf(respawn_time, 1.0)
@@ -41,8 +40,14 @@ func set_index(index: int) -> void:
 	_index = index
 
 
+func set_world_pos(p: Vector2) -> void:
+	world_pos = p
+	global_position = Iso.to_screen(p)
+
+
 func _ready() -> void:
 	add_to_group("barracks")
+	global_position = Iso.to_screen(world_pos)
 	_build_visual()
 	for i in troop_capacity:
 		_spawn_troop(i)
@@ -83,15 +88,15 @@ func _spawn_troop(requested_slot := -1) -> bool:
 	if slot < 0 or slot >= troop_capacity or _occupied_slots.has(slot):
 		return false
 	var angle := TAU * float(slot) / float(maxi(troop_capacity, 1)) + float(_index) * 0.7
-	var spawn_position := global_position + Vector3(cos(angle), 0.0, sin(angle)) * 1.7
+	var spawn_world := world_pos + Vector2(cos(angle), sin(angle)) * 1.7
 	var troop := GuardSoldier.new()
 	troop.spawn_slot = slot
-	troop.setup(spawn_position, GUARD_TINT, sword_training, sword_mastery, hp_training_1, hp_training_2)
-	troop.position = to_local(spawn_position)
+	troop.setup(spawn_world, GUARD_TINT, sword_training, sword_mastery, hp_training_1, hp_training_2)
+	troop.set_world_pos(spawn_world)
 	troop.died.connect(_on_troop_died)
 	_troops.append(troop)
 	_occupied_slots[slot] = true
-	add_child(troop)
+	get_parent().add_child(troop)
 	troop_count_changed.emit()
 	return true
 
@@ -110,22 +115,24 @@ func _prune_troops() -> void:
 
 
 func _build_visual() -> void:
-	_add_box("營舍", Vector3(2.4, 1.4, 2.2), Vector3(0, 0.7, 0), Color("#526a68"))
-	_add_box("屋頂", Vector3(2.8, 0.45, 2.6), Vector3(0, 1.55, 0), Color("#a27d57"))
-	_add_box("門", Vector3(0.6, 0.9, 0.12), Vector3(0, 0.48, 1.12), Color("#29394a"))
-	_add_box("旗杆", Vector3(0.12, 1.25, 0.12), Vector3(0.85, 2.35, 0.75), Color("#d5e5ee"))
-	_add_box("守軍旗", Vector3(0.75, 0.42, 0.08), Vector3(1.2, 2.55, 0.75), GUARD_TINT)
-
-
-func _add_box(node_name: String, size: Vector3, at: Vector3, color: Color) -> void:
-	var mesh_instance := MeshInstance3D.new()
-	mesh_instance.name = node_name
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	mesh_instance.mesh = mesh
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.roughness = 0.92
-	mesh_instance.material_override = material
-	mesh_instance.position = at
-	add_child(mesh_instance)
+	## 營舍菱形底座 + 屋頂（等角方塊）
+	var base := Polygon2D.new()
+	base.polygon = PackedVector2Array([
+		Vector2(0, 18), Vector2(46, 0), Vector2(0, -18), Vector2(-46, 0),
+	])
+	base.color = Color("#526a68")
+	add_child(base)
+	var roof := Polygon2D.new()
+	roof.polygon = PackedVector2Array([
+		Vector2(0, -10), Vector2(50, -26), Vector2(0, -42), Vector2(-50, -26),
+	])
+	roof.color = Color("#a27d57")
+	roof.z_index = 2
+	add_child(roof)
+	var flag := Polygon2D.new()
+	flag.polygon = PackedVector2Array([
+		Vector2(0, -60), Vector2(24, -66), Vector2(0, -72),
+	])
+	flag.color = GUARD_TINT
+	flag.z_index = 3
+	add_child(flag)

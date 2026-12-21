@@ -22,3 +22,7 @@ Thumbs.db
 .tmp_art_review/
 .tmp_*.png.import
 .workbuddy/
+
+# 路线B转换前的基线备份，不进版控
+tools/route_b_baseline/
+tools/route_b_baseline.tar.gz

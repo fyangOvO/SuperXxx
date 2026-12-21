@@ -2,7 +2,7 @@ class_name WaveManager
 extends Node
 ## 通用波次流程；主題名稱、敵群、倍率與首領突襲由 campaign JSON 提供。
 
-signal spawn_requested(kind: int, position: Vector3, hp_mult: float)
+signal spawn_requested(kind: int, position: Vector2, hp_mult: float)
 signal wave_started(index: int, act: int, total: int)
 signal wave_cleared(index: int, act: int)
 signal all_cleared()
@@ -234,7 +234,7 @@ func _finish_wave() -> void:
 		all_cleared.emit()
 
 
-func edge_position() -> Vector3:
+func edge_position() -> Vector2:
 	var angle := _rng.randf() * TAU
 	var radius := arena_half - 2.0
-	return Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
+	return Vector2(cos(angle) * radius, sin(angle) * radius)
