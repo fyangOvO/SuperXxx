@@ -50,6 +50,8 @@
 透明背景或指定像素場景；畫布和樞軸固定；不加文字、水印、Logo、抗鋸齒、柔焦或向量漸層。
 ```
 
+> ⚠ **防復發（全素材）**：每次出提示詞前先讀 [art-gen-defect-ledger.md](art-gen-defect-ledger.md)，並把 [art-prompt-guardrails.md](art-prompt-guardrails.md) 的通用護欄/反向詞/分類禁止整段貼上；避免重踩假透明、噪點、小圖放大、4 幀同姿、白方塊眼、翻轉補向等坑。
+
 ## 相關工具與授權來源
 
 - [PixelLab](https://www.pixellab.ai/) / [文件](https://www.pixellab.ai/docs)

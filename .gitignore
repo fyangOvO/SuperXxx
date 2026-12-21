@@ -15,3 +15,10 @@ Thumbs.db
 
 # 外部下載的 AI Skill（各自是獨立 repo，不併入本專案）
 .agents/
+
+# 生圖/評審流程產生的臨時產物與本地工作資料，不進版控
+.creative-design/
+.tmp_actions/
+.tmp_art_review/
+.tmp_*.png.import
+.workbuddy/

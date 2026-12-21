@@ -1,0 +1,124 @@
+{
+  "name": "hero_swordswoman_walk_8dir",
+  "source": "hero_swordswoman_8dir_walk_2K_64colors",
+  "frame_w": 512,
+  "frame_h": 576,
+  "frames": 8,
+  "fps": 11,
+  "loop": true,
+  "baseline_y": 518,
+  "directions": {
+    "S": {
+      "sheet": "hero_walk_S.png",
+      "frames": [
+        "walk_S_f1_512x576.png",
+        "walk_S_f2_512x576.png",
+        "walk_S_f3_512x576.png",
+        "walk_S_f4_512x576.png",
+        "walk_S_f5_512x576.png",
+        "walk_S_f6_512x576.png",
+        "walk_S_f7_512x576.png",
+        "walk_S_f8_512x576.png"
+      ],
+      "colors": 64
+    },
+    "SE": {
+      "sheet": "hero_walk_SE.png",
+      "frames": [
+        "walk_SE_f1_512x576.png",
+        "walk_SE_f2_512x576.png",
+        "walk_SE_f3_512x576.png",
+        "walk_SE_f4_512x576.png",
+        "walk_SE_f5_512x576.png",
+        "walk_SE_f6_512x576.png",
+        "walk_SE_f7_512x576.png",
+        "walk_SE_f8_512x576.png"
+      ],
+      "colors": 64
+    },
+    "E": {
+      "sheet": "hero_walk_E.png",
+      "frames": [
+        "walk_e_f1_512x576.png",
+        "walk_e_f2_512x576.png",
+        "walk_e_f3_512x576.png",
+        "walk_e_f4_512x576.png",
+        "walk_e_f5_512x576.png",
+        "walk_e_f6_512x576.png",
+        "walk_e_f7_512x576.png",
+        "walk_e_f8_512x576.png"
+      ],
+      "colors": 64
+    },
+    "NE": {
+      "sheet": "hero_walk_NE.png",
+      "frames": [
+        "walk_ne_f1_512x576.png",
+        "walk_ne_f2_512x576.png",
+        "walk_ne_f3_512x576.png",
+        "walk_ne_f4_512x576.png",
+        "walk_ne_f5_512x576.png",
+        "walk_ne_f6_512x576.png",
+        "walk_ne_f7_512x576.png",
+        "walk_ne_f8_512x576.png"
+      ],
+      "colors": 64
+    },
+    "N": {
+      "sheet": "hero_walk_N.png",
+      "frames": [
+        "walk_n_f1_512x576.png",
+        "walk_n_f2_512x576.png",
+        "walk_n_f3_512x576.png",
+        "walk_n_f4_512x576.png",
+        "walk_n_f5_512x576.png",
+        "walk_n_f6_512x576.png",
+        "walk_n_f7_512x576.png",
+        "walk_n_f8_512x576.png"
+      ],
+      "colors": 64
+    },
+    "NW": {
+      "sheet": "hero_walk_NW.png",
+      "frames": [
+        "walk_nw_f1_512x576.png",
+        "walk_nw_f2_512x576.png",
+        "walk_nw_f3_512x576.png",
+        "walk_nw_f4_512x576.png",
+        "walk_nw_f5_512x576.png",
+        "walk_nw_f6_512x576.png",
+        "walk_nw_f7_512x576.png",
+        "walk_nw_f8_512x576.png"
+      ],
+      "colors": 64
+    },
+    "W": {
+      "sheet": "hero_walk_W.png",
+      "frames": [
+        "walk_w_f1_512x576.png",
+        "walk_w_f2_512x576.png",
+        "walk_w_f3_512x576.png",
+        "walk_w_f4_512x576.png",
+        "walk_w_f5_512x576.png",
+        "walk_w_f6_512x576.png",
+        "walk_w_f7_512x576.png",
+        "walk_w_f8_512x576.png"
+      ],
+      "colors": 64
+    },
+    "SW": {
+      "sheet": "hero_walk_SW.png",
+      "frames": [
+        "walk_sw_f1_512x576.png",
+        "walk_sw_f2_512x576.png",
+        "walk_sw_f3_512x576.png",
+        "walk_sw_f4_512x576.png",
+        "walk_sw_f5_512x576.png",
+        "walk_sw_f6_512x576.png",
+        "walk_sw_f7_512x576.png",
+        "walk_sw_f8_512x576.png"
+      ],
+      "colors": 64
+    }
+  }
+}

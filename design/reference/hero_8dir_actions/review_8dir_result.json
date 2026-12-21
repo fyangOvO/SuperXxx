@@ -1,0 +1,194 @@
+[
+ {
+  "key": "hero_idle_S",
+  "action": "idle",
+  "direction": "S",
+  "status": "OK"
+ },
+ {
+  "key": "hero_attack_S",
+  "action": "attack",
+  "direction": "S",
+  "status": "OK"
+ },
+ {
+  "key": "hero_hurt_S",
+  "action": "hurt",
+  "direction": "S",
+  "status": "OK"
+ },
+ {
+  "key": "hero_dead_S",
+  "action": "dead",
+  "direction": "S",
+  "status": "OK"
+ },
+ {
+  "key": "hero_idle_SE",
+  "action": "idle",
+  "direction": "SE",
+  "status": "OK"
+ },
+ {
+  "key": "hero_attack_SE",
+  "action": "attack",
+  "direction": "SE",
+  "status": "OK"
+ },
+ {
+  "key": "hero_hurt_SE",
+  "action": "hurt",
+  "direction": "SE",
+  "status": "OK"
+ },
+ {
+  "key": "hero_dead_SE",
+  "action": "dead",
+  "direction": "SE",
+  "status": "OK"
+ },
+ {
+  "key": "hero_idle_E",
+  "action": "idle",
+  "direction": "E",
+  "status": "OK"
+ },
+ {
+  "key": "hero_attack_E",
+  "action": "attack",
+  "direction": "E",
+  "status": "OK"
+ },
+ {
+  "key": "hero_hurt_E",
+  "action": "hurt",
+  "direction": "E",
+  "status": "OK"
+ },
+ {
+  "key": "hero_dead_E",
+  "action": "dead",
+  "direction": "E",
+  "status": "OK"
+ },
+ {
+  "key": "hero_idle_NE",
+  "action": "idle",
+  "direction": "NE",
+  "status": "OK"
+ },
+ {
+  "key": "hero_attack_NE",
+  "action": "attack",
+  "direction": "NE",
+  "status": "OK"
+ },
+ {
+  "key": "hero_hurt_NE",
+  "action": "hurt",
+  "direction": "NE",
+  "status": "OK"
+ },
+ {
+  "key": "hero_dead_NE",
+  "action": "dead",
+  "direction": "NE",
+  "status": "OK"
+ },
+ {
+  "key": "hero_idle_N",
+  "action": "idle",
+  "direction": "N",
+  "status": "OK"
+ },
+ {
+  "key": "hero_attack_N",
+  "action": "attack",
+  "direction": "N",
+  "status": "OK"
+ },
+ {
+  "key": "hero_hurt_N",
+  "action": "hurt",
+  "direction": "N",
+  "status": "OK"
+ },
+ {
+  "key": "hero_dead_N",
+  "action": "dead",
+  "direction": "N",
+  "status": "OK"
+ },
+ {
+  "key": "hero_idle_NW",
+  "action": "idle",
+  "direction": "NW",
+  "status": "OK"
+ },
+ {
+  "key": "hero_attack_NW",
+  "action": "attack",
+  "direction": "NW",
+  "status": "OK"
+ },
+ {
+  "key": "hero_hurt_NW",
+  "action": "hurt",
+  "direction": "NW",
+  "status": "OK"
+ },
+ {
+  "key": "hero_dead_NW",
+  "action": "dead",
+  "direction": "NW",
+  "status": "OK"
+ },
+ {
+  "key": "hero_idle_W",
+  "action": "idle",
+  "direction": "W",
+  "status": "OK"
+ },
+ {
+  "key": "hero_attack_W",
+  "action": "attack",
+  "direction": "W",
+  "status": "OK"
+ },
+ {
+  "key": "hero_hurt_W",
+  "action": "hurt",
+  "direction": "W",
+  "status": "OK"
+ },
+ {
+  "key": "hero_dead_W",
+  "action": "dead",
+  "direction": "W",
+  "status": "OK"
+ },
+ {
+  "key": "hero_idle_SW",
+  "action": "idle",
+  "direction": "SW",
+  "status": "OK"
+ },
+ {
+  "key": "hero_attack_SW",
+  "action": "attack",
+  "direction": "SW",
+  "status": "OK"
+ },
+ {
+  "key": "hero_hurt_SW",
+  "action": "hurt",
+  "direction": "SW",
+  "status": "OK"
+ },
+ {
+  "key": "hero_dead_SW",
+  "action": "dead",
+  "direction": "SW",
+  "status": "OK"
+ }
+]

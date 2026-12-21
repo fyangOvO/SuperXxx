@@ -5,9 +5,22 @@ extends CharacterBody3D
 const PROJECTILE_SPEED := 42.0
 const WALK_FPS := 11.0
 const IDLE_FPS := 6.0
-const FRAME_PX := 128
+## 8 向順時針：atan2(x, z)，0=S，+45=SE…；正向仍走分件骨架，斜向退整圖原畫。
+const FACINGS_8 := ["S", "SE", "E", "NE", "N", "NW", "W", "SW"]
+const FRAME_PX := 128           ## 舊規格幀寬（1024×128 = 8 幀）
+const FRAME_PX_HIRES := 512     ## 新規格幀寬（4096×576 = 8 幀 8 向原畫）
+const HIRES_MIN_HEIGHT := 512   ## 圖高超過此值視為新規格
+const HERO_WORLD_HEIGHT := 2.304 ## 舊規格整圖高換算(128×0.018)，只用於 128 級回落
+## 2K 英雄表（hero_swordswoman_8dir_walk）：角色內容 y 62..518、腳底基線 y=518。
+## 角色視覺身高沿用舊規格 122px×0.018=2.196 世界單位，避免換素材後角色忽大忽小。
+const HIRES_BASELINE_Y := 518.0
+const HIRES_CONTENT_PX := 456.0
+const HERO_CONTENT_HEIGHT := 2.196
+## body 幀中心在無 offset 時的世界高度：root 0.792 + (78-64)×0.018 = 1.044。
+const HERO_RIG_CENTER_Y := 1.044
 
-## 分部件骨架身體：這 12 片齊了就用骨骼模式，缺任何一片就退回單張逐幀圖。
+## 8 向整圖動作表（SE 先行）：attack 8f@18fps / hurt 8f@12fps / dead 8f@10fps（末幀保持）。
+const ACTION_FPS := {"attack": 18.0, "hurt": 12.0, "dead": 10.0}
 const MELEE_RANGE := 2.8
 const MELEE_ARC := deg_to_rad(115.0)
 const MELEE_MULTIPLIER := 1.6
@@ -46,6 +59,9 @@ var _facing := "S"
 var _atlas_cache := {}
 var _layered := false
 var _was_moving := false
+var _action := ""
+var _action_time := 0.0
+var _action_fps := 0.0
 
 
 func refresh_stats() -> void:
@@ -120,6 +136,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not alive:
+		_tick_dead(delta)
 		respawn_left = maxf(0.0, respawn_left - delta)
 		if respawn_left <= 0.0:
 			revive()
@@ -159,20 +176,32 @@ func _physics_process(delta: float) -> void:
 func _apply_facing(dir: Vector3) -> void:
 	if dir.length() < 0.01:
 		return
-	var next := _facing
-	if absf(dir.x) > absf(dir.z):
-		next = "E" if dir.x > 0.0 else "W"
-	else:
-		next = "S" if dir.z > 0.0 else "N"
+	## 8 向：atan2(x,z) 得 -PI..PI(-S→SE→E…)，+PI 後 mod 8 得索引；@ 22.5° 為扇區邊界。
+	var angle := atan2(dir.x, dir.z)
+	var index := int(round((angle / TAU) * 8.0)) % 8
+	if index < 0:
+		index += 8
+	var next: String = FACINGS_8[index]
 	if next == _facing:
 		return
 	_facing = next
-	_rig.set_flip(_facing == "W")
 	_refresh_parts()
 
 
 func _animate(delta: float) -> void:
 	var moving := velocity.length() > 0.1
+	if _action != "":
+		_action_time += delta
+		_advance_action()
+		if _action == "dead":
+			return
+		var frames := float(_sprite.hframes)
+		if _action_time < frames / maxf(_action_fps, 1.0):
+			return
+		## 單次動作播完：落回行走/待機（下面照常換表並重置相位）。
+		_action = ""
+		_action_time = 0.0
+		_walk_anim = 0.0
 	if _layered:
 		if moving != _was_moving:
 			_was_moving = moving
@@ -180,7 +209,10 @@ func _animate(delta: float) -> void:
 		return
 	var texture := _atlas_texture("walk" if moving else "idle", _facing)
 	if _sprite.texture != texture:
-		_rig.set_part("body", texture, _frame_count(texture))
+		_apply_body_texture(texture)
+		_walk_anim = 0.0
+	if moving != _was_moving:
+		_was_moving = moving
 		_walk_anim = 0.0
 	if _sprite.hframes <= 1:
 		_sprite.frame = 0
@@ -192,53 +224,118 @@ func _animate(delta: float) -> void:
 	_sprite.frame = int(_walk_anim) % _sprite.hframes
 
 
+func _play_action(action: String) -> bool:
+	## 整圖動作狀態機：dead > hurt > attack；缺表時回傳 false，由呼叫方走舊骨架。
+	if not _has_atlas("walk") or not _has_atlas(action):
+		return false
+	if _action == "dead":
+		return true
+	if _action == "hurt" and action == "attack":
+		return true
+	if _action == action and action != "attack":
+		return true
+	_action = action
+	_action_time = 0.0
+	_action_fps = float(ACTION_FPS.get(action, 12.0))
+	_apply_body_texture(_atlas_texture(action, _facing))
+	return true
+
+
+func _advance_action() -> void:
+	if _sprite == null or _sprite.hframes <= 1:
+		return
+	_sprite.frame = mini(int(_action_time * _action_fps), _sprite.hframes - 1)
+
+
+func _tick_dead(delta: float) -> void:
+	## 倒下期間 _physics_process 提前返回，這裡單獨推進 death 表到末幀並停住。
+	if _action != "dead":
+		return
+	_action_time += delta
+	_advance_action()
+
+
 func _refresh_parts() -> void:
-	## 12 片分部件圖齊了走骨架模式；缺一片就退回單張逐幀圖，保證遊戲永遠能跑。
-	var lookup := "E" if _facing == "W" else _facing
-	_layered = _rig.apply_character_skin(lookup)
+	## 8 向整圖原畫優先：當前方向有整圖 walk 表就走整圖（不翻轉、不疊分件骨架）。
+	## 否則回落：正向 12 片分件齊走骨架，斜向退整圖。
+	if _has_atlas("walk"):
+		_layered = false
+		_rig.set_flip(false)
+		_rig.hide_character_parts()
+		_was_moving = velocity.length() > 0.1
+		_walk_anim = 0.0
+		if _action != "" and _has_atlas(_action):
+			_apply_body_texture(_atlas_texture(_action, _facing))
+			_advance_action()
+		else:
+			_action = ""
+			_action_time = 0.0
+			_apply_body_texture(_atlas_texture("walk", _facing))
+		return
+	var rig_facing := "E" if _facing == "W" else _facing
+	_layered = _rig.apply_character_skin(rig_facing)
+	_rig.set_flip(not _layered and _facing == "W")
 	if _layered:
 		_was_moving = velocity.length() > 0.1
 		_rig.play("walk" if _was_moving else "idle")
 	else:
 		_rig.hide_character_parts()
-		var texture := _atlas_texture("walk", _facing)
-		_rig.set_part("body", texture, _frame_count(texture))
+		_apply_body_texture(_atlas_texture("walk", _facing))
 
 
 func _has_atlas(action: String) -> bool:
-	return ResourceLoader.exists(_atlas_path(action, "E" if _facing == "W" else _facing))
+	return ResourceLoader.exists(_atlas_path(action, _facing))
 
 
-func _atlas_path(action: String, lookup: String) -> String:
-	return "res://assets/sprites/hero_%s_%s.png" % [action, lookup]
+func _atlas_path(action: String, facing: String) -> String:
+	return "res://assets/sprites/hero_%s_%s.png" % [action, facing]
 
 
 func _atlas_texture(action: String, facing: String) -> Texture2D:
-	## 缺素材時退回同方向的走路圖，再退回朝南走路圖，先保證遊戲能跑。
-	var lookup := "E" if facing == "W" else facing
-	var key := action + "_" + lookup
+	## 8 向原名查找；缺素材退回同方向 walk，再退回朝南 walk，最後退回內建佔位圖。
+	var key := action + "_" + facing
 	if _atlas_cache.has(key):
 		return _atlas_cache[key]
-	var texture := _try_load(action, lookup)
+	var texture := _try_load(action, facing)
 	if texture == null:
-		texture = _try_load("walk", lookup)
+		texture = _try_load("walk", facing)
 	if texture == null:
 		texture = Art.HERO_WALK
 	_atlas_cache[key] = texture
 	return texture
 
 
-func _try_load(action: String, lookup: String) -> Texture2D:
-	var path := _atlas_path(action, lookup)
+func _try_load(action: String, facing: String) -> Texture2D:
+	var path := _atlas_path(action, facing)
 	if not ResourceLoader.exists(path):
 		return null
 	return load(path)
 
 
+func _apply_body_texture(texture: Texture2D) -> void:
+	## 整圖逐幀：2K 表按角色內容高標定 pixel_size，並把腳底基線 y=518 對到世界 y=0；
+	## 舊 128 表沿用 0.018 口徑。
+	var hires := texture != null and texture.get_height() > HIRES_MIN_HEIGHT
+	var sprite := _rig.set_part("body", texture, _frame_count(texture))
+	if sprite == null or texture == null:
+		return
+	if hires:
+		var px := HERO_CONTENT_HEIGHT / HIRES_CONTENT_PX
+		sprite.pixel_size = px
+		var center_y := (HIRES_BASELINE_Y - float(texture.get_height()) * 0.5) * px
+		sprite.offset = Vector2(0.0, (center_y - HERO_RIG_CENTER_Y) / px)
+	else:
+		sprite.pixel_size = HERO_WORLD_HEIGHT / float(texture.get_height())
+		sprite.offset = Vector2.ZERO
+
+
 func _frame_count(texture: Texture2D) -> int:
-	if texture == null or texture.get_width() < FRAME_PX:
+	if texture == null:
 		return 1
-	return maxi(int(texture.get_width() / FRAME_PX), 1)
+	var frame_px := FRAME_PX_HIRES if texture.get_height() > HIRES_MIN_HEIGHT else FRAME_PX
+	if texture.get_width() < frame_px:
+		return 1
+	return maxi(int(texture.get_width() / frame_px), 1)
 
 
 func _update_aim() -> void:
@@ -258,7 +355,8 @@ func _update_aim() -> void:
 func _melee() -> void:
 	## 左鍵：身前扇形揮砍。命中多個敵人、帶擊退，命中時做頓幀與震屏。
 	_melee_cd = MELEE_COOLDOWN
-	_rig.play("attack_melee")
+	if not _play_action("attack"):
+		_rig.play("attack_melee")
 	var origin := global_position + Vector3(0, 0.75, 0)
 	var dir := _aim - origin
 	dir.y = 0.0
@@ -294,7 +392,8 @@ func _melee() -> void:
 func _wave() -> void:
 	## 右鍵：從劍尖砍出一道劍氣，飛行中命中敵人。
 	_wave_cd = 1.0 / fire_rate
-	_rig.play("attack_wave")
+	if not _play_action("attack"):
+		_rig.play("attack_wave")
 	var origin := global_position + Vector3(0, 0.75, 0)
 	var dir := _aim - origin
 	dir.y = 0.0
@@ -367,17 +466,30 @@ func take_damage(amount: float) -> void:
 	if hp <= 0.0:
 		alive = false
 		respawn_left = respawn_time
-		_rig.play("dead")
+		if not _play_action("dead"):
+			_rig.play("dead")
 		Sfx.play("hero_down", -5.0)
-	else:
-		_rig.play("hurt")
+	elif amount >= 1.0:
+		if not _play_action("hurt"):
+			_rig.play("hurt")
 
 
 func revive() -> void:
 	alive = true
 	hp = max_hp * 0.5
 	global_position = Vector3(0, 0, 5)
-	_rig.play("idle")
+	_action = ""
+	_action_time = 0.0
+	_walk_anim = 0.0
+	_was_moving = false
+	if _has_atlas("walk"):
+		_layered = false
+		_rig.set_flip(false)
+		_rig.hide_character_parts()
+		_apply_body_texture(_atlas_texture("idle", _facing))
+		_sprite.frame = 0
+	else:
+		_rig.play("idle")
 
 
 func add_xp(amount: float) -> void:

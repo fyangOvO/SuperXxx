@@ -1,0 +1,54 @@
+{
+  "name": "wolf",
+  "source": "pixellab ForestWolf a63d4bb6-7ab4-4e46-a441-9fa7ede44807 (v3 ref, 4 dirs, 112x72)",
+  "frame_w": 768,
+  "frame_h": 768,
+  "foot_baseline": 660,
+  "world_size": 200,
+  "upscale": {
+    "factor": 5,
+    "mode": "NEAREST",
+    "off_x": 34,
+    "off_y": 150,
+    "src_baseline_y": 102
+  },
+  "states": {
+    "idle": {
+      "files": [
+        "wolf_idle_0.png",
+        "wolf_idle_1.png",
+        "wolf_idle_2.png",
+        "wolf_idle_3.png",
+        "wolf_idle_4.png",
+        "wolf_idle_5.png",
+        "wolf_idle_6.png",
+        "wolf_idle_7.png"
+      ],
+      "frames": 8,
+      "fps": 5,
+      "loop": true
+    },
+    "move": {
+      "files": [
+        "wolf_walk_0.png",
+        "wolf_walk_1.png",
+        "wolf_walk_2.png",
+        "wolf_walk_3.png",
+        "wolf_walk_4.png",
+        "wolf_walk_5.png",
+        "wolf_walk_6.png",
+        "wolf_walk_7.png"
+      ],
+      "frames": 8,
+      "fps": 8,
+      "loop": true
+    }
+  },
+  "directions": {
+    "south": "side profile facing right",
+    "east": "rotations/east.png",
+    "north": "rotations/north.png",
+    "west": "rotations/west.png"
+  },
+  "palette_union": 52
+}

@@ -21,6 +21,29 @@ const BOSS := 8
 const WEB_SLOW := 0.55
 const WEB_SLOW_TIME := 3.0
 const CHARGE_SPEED := 2.6
+## 森林狼整圖逐幀：橫向精靈表（768×768/幀，hframes=幀數）。
+const WOLF_IDLE_FPS := 5.0
+const WOLF_WALK_FPS := 8.0
+const WOLF_ATTACK_FPS := 12.0
+const WOLF_HURT_FPS := 12.0
+const WOLF_DEATH_FPS := 10.0
+## 動作停留時間（秒）：攻擊 0.45、受擊 0.25；死亡 = 幀數/fps + 緩衝。
+const WOLF_ATTACK_TIME := 0.45
+const WOLF_HURT_TIME := 0.25
+const WOLF_DEATH_BUFFER := 0.15
+## 狼身約 296px 高 → 1.0 世界單位；畫布 768px。
+const WOLF_PIXEL_SIZE := 1.0 / 296.0
+## 幀內腳底基線 y=660；畫布中心 384 → 上移 276px 讓腳落在地面 y=0。
+const WOLF_OFFSET_Y := 660.0 - 384.0
+const WOLF_ANIM_IDLE := 0
+const WOLF_ANIM_WALK := 1
+const WOLF_ANIM_ATTACK := 2
+const WOLF_ANIM_HURT := 3
+const WOLF_ANIM_DEATH := 4
+## 額外動作精靈表（可選）：生成後放進 assets/sprites/ 即自動生效；缺表時回落 idle/walk。
+const WOLF_ATTACK_PATH := "res://assets/sprites/wolf_attack.png"
+const WOLF_HURT_PATH := "res://assets/sprites/wolf_hurt.png"
+const WOLF_DEATH_PATH := "res://assets/sprites/wolf_death.png"
 
 var kind := WOLF
 ## 只有波次生成的敵人計入波次進度；首領召喚的不算。
@@ -52,6 +75,17 @@ var _burn_dps := 0.0
 var _poison_left := 0.0
 var _poison_dps := 0.0
 var _fx_cd := 0.0
+## 整圖逐幀動畫（目前僅森林狼使用）。
+var _wolf := false
+var _wolf_anim := WOLF_ANIM_IDLE
+var _wolf_frames := 8
+var _anim_time := 0.0
+var _wolf_attack_tex: Texture2D
+var _wolf_hurt_tex: Texture2D
+var _wolf_death_tex: Texture2D
+var _attack_left := 0.0
+var _hurt_left := 0.0
+var _dying := false
 
 
 func _ready() -> void:
@@ -80,7 +114,7 @@ func setup(enemy_kind: int, hp_mult: float) -> void:
 	match kind:
 		WOLF:
 			_stats(50.0, 4.4, 9.0, 2.0, 0.9, 10.0)
-			_look(Art.GRUNT, Color(0.80, 0.86, 1.0), 0.078, 0.32, 0.9)
+			_look_wolf(0.32, 0.9)
 			resistances = {"雷": "weak", "毒": "resist"}
 		BOAR:
 			_stats(120.0, 2.9, 14.0, 2.0, 1.1, 16.0)
@@ -135,8 +169,109 @@ func _look(texture: Texture2D, tint: Color, pixel: float, radius: float, height:
 	_capsule.height = height
 
 
+func _look_wolf(radius: float, height: float) -> void:
+	## 正式整圖精靈表：保持原色（不染色），腳底基線對齊地面。
+	_wolf = true
+	_anim_time = 0.0
+	_wolf_attack_tex = _optional_texture(WOLF_ATTACK_PATH)
+	_wolf_hurt_tex = _optional_texture(WOLF_HURT_PATH)
+	_wolf_death_tex = _optional_texture(WOLF_DEATH_PATH)
+	_play_wolf_anim(WOLF_ANIM_IDLE)
+	_sprite.modulate = Color.WHITE
+	_sprite.pixel_size = WOLF_PIXEL_SIZE
+	_sprite.offset = Vector2(0, WOLF_OFFSET_Y)
+	_capsule.radius = radius
+	_capsule.height = height
+
+
+func _optional_texture(path: String) -> Texture2D:
+	if ResourceLoader.exists(path):
+		return load(path) as Texture2D
+	return null
+
+
+func _play_wolf_anim(anim: int) -> void:
+	if anim == _wolf_anim and _sprite.texture != null:
+		return
+	var tex: Texture2D = Art.WOLF_IDLE
+	match anim:
+		WOLF_ANIM_WALK:
+			tex = Art.WOLF_WALK
+		WOLF_ANIM_ATTACK:
+			tex = _wolf_attack_tex
+		WOLF_ANIM_HURT:
+			tex = _wolf_hurt_tex
+		WOLF_ANIM_DEATH:
+			tex = _wolf_death_tex
+	if tex == null:
+		tex = Art.WOLF_IDLE
+		anim = WOLF_ANIM_IDLE
+	_wolf_anim = anim
+	_sprite.texture = tex
+	## 方幀精靈表：幀數 = 寬 / 高。
+	_wolf_frames = maxi(1, int(tex.get_width() / maxi(1, tex.get_height())))
+	_sprite.hframes = _wolf_frames
+	_sprite.vframes = 1
+	_sprite.frame = 0
+	_anim_time = 0.0
+
+
+func _wolf_trigger_attack() -> void:
+	if _wolf and not _dying and _wolf_attack_tex != null:
+		_attack_left = WOLF_ATTACK_TIME
+
+
+func _begin_wolf_death() -> void:
+	_dying = true
+	_attack_left = 0.0
+	_hurt_left = 0.0
+	velocity = Vector3.ZERO
+	remove_from_group("enemies")
+	collision_layer = 0
+	collision_mask = 0
+	_play_wolf_anim(WOLF_ANIM_DEATH)
+	_sprite.modulate = Color.WHITE
+	Sfx.play("enemy_die", -7.0)
+	died.emit(self)
+	var hold := float(_wolf_frames) / WOLF_DEATH_FPS + WOLF_DEATH_BUFFER
+	get_tree().create_timer(hold).timeout.connect(queue_free)
+
+
+func _animate_wolf(delta: float) -> void:
+	if not _wolf:
+		return
+	if _dying or _wolf_anim == WOLF_ANIM_DEATH:
+		_play_wolf_anim(WOLF_ANIM_DEATH)
+		_anim_time += delta
+		_sprite.frame = mini(int(_anim_time * WOLF_DEATH_FPS), _wolf_frames - 1)
+		return
+	if _hurt_left > 0.0 and _wolf_hurt_tex != null:
+		_hurt_left = maxf(0.0, _hurt_left - delta)
+		_play_wolf_anim(WOLF_ANIM_HURT)
+		_anim_time += delta
+		_sprite.frame = mini(int(_anim_time * WOLF_HURT_FPS), _wolf_frames - 1)
+		return
+	if _attack_left > 0.0 and _wolf_attack_tex != null:
+		_attack_left = maxf(0.0, _attack_left - delta)
+		_play_wolf_anim(WOLF_ANIM_ATTACK)
+		_anim_time += delta
+		_sprite.frame = mini(int(_anim_time * WOLF_ATTACK_FPS), _wolf_frames - 1)
+		return
+	var walking := velocity.length() > 0.1
+	if walking:
+		_play_wolf_anim(WOLF_ANIM_WALK)
+		_anim_time += delta
+		_sprite.frame = int(_anim_time * WOLF_WALK_FPS) % _wolf_frames
+	else:
+		_play_wolf_anim(WOLF_ANIM_IDLE)
+		_anim_time += delta
+		_sprite.frame = int(_anim_time * WOLF_IDLE_FPS) % _wolf_frames
+
+
 func _physics_process(delta: float) -> void:
 	if hp <= 0.0:
+		if _dying:
+			_animate_wolf(delta)
 		return
 	_tick_status(delta)
 	if hp <= 0.0:
@@ -145,6 +280,7 @@ func _physics_process(delta: float) -> void:
 	_special_cd = maxf(0.0, _special_cd - delta)
 	if _stun_left > 0.0:
 		velocity = Vector3.ZERO
+		_animate_wolf(delta)
 		return
 	match kind:
 		FLOWER, VINE:
@@ -156,6 +292,7 @@ func _physics_process(delta: float) -> void:
 		_:
 			_tick_walker(delta)
 	_tick_hero_contact()
+	_animate_wolf(delta)
 
 
 # --- 行為 -----------------------------------------------------------------
@@ -261,6 +398,7 @@ func _tick_hero_contact() -> void:
 		return
 	_cd = attack_interval
 	hero.take_damage(damage * 0.6)
+	_wolf_trigger_attack()
 
 
 func _trample() -> void:
@@ -284,6 +422,7 @@ func _hit_target(target: Node3D) -> void:
 	_cd = attack_interval
 	if target.has_method("take_damage"):
 		target.take_damage(damage)
+	_wolf_trigger_attack()
 
 
 func _spit(target: Node3D, slow_mult: float, slow_time: float, tint: Color, shot_speed: float, dmg: float) -> void:
@@ -416,6 +555,10 @@ func take_damage(amount: float, element_name := "") -> void:
 			Fx.spark(global_position + Vector3(0, 0.8, 0), Elements.color(element_name), 3)
 			return
 	hp -= final_damage
+	## 受擊動畫：只認實質傷害（≥1），排除燃燒/中毒每幀小跳；受擊打斷攻擊動作。
+	if _wolf and hp > 0.0 and final_damage >= 1.0 and _hurt_left <= 0.0 and _wolf_hurt_tex != null:
+		_hurt_left = WOLF_HURT_TIME
+		_attack_left = 0.0
 	if _fx_cd <= 0.0:
 		_fx_cd = 0.12
 		Fx.flash(_sprite)
@@ -424,6 +567,9 @@ func take_damage(amount: float, element_name := "") -> void:
 		_summoned = true
 		_summon_pack()
 	if hp <= 0.0:
+		if _wolf and _wolf_death_tex != null:
+			_begin_wolf_death()
+			return
 		var effect_position := global_position + Vector3(0, 0.8, 0)
 		if Fx.play_sprite_effect("explosion", effect_position, 1.15, Color(1.0, 0.75, 0.65)) == null:
 			Fx.impact(effect_position, Color(1.0, 0.45, 0.35), 1.3)

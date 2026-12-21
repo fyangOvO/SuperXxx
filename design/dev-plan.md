@@ -152,6 +152,37 @@ Headless smoke check：`godot --headless --path . --quit-after 3` 已啟動並�
 
 ---
 
+## 三之二、Skill 能力映射（本地已安裝 7 個 gamedev skill）
+
+> 來源：`gamedev-skills/awesome-gamedev-agent-skills`（Apache-2.0），已下載到 `~/.workbuddy/skills/`。這些是「方法論/工程指南」類 skill，不覆蓋已凍結的美術決策與里程碑，只在下表對應的開發任務觸發時提供做法與驗收標準。本節把 7 個 skill 的能力對齊到里程碑，方便「做哪個里程碑 → 用哪個 skill」。
+
+| Skill | 能力一句話 | 對應里程碑 | 何時觸發 |
+|---|---|---|---|
+| `create-game-assets` | 統一風格的美術生成 + QA + 授權記錄 | 全局美術流程（貫穿 M1–M10） | 生成/審稿/查授權/Steam AI 申報 |
+| `game-ai` | 敵人 FSM/行為樹/效用 + A* 尋路 + 感知 | M4（敵人行為）、M5（守軍攔截） | 敵人巡邏/追擊/包抄/穿牆視線問題 |
+| `game-feel` | 震屏/hit-stop/緩動/擊退（打擊手感） | 全局戰鬥可讀性、M8（技能反饋） | 打擊發飄、缺手感、命中不爽 |
+| `camera-systems` | 2D 跟隨/死區/前瞻/環繞 + 抖動偏移 | 全局鏡頭、M6/M7（技能演出） | 等角鏡頭跟隨/震屏/邊界裁切 |
+| `shader-programming` | 溶解/描邊/菲涅爾邊光/後處理 | M2（元素狀態）、M6（光環）、主題氛圍 | 月光柱/石燈暖光/符火溶解等效果 |
+| `roguelike` | 單局結構/永久死亡/元進度/種子 | M3（水晶樹）、M8（英雄成長）、M9（事件） | 局外成長/解鎖/局間重置設計 |
+| `procedural-gen` | 種子 RNG/地牢/波函數/掉落表 | M9（掉落）、（可選）地圖變體 | 掉落表權重、種子可復現地圖 |
+
+### 映射細則（skill → 里程碑 → 具體用途）
+
+| 里程碑 | 主要 skill | 次要 skill | 具體落地點 |
+|---|---|---|---|
+| M1 塔重構 | —（純工程） | — | 已接入，無需 skill |
+| M2 塔癱瘓與模組 | `shader-programming` | — | 元素模組狀態色、癱瘓變灰的 shader 處理 |
+| M3 水晶樹 | `roguelike` | — | 元進度、解鎖與局間持久化設計 |
+| M4 地圖與波次 | `game-ai` | `procedural-gen` | 敵人行為狀態機、波次種子可復現 |
+| M5 兵營與小兵 | `game-ai` | — | 守軍攔截/目標選擇 AI |
+| M6 光環系統 | `shader-programming` | `camera-systems` | 光環範圍渲染、半徑衰減可視化 |
+| M7 水晶主動技能 | `camera-systems` | `shader-programming` | 技能演出鏡頭、範圍特效 |
+| M8 英雄技能與裝備 | `roguelike` + `game-feel` | `create-game-assets` | 構築深度、技能手感、裝備外觀 QA |
+| M9 金幣商店事件 | `procedural-gen` | `roguelike` | 掉落表權重、事件隨機 |
+| M10 收尾 | `create-game-assets` | — | Steam AI 內容申報、授權清單 |
+
+---
+
 ## 四、關鍵風險
 
 | 風險 | 說明 | 對策 |

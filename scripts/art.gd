@@ -10,3 +10,6 @@ const HERO_WALK: Texture2D = preload("res://assets/sprites/hero_walk_S.png")
 const GRUNT: Texture2D = preload("res://assets/sprites/enemy_grunt.png")
 const SAPPER: Texture2D = preload("res://assets/sprites/enemy_sapper.png")
 const ELITE: Texture2D = preload("res://assets/sprites/enemy_elite.png")
+## 正式素材：森林狼 8 幀橫向精靈表（pixellab v3，768×768/幀，hframes=8）
+const WOLF_IDLE: Texture2D = preload("res://assets/sprites/wolf_idle.png")
+const WOLF_WALK: Texture2D = preload("res://assets/sprites/wolf_walk.png")
