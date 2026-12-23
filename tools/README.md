@@ -50,6 +50,15 @@
 | `desktop_input_probe` | 非 headless `--position -3000,-3000` | WASD 8 向映射、SE 整圖貼圖、左鍵近戰命中、右鍵元素彈與 `shot_info` 契約（14 PASS / 0 FAIL / 2 SKIP 真人硬體手感） |
 | `full_campaign_probe` | `--headless` | 森林 4 局 × 12 波全流程（10 PASS / 0 FAIL；48 波、44 選卡、13–16 事件、3 次局間結算、通關演出、Meta 存檔） |
 
+### 難度曲線與效能量測（2026-12-23 新增，詳見 [difficulty-curve-acceptance.md](../design/difficulty-curve-acceptance.md) 與 [profiler-acceptance.md](../design/profiler-acceptance.md)）
+
+| 探針／腳本 | 執行方式 | 覆蓋範圍 |
+|---|---|---|
+| `difficulty_curve_probe.gd/.tscn` | `--headless`，`--mode=passive|active|assisted` | 48 波理論威脅曲線＋三檔真實承壓採樣（水晶／英雄 HP、峰值同屏敵人、波次耗時、强制清場標記） |
+| `build_difficulty_report.py` | `python` | 校核 `enemy.gd` 數值一致性、合併 `design/difficulty-curve.json`、生成 `design/difficulty-curve.svg` |
+| `profiler_probe.gd/.tscn` | 非 headless `--position -3000,-3000`（可 `--headless` 對照） | `Performance` 監視器＋牆鐘採樣，0/20/60/120 敵人與真實第 4 局第 12 波，產出 `design/profiler-report.json`／`profiler-report-headless.json` |
+| `build_profiler_report.py` | `python` | 產出分位數摘要表與 `design/profiler-curve.svg` |
+
 ## 5. 階段歷史探針與一次性截圖（P0–P3 / W1）
 
 保留供歷史驗收復現，不納入現行回歸鏈：

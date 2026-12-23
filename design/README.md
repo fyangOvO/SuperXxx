@@ -15,6 +15,8 @@
 | [wolf-three-states-plan.md](wolf-three-states-plan.md) | 狼 attack/hurt/death 三態方案 #WOLF-003（§8 1–4 已完成） |
 | [wolf-three-states-acceptance.md](wolf-three-states-acceptance.md) | 狼三態驗收報告（獨立復測、交付件、目視對照、引擎五態與回歸結果） |
 | [desktop-campaign-acceptance.md](desktop-campaign-acceptance.md) | 桌面視覺 12 態與完整 4 局 48 波實機驗收（12 張 1600×900 截圖與 `shot_info` 修復）；截圖見 `desktop-acceptance/` |
+| [difficulty-curve-acceptance.md](difficulty-curve-acceptance.md) | 48 波理論威脅曲線＋三檔無保底／保底實測承壓（含 `difficulty-curve.json` 與 `difficulty-curve.svg`） |
+| [profiler-acceptance.md](profiler-acceptance.md) | Godot Performance 高波次效能量測與 P2 決策（含離屏／headless 原始 JSON 與 `profiler-curve.svg`） |
 | [theme-roadmap.md](theme-roadmap.md) | 主題版本 1.0–8.0 與共用玩法架構 |
 
 ## 2. 系統設計（對應 `scripts/` 與 `data/`）

@@ -1,0 +1,479 @@
+{
+	"display_server": "headless",
+	"godot_version": "4.7.2-stable (official)",
+	"monitors": [
+		"process_ms",
+		"physics_ms",
+		"draw_calls",
+		"render_objects",
+		"render_primitives",
+		"video_mem_mb",
+		"static_mem_mb",
+		"object_count",
+		"physics_2d_active",
+		"physics_2d_pairs"
+	],
+	"ok": true,
+	"renderer": "gl_compatibility",
+	"sample_frames": 90,
+	"script_errors": [],
+	"stages": [
+		{
+			"draw_calls": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"enemies": 0,
+			"engine_fps": {
+				"avg": 1.0,
+				"max": 1.0,
+				"min": 1.0,
+				"p50": 1.0,
+				"p95": 1.0
+			},
+			"node_count": 1178,
+			"object_count": {
+				"avg": 7663.0,
+				"max": 7663.0,
+				"min": 7663.0,
+				"p50": 7663.0,
+				"p95": 7663.0
+			},
+			"physics_2d_active": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"physics_2d_pairs": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"physics_ms": {
+				"avg": 0.287,
+				"max": 0.287,
+				"min": 0.287,
+				"p50": 0.287,
+				"p95": 0.287
+			},
+			"process_ms": {
+				"avg": 0.271,
+				"max": 0.271,
+				"min": 0.271,
+				"p50": 0.271,
+				"p95": 0.271
+			},
+			"render_objects": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"render_primitives": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"samples": 90,
+			"spawned_total": 0,
+			"stage": "prep_0_enemies",
+			"static_mem_mb": {
+				"avg": 437.228,
+				"max": 437.279,
+				"min": 437.177,
+				"p50": 437.228,
+				"p95": 437.273
+			},
+			"video_mem_mb": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"wall_ms": {
+				"avg": 6.902,
+				"max": 7.888,
+				"min": 5.949,
+				"p50": 6.922,
+				"p95": 7.432
+			}
+		},
+		{
+			"draw_calls": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"enemies": 20,
+			"engine_fps": {
+				"avg": 109.6,
+				"max": 133.0,
+				"min": 79.0,
+				"p50": 133.0,
+				"p95": 133.0
+			},
+			"node_count": 1218,
+			"object_count": {
+				"avg": 7775.0,
+				"max": 7775.0,
+				"min": 7775.0,
+				"p50": 7775.0,
+				"p95": 7775.0
+			},
+			"physics_2d_active": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"physics_2d_pairs": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"physics_ms": {
+				"avg": 3.147,
+				"max": 5.389,
+				"min": 1.433,
+				"p50": 1.433,
+				"p95": 5.389
+			},
+			"process_ms": {
+				"avg": 295.759,
+				"max": 521.179,
+				"min": 0.978,
+				"p50": 521.179,
+				"p95": 521.179
+			},
+			"render_objects": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"render_primitives": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"samples": 90,
+			"spawned_total": 20,
+			"stage": "stress_20_enemies",
+			"static_mem_mb": {
+				"avg": 855.533,
+				"max": 855.583,
+				"min": 855.482,
+				"p50": 855.532,
+				"p95": 855.578
+			},
+			"video_mem_mb": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"wall_ms": {
+				"avg": 6.912,
+				"max": 12.27,
+				"min": 1.441,
+				"p50": 6.922,
+				"p95": 9.446
+			}
+		},
+		{
+			"draw_calls": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"enemies": 60,
+			"engine_fps": {
+				"avg": 77.156,
+				"max": 79.0,
+				"min": 77.0,
+				"p50": 77.0,
+				"p95": 79.0
+			},
+			"node_count": 1298,
+			"object_count": {
+				"avg": 7855.0,
+				"max": 7855.0,
+				"min": 7855.0,
+				"p50": 7855.0,
+				"p95": 7855.0
+			},
+			"physics_2d_active": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"physics_2d_pairs": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"physics_ms": {
+				"avg": 4.321,
+				"max": 5.389,
+				"min": 4.231,
+				"p50": 4.231,
+				"p95": 5.389
+			},
+			"process_ms": {
+				"avg": 420.485,
+				"max": 455.865,
+				"min": 0.978,
+				"p50": 455.865,
+				"p95": 455.865
+			},
+			"render_objects": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"render_primitives": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"samples": 90,
+			"spawned_total": 60,
+			"stage": "stress_60_enemies",
+			"static_mem_mb": {
+				"avg": 855.996,
+				"max": 856.047,
+				"min": 855.945,
+				"p50": 855.996,
+				"p95": 856.041
+			},
+			"video_mem_mb": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"wall_ms": {
+				"avg": 6.9,
+				"max": 12.16,
+				"min": 1.571,
+				"p50": 6.909,
+				"p95": 11.008
+			}
+		},
+		{
+			"draw_calls": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"enemies": 120,
+			"engine_fps": {
+				"avg": 86.0,
+				"max": 86.0,
+				"min": 86.0,
+				"p50": 86.0,
+				"p95": 86.0
+			},
+			"node_count": 1418,
+			"object_count": {
+				"avg": 7975.0,
+				"max": 7975.0,
+				"min": 7975.0,
+				"p50": 7975.0,
+				"p95": 7975.0
+			},
+			"physics_2d_active": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"physics_2d_pairs": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"physics_ms": {
+				"avg": 5.194,
+				"max": 5.194,
+				"min": 5.194,
+				"p50": 5.194,
+				"p95": 5.194
+			},
+			"process_ms": {
+				"avg": 450.855,
+				"max": 450.855,
+				"min": 450.855,
+				"p50": 450.855,
+				"p95": 450.855
+			},
+			"render_objects": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"render_primitives": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"samples": 90,
+			"spawned_total": 120,
+			"stage": "stress_120_enemies",
+			"static_mem_mb": {
+				"avg": 856.695,
+				"max": 856.746,
+				"min": 856.644,
+				"p50": 856.695,
+				"p95": 856.74
+			},
+			"video_mem_mb": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"wall_ms": {
+				"avg": 6.855,
+				"max": 13.988,
+				"min": 0.273,
+				"p50": 6.942,
+				"p95": 12.67
+			}
+		},
+		{
+			"draw_calls": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"enemies": 52,
+			"engine_fps": {
+				"avg": 56.0,
+				"max": 75.0,
+				"min": 37.0,
+				"p50": 37.0,
+				"p95": 75.0
+			},
+			"node_count": 1282,
+			"object_count": {
+				"avg": 7766.0,
+				"max": 7766.0,
+				"min": 7766.0,
+				"p50": 7766.0,
+				"p95": 7766.0
+			},
+			"physics_2d_active": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"physics_2d_pairs": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"physics_ms": {
+				"avg": 10.164,
+				"max": 11.837,
+				"min": 8.491,
+				"p50": 8.491,
+				"p95": 11.837
+			},
+			"process_ms": {
+				"avg": 576.238,
+				"max": 1147.291,
+				"min": 5.185,
+				"p50": 5.185,
+				"p95": 1147.291
+			},
+			"render_objects": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"render_primitives": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"samples": 90,
+			"spawned_total": 52,
+			"stage": "real_run4_wave12",
+			"static_mem_mb": {
+				"avg": 1287.524,
+				"max": 1287.574,
+				"min": 1287.472,
+				"p50": 1287.523,
+				"p95": 1287.569
+			},
+			"video_mem_mb": {
+				"avg": 0.0,
+				"max": 0.0,
+				"min": 0.0,
+				"p50": 0.0,
+				"p95": 0.0
+			},
+			"wall_ms": {
+				"avg": 6.896,
+				"max": 15.209,
+				"min": 0.584,
+				"p50": 6.901,
+				"p95": 12.061
+			}
+		}
+	],
+	"viewport": "1600x900",
+	"warmup_frames": 30
+}

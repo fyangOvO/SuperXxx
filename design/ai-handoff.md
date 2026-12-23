@@ -44,7 +44,7 @@
 | P1 | `Meta` / `Balance` / `TalentTree` | 節點 ID、前置、效果鍵與 grants 驗證（`tools/verify_talent_data.py`）；存檔版本 v0/v1→v2 遷移、壞檔隔離回退、效果／機制彙總快取（`tools/meta_cache_probe.tscn`，27 PASS） |
 | P1 | 素材 | 執行時／來源／備用／可重建四類清單；授權審核；確認無引用且可重建才移出發佈包 |
 | P2 | HUD 與天賦面板 | 共用像素主題、焦點狀態與排版元件；布局與購買邏輯分離 |
-| P2 | 效能 | Godot profiler 量測高波次成本後再決定更新降頻／批次／物件池 |
+| P2 | 效能 | 已以 Godot Performance 監視器＋幀牆鐘量測 0/20/60/120 敵人與真實末波（[profiler-acceptance.md](profiler-acceptance.md)）；p95 ≤ 15.67 ms、暫不需要更新降頻／批次／物件池 |
 | P2 | 文件 | README 入口、dev-plan 里程碑、art-direction 美術、crystal-tree 設計；定期對照程式 |
 
 ## 驗收清單
@@ -54,4 +54,4 @@
 3. 驗證 K 面板、波次、結算、裝備與兵營解鎖。
 4. 檢查匯出包動態素材路徑、授權與缺圖回退。
 
-> 現況（2026-12-23）：桌面 12 態視覺驗收（24 PASS / 0 FAIL，`design/desktop-acceptance/01..12.png`）、輸入邏輯入口（14 PASS / 0 FAIL / 2 SKIP）與完整 4 局 48 波長跑（10 PASS / 0 FAIL，含 44 次選卡、13–16 次事件、3 次局間結算、通關演出與 Meta 存檔）已完成，見 [desktop-campaign-acceptance.md](desktop-campaign-acceptance.md)。剩餘邊界：真人硬體 WASD／滑鼠手感、真人操作下的平衡性與 Godot profiler 效能量測、逐項授權審核。未跑項目不得寫成通過。
+> 現況（2026-12-23）：桌面 12 態視覺驗收（24 PASS / 0 FAIL，`design/desktop-acceptance/01..12.png`）、輸入邏輯入口（14 PASS / 0 FAIL / 2 SKIP）與完整 4 局 48 波長跑（10 PASS / 0 FAIL，含 44 次選卡、13–16 次事件、3 次局間結算、通關演出與 Meta 存檔）已完成，見 [desktop-campaign-acceptance.md](desktop-campaign-acceptance.md)。難度曲線三檔承壓（[difficulty-curve-acceptance.md](difficulty-curve-acceptance.md)：理論 200→31,663 HP／158.3×，零操作第 3 局崩盤、基礎自動操作 48 波通關水晶 76%）與 Godot profiler 效能量測（[profiler-acceptance.md](profiler-acceptance.md)：120 敵人 p95 14.87 ms、暫不需要降頻／批次／物件池）亦已完成。剩餘邊界：真人硬體 WASD／滑鼠手感、多種子勝率統計與可見全屏桌面效能覆核、逐項授權審核。未跑項目不得寫成通過。

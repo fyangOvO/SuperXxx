@@ -76,7 +76,8 @@ GODOT="/c/Users/11265/AppData/Local/Microsoft/WinGet/Packages/GodotEngine.GodotE
 ## 6. 仍待使用者確認的邊界
 
 1. **真人桌面手感**：WASD 走位與滑鼠左／右鍵的實際手感、命中節奏與鏡頭舒適度（合成事件無法替代）。
-2. **平衡性**：本次長跑以流程閉環為目標做了半血保底，未評估真人操作下的難度曲線與勝率。
-3. `affine_invert det == 0` 為主場景首幀渲染階段的既有 headless／離屏現象，不影響畫面與流程，沿用既有審計結論未改動遊戲邏輯。
+2. **平衡性**：本次長跑以流程閉環為目標做了半血保底；後續已補三檔難度曲線承壓（見 [difficulty-curve-acceptance.md](difficulty-curve-acceptance.md)），但仍屬單次隨機種子實測，未做多樣本勝率統計。
+3. **效能量測**：已補 Godot Performance 高波次量測與 P2 決策（見 [profiler-acceptance.md](profiler-acceptance.md)）；離屏視窗下部分渲染監視器為靜態快照，可見全屏桌面 GPU 成本仍待覆核。
+4. `affine_invert det == 0` 為主場景首幀渲染階段的既有 headless／離屏現象，不影響畫面與流程，沿用既有審計結論未改動遊戲邏輯。
 
 銀橙AI出品，官網 https://yinchengai.cn/，回饋郵箱：yincheng@yinchengai.cn，微信公眾號：銀橙AI。
