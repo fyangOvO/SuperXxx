@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "note": "可重用建築資料。anchors 為貼圖上的落地點（像素），footprint 為 [x 格數, z 格數]；block_nav 初始阻擋導航，passable_after_destroy 為破壞後是否開放通行。",
+  "types": {
+    "ruin_arch": {
+      "label": "遺跡拱門", "category": "ancient", "destructible": false, "hp": 0,
+      "states": {"base": "res://assets/forest/props/ruin_arch.png"},
+      "anchor": [96, 170], "footprint": [3, 1], "block_nav": true, "passable_after_destroy": false,
+      "fragments": 0, "contact_radius": 1.2, "replacement": "正式遺跡拱門（石雕＋苔蘚＋舊金符文，192×184）"
+    },
+    "rock_wall": {
+      "label": "遠古岩壁", "category": "ancient", "destructible": false, "hp": 0,
+      "states": {"base": "res://assets/forest/props/rock_wall.png"},
+      "anchor": [88, 112], "footprint": [3, 1], "block_nav": true, "passable_after_destroy": false,
+      "fragments": 0, "contact_radius": 1.2, "replacement": "正式岩壁（三格寬岩塊，左上冷光、裂縫像素簇，176×128）"
+    },
+    "ruin_pillar": {
+      "label": "斷柱", "category": "ancient", "destructible": false, "hp": 0,
+      "states": {"base": "res://assets/terrain/objects/pillar_a.png"},
+      "anchor": [98, 184], "footprint": [1, 1], "block_nav": true, "passable_after_destroy": false,
+      "fragments": 0, "contact_radius": 0.6, "replacement": "沿用 assets/terrain/objects/pillar_*（已驗收）"
+    },
+    "wood_shed": {
+      "label": "木棚", "category": "wood", "destructible": true, "hp": 110,
+      "states": {
+        "base": "res://assets/forest/props/wood_shed_base.png",
+        "damaged": "res://assets/forest/props/wood_shed_damaged.png",
+        "rubble": "res://assets/forest/props/wood_shed_rubble.png"
+      },
+      "anchor": [80, 162], "footprint": [2, 2], "block_nav": true, "passable_after_destroy": true,
+      "fragments": 5, "contact_radius": 0.9, "replacement": "正式木棚三態（完好／受損／殘骸，160×176）"
+    },
+    "fence": {
+      "label": "木柵欄", "category": "wood", "destructible": true, "hp": 45,
+      "states": {
+        "base": "res://assets/forest/props/fence_base.png",
+        "damaged": "res://assets/forest/props/fence_damaged.png",
+        "rubble": "res://assets/forest/props/fence_rubble.png"
+      },
+      "anchor": [104, 98], "footprint": [3, 1], "block_nav": true, "passable_after_destroy": true,
+      "fragments": 4, "contact_radius": 1.0, "replacement": "正式柵欄三態（208×112）"
+    }
+  },
+  "placements": [
+    {"id": "shed_sanctum_se", "type": "wood_shed", "pos": [6, 20]},
+    {"id": "shed_east_road", "type": "wood_shed", "pos": [34, 9]},
+    {"id": "shed_ruins_camp", "type": "wood_shed", "pos": [8, -34]},
+    {"id": "shed_south_wood", "type": "wood_shed", "pos": [32, 44]},
+    {"id": "shed_plateau_foot", "type": "wood_shed", "pos": [-26, 51]},
+    {"id": "fence_east_a", "type": "fence", "pos": [18, 9]},
+    {"id": "fence_east_b", "type": "fence", "pos": [22, 9]},
+    {"id": "fence_grove_a", "type": "fence", "pos": [-29, -24]},
+    {"id": "fence_grove_b", "type": "fence", "pos": [-20, -36]},
+    {"id": "fence_south", "type": "fence", "pos": [9, 42]},
+    {"id": "ruin_arch", "type": "ruin_arch", "pos": [25, -38]},
+    {"id": "ruin_wall_w", "type": "rock_wall", "pos": [19, -42]},
+    {"id": "ruin_wall_e", "type": "rock_wall", "pos": [30, -42]},
+    {"id": "ruin_wall_s", "type": "rock_wall", "pos": [18, -34]},
+    {"id": "ruin_pillar_a", "type": "ruin_pillar", "pos": [20, -35]},
+    {"id": "ruin_pillar_b", "type": "ruin_pillar", "pos": [30, -35]},
+    {"id": "ruin_pillar_c", "type": "ruin_pillar", "pos": [29, -40]},
+    {"id": "rock_grove", "type": "rock_wall", "pos": [-42, -40]},
+    {"id": "rock_hill", "type": "rock_wall", "pos": [-1, -49]}
+  ]
+}

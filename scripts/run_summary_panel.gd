@@ -44,9 +44,7 @@ func show_summary(finished_name: String, parts: Dictionary, gain: int) -> void:
 	_box.add_child(_label("本局獲得　+%d 精華" % gain, 24, Color("#ffd166")))
 	_box.add_child(_label("現有精華　%d" % Meta.essence, 18, Color("#9fb3c8")))
 
-	_button = Button.new()
-	_button.text = "開始下一局（空白鍵）"
-	_button.custom_minimum_size = Vector2(320, 46)
+	_button = UiTheme.make_button("開始下一局（空白鍵）", Vector2(320, 52))
 	_button.pressed.connect(_on_continue)
 	_box.add_child(_button)
 
@@ -66,22 +64,11 @@ func _on_continue() -> void:
 
 
 func _theme() -> Theme:
-	var theme := Theme.new()
-	var font: Font = load("res://assets/fonts/NotoSansTC-Variable.ttf")
-	if font != null:
-		theme.default_font = font
-	theme.default_font_size = 18
-	return theme
+	return UiTheme.theme()
 
 
-func _style() -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.04, 0.06, 0.09, 0.96)
-	box.set_corner_radius_all(10)
-	box.set_content_margin_all(24)
-	box.border_color = Color(0.32, 0.45, 0.6, 0.7)
-	box.set_border_width_all(1)
-	return box
+func _style() -> StyleBoxTexture:
+	return UiTheme.panel()
 
 
 func _label(text: String, size: int, color: Color) -> Label:

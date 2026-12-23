@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bgearoverlayprobe"]
+
+[ext_resource type="Script" path="res://tools/gear_overlay_probe.gd" id="1_gear"]
+
+[node name="GearOverlayProbe" type="Node"]
+script = ExtResource("1_gear")

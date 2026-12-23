@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "modern_forest_vertical_slice",
+  "display_name": "現代森林 · 垂直樣板",
+  "seed": 20261223,
+  "radius": 84,
+  "elevation_px": 10,
+  "sanctum": {
+    "radius": 15.0,
+    "tower_ring": 7.4,
+    "tower_count": 8,
+    "barracks_ring": 11.0,
+    "barracks_angles_deg": [-90.0, 90.0],
+    "plaza_terrain": "wetstone"
+  },
+  "regions": [
+    {"id": "woodland_nw", "kind": "woodland", "center": [-34, -34], "rx": 24, "rz": 22, "density": 0.95, "base": "grass_dark"},
+    {"id": "ruins_ne", "kind": "ruins", "center": [25, -36], "rx": 14, "rz": 12, "density": 0.25, "base": "wetstone"},
+    {"id": "plateau_sw", "kind": "plateau", "center": [-36, 32], "rx": 28, "rz": 24, "base": "grass_mid", "rim": "terrace", "levels": [{"norm": 0.40, "height": 2}, {"norm": 0.80, "height": 1}]},
+    {"id": "woodland_s", "kind": "woodland", "center": [24, 42], "rx": 20, "rz": 20, "density": 0.8, "base": "grass_dark"},
+    {"id": "hill_n", "kind": "plateau", "center": [-12, -58], "rx": 13, "rz": 10, "base": "grass_mid", "rim": "terrace", "levels": [{"norm": 0.68, "height": 1}]},
+    {"id": "creek_valley", "kind": "valley", "center": [50, 0], "rx": 15, "rz": 84, "density": 0.45, "base": "leaf"}
+  ],
+  "creek": {
+    "points": [[44, -84], [50, -62], [44, -42], [54, -20], [48, 2], [56, 24], [48, 46], [54, 68], [50, 84]],
+    "width": 4.2,
+    "shore": 2.4
+  },
+  "roads": [
+    {"id": "ring", "type": "ring", "radius": 28.0, "wobble": 3.0, "lobes": 3, "phase": 0.4, "width": 2.6},
+    {"id": "spoke_nw_grove", "type": "polyline", "width": 2.4, "points": [[-10, -10], [-16, -20], [-24, -27], [-36, -35]]},
+    {"id": "spoke_ne_ruins", "type": "polyline", "width": 2.4, "points": [[10, -10], [12, -20], [19, -28], [21, -32]]},
+    {"id": "spoke_sw_plateau", "type": "polyline", "width": 2.6, "points": [[-10, 10], [-14, 24], [-18, 47], [-29, 40], [-36, 32]]},
+    {"id": "spoke_se_wood", "type": "polyline", "width": 2.4, "points": [[10, 10], [14, 20], [18, 30], [24, 42]]},
+    {"id": "spoke_e_bridge", "type": "polyline", "width": 3.0, "points": [[14, 0], [24, 0], [36, 2], [48, 2], [60, 2], [72, 2]]},
+    {"id": "spoke_n_hill", "type": "polyline", "width": 2.2, "points": [[0, -14], [-6, -26], [-12, -44], [-16, -46], [-16, -56], [-12, -58]]},
+    {"id": "branch_grove_ring", "type": "polyline", "width": 2.0, "points": [[-14, -27], [-22, -31], [-30, -36]]},
+    {"id": "branch_ruins_bypass", "type": "polyline", "width": 2.0, "points": [[28, -14], [27, -24], [23, -30]]},
+    {"id": "branch_plateau_east", "type": "polyline", "width": 2.2, "points": [[6, 26], [2, 36], [-8, 41], [-16, 42], [-29, 32], [-35, 32]]},
+    {"id": "trail_creek_view", "type": "polyline", "width": 1.8, "points": [[26, 22], [34, 24], [40, 23]]},
+    {"id": "bypass_west", "type": "polyline", "width": 1.8, "points": [[-44, -28], [-54, -24], [-60, -8], [-60, 14], [-64, 26], [-64, 38], [-58, 42]]},
+    {"id": "spoke_south", "type": "polyline", "width": 2.2, "points": [[0, 14], [2, 26], [4, 44], [8, 60], [12, 76]]}
+  ],
+  "ramps": [
+    {"id": "ramp_plateau_south", "from": [-18, 47], "to": [-30, 40], "width": 3.4, "from_h": 0, "to_h": 2},
+    {"id": "ramp_plateau_west", "from": [-58, 42], "to": [-40, 33], "width": 3.2, "from_h": 0, "to_h": 2},
+    {"id": "ramp_plateau_east", "from": [-16, 42], "to": [-29, 32], "width": 3.2, "from_h": 0, "to_h": 2},
+    {"id": "ramp_hill_south", "from": [-16, -46], "to": [-16, -56], "width": 2.8, "from_h": 0, "to_h": 1}
+  ],
+  "spawn_points": [[72, 2], [58, 58], [12, 76], [-62, 34], [-64, -6], [-48, -62], [-12, -74], [40, -70]],
+  "landmarks": [
+    {"id": "grove_heart", "kind": "grove", "pos": [-36, -36]},
+    {"id": "ruin_gate", "kind": "ruin", "pos": [25, -37]},
+    {"id": "plateau_crown", "kind": "plateau", "pos": [-36, 32]},
+    {"id": "creek_bridge", "kind": "bridge", "pos": [48, 2]},
+    {"id": "fallen_giant", "kind": "grove", "pos": [26, 44]},
+    {"id": "north_beacon", "kind": "plateau", "pos": [-12, -58]}
+  ],
+  "start_pos": [0, 6],
+  "camera": {"overview_zoom": 0.55, "follow_zoom": 1.0, "overview_focus": "defense"},
+  "render": {"chunk_cells": 32, "cull_margin": 120.0, "tree_count": 170, "scatter_count": 2400}
+}

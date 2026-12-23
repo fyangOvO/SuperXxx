@@ -71,7 +71,8 @@ func _option_button(option: Dictionary) -> Control:
 	var button := Button.new()
 	button.text = "%s\n%s" % [option["label"], option["text"]]
 	button.add_theme_font_size_override("font_size", 19)
-	button.custom_minimum_size = Vector2(0, 66)
+	button.custom_minimum_size = Vector2(0, 72)
+	UiTheme.style_button(button)
 	button.pressed.connect(func() -> void:
 		visible = false
 		chosen.emit(option)
@@ -80,19 +81,8 @@ func _option_button(option: Dictionary) -> Control:
 
 
 func _theme() -> Theme:
-	var theme := Theme.new()
-	var font: Font = load("res://assets/fonts/NotoSansTC-Variable.ttf")
-	if font != null:
-		theme.default_font = font
-	theme.default_font_size = 19
-	return theme
+	return UiTheme.theme()
 
 
-func _style() -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.05, 0.07, 0.10, 0.97)
-	box.set_corner_radius_all(12)
-	box.set_content_margin_all(24)
-	box.border_color = Color(0.42, 0.55, 0.72, 0.8)
-	box.set_border_width_all(2)
-	return box
+func _style() -> StyleBoxTexture:
+	return UiTheme.panel()

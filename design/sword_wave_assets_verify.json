@@ -1,0 +1,286 @@
+{
+  "file": "C:\\Users\\11265\\Doubao\\chats\\2026-12-18\\new-chat-2\\art_delivery\\sword_wave\\sword_wave.png",
+  "verdict": "PASS",
+  "checks_total": 42,
+  "checks_pass": 42,
+  "frames": [
+    {
+      "i": 0,
+      "w": 50,
+      "h": 23,
+      "cx": 29.91176470588235,
+      "cy": 9.452205882352942,
+      "opaque": 272,
+      "hash": "af2325a2d64c",
+      "same_adj": 0.6717724288840262
+    },
+    {
+      "i": 1,
+      "w": 52,
+      "h": 23,
+      "cx": 30.297994269340975,
+      "cy": 10.137535816618911,
+      "opaque": 349,
+      "hash": "a5f1bcefeea1",
+      "same_adj": 0.7016393442622951
+    },
+    {
+      "i": 2,
+      "w": 52,
+      "h": 23,
+      "cx": 30.244075829383885,
+      "cy": 10.92654028436019,
+      "opaque": 422,
+      "hash": "bdc0e2d9fc88",
+      "same_adj": 0.7489986648865153
+    },
+    {
+      "i": 3,
+      "w": 51,
+      "h": 23,
+      "cx": 30.038961038961038,
+      "cy": 9.785714285714286,
+      "opaque": 308,
+      "hash": "af99ee1dd5d4",
+      "same_adj": 0.7064393939393939
+    }
+  ],
+  "pose_diff": [
+    [
+      0.0,
+      0.49859154929577465,
+      0.6533018867924528,
+      0.3365695792880259
+    ],
+    [
+      0.49859154929577465,
+      0.0,
+      0.4780600461893764,
+      0.36033519553072624
+    ],
+    [
+      0.6533018867924528,
+      0.4780600461893764,
+      0.0,
+      0.5295508274231678
+    ],
+    [
+      0.3365695792880259,
+      0.36033519553072624,
+      0.5295508274231678,
+      0.0
+    ]
+  ],
+  "checks": [
+    {
+      "name": "size 256x32",
+      "ok": true,
+      "detail": "256x32"
+    },
+    {
+      "name": "alpha binary 0/255",
+      "ok": true,
+      "detail": "[0, 255]"
+    },
+    {
+      "name": "palette subset of 8 colours",
+      "ok": true,
+      "detail": "used=6 oop=[]"
+    },
+    {
+      "name": "colours <= 16",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "F0 same-adj >= 0.55",
+      "ok": true,
+      "detail": "0.672"
+    },
+    {
+      "name": "F1 same-adj >= 0.55",
+      "ok": true,
+      "detail": "0.702"
+    },
+    {
+      "name": "F2 same-adj >= 0.55",
+      "ok": true,
+      "detail": "0.749"
+    },
+    {
+      "name": "F3 same-adj >= 0.55",
+      "ok": true,
+      "detail": "0.706"
+    },
+    {
+      "name": "F0 isolated <= 0.05",
+      "ok": true,
+      "detail": "0.0000"
+    },
+    {
+      "name": "F1 isolated <= 0.05",
+      "ok": true,
+      "detail": "0.0000"
+    },
+    {
+      "name": "F2 isolated <= 0.05",
+      "ok": true,
+      "detail": "0.0000"
+    },
+    {
+      "name": "F3 isolated <= 0.05",
+      "ok": true,
+      "detail": "0.0000"
+    },
+    {
+      "name": "F0 width 40-56",
+      "ok": true,
+      "detail": "50"
+    },
+    {
+      "name": "F0 height 18-26",
+      "ok": true,
+      "detail": "23"
+    },
+    {
+      "name": "F0 ratio 2.0-2.5",
+      "ok": true,
+      "detail": "2.17"
+    },
+    {
+      "name": "F0 left/right margin >= 4",
+      "ok": true,
+      "detail": "L6 R8"
+    },
+    {
+      "name": "F1 width 40-56",
+      "ok": true,
+      "detail": "52"
+    },
+    {
+      "name": "F1 height 18-26",
+      "ok": true,
+      "detail": "23"
+    },
+    {
+      "name": "F1 ratio 2.0-2.5",
+      "ok": true,
+      "detail": "2.26"
+    },
+    {
+      "name": "F1 left/right margin >= 4",
+      "ok": true,
+      "detail": "L4 R8"
+    },
+    {
+      "name": "F2 width 40-56",
+      "ok": true,
+      "detail": "52"
+    },
+    {
+      "name": "F2 height 18-26",
+      "ok": true,
+      "detail": "23"
+    },
+    {
+      "name": "F2 ratio 2.0-2.5",
+      "ok": true,
+      "detail": "2.26"
+    },
+    {
+      "name": "F2 left/right margin >= 4",
+      "ok": true,
+      "detail": "L4 R8"
+    },
+    {
+      "name": "F3 width 40-56",
+      "ok": true,
+      "detail": "51"
+    },
+    {
+      "name": "F3 height 18-26",
+      "ok": true,
+      "detail": "23"
+    },
+    {
+      "name": "F3 ratio 2.0-2.5",
+      "ok": true,
+      "detail": "2.22"
+    },
+    {
+      "name": "F3 left/right margin >= 4",
+      "ok": true,
+      "detail": "L5 R8"
+    },
+    {
+      "name": "4 frames unique hashes",
+      "ok": true,
+      "detail": "['af2325a2d64c', 'a5f1bcefeea1', 'bdc0e2d9fc88', 'af99ee1dd5d4']"
+    },
+    {
+      "name": "pose diff min > 0.15 (no duplicate)",
+      "ok": true,
+      "detail": "min=0.337"
+    },
+    {
+      "name": "no 2-pose alternation (F0!=F2, F1!=F3)",
+      "ok": true,
+      "detail": "F0F2=0.653 F1F3=0.360"
+    },
+    {
+      "name": "centroid drift <= 4px",
+      "ok": true,
+      "detail": "max=0.86"
+    },
+    {
+      "name": "width drift <= 5%",
+      "ok": true,
+      "detail": "3.8%"
+    },
+    {
+      "name": "height drift <= 5%",
+      "ok": true,
+      "detail": "0.0%"
+    },
+    {
+      "name": "F0 tip bright on right",
+      "ok": true,
+      "detail": "right cols=['#F6F9FA']"
+    },
+    {
+      "name": "F0 tail on left",
+      "ok": true,
+      "detail": "left cols=['#4D8280', '#A5D7D8']"
+    },
+    {
+      "name": "F1 tip bright on right",
+      "ok": true,
+      "detail": "right cols=['#E5EBEE', '#F6F9FA']"
+    },
+    {
+      "name": "F1 tail on left",
+      "ok": true,
+      "detail": "left cols=['#4D8280']"
+    },
+    {
+      "name": "F2 tip bright on right",
+      "ok": true,
+      "detail": "right cols=['#E5EBEE', '#F6F9FA']"
+    },
+    {
+      "name": "F2 tail on left",
+      "ok": true,
+      "detail": "left cols=['#4D8280']"
+    },
+    {
+      "name": "F3 tip bright on right",
+      "ok": true,
+      "detail": "right cols=['#F6F9FA']"
+    },
+    {
+      "name": "F3 tail on left",
+      "ok": true,
+      "detail": "left cols=['#4D8280']"
+    }
+  ]
+}

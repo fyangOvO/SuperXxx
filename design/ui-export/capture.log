@@ -1,0 +1,158 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 31.0.101.4502 - Compatibility - Using Device: Intel - Intel(R) UHD Graphics 730
+
+[UICAP] shot_cover.png 1600x900
+[UICAP] step dialogue
+[UICAP] dialogue playing
+[UICAP] dialogue timer done
+[UICAP] shot_dialogue.png 1600x900
+[UICAP] shot_info_tree.png 1600x900
+[MAIN] iso arena built: tiles=2401 decor=40 ambient=5
+WARNING: No Bone2D children of node root. Cannot calculate bone length or angle reliably.
+Using transform rotation for bone angle.
+   at: calculate_length_and_rotation (scene/2d/skeleton_2d.cpp:451)
+   GDScript backtrace (most recent call first):
+       [0] _build_skeleton (res://scripts/hero_rig.gd:139)
+       [1] _ready (res://scripts/hero_rig.gd:110)
+       [2] _ready (res://scripts/hero.gd:148)
+       [3] _build_actors (res://scripts/main.gd:171)
+       [4] _ready (res://scripts/main.gd:43)
+       [5] run (res://tools/ui_capture.gd:66)
+WARNING: No Bone2D children of node spine. Cannot calculate bone length or angle reliably.
+Using transform rotation for bone angle.
+   at: calculate_length_and_rotation (scene/2d/skeleton_2d.cpp:451)
+   GDScript backtrace (most recent call first):
+       [0] _build_skeleton (res://scripts/hero_rig.gd:141)
+       [1] _ready (res://scripts/hero_rig.gd:110)
+       [2] _ready (res://scripts/hero.gd:148)
+       [3] _build_actors (res://scripts/main.gd:171)
+       [4] _ready (res://scripts/main.gd:43)
+       [5] run (res://tools/ui_capture.gd:66)
+WARNING: No Bone2D children of node chest. Cannot calculate bone length or angle reliably.
+Using transform rotation for bone angle.
+   at: calculate_length_and_rotation (scene/2d/skeleton_2d.cpp:451)
+   GDScript backtrace (most recent call first):
+       [0] _build_skeleton (res://scripts/hero_rig.gd:141)
+       [1] _ready (res://scripts/hero_rig.gd:110)
+       [2] _ready (res://scripts/hero.gd:148)
+       [3] _build_actors (res://scripts/main.gd:171)
+       [4] _ready (res://scripts/main.gd:43)
+       [5] run (res://tools/ui_capture.gd:66)
+WARNING: No Bone2D children of node arm_l. Cannot calculate bone length or angle reliably.
+Using transform rotation for bone angle.
+   at: calculate_length_and_rotation (scene/2d/skeleton_2d.cpp:451)
+   GDScript backtrace (most recent call first):
+       [0] _build_skeleton (res://scripts/hero_rig.gd:141)
+       [1] _ready (res://scripts/hero_rig.gd:110)
+       [2] _ready (res://scripts/hero.gd:148)
+       [3] _build_actors (res://scripts/main.gd:171)
+       [4] _ready (res://scripts/main.gd:43)
+       [5] run (res://tools/ui_capture.gd:66)
+WARNING: No Bone2D children of node forearm_l. Cannot calculate bone length or angle reliably.
+Using transform rotation for bone angle.
+   at: calculate_length_and_rotation (scene/2d/skeleton_2d.cpp:451)
+   GDScript backtrace (most recent call first):
+       [0] _build_skeleton (res://scripts/hero_rig.gd:141)
+       [1] _ready (res://scripts/hero_rig.gd:110)
+       [2] _ready (res://scripts/hero.gd:148)
+       [3] _build_actors (res://scripts/main.gd:171)
+       [4] _ready (res://scripts/main.gd:43)
+       [5] run (res://tools/ui_capture.gd:66)
+WARNING: No Bone2D children of node arm_r. Cannot calculate bone length or angle reliably.
+Using transform rotation for bone angle.
+   at: calculate_length_and_rotation (scene/2d/skeleton_2d.cpp:451)
+   GDScript backtrace (most recent call first):
+       [0] _build_skeleton (res://scripts/hero_rig.gd:141)
+       [1] _ready (res://scripts/hero_rig.gd:110)
+       [2] _ready (res://scripts/hero.gd:148)
+       [3] _build_actors (res://scripts/main.gd:171)
+       [4] _ready (res://scripts/main.gd:43)
+       [5] run (res://tools/ui_capture.gd:66)
+WARNING: No Bone2D children of node forearm_r. Cannot calculate bone length or angle reliably.
+Using transform rotation for bone angle.
+   at: calculate_length_and_rotation (scene/2d/skeleton_2d.cpp:451)
+   GDScript backtrace (most recent call first):
+       [0] _build_skeleton (res://scripts/hero_rig.gd:141)
+       [1] _ready (res://scripts/hero_rig.gd:110)
+       [2] _ready (res://scripts/hero.gd:148)
+       [3] _build_actors (res://scripts/main.gd:171)
+       [4] _ready (res://scripts/main.gd:43)
+       [5] run (res://tools/ui_capture.gd:66)
+WARNING: No Bone2D children of node thigh_l. Cannot calculate bone length or angle reliably.
+Using transform rotation for bone angle.
+   at: calculate_length_and_rotation (scene/2d/skeleton_2d.cpp:451)
+   GDScript backtrace (most recent call first):
+       [0] _build_skeleton (res://scripts/hero_rig.gd:141)
+       [1] _ready (res://scripts/hero_rig.gd:110)
+       [2] _ready (res://scripts/hero.gd:148)
+       [3] _build_actors (res://scripts/main.gd:171)
+       [4] _ready (res://scripts/main.gd:43)
+       [5] run (res://tools/ui_capture.gd:66)
+WARNING: No Bone2D children of node shin_l. Cannot calculate bone length or angle reliably.
+Using transform rotation for bone angle.
+   at: calculate_length_and_rotation (scene/2d/skeleton_2d.cpp:451)
+   GDScript backtrace (most recent call first):
+       [0] _build_skeleton (res://scripts/hero_rig.gd:141)
+       [1] _ready (res://scripts/hero_rig.gd:110)
+       [2] _ready (res://scripts/hero.gd:148)
+       [3] _build_actors (res://scripts/main.gd:171)
+       [4] _ready (res://scripts/main.gd:43)
+       [5] run (res://tools/ui_capture.gd:66)
+WARNING: No Bone2D children of node thigh_r. Cannot calculate bone length or angle reliably.
+Using transform rotation for bone angle.
+   at: calculate_length_and_rotation (scene/2d/skeleton_2d.cpp:451)
+   GDScript backtrace (most recent call first):
+       [0] _build_skeleton (res://scripts/hero_rig.gd:141)
+       [1] _ready (res://scripts/hero_rig.gd:110)
+       [2] _ready (res://scripts/hero.gd:148)
+       [3] _build_actors (res://scripts/main.gd:171)
+       [4] _ready (res://scripts/main.gd:43)
+       [5] run (res://tools/ui_capture.gd:66)
+WARNING: No Bone2D children of node shin_r. Cannot calculate bone length or angle reliably.
+Using transform rotation for bone angle.
+   at: calculate_length_and_rotation (scene/2d/skeleton_2d.cpp:451)
+   GDScript backtrace (most recent call first):
+       [0] _build_skeleton (res://scripts/hero_rig.gd:141)
+       [1] _ready (res://scripts/hero_rig.gd:110)
+       [2] _ready (res://scripts/hero.gd:148)
+       [3] _build_actors (res://scripts/main.gd:171)
+       [4] _ready (res://scripts/main.gd:43)
+       [5] run (res://tools/ui_capture.gd:66)
+ERROR: Condition "det == 0" is true.
+   at: affine_invert (core/math/transform_2d.cpp:51)
+ERROR: Condition "det == 0" is true.
+   at: affine_invert (core/math/transform_2d.cpp:51)
+ERROR: Condition "det == 0" is true.
+   at: affine_invert (core/math/transform_2d.cpp:51)
+ERROR: Condition "det == 0" is true.
+   at: affine_invert (core/math/transform_2d.cpp:51)
+ERROR: Condition "det == 0" is true.
+   at: affine_invert (core/math/transform_2d.cpp:51)
+ERROR: Condition "det == 0" is true.
+   at: affine_invert (core/math/transform_2d.cpp:51)
+ERROR: Condition "det == 0" is true.
+   at: affine_invert (core/math/transform_2d.cpp:51)
+ERROR: Condition "det == 0" is true.
+   at: affine_invert (core/math/transform_2d.cpp:51)
+ERROR: Condition "det == 0" is true.
+   at: affine_invert (core/math/transform_2d.cpp:51)
+ERROR: Condition "det == 0" is true.
+   at: affine_invert (core/math/transform_2d.cpp:51)
+ERROR: Condition "det == 0" is true.
+   at: affine_invert (core/math/transform_2d.cpp:51)
+ERROR: Condition "det == 0" is true.
+   at: affine_invert (core/math/transform_2d.cpp:51)
+ERROR: Condition "det == 0" is true.
+   at: affine_invert (core/math/transform_2d.cpp:51)
+ERROR: Condition "det == 0" is true.
+   at: affine_invert (core/math/transform_2d.cpp:51)
+ERROR: Condition "det == 0" is true.
+   at: affine_invert (core/math/transform_2d.cpp:51)
+ERROR: Condition "det == 0" is true.
+   at: affine_invert (core/math/transform_2d.cpp:51)
+[UICAP] shot_main_hud.png 1600x900
+[UICAP] chapter busy=true trans_busy=false
+[UICAP] shot_chapter_intro.png 1600x900
+[UICAP] shot_boss_intro.png 1600x900
+[UICAP] shot_victory.png 1600x900
+[UICAP] === DONE ===

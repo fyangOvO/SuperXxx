@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "trees": [
+    {
+      "id": "hero",
+      "name": "英雄星盤",
+      "file": "res://data/talents/hero.json",
+      "currency": "hero_points",
+      "center": [
+        900.0,
+        700.0
+      ],
+      "canvas": [
+        1800.0,
+        1400.0
+      ],
+      "branches": {
+        "core": "#A5D7D8",
+        "tower": "#72B2AC",
+        "barrack": "#B79A60",
+        "aura": "#7E6098",
+        "skill": "#E0C68A",
+        "element": "#C86A54",
+        "econ": "#7EE08A",
+        "event": "#9FB3C8",
+        "armory": "#D6F0F0",
+        "incr": "#FFD166",
+        "stat": "#72B2AC",
+        "act": "#E0C68A",
+        "pass": "#7EE08A",
+        "mast": "#C86A54"
+      }
+    },
+    {
+      "id": "crystal",
+      "name": "水晶星盤",
+      "file": "res://data/talents/crystal.json",
+      "currency": "essence",
+      "center": [
+        1000.0,
+        800.0
+      ],
+      "canvas": [
+        2000.0,
+        1600.0
+      ],
+      "branches": {
+        "core": "#A5D7D8",
+        "tower": "#72B2AC",
+        "barrack": "#B79A60",
+        "aura": "#7E6098",
+        "skill": "#E0C68A",
+        "element": "#C86A54",
+        "econ": "#7EE08A",
+        "event": "#9FB3C8",
+        "armory": "#D6F0F0",
+        "incr": "#FFD166",
+        "stat": "#72B2AC",
+        "act": "#E0C68A",
+        "pass": "#7EE08A",
+        "mast": "#C86A54"
+      }
+    }
+  ],
+  "branch_colors": {
+    "core": "#A5D7D8",
+    "tower": "#72B2AC",
+    "barrack": "#B79A60",
+    "aura": "#7E6098",
+    "skill": "#E0C68A",
+    "element": "#C86A54",
+    "econ": "#7EE08A",
+    "event": "#9FB3C8",
+    "armory": "#D6F0F0",
+    "incr": "#FFD166",
+    "stat": "#72B2AC",
+    "act": "#E0C68A",
+    "pass": "#7EE08A",
+    "mast": "#C86A54"
+  }
+}

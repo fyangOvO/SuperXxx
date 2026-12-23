@@ -1,0 +1,14 @@
+{
+  "verdict": "PASS",
+  "total": 1296,
+  "passed": 1296,
+  "total_painted_px": 48643281,
+  "empty_frames": 96,
+  "base_palette_size": 64,
+  "disk_extra": [],
+  "disk_missing": [],
+  "alias_issues": [],
+  "failure_count": 0,
+  "failures": [],
+  "note": "独立复测：色板从48底表实提；空帧⊆v1同槽动作方向实算集；不采信生成方QA。"
+}

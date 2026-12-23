@@ -1,0 +1,194 @@
+{
+ "root": "C:\\Users\\11265\\Doubao\\chats\\2026-12-18/new-chat-2/art_delivery\\barracks",
+ "verdict": "PASS",
+ "guard_tint_in_gd": "#9EC9FF",
+ "checks": [
+  {
+   "name": "GUARD_TINT in gd == ally main",
+   "ok": true,
+   "detail": "gd=#9EC9FF ally=#9EC9FF"
+  },
+  {
+   "name": "barracks_body metrics",
+   "ok": true,
+   "detail": "size=(128, 160) frames=1 col=27/56 adj=0.689 iso=0.0089 oop=0"
+  },
+  {
+   "name": "barracks_damaged metrics",
+   "ok": true,
+   "detail": "size=(128, 160) frames=1 col=28/56 adj=0.677 iso=0.0103 oop=0"
+  },
+  {
+   "name": "barracks_banner metrics",
+   "ok": true,
+   "detail": "size=(48, 96) frames=1 col=19/24 adj=0.617 iso=0.0411 oop=0"
+  },
+  {
+   "name": "barracks_banner_wave metrics",
+   "ok": true,
+   "detail": "size=(192, 96) frames=4 col=19/24 adj=0.593 iso=0.0411 oop=0"
+  },
+  {
+   "name": "barracks_unlock metrics",
+   "ok": true,
+   "detail": "size=(768, 96) frames=4 col=17/40 adj=0.685 iso=0.0368 oop=0"
+  },
+  {
+   "name": "body anchor (64,144) opaque",
+   "ok": true,
+   "detail": "255"
+  },
+  {
+   "name": "banner anchor (8,88) opaque",
+   "ok": true,
+   "detail": "255"
+  },
+  {
+   "name": "damaged mask identical",
+   "ok": true,
+   "detail": "body=6517 damaged=6517"
+  },
+  {
+   "name": "damaged changed 6%-40%",
+   "ok": true,
+   "detail": "frac=0.2234"
+  },
+  {
+   "name": "damaged cracks (night/teal up)",
+   "ok": true,
+   "detail": "night 843->1175, teal 0->163"
+  },
+  {
+   "name": "banner pole cols 0..10 identical",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "banner pose min >=0.06",
+   "ok": true,
+   "detail": "min=0.4434 all=[0.4434, 0.5961, 0.4458, 0.6507, 0.5628, 0.6154]"
+  },
+  {
+   "name": "banner centroid drift <=8px",
+   "ok": true,
+   "detail": "drift=7.37"
+  },
+  {
+   "name": "banner bbox drift <=3%",
+   "ok": true,
+   "detail": "w=0.0% h=0.0%"
+  },
+  {
+   "name": "unlock iso aspect 1.85-2.25",
+   "ok": true,
+   "detail": "aspect=1.945"
+  },
+  {
+   "name": "unlock ring centre transparent",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "unlock pose min >=0.06",
+   "ok": true,
+   "detail": "min=0.7008"
+  },
+  {
+   "name": "unlock centre drift <=8px",
+   "ok": true,
+   "detail": "drift=0.0"
+  }
+ ],
+ "assets": [
+  {
+   "key": "barracks_body",
+   "size": [
+    128,
+    160
+   ],
+   "frames": 1,
+   "max_col": 27,
+   "budget": 56,
+   "min_adj": 0.6887,
+   "max_iso": 0.0089,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "barracks_damaged",
+   "size": [
+    128,
+    160
+   ],
+   "frames": 1,
+   "max_col": 28,
+   "budget": 56,
+   "min_adj": 0.6769,
+   "max_iso": 0.01028,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "barracks_banner",
+   "size": [
+    48,
+    96
+   ],
+   "frames": 1,
+   "max_col": 19,
+   "budget": 24,
+   "min_adj": 0.6167,
+   "max_iso": 0.04112,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "barracks_banner_wave",
+   "size": [
+    192,
+    96
+   ],
+   "frames": 4,
+   "max_col": 19,
+   "budget": 24,
+   "min_adj": 0.593,
+   "max_iso": 0.04112,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  },
+  {
+   "key": "barracks_unlock",
+   "size": [
+    768,
+    96
+   ],
+   "frames": 4,
+   "max_col": 17,
+   "budget": 40,
+   "min_adj": 0.6852,
+   "max_iso": 0.03677,
+   "oop": 0,
+   "alpha": [
+    0,
+    255
+   ],
+   "pass_": true
+  }
+ ]
+}

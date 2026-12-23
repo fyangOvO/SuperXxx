@@ -35,6 +35,16 @@ const MULTIPLIERS := {
 	"immune": 0.0,
 }
 
+## 元素中文名 → 素材/天賦用的英文 key（反應前置名稱 reaction_<a>_<b> 用）
+const KEY := {
+	"風": "wind", "火": "fire", "冰": "ice", "雷": "lightning",
+	"毒": "poison", "光": "light", "暗": "dark",
+}
+
+
+static func key(element_name: String) -> String:
+	return String(KEY.get(element_name, ""))
+
 
 static func color(element_name: String) -> Color:
 	return COLORS.get(element_name, COLORS[NONE])

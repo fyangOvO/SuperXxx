@@ -20,11 +20,45 @@ const POOL := [
 ]
 
 
-static func draw(count: int, rng: RandomNumberGenerator, wave: int) -> Array:
-	## 波次越高，高階卡出現機率越高；同一次抽卡不重複。
+## 技能分級升級卡：每次抽卡保證至少一張，讓「基礎 → 升級」始終可選。
+static func _upgrade_cards(runtime: SkillRuntime) -> Array:
+	if runtime == null:
+		return []
+	var result: Array = []
+	for line in runtime.lines():
+		if runtime.maxed(String(line)):
+			continue
+		var current := runtime.tier_info(String(line))
+		var next_one := runtime.tier_info(String(line), runtime.level(String(line)) + 1)
+		if current.is_empty() or next_one.is_empty():
+			continue
+		var from_tier := int(current.get("tier", 1))
+		var to_tier := int(next_one.get("tier", from_tier + 1))
+		var bonus := int(round((float(next_one.get("damage", 1.0)) - float(current.get("damage", 1.0))) * 100.0))
+		result.append({
+			"id": "upgrade_" + String(line),
+			"name": "%s Lv.%d→%d" % [String(current.get("name", line)), from_tier, to_tier],
+			"tier": 1 if to_tier < 3 else 2,
+			"effects": [],
+			"upgrade": String(line),
+			"desc": "%d 發　體積 %.2fx　傷害 +%d%%\n配色 %s → %s\n%s" % [
+				int(next_one.get("count", 1)), float(next_one.get("scale", 1.0)), bonus,
+				String(current.get("palette", "")), String(next_one.get("palette", "")),
+				String(next_one.get("name", "")),
+			],
+		})
+	return result
+
+
+static func draw(count: int, rng: RandomNumberGenerator, wave: int, runtime: SkillRuntime = null) -> Array:
+	## 波次越高，高階卡出現機率越高；同一次抽卡不重複。技能升級卡至少一張。
 	var pool := POOL.duplicate()
 	pool.shuffle()
 	var result: Array = []
+	var upgrades := _upgrade_cards(runtime)
+	if not upgrades.is_empty():
+		upgrades.shuffle()
+		result.append(upgrades[0])
 	for card in pool:
 		if result.size() >= count:
 			break
@@ -33,5 +67,9 @@ static func draw(count: int, rng: RandomNumberGenerator, wave: int) -> Array:
 		if rng.randf() <= chance:
 			result.append(card)
 	while result.size() < count:
-		result.append(POOL[rng.randi_range(0, POOL.size() - 1)])
+		var fallback: Array = upgrades if not upgrades.is_empty() else POOL
+		var picked: Dictionary = fallback[rng.randi_range(0, fallback.size() - 1)]
+		if not result.has(picked):
+			result.append(picked)
+	result.shuffle()
 	return result

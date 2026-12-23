@@ -1,0 +1,54 @@
+{
+  "format_version": 1,
+  "scripts": {
+    "prologue": [
+      {
+        "speaker": "守晶者 · 艾琳",
+        "portrait": "hero",
+        "text": "森林深處的晶核又亮了……但這一次，光裡混著腐蝕的影子。",
+        "choices": [
+          { "text": "守護水晶，立刻出發", "action": "start_game" },
+          { "text": "先聽我說明操作", "action": "tutorial" }
+        ]
+      },
+      {
+        "speaker": "守晶者 · 艾琳",
+        "portrait": "crystal",
+        "text": "WASD 移動、左鍵近戰、右鍵元素技；Q/E 施放技能，1–7 切換元素。附屬箭塔會自動開火，空白鍵開啟下一波。",
+        "choices": [
+          { "text": "明白了，出發", "action": "start_game" }
+        ]
+      },
+      {
+        "speaker": "守晶者 · 艾琳",
+        "portrait": "crystal",
+        "text": "水晶碎裂時站進金色修復圈就能搶修。別讓它崩解……這片森林只能靠我們了。",
+        "next": -1
+      }
+    ],
+    "chapter_1": [
+      {
+        "speaker": "守晶者 · 艾琳",
+        "portrait": "hero",
+        "text": "第一幕 · 巡獵。野獸正從林線逼近，先穩住外圈箭塔。",
+        "next": -1
+      }
+    ],
+    "boss_intro": [
+      {
+        "speaker": "森林異變",
+        "portrait": "crystal",
+        "text": "地層在震動……巨角鹿王帶著腐晶衝破了封印！",
+        "next": -1
+      }
+    ],
+    "victory": [
+      {
+        "speaker": "守晶者 · 艾琳",
+        "portrait": "hero",
+        "text": "晶核重新穩定下來了。帶著這份戰果，往更深的主题繼續走吧。",
+        "next": -1
+      }
+    ]
+  }
+}

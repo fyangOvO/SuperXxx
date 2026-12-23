@@ -1,0 +1,113 @@
+{
+ "elevation_px": 10.0,
+ "ramps": {
+  "ramp_plateau_south": {
+   "file": "ramp_plateau_south.png",
+   "anchor": [
+    -2317,
+    128
+   ],
+   "size": [
+    314,
+    356
+   ],
+   "signature": {
+    "from": [
+     -18.0,
+     47.0
+    ],
+    "to": [
+     -30.0,
+     40.0
+    ],
+    "width": 3.4,
+    "from_h": 0,
+    "to_h": 2,
+    "elevation_px": 10.0,
+    "step_len": 0.46,
+    "skirt_px": 8
+   }
+  },
+  "ramp_plateau_west": {
+   "file": "ramp_plateau_west.png",
+   "anchor": [
+    -3225,
+    -293
+   ],
+   "size": [
+    914,
+    206
+   ],
+   "signature": {
+    "from": [
+     -58.0,
+     42.0
+    ],
+    "to": [
+     -40.0,
+     33.0
+    ],
+    "width": 3.2,
+    "from_h": 0,
+    "to_h": 2,
+    "elevation_px": 10.0,
+    "step_len": 0.46,
+    "skirt_px": 8
+   }
+  },
+  "ramp_plateau_east": {
+   "file": "ramp_plateau_east.png",
+   "anchor": [
+    -2026,
+    21
+   ],
+   "size": [
+    244,
+    410
+   ],
+   "signature": {
+    "from": [
+     -16.0,
+     42.0
+    ],
+    "to": [
+     -29.0,
+     32.0
+    ],
+    "width": 3.2,
+    "from_h": 0,
+    "to_h": 2,
+    "elevation_px": 10.0,
+    "step_len": 0.46,
+    "skirt_px": 8
+   }
+  },
+  "ramp_hill_south": {
+   "file": "ramp_hill_south.png",
+   "anchor": [
+    913,
+    -1187
+   ],
+   "size": [
+    414,
+    228
+   ],
+   "signature": {
+    "from": [
+     -16.0,
+     -46.0
+    ],
+    "to": [
+     -16.0,
+     -56.0
+    ],
+    "width": 2.8,
+    "from_h": 0,
+    "to_h": 1,
+    "elevation_px": 10.0,
+    "step_len": 0.46,
+    "skirt_px": 8
+   }
+  }
+ }
+}

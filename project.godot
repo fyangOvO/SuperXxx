@@ -5,7 +5,7 @@ config_version=5
 
 config/name="Crystal Survivors"
 config/description="塔防 + 肉鴿：守護中心水晶，三幕倖存"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/cover.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
@@ -16,6 +16,10 @@ Meta="*res://scripts/meta.gd"
 ThemeCatalog="*res://scripts/theme_catalog.gd"
 Balance="*res://scripts/balance.gd"
 Fx="*res://scripts/fx.gd"
+SkillFx="*res://scripts/skill_fx.gd"
+ThemeCombat="*res://scripts/theme_combat.gd"
+UiTheme="*res://scripts/ui_theme.gd"
+UiTrans="*res://scripts/ui_transition.gd"
 WindowParker="*res://scripts/window_parker.gd"
 
 [display]

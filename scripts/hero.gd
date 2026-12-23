@@ -13,14 +13,55 @@ const FRAME_PX_HIRES := 512
 const HIRES_MIN_HEIGHT := 512
 const HIRES_BASELINE_Y := 518.0
 const HIRES_CONTENT_PX := 456.0
-const ACTION_FPS := {"attack": 18.0, "hurt": 12.0, "dead": 10.0}
+const ACTION_FPS := {"attack": 18.0, "attack_wave": 18.0, "hurt": 12.0, "dead": 10.0}
 ## W1 武器外型 variant_code（與 equipment.gd WEAPON_VARIANTS / 武器層檔名一致）
 const WEAPON_VARIANTS := ["shortsword", "tachi", "rapier", "waraxe", "mace", "scimitar"]
-const WEAPON_ACTIONS := ["walk", "idle", "attack", "hurt", "dead"]  ## 武器層覆蓋的 5 動作
+const WEAPON_ACTIONS := ["walk", "idle", "attack", "attack_wave", "hurt", "dead"]  ## 武器層覆蓋的 6 動作
+## 裝扮覆蓋層：8 槽 × 5 基底(v1..v5) × 6 動作全滿。索引 = 基底索引 0..4（對應 grade），
+## 0 → v1 既有 hero_gear_*_0118.png；1..4 → gear_{slot}_{code}_{action}_{DIR}.png。
+## 與 equipment.gd BASES / manifest vtable 一致；共用基底（腿甲/脛甲/戰靴/長袍）直接重複代碼。
+const GEAR_SLOTS := ["head", "body", "neck", "hand", "leg", "shin", "foot", "cape"]
+const GEAR_ACTIONS := ["walk", "idle", "attack", "hurt", "dead", "attack_wave"]
+const GEAR_VARIANT_CODES := {
+	"head": ["", "beret", "hood", "helmet", "crown"],
+	"body": ["", "jacket", "leather", "warrobe", "holyrobe"],
+	"neck": ["", "necklace", "armlet", "pendant", "sigil"],
+	"hand": ["", "glove", "knuckle", "katar", "runglove"],
+	"leg": ["", "leggings", "warskirt", "legplate", "legplate"],
+	"shin": ["", "shinplate", "greave", "greave", "greave"],
+	"foot": ["", "ankleboot", "tallboot", "warboot", "warboot"],
+	"cape": ["", "cape", "cloak", "longrobe", "longrobe"],
+}
 const MELEE_RANGE := 2.8
 const MELEE_ARC := deg_to_rad(115.0)
 const MELEE_MULTIPLIER := 1.6
 const MELEE_COOLDOWN := 0.34
+
+## 英雄星盤主動技能：衝鋒 / 戰吼 / 旋風斬（由 grants hero_act_* 解鎖）
+const CHARGE_CD := 6.0
+const CHARGE_DIST := 4.6
+const CHARGE_HIT_RADIUS := 1.5
+const WARCRY_CD := 10.0
+const WARCRY_RADIUS := 5.0
+const WARCRY_TIME := 3.0
+const WARCRY_TAKEN_MULT := 0.6
+const WHIRL_CD := 8.0
+const WHIRL_TIME := 1.5
+const WHIRL_TICK := 0.25
+const WHIRL_RADIUS := 2.8
+## 質變「守晶護佑」：靠近水晶的減傷距離與倍率
+const GUARD_RADIUS := 4.5
+const GUARD_TAKEN_MULT := 0.8
+const PARRY_RADIUS := 3.5
+const PARRY_CHANCE := 0.25
+const PARRY_COOLDOWN := 1.0
+const MELEE_CHAIN_WINDOW := 2.5
+
+## 元素彈道升級版貼圖（ SkillFx / pixelfx ）；風沿用既有 sword_wave。
+const SKILL_SHOT := {
+	"火": "skill_fireball", "冰": "skill_ice_lance", "雷": "skill_lightning_bolt",
+	"毒": "skill_poison_orb", "光": "skill_holy_bolt", "暗": "skill_shadow_orb",
+}
 
 var max_hp := 160.0
 var speed := 9.0
@@ -40,6 +81,7 @@ var world_pos := Vector2.ZERO
 var loadout := {}
 var bag: Array = []
 var element := Elements.NONE
+var skill_runtime: SkillRuntime   ## main.gd 注入；提供技能分级的数量/体积/伤害倍率
 
 signal loadout_changed
 
@@ -48,7 +90,19 @@ var slow_left := 0.0
 
 var _melee_cd := 0.0
 var _wave_cd := 0.0
+## 主動技能狀態（衝鋒充能 / 戰吼減傷 / 旋風斬持續）
+var _charge_uses := 0
+var _charge_cd := 0.0
+var _warcry_cd := 0.0
+var _warcry_left := 0.0
+var _whirl_cd := 0.0
+var _whirl_left := 0.0
+var _whirl_tick := 0.0
+var _melee_chain := 0
+var _melee_chain_left := 0.0
+var _parry_cd := 0.0
 var _rig: HeroRig
+var input_locked := false  ## 模態面板開啟時由 main 鎖定移動與攻擊
 var _sprite: Sprite2D
 var _aim := Vector2(0, -1)    ## world 方向
 var _walk_anim := 0.0
@@ -64,6 +118,7 @@ var _action_fps := 0.0
 var _weapon_variant := ""
 var _weapon_overlay_tex: Texture2D
 var _overlay_cache := {}
+var _gear_cache := {}   ## 裝扮層貼圖快取 key = slot_action_facing
 
 
 func refresh_stats() -> void:
@@ -117,9 +172,10 @@ func replace_item(old: Dictionary, item: Dictionary) -> void:
 func _ready() -> void:
 	add_to_group("hero")
 	respawn_time = Balance.value("hero_respawn")
+	reset_actives()
 	refresh_stats()
 	hp = max_hp
-	global_position = Iso.to_screen(world_pos)
+	global_position = Iso.view_pos(world_pos)
 	var rig: HeroRig = load("res://scenes/hero_rig.tscn").instantiate() as HeroRig
 	_rig = rig
 	add_child(_rig)
@@ -130,7 +186,7 @@ func _ready() -> void:
 
 func set_world_pos(p: Vector2) -> void:
 	world_pos = p
-	global_position = Iso.to_screen(p)
+	global_position = Iso.view_pos(p)
 
 
 func _physics_process(delta: float) -> void:
@@ -141,30 +197,37 @@ func _physics_process(delta: float) -> void:
 			revive()
 		return
 	_tick_slow(delta)
+	_tick_actives(delta)
+	## 癒合光環（aura_heal）：範圍內每秒回復生命
+	var aura_heal: float = Aura.heal_per_sec(world_pos)
+	if aura_heal > 0.0 and hp < max_hp:
+		hp = minf(max_hp, hp + aura_heal * delta)
 
-	## 8 向 WASD：按螢幕方向反解到 world 方向
-	var dir := Iso.wasd_to_world(
-		Input.is_physical_key_pressed(KEY_W),
-		Input.is_physical_key_pressed(KEY_S),
-		Input.is_physical_key_pressed(KEY_A),
-		Input.is_physical_key_pressed(KEY_D)
-	)
-	if dir.length_squared() > 0.0:
-		dir = dir.normalized()
-		world_pos += dir * speed * slow_mult * delta
-		_apply_facing(dir)
-	var limit := arena_half - 1.0
-	world_pos.x = clampf(world_pos.x, -limit, limit)
-	world_pos.y = clampf(world_pos.y, -limit, limit)
-	global_position = Iso.to_screen(world_pos)
+	## 8 向 WASD：按螢幕方向反解到 world 方向（旋風斬持續期間原地旋轉）
+	if not input_locked and _whirl_left <= 0.0:
+		var dir := Iso.wasd_to_world(
+			Input.is_physical_key_pressed(KEY_W),
+			Input.is_physical_key_pressed(KEY_S),
+			Input.is_physical_key_pressed(KEY_A),
+			Input.is_physical_key_pressed(KEY_D)
+		)
+		if dir.length_squared() > 0.0:
+			dir = dir.normalized()
+			world_pos = ForestTerrain.move(world_pos, dir * speed * slow_mult * delta, 0.34)
+			_apply_facing(dir)
+	if not ForestTerrain.has_map():
+		var limit := arena_half - 1.0
+		world_pos.x = clampf(world_pos.x, -limit, limit)
+		world_pos.y = clampf(world_pos.y, -limit, limit)
+	global_position = Iso.view_pos(world_pos)
 
 	_animate(delta)
 	_update_aim()
 	_melee_cd = maxf(0.0, _melee_cd - delta)
 	_wave_cd = maxf(0.0, _wave_cd - delta)
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and _melee_cd <= 0.0:
+	if not input_locked and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and _melee_cd <= 0.0:
 		_melee()
-	elif Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and _wave_cd <= 0.0:
+	elif not input_locked and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and _wave_cd <= 0.0:
 		_wave()
 
 
@@ -177,8 +240,8 @@ func _apply_facing(dir: Vector2) -> void:
 
 
 func _animate(delta: float) -> void:
-	var moving := Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_S) \
-		or Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_D)
+	var moving := not input_locked and (Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_S) \
+		or Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_D))
 	if _action != "":
 		_action_time += delta
 		_advance_action()
@@ -260,12 +323,11 @@ func _refresh_parts() -> void:
 			_apply_body_texture(_atlas_texture("walk", _facing))
 		_refresh_weapon_overlay()  ## 轉向時武器層換對應方向
 		return
-	var rig_facing := "E" if _facing == "W" else _facing
-	_layered = _rig.apply_character_skin(rig_facing)
-	_rig.set_flip(not _layered and _facing == "W")
+	## HeroRig 內部處理 8 向回退與鏡像（W/NW/SW 自動 flip），失敗才退回整圖。
+	_layered = _rig.apply_character_skin(_facing)
 	if _layered:
 		_was_moving = false
-		_rig.play("walk" if _was_moving else "idle")
+		_rig.play("idle")
 	else:
 		_rig.hide_character_parts()
 		_apply_body_texture(_atlas_texture("walk", _facing))
@@ -299,6 +361,7 @@ func _load_weapon_variant() -> void:
 		_weapon_variant = ""
 	_overlay_cache.clear()
 	_atlas_cache.clear()  ## body 貼圖快取也含新舊含劍/無劍版本，需失效
+	_gear_cache.clear()   ## 裝扮層按 grade 選基底，換裝需失效
 	## variant 改變會讓 _atlas_path 結果改變（含劍↔無劍），需重刷 body。
 	if is_instance_valid(_rig) and is_instance_valid(_sprite):
 		_refresh_parts()
@@ -319,6 +382,9 @@ func _weapon_overlay_texture(action: String, facing: String) -> Texture2D:
 
 
 func _refresh_weapon_overlay() -> void:
+	## 裝扮層刷新與武器層同步觸發（轉向 / 動作切換 / 換裝 / walk↔idle）。
+	## 即使沒裝武器（提前 return 前）也要刷裝扮，故放在最前。
+	_refresh_gear_overlays()
 	if _weapon_variant == "":
 		_rig.set_weapon_overlay(null)
 		_weapon_overlay_tex = null
@@ -328,6 +394,31 @@ func _refresh_weapon_overlay() -> void:
 	_weapon_overlay_tex = texture
 	_rig.set_weapon_overlay(texture, _frame_count(texture) if texture != null else 1)
 	_rig.sync_weapon_frame(_sprite.frame if _sprite != null else 0)
+
+
+func _refresh_gear_overlays() -> void:
+	## 按 loadout 的 8 槽裝備 + 當前動作/方向 + grade 基底索引，貼上對應覆蓋層。
+	## grade 0 → v1 既有 hero_gear_*_0118.png；grade 1..4 → gear_{slot}_{code}_*.png。
+	## 6 動作全有素材；裝備不存在或動作不在 GEAR_ACTIONS 時清空不疊。
+	var action := _action if _action != "" else ("walk" if _was_moving else "idle")
+	for slot_name in GEAR_SLOTS:
+		var item: Dictionary = loadout.get(slot_name, {})
+		var texture: Texture2D = null
+		if not item.is_empty() and GEAR_ACTIONS.has(action):
+			var bi := clampi(int(item.get("grade", 0)), 0, 4)
+			var key: String = slot_name + "_" + str(bi) + "_" + str(action) + "_" + _facing
+			if not _gear_cache.has(key):
+				var codes: Array = GEAR_VARIANT_CODES.get(slot_name, [])
+				var code: String = String(codes[bi]) if codes.size() > bi else ""
+				var path := ""
+				if code == "":
+					path = "res://assets/sprites/hero_gear_%s_%s_%s_0118.png" % [slot_name, action, _facing]
+				else:
+					path = "res://assets/sprites/gear_%s_%s_%s_%s.png" % [slot_name, code, action, _facing]
+				_gear_cache[key] = load(path) if ResourceLoader.exists(path) else null
+			texture = _gear_cache[key] as Texture2D
+		_rig.set_gear_overlay(slot_name, texture, _frame_count(texture) if texture != null else 1)
+	_rig.sync_gear_frame(_sprite.frame if _sprite != null else 0)
 
 
 func _atlas_texture(action: String, facing: String) -> Texture2D:
@@ -355,6 +446,7 @@ func _apply_body_texture(texture: Texture2D) -> void:
 		return
 	_rig.set_part("body", texture, _frame_count(texture))
 	_rig.sync_weapon_frame(0)
+	_rig.sync_gear_frame(0)
 
 
 func _set_frame(frame: int) -> void:
@@ -362,6 +454,7 @@ func _set_frame(frame: int) -> void:
 		return
 	_sprite.frame = frame
 	_rig.sync_weapon_frame(frame)
+	_rig.sync_gear_frame(frame)
 
 
 func _frame_count(texture: Texture2D) -> int:
@@ -390,8 +483,8 @@ func _melee() -> void:
 	var dir := _aim
 	if dir.length() < 0.05:
 		return
-	world_pos += dir * 0.22
-	global_position = Iso.to_screen(world_pos)
+	world_pos = ForestTerrain.move(world_pos, dir * 0.22, 0.34)
+	global_position = Iso.view_pos(world_pos)
 	Sfx.play("shoot", -4.0)
 	Fx.arc(world_pos, dir, MELEE_RANGE, MELEE_ARC)
 
@@ -403,30 +496,60 @@ func _melee() -> void:
 			continue
 		if dir.angle_to(to) > MELEE_ARC * 0.5:
 			continue
-		enemy.take_damage(damage, element)
+		enemy.take_damage(_execute_damage(enemy, damage), element)
 		if enemy.has_method("apply_element"):
 			enemy.apply_element(element)
 		if enemy.has_method("knockback"):
 			enemy.knockback(1.5, world_pos)
 		if _last_crit:
 			Fx.play_sprite_effect("critical_hit", enemy.world_pos, 1.0, Color.WHITE)
+			SkillFx.play("skill_cleave_heavy", enemy.world_pos, 0.5, Elements.color(element))
 		Fx.impact(enemy.world_pos, Elements.color(element), 1.1)
 		hits += 1
+	## 森林可破壞建築：近戰命中範圍內的可破壞木棚／柵欄
+	var battlefield := get_tree().get_first_node_in_group("forest_battlefield")
+	if battlefield != null and battlefield.has_method("hit_buildings"):
+		hits += int(battlefield.hit_buildings(world_pos, MELEE_RANGE, damage, dir))
 	if hits > 0:
 		_hit_stop(0.06)
 		_shake(0.28)
+		## 質變「連斬回響」：近戰第三段附加範圍斬擊
+		if Meta.has_feature("hero_mast_chain"):
+			_melee_chain += 1
+			_melee_chain_left = MELEE_CHAIN_WINDOW
+			if _melee_chain >= 3:
+				_melee_chain = 0
+				_chain_echo(dir, damage * 0.6)
 
 
 func _wave() -> void:
 	_wave_cd = 1.0 / fire_rate
-	if not _play_action("attack"):
+	## attack_wave 武器層已齊：_atlas_path 自動為有武器者切無劍底板 + 武器層，
+	## 無武器者回落含劍底表；兩者都播專用 attack_wave 表 + 8 槽裝扮層。
+	if not _play_action("attack_wave"):
 		_rig.play("attack_wave")
 	var dir := _aim
 	if dir.length() < 0.05:
 		return
-	var shot := Projectile.new()
-	get_parent().add_child(shot)
-	shot.launch(world_pos, dir, PROJECTILE_SPEED, _damage(base_damage + (level - 1) * 4.0), true, null, element)
+	## 技能分級：等級越高 → 彈數越多、體積越大、配色越亮、傷害倍率越高。
+	var info: Dictionary = skill_runtime.shot_info(element) if skill_runtime != null else {}
+	var count := maxi(1, int(info.get("count", 1)))
+	var visual_scale := float(info.get("scale", 1.0))
+	var damage_mul := float(info.get("damage", 1.0))
+	var spread := float(info.get("spread", 0.0))
+	var vfx := str(info.get("id", SKILL_SHOT.get(element, "")))
+	## 元素攻擊特效：分級/舊技能都沒有對應貼圖時，用元素攻擊框架的視覺。
+	if vfx.is_empty() and not element.is_empty() and ThemeCombat.element_attack_registered(element):
+		vfx = ThemeCombat.element_attack_id(element)
+	var hit_id := str(info.get("hit", ""))
+	var dmg := _damage((base_damage + (level - 1) * 4.0) * damage_mul)
+	for i in count:
+		var swing := float(i - (count - 1) / 2.0) * spread
+		var shot := Projectile.new()
+		get_parent().add_child(shot)
+		## 無元素彈道播 flies-right 的 sword_wave 貼圖（取代程序菱形）；有元素時 projectile 優先技能貼圖。
+		shot.launch(world_pos, dir.rotated(swing), PROJECTILE_SPEED, dmg, true, null,
+			element, 0, false, "sword_wave", vfx, visual_scale, hit_id)
 	Sfx.play("shoot", -5.0)
 	Fx.muzzle(world_pos, dir)
 	_recoil(dir)
@@ -434,8 +557,8 @@ func _wave() -> void:
 
 
 func _recoil(dir: Vector2) -> void:
-	world_pos -= dir.normalized() * 0.12
-	global_position = Iso.to_screen(world_pos)
+	world_pos = ForestTerrain.move(world_pos, -dir.normalized() * 0.12, 0.34)
+	global_position = Iso.view_pos(world_pos)
 
 
 var _last_crit := false
@@ -445,6 +568,8 @@ func _damage(base: float) -> float:
 	var value := base
 	if element != Elements.NONE:
 		value *= 1.0 + Balance.total_pct("element_damage")
+	## 銳鋒光環（aura_might）：範圍內英雄傷害提升
+	value *= Aura.might_mult(world_pos)
 	_last_crit = randf() < Balance.total_pct("crit_chance")
 	if _last_crit:
 		value *= 1.5 + Balance.total_pct("crit_damage")
@@ -479,14 +604,24 @@ func apply_slow(mult: float, duration: float) -> void:
 
 
 func push(direction: Vector2, distance: float) -> void:
-	world_pos += direction.normalized() * distance
-	global_position = Iso.to_screen(world_pos)
+	world_pos = ForestTerrain.move(world_pos, direction.normalized() * distance, 0.34)
+	global_position = Iso.view_pos(world_pos)
 
 
 func take_damage(amount: float) -> void:
 	if not alive:
 		return
-	hp = maxf(0.0, hp - amount)
+	## 英雄星盤：鋼鐵意志 / 戰吼 / 守晶護佑減傷
+	var dmg: float = amount
+	dmg *= maxf(0.2, 1.0 + Balance.total_pct("hero_damage_taken"))
+	if _warcry_left > 0.0:
+		dmg *= WARCRY_TAKEN_MULT
+	if Meta.has_feature("hero_mast_guard") and _near_crystal():
+		dmg *= GUARD_TAKEN_MULT
+	## 質變「格擋反震」：受擊時機率反彈傷害給附近敵人
+	if Meta.has_feature("hero_mast_parry") and _parry_cd <= 0.0 and randf() < PARRY_CHANCE:
+		_parry(dmg)
+	hp = maxf(0.0, hp - dmg)
 	_rig.flash()
 	if hp <= 0.0:
 		alive = false
@@ -497,6 +632,253 @@ func take_damage(amount: float) -> void:
 	elif amount >= 1.0:
 		if not _play_action("hurt"):
 			_rig.play("hurt")
+
+
+# --- 英雄星盤主動技能與質變 ------------------------------------------------
+
+func reset_actives() -> void:
+	_charge_uses = _charge_max()
+	_charge_cd = 0.0
+	_warcry_cd = 0.0
+	_warcry_left = 0.0
+	_whirl_cd = 0.0
+	_whirl_left = 0.0
+	_whirl_tick = 0.0
+	_melee_chain = 0
+	_melee_chain_left = 0.0
+	_parry_cd = 0.0
+
+
+func has_charge() -> bool:
+	return Meta.has_feature("hero_act_charge")
+
+
+func has_warcry() -> bool:
+	return Meta.has_feature("hero_act_warcry")
+
+
+func has_whirl() -> bool:
+	return Meta.has_feature("hero_act_whirl")
+
+
+func _charge_max() -> int:
+	## 質變「衝鋒二段」：可連續施放兩次
+	return 2 if Meta.has_feature("hero_mast_dash") else 1
+
+
+func _tick_actives(delta: float) -> void:
+	_parry_cd = maxf(0.0, _parry_cd - delta)
+	_warcry_cd = maxf(0.0, _warcry_cd - delta)
+	_whirl_cd = maxf(0.0, _whirl_cd - delta)
+	_warcry_left = maxf(0.0, _warcry_left - delta)
+	_melee_chain_left = maxf(0.0, _melee_chain_left - delta)
+	if _melee_chain_left <= 0.0:
+		_melee_chain = 0
+	## 衝鋒充能：用完後每 CHARGE_CD 秒回滿
+	var cap := _charge_max()
+	if _charge_uses < cap:
+		_charge_cd -= delta
+		if _charge_cd <= 0.0:
+			_charge_uses = cap
+			_charge_cd = 0.0
+	## 旋風斬：持續期間每 WHIRL_TICK 秒造成一次範圍傷害
+	if _whirl_left > 0.0:
+		_whirl_left = maxf(0.0, _whirl_left - delta)
+		_whirl_tick -= delta
+		if _whirl_tick <= 0.0:
+			_whirl_tick = WHIRL_TICK
+			_whirl_pulse()
+		if _whirl_left <= 0.0:
+			_whirl_tick = 0.0
+
+
+func cast_charge() -> bool:
+	if not alive or input_locked or not has_charge():
+		return false
+	if _charge_uses <= 0:
+		return false
+	_charge_uses -= 1
+	if _charge_cd <= 0.0:
+		_charge_cd = CHARGE_CD
+	var dir := _aim
+	if dir.length() < 0.05:
+		dir = Vector2(0.0, -1.0)
+	dir = dir.normalized()
+	var start := world_pos
+	var steps := 12
+	var step_len := CHARGE_DIST / float(steps)
+	for i in steps:
+		var next := ForestTerrain.move(world_pos, dir * step_len, 0.34)
+		if next.distance_to(world_pos) < step_len * 0.3:
+			break
+		world_pos = next
+	if not ForestTerrain.has_map():
+		var limit := arena_half - 1.0
+		world_pos.x = clampf(world_pos.x, -limit, limit)
+		world_pos.y = clampf(world_pos.y, -limit, limit)
+	global_position = Iso.view_pos(world_pos)
+	## 衝鋒傷害：吃「衝鋒」節點增量（charge_damage_pct）
+	var dmg := _damage(base_damage * 2.0 * (1.0 + Balance.total_pct("charge_damage")))
+	var tint := Elements.color(element) if element != Elements.NONE else Color("#ffd48a")
+	for node in get_tree().get_nodes_in_group("enemies"):
+		var enemy := node as Node2D
+		if enemy == null:
+			continue
+		var ep: Vector2 = enemy.get("world_pos")
+		if float(enemy.get("hp")) <= 0.0:
+			continue
+		var closest := Geometry2D.get_closest_point_to_segment(ep, start, world_pos)
+		if ep.distance_to(closest) <= CHARGE_HIT_RADIUS:
+			enemy.call("take_damage", _execute_damage(enemy, dmg), element)
+			if enemy.has_method("knockback"):
+				enemy.call("knockback", 2.2, start)
+			if enemy.has_method("apply_element"):
+				enemy.call("apply_element", element)
+			Fx.impact(ep, tint, 1.2)
+	Fx.arc(start, dir, CHARGE_DIST, deg_to_rad(30.0))
+	Fx.impact(world_pos, tint, 1.3)
+	_shake(0.3)
+	_play_action("attack")
+	return true
+
+
+func cast_warcry() -> bool:
+	if not alive or input_locked or not has_warcry() or _warcry_cd > 0.0:
+		return false
+	_warcry_cd = WARCRY_CD
+	var dur: float = WARCRY_TIME * (1.0 + Balance.total_pct("warcry_duration"))
+	_warcry_left = dur
+	## 質變「戰吼聚怪」：把周圍敵人拉近
+	var pull := Meta.has_feature("hero_mast_taunt")
+	for node in get_tree().get_nodes_in_group("enemies"):
+		var enemy := node as Node2D
+		if enemy == null or float(enemy.get("hp")) <= 0.0:
+			continue
+		var ep: Vector2 = enemy.get("world_pos")
+		var d := ep.distance_to(world_pos)
+		if d > WARCRY_RADIUS:
+			continue
+		if enemy.has_method("taunt"):
+			enemy.call("taunt", self, dur)
+		if pull and d > 1.4:
+			enemy.call("knockback", d - 1.3, ep * 2.0 - world_pos)
+		Fx.impact(ep, Color("#ffd48a"), 0.9)
+	Fx.impact(world_pos, Color("#ffe6a8"), 2.0)
+	_shake(0.35)
+	_play_action("attack")
+	return true
+
+
+func cast_whirl() -> bool:
+	if not alive or input_locked or not has_whirl() or _whirl_cd > 0.0 or _whirl_left > 0.0:
+		return false
+	_whirl_cd = WHIRL_CD
+	_whirl_left = WHIRL_TIME
+	_whirl_tick = 0.0
+	_play_action("attack")
+	return true
+
+
+func _whirl_pulse() -> void:
+	## 旋風斬每段範圍傷害：吃「旋風斬」節點增量（whirl_damage_pct）
+	var dmg := _damage(base_damage * 0.9 * (1.0 + Balance.total_pct("whirl_damage")))
+	var tint := Elements.color(element) if element != Elements.NONE else Color("#e6f0ff")
+	var storm := Meta.has_feature("hero_mast_storm")
+	for node in get_tree().get_nodes_in_group("enemies"):
+		var enemy := node as Node2D
+		if enemy == null or float(enemy.get("hp")) <= 0.0:
+			continue
+		var ep: Vector2 = enemy.get("world_pos")
+		var d := ep.distance_to(world_pos)
+		if d > WHIRL_RADIUS:
+			continue
+		enemy.call("take_damage", _execute_damage(enemy, dmg), element)
+		if enemy.has_method("apply_element"):
+			enemy.call("apply_element", element)
+		## 質變「旋風吸附」：持續把敵人捲入中心
+		if storm and d > 0.9:
+			enemy.call("knockback", d - 0.8, ep * 2.0 - world_pos)
+		Fx.impact(ep, tint, 0.8)
+	Fx.arc(world_pos, _aim, WHIRL_RADIUS, TAU)
+	_shake(0.12)
+
+
+func _execute_damage(enemy: Node2D, dmg: float) -> float:
+	## 質變「斬殺」：對低於 20% 生命的敵人傷害 ×2
+	if not Meta.has_feature("hero_mast_execute"):
+		return dmg
+	var ehp := float(enemy.get("hp"))
+	var emax := maxf(float(enemy.get("max_hp")), 1.0)
+	if ehp > 0.0 and ehp <= emax * 0.2:
+		var epos: Vector2 = enemy.get("world_pos")
+		Fx.impact(epos, Color("#ff7a6a"), 1.1)
+		return dmg * 2.0
+	return dmg
+
+
+func _chain_echo(dir: Vector2, dmg: float) -> void:
+	## 質變「連斬回響」：第三段近戰向周圍追加一次範圍斬擊
+	var tint := Elements.color(element) if element != Elements.NONE else Color("#dff2ff")
+	var reach := MELEE_RANGE * 1.35
+	for node in get_tree().get_nodes_in_group("enemies"):
+		var enemy := node as Node2D
+		if enemy == null or float(enemy.get("hp")) <= 0.0:
+			continue
+		var ep: Vector2 = enemy.get("world_pos")
+		if ep.distance_to(world_pos) > reach:
+			continue
+		enemy.call("take_damage", _execute_damage(enemy, dmg), element)
+		Fx.impact(ep, tint, 1.0)
+	Fx.arc(world_pos, dir, reach, TAU)
+	_shake(0.2)
+
+
+func _parry(dmg: float) -> void:
+	## 質變「格擋反震」：把部分受擊傷害反彈給最近的敵人
+	_parry_cd = PARRY_COOLDOWN
+	var best: Node2D = null
+	var best_dist := PARRY_RADIUS
+	for node in get_tree().get_nodes_in_group("enemies"):
+		var enemy := node as Node2D
+		if enemy == null or float(enemy.get("hp")) <= 0.0:
+			continue
+		var ep: Vector2 = enemy.get("world_pos")
+		var d := ep.distance_to(world_pos)
+		if d < best_dist:
+			best_dist = d
+			best = enemy
+	if best == null:
+		return
+	best.call("take_damage", dmg * 0.8, Elements.NONE)
+	best.call("knockback", 0.8, world_pos)
+	var bpos: Vector2 = best.get("world_pos")
+	Fx.impact(bpos, Color("#ffe08a"), 1.0)
+
+
+func _near_crystal() -> bool:
+	var crystal := get_tree().get_first_node_in_group("crystal") as Node2D
+	if crystal == null:
+		return false
+	var cp: Vector2 = crystal.get("world_pos")
+	return world_pos.distance_to(cp) <= GUARD_RADIUS
+
+
+func actives_text() -> String:
+	## HUD 技能列尾端附加已解鎖主動技能（就緒不顯示冷卻，冷卻中顯示秒數）
+	var parts: Array[String] = []
+	if has_charge():
+		parts.append("F 衝鋒%s" % _act_cd_suffix(_charge_cd if _charge_uses <= 0 else 0.0))
+	if has_warcry():
+		parts.append("G 戰吼%s" % _act_cd_suffix(_warcry_cd))
+	if has_whirl():
+		parts.append("V 旋風斬%s" % _act_cd_suffix(_whirl_cd))
+	if parts.is_empty():
+		return ""
+	return "　" + "　".join(parts)
+
+
+func _act_cd_suffix(cd: float) -> String:
+	return "" if cd <= 0.0 else " %.1fs" % cd
 
 
 func revive() -> void:

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bskillcastprobe"]
+
+[ext_resource type="Script" path="res://tools/skill_cast_probe.gd" id="1_cast"]
+
+[node name="SkillCastProbe" type="Node"]
+script = ExtResource("1_cast")

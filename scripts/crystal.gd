@@ -8,6 +8,9 @@ signal repaired
 signal collapse_failed
 
 const REPAIR_RADIUS := 3.6
+const SHATTER_RADIUS := 8.0
+const SHATTER_BASE := 150.0
+const SHATTER_KNOCKBACK := 1.6
 
 const TEX_IDLE := "res://assets/crystal/crystal_idle.png"
 const TEX_PULSE := "res://assets/crystal/crystal_pulse.png"
@@ -18,6 +21,8 @@ const TEX_REPAIR := "res://assets/crystal/crystal_repair.png"
 
 var max_hp := 1200.0
 var hp := 1200.0
+var max_shield := 0.0
+var shield := 0.0
 var is_broken := false
 var collapse_left := 0.0
 var repair_progress := 0.0
@@ -28,19 +33,23 @@ var _base: Sprite2D
 var _ring: Sprite2D
 var _repair: AnimatedSprite2D
 var _t := 0.0
+var _aura_cd := 0.0
+const AURA_INTERVAL := 1.2
 
 
 func _ready() -> void:
 	add_to_group("crystal")
 	max_hp = Balance.value("crystal_hp")
 	hp = max_hp
-	global_position = Iso.to_screen(world_pos)
+	max_shield = maxf(0.0, Balance.value("crystal_shield"))
+	shield = max_shield
+	global_position = Iso.view_pos(world_pos)
 	_build_visual()
 
 
 func set_world_pos(p: Vector2) -> void:
 	world_pos = p
-	global_position = Iso.to_screen(p)
+	global_position = Iso.view_pos(p)
 
 
 static func _sheet(path: String, fw: int, fh: int, count: int) -> SpriteFrames:
@@ -107,12 +116,54 @@ func _process(delta: float) -> void:
 			collapse_failed.emit()
 		return
 	_t += delta
+	_aura_cd -= delta
+	## 主題水晶光環：週期性播放；素材未註冊時完全跳過。
+	if _aura_cd <= 0.0:
+		_aura_cd = AURA_INTERVAL
+		var aura_id := ThemeCombat.current_fx("crystal_aura")
+		if not aura_id.is_empty() and Fx.has_effect(aura_id):
+			SkillFx.play(aura_id, world_pos, 0.9)
+
+
+## 水晶主動技（技能樹 grant 或事件觸發）：只播視覺，機制由呼叫端自行結算。
+func play_active(grant := "") -> void:
+	var fx_id := ThemeCombat.grant_fx_id(grant) if not grant.is_empty() else ThemeCombat.current_fx("crystal_active")
+	if fx_id.is_empty() or not Fx.has_effect(fx_id):
+		return
+	SkillFx.play(fx_id, world_pos, 1.3)
+	Fx.impact(world_pos, Color.WHITE, 1.2)
+
+
+func play_attack() -> void:
+	## 水晶自動攻擊視覺（若上層未來接入自動攻擊可呼叫）。
+	var fx_id := ThemeCombat.current_fx("crystal_attack")
+	if fx_id.is_empty() or not Fx.has_effect(fx_id):
+		return
+	SkillFx.play(fx_id, world_pos, 0.8)
 
 
 func take_damage(amount: float) -> void:
 	if is_broken or hp <= 0.0:
 		return
-	hp = maxf(0.0, hp - amount)
+	## 晶核減傷（crystal_damage_taken_pct 負值＝減傷）＋堅壁·精通（水晶也獲得減傷）
+	var dmg: float = amount * maxf(0.1, 1.0 + Balance.total_pct("crystal_damage_taken"))
+	dmg *= Aura.crystal_taken_mult(world_pos)
+	## 英雄質變「守晶護佑」：英雄靠近水晶時，水晶同樣減傷 20%
+	if Meta.has_feature("hero_mast_guard"):
+		var hero := get_tree().get_first_node_in_group("hero") as Node2D
+		if hero != null and bool(hero.get("alive")):
+			var hero_pos: Vector2 = hero.get("world_pos")
+			if hero_pos.distance_to(world_pos) <= 4.5:
+				dmg *= 0.8
+	## 開局護盾（crystal_shield_flat）先吸收傷害
+	if shield > 0.0:
+		var absorbed := minf(shield, dmg)
+		shield -= absorbed
+		dmg -= absorbed
+		if dmg <= 0.0:
+			Sfx.play("crystal_hit", -14.0)
+			return
+	hp = maxf(0.0, hp - dmg)
 	if hp <= 0.0:
 		_break_down()
 	else:
@@ -122,6 +173,8 @@ func take_damage(amount: float) -> void:
 func reset() -> void:
 	max_hp = Balance.value("crystal_hp")
 	hp = max_hp
+	max_shield = maxf(0.0, Balance.value("crystal_shield"))
+	shield = max_shield
 	is_broken = false
 	collapse_left = 0.0
 	repair_progress = 0.0
@@ -156,8 +209,10 @@ func repair_tick(delta: float) -> void:
 
 func _break_down() -> void:
 	is_broken = true
+	shield = 0.0
 	collapse_left = Balance.value("crystal_collapse_time")
 	repair_progress = 0.0
+	_shatter_nova()
 	_ring.visible = true
 	_repair.visible = true
 	_crystal.sprite_frames = _sheet(TEX_BROKEN, 128, 192, 8)
@@ -168,3 +223,24 @@ func _break_down() -> void:
 	Sfx.play("crystal_break", -2.0)
 	Fx.play_sprite_effect("shatter", world_pos, 1.5, Color.WHITE)
 	broken.emit()
+
+
+## 碎晶爆（core_shatter grants）：碎裂時對 8m 內敵人造成傷害與擊退；
+## 增量「碎晶餘韻」以 shatter_damage_pct 提高爆傷。
+func _shatter_nova() -> void:
+	if not Meta.has_feature("shatter_nova"):
+		return
+	var dmg: float = SHATTER_BASE * (1.0 + maxf(0.0, Meta.bonus_pct("shatter_damage")))
+	var hit := 0
+	for node in get_tree().get_nodes_in_group("enemies"):
+		var enemy := node as Enemy
+		if enemy == null or enemy.hp <= 0.0:
+			continue
+		if enemy.world_pos.distance_to(world_pos) > SHATTER_RADIUS:
+			continue
+		enemy.take_damage(dmg, Elements.NONE)
+		if enemy.has_method("knockback"):
+			enemy.knockback(SHATTER_KNOCKBACK, world_pos)
+		hit += 1
+	if hit > 0:
+		Fx.impact(world_pos, Color("#8FD8F2"), 2.2)

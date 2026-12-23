@@ -7,7 +7,7 @@ signal destroyed(tower: ArrowTower)
 signal revived(tower: ArrowTower)
 
 const PROJECTILE_SPEED := 34.0
-const RANGE := 12.0
+const CRIT_MULT := 1.5
 
 var element := ""
 var enhance := ""
@@ -27,6 +27,7 @@ const TEX_BODY := "res://assets/tower/tower_body.png"
 const TEX_TOP := "res://assets/tower/tower_top_4dir.png"
 const TEX_DISABLED := "res://assets/tower/tower_disabled.png"
 const TEX_ARROW := "res://assets/tower/tower_arrow.png"
+const ARROW_EFFECT := "tower_arrow"   ## manifest 註冊的 3 幀塔箭發射物
 
 var _sprite: Sprite2D       ## 塔身（正常/癱瘓切換）
 var _top: AnimatedSprite2D  ## 4 向塔頂旋轉層（S/E/N/W）
@@ -34,7 +35,7 @@ var _top: AnimatedSprite2D  ## 4 向塔頂旋轉層（S/E/N/W）
 
 func _ready() -> void:
 	add_to_group("towers")
-	global_position = Iso.to_screen(world_pos)
+	global_position = Iso.view_pos(world_pos)
 	_sprite = Sprite2D.new()
 	_sprite.texture = load(TEX_BODY) as Texture2D
 	_sprite.centered = false
@@ -85,7 +86,7 @@ func setup(element_name: String, enhance_name: String) -> void:
 
 func set_world_pos(p: Vector2) -> void:
 	world_pos = p
-	global_position = Iso.to_screen(p)
+	global_position = Iso.view_pos(p)
 
 
 func _apply_modules() -> void:
@@ -107,7 +108,7 @@ func _apply_modules() -> void:
 		"穿透":
 			_pierce = 1
 		"數量":
-			_shots = 2
+			_shots += 1
 			_damage *= 0.7
 	if element != "" and element != Elements.NONE:
 		_damage *= 1.0 + Balance.total_pct("element_damage")
@@ -125,24 +126,37 @@ func _physics_process(delta: float) -> void:
 	var target := _nearest_enemy()
 	if target == null:
 		return
-	_cd = 1.0 / _fire_rate
+	## 專注光環（aura_focus）：塔攻速提升
+	var rate: float = _fire_rate * Aura.focus_mult(world_pos)
+	_cd = 1.0 / maxf(0.05, rate)
 	var origin := world_pos
 	var dir: Vector2 = target.world_pos - origin
 	if dir.length() < 0.05:
 		return
 	_face_target(dir)
-	for i in _shots:
+	## 銳鋒光環（aura_might）與塔暴（tower_crit_chance_pct）
+	var dmg: float = _damage * Aura.might_mult(world_pos)
+	var crit_chance: float = Balance.total_pct("tower_crit_chance")
+	if crit_chance > 0.0 and randf() < crit_chance:
+		dmg *= CRIT_MULT
+	## 主題箭塔彈道優先，未註冊時沿用 tower_arrow（向後相容）。
+	var theme_visual := ThemeCombat.current_fx("tower_attack")
+	if not ThemeCombat.current_registered("tower_attack"):
+		theme_visual = ""
+	## 塔彈增幅（tower_projectiles_flat）：每次齊射額外彈數
+	var shots: int = _shots + int(roundf(Meta.bonus_flat("tower_projectiles")))
+	for i in maxi(shots, 1):
 		var spread := 0.0 if i == 0 else (0.12 if i % 2 == 1 else -0.12)
 		var shot_dir := dir.normalized().rotated(spread)
 		var shot := Projectile.new()
 		get_parent().add_child(shot)
-		shot.launch(origin, shot_dir, PROJECTILE_SPEED, _damage, true, target, element, _pierce, _knockback)
+		shot.launch(origin, shot_dir, PROJECTILE_SPEED, dmg, true, target, element, _pierce, _knockback, ARROW_EFFECT, theme_visual)
 	Sfx.play("tower_shoot", -9.0, 1.12)
 
 
 func _nearest_enemy() -> Node2D:
 	var best: Node2D = null
-	var best_dist := RANGE
+	var best_dist: float = Balance.value("tower_range")
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		var d := world_pos.distance_to(enemy.world_pos)
 		if d < best_dist:
@@ -154,7 +168,8 @@ func _nearest_enemy() -> Node2D:
 func take_damage(amount: float) -> void:
 	if disabled or hp <= 0.0:
 		return
-	hp -= amount
+	## 堅壁光環（aura_guard）：塔受到傷害降低
+	hp -= amount * Aura.guard_taken_mult(world_pos)
 	if hp <= 0.0:
 		_disable()
 
@@ -173,6 +188,9 @@ func _revive() -> void:
 	hp = max_hp
 	_sprite.texture = load(TEX_BODY) as Texture2D
 	_top.visible = true
+	var revive_id := ThemeCombat.current_fx("tower_revive")
+	if not revive_id.is_empty() and Fx.has_effect(revive_id):
+		SkillFx.play(revive_id, world_pos, 0.9)
 	revived.emit(self)
 
 

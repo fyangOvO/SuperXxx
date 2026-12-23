@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "total": 192,
+  "passed": 192,
+  "per_batch": {
+    "S": {
+      "sheets": 24,
+      "px": 686619
+    },
+    "7dir": {
+      "sheets": 168,
+      "px": 4850784
+    }
+  },
+  "base_palette_size": 64,
+  "allowed_empty_frames": [
+    "hand attack S F[2]",
+    "hand attack SE F[3]"
+  ],
+  "failures": [],
+  "failure_count": 0,
+  "note": "独立复测：色板从底表 PNG 实提；不读生成方 QA/manifest 判定。"
+}

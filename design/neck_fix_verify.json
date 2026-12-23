@@ -1,0 +1,20 @@
+{
+  "verdict": "PASS",
+  "whitelist_sheets": 27,
+  "checks": {
+    "manifest_entry_changed": 27,
+    "disk_sha_mismatch": 0,
+    "disk_changed": 27,
+    "zip_bytes_mismatch": 0,
+    "zip_changed": 27
+  },
+  "cells_checked": 216,
+  "stripe_order_ok": 216,
+  "allowed_cells_ok": 216,
+  "pair_diff_count": 27,
+  "pair_diff_min": 360,
+  "pair_diff_max": 360,
+  "error_count": 0,
+  "errors": [],
+  "note": "独立复测：用修前 manifest 重建变更集合；逐格核 5 格条纹、v1 允许格与 360px。"
+}

@@ -1,6 +1,6 @@
 # 英雄 gear 覆蓋層 / 無劍底板 · 完整提示詞（可直接複製）
 
-- 日期：2026-12-18
+- 日期：2026-12-18（初版）；attack_wave 底表狀態 2026-12-21 更新（重跑同步）
 - 來源：`design/spec-card-hero-gear-overlay-prompt.md`（`tools/gen_hero_gear_prompt.py` 自動拼裝，改規格卡後重跑即可同步）
 - 適用：`hero_swordswoman_8dir_walk_2K_64colors`（512×576/幀、64 色、基線 y=518、8 向禁鏡像）
 - 本批槽位：head / body / neck / hand / leg / shin / foot / cape / weapon / nosword
@@ -11,7 +11,7 @@
    - **weapon 槽例外**：必須掛**無劍底板** `design/reference/hero_8dir_nosword/assets/sprites/hero_<動作>_nosword_<DIR>.png` 作底圖；掛含劍版會畫出雙劍。含劍版只可作角度參考。
 2. 中文：整段複製「① 中文正向」＋「② 中文反向」；英文：整段複製「③ English positive」＋「④ English negative」。
 3. 一次只出 1 槽 × 1 動作 × 1 方向；產出後跑量化再接入。
-4. ⛔ 標「待底圖」的 attack_wave 組不可產圖——須先有劍氣 body 表 `hero_attack_wave_<DIR>.png`。
+4. ⚠ attack_wave 組底表已到（`hero_attack_wave_<DIR>.png`，程序化合成、筆觸較粗）；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去造成違和。
 
 ```bash
 python tools/review_hero_8dir_batch.py   # 或 review_hero_actions.py <橫表> <manifest>
@@ -265,7 +265,7 @@ python tools/review_hero_8dir_batch.py   # 或 review_hero_actions.py <橫表> <
 
 <a id="nosword-s-attack_wave"></a>
 
-## 6. 無劍底板 · S · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 6. 無劍底板 · S · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 ### 中文（Chinese）
 
@@ -553,7 +553,7 @@ python tools/review_hero_8dir_batch.py   # 或 review_hero_actions.py <橫表> <
 
 <a id="nosword-se-attack_wave"></a>
 
-## 12. 無劍底板 · SE · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 12. 無劍底板 · SE · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 ### 中文（Chinese）
 
@@ -841,7 +841,7 @@ python tools/review_hero_8dir_batch.py   # 或 review_hero_actions.py <橫表> <
 
 <a id="nosword-e-attack_wave"></a>
 
-## 18. 無劍底板 · E · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 18. 無劍底板 · E · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 ### 中文（Chinese）
 
@@ -1129,7 +1129,7 @@ python tools/review_hero_8dir_batch.py   # 或 review_hero_actions.py <橫表> <
 
 <a id="nosword-ne-attack_wave"></a>
 
-## 24. 無劍底板 · NE · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 24. 無劍底板 · NE · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 ### 中文（Chinese）
 
@@ -1417,7 +1417,7 @@ python tools/review_hero_8dir_batch.py   # 或 review_hero_actions.py <橫表> <
 
 <a id="nosword-n-attack_wave"></a>
 
-## 30. 無劍底板 · N · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 30. 無劍底板 · N · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 ### 中文（Chinese）
 
@@ -1705,7 +1705,7 @@ python tools/review_hero_8dir_batch.py   # 或 review_hero_actions.py <橫表> <
 
 <a id="nosword-nw-attack_wave"></a>
 
-## 36. 無劍底板 · NW · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 36. 無劍底板 · NW · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 ### 中文（Chinese）
 
@@ -1993,7 +1993,7 @@ python tools/review_hero_8dir_batch.py   # 或 review_hero_actions.py <橫表> <
 
 <a id="nosword-w-attack_wave"></a>
 
-## 42. 無劍底板 · W · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 42. 無劍底板 · W · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 ### 中文（Chinese）
 
@@ -2281,7 +2281,7 @@ python tools/review_hero_8dir_batch.py   # 或 review_hero_actions.py <橫表> <
 
 <a id="nosword-sw-attack_wave"></a>
 
-## 48. 無劍底板 · SW · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 48. 無劍底板 · SW · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 ### 中文（Chinese）
 
@@ -2702,7 +2702,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="head-head-s-attack_wave"></a>
 
-## 54. head · S · 髮帶 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 54. head · S · 髮帶 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -3140,7 +3140,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="head-head-se-attack_wave"></a>
 
-## 60. head · SE · 髮帶 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 60. head · SE · 髮帶 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -3578,7 +3578,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="head-head-e-attack_wave"></a>
 
-## 66. head · E · 髮帶 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 66. head · E · 髮帶 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -4016,7 +4016,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="head-head-ne-attack_wave"></a>
 
-## 72. head · NE · 髮帶 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 72. head · NE · 髮帶 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -4454,7 +4454,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="head-head-n-attack_wave"></a>
 
-## 78. head · N · 髮帶 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 78. head · N · 髮帶 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -4892,7 +4892,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="head-head-nw-attack_wave"></a>
 
-## 84. head · NW · 髮帶 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 84. head · NW · 髮帶 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -5330,7 +5330,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="head-head-w-attack_wave"></a>
 
-## 90. head · W · 髮帶 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 90. head · W · 髮帶 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -5768,7 +5768,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="head-head-sw-attack_wave"></a>
 
-## 96. head · SW · 髮帶 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 96. head · SW · 髮帶 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -6214,7 +6214,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="body-body-s-attack_wave"></a>
 
-## 102. body · S · 運動外套 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 102. body · S · 運動外套 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -6652,7 +6652,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="body-body-se-attack_wave"></a>
 
-## 108. body · SE · 運動外套 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 108. body · SE · 運動外套 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -7090,7 +7090,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="body-body-e-attack_wave"></a>
 
-## 114. body · E · 運動外套 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 114. body · E · 運動外套 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -7528,7 +7528,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="body-body-ne-attack_wave"></a>
 
-## 120. body · NE · 運動外套 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 120. body · NE · 運動外套 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -7966,7 +7966,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="body-body-n-attack_wave"></a>
 
-## 126. body · N · 運動外套 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 126. body · N · 運動外套 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -8404,7 +8404,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="body-body-nw-attack_wave"></a>
 
-## 132. body · NW · 運動外套 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 132. body · NW · 運動外套 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -8842,7 +8842,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="body-body-w-attack_wave"></a>
 
-## 138. body · W · 運動外套 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 138. body · W · 運動外套 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -9280,7 +9280,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="body-body-sw-attack_wave"></a>
 
-## 144. body · SW · 運動外套 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 144. body · SW · 運動外套 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -9726,7 +9726,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="neck-neck-s-attack_wave"></a>
 
-## 150. neck · S · 護符 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 150. neck · S · 護符 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -10164,7 +10164,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="neck-neck-se-attack_wave"></a>
 
-## 156. neck · SE · 護符 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 156. neck · SE · 護符 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -10602,7 +10602,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="neck-neck-e-attack_wave"></a>
 
-## 162. neck · E · 護符 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 162. neck · E · 護符 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -11040,7 +11040,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="neck-neck-ne-attack_wave"></a>
 
-## 168. neck · NE · 護符 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 168. neck · NE · 護符 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -11478,7 +11478,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="neck-neck-n-attack_wave"></a>
 
-## 174. neck · N · 護符 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 174. neck · N · 護符 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -11916,7 +11916,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="neck-neck-nw-attack_wave"></a>
 
-## 180. neck · NW · 護符 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 180. neck · NW · 護符 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -12354,7 +12354,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="neck-neck-w-attack_wave"></a>
 
-## 186. neck · W · 護符 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 186. neck · W · 護符 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -12792,7 +12792,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="neck-neck-sw-attack_wave"></a>
 
-## 192. neck · SW · 護符 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 192. neck · SW · 護符 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -13238,7 +13238,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="hand-hand-s-attack_wave"></a>
 
-## 198. hand · S · 護腕 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 198. hand · S · 護腕 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -13676,7 +13676,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="hand-hand-se-attack_wave"></a>
 
-## 204. hand · SE · 護腕 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 204. hand · SE · 護腕 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -14114,7 +14114,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="hand-hand-e-attack_wave"></a>
 
-## 210. hand · E · 護腕 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 210. hand · E · 護腕 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -14552,7 +14552,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="hand-hand-ne-attack_wave"></a>
 
-## 216. hand · NE · 護腕 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 216. hand · NE · 護腕 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -14990,7 +14990,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="hand-hand-n-attack_wave"></a>
 
-## 222. hand · N · 護腕 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 222. hand · N · 護腕 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -15428,7 +15428,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="hand-hand-nw-attack_wave"></a>
 
-## 228. hand · NW · 護腕 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 228. hand · NW · 護腕 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -15866,7 +15866,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="hand-hand-w-attack_wave"></a>
 
-## 234. hand · W · 護腕 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 234. hand · W · 護腕 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -16304,7 +16304,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="hand-hand-sw-attack_wave"></a>
 
-## 240. hand · SW · 護腕 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 240. hand · SW · 護腕 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -16750,7 +16750,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="leg-leg-s-attack_wave"></a>
 
-## 246. leg · S · 短褲 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 246. leg · S · 短褲 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -17188,7 +17188,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="leg-leg-se-attack_wave"></a>
 
-## 252. leg · SE · 短褲 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 252. leg · SE · 短褲 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -17626,7 +17626,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="leg-leg-e-attack_wave"></a>
 
-## 258. leg · E · 短褲 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 258. leg · E · 短褲 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -18064,7 +18064,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="leg-leg-ne-attack_wave"></a>
 
-## 264. leg · NE · 短褲 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 264. leg · NE · 短褲 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -18502,7 +18502,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="leg-leg-n-attack_wave"></a>
 
-## 270. leg · N · 短褲 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 270. leg · N · 短褲 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -18940,7 +18940,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="leg-leg-nw-attack_wave"></a>
 
-## 276. leg · NW · 短褲 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 276. leg · NW · 短褲 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -19378,7 +19378,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="leg-leg-w-attack_wave"></a>
 
-## 282. leg · W · 短褲 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 282. leg · W · 短褲 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -19816,7 +19816,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="leg-leg-sw-attack_wave"></a>
 
-## 288. leg · SW · 短褲 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 288. leg · SW · 短褲 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -20262,7 +20262,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="shin-shin-s-attack_wave"></a>
 
-## 294. shin · S · 綁腿 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 294. shin · S · 綁腿 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -20700,7 +20700,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="shin-shin-se-attack_wave"></a>
 
-## 300. shin · SE · 綁腿 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 300. shin · SE · 綁腿 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -21138,7 +21138,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="shin-shin-e-attack_wave"></a>
 
-## 306. shin · E · 綁腿 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 306. shin · E · 綁腿 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -21576,7 +21576,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="shin-shin-ne-attack_wave"></a>
 
-## 312. shin · NE · 綁腿 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 312. shin · NE · 綁腿 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -22014,7 +22014,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="shin-shin-n-attack_wave"></a>
 
-## 318. shin · N · 綁腿 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 318. shin · N · 綁腿 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -22452,7 +22452,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="shin-shin-nw-attack_wave"></a>
 
-## 324. shin · NW · 綁腿 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 324. shin · NW · 綁腿 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -22890,7 +22890,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="shin-shin-w-attack_wave"></a>
 
-## 330. shin · W · 綁腿 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 330. shin · W · 綁腿 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -23328,7 +23328,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="shin-shin-sw-attack_wave"></a>
 
-## 336. shin · SW · 綁腿 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 336. shin · SW · 綁腿 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -23774,7 +23774,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="foot-foot-s-attack_wave"></a>
 
-## 342. foot · S · 運動鞋 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 342. foot · S · 運動鞋 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -24212,7 +24212,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="foot-foot-se-attack_wave"></a>
 
-## 348. foot · SE · 運動鞋 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 348. foot · SE · 運動鞋 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -24650,7 +24650,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="foot-foot-e-attack_wave"></a>
 
-## 354. foot · E · 運動鞋 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 354. foot · E · 運動鞋 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -25088,7 +25088,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="foot-foot-ne-attack_wave"></a>
 
-## 360. foot · NE · 運動鞋 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 360. foot · NE · 運動鞋 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -25526,7 +25526,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="foot-foot-n-attack_wave"></a>
 
-## 366. foot · N · 運動鞋 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 366. foot · N · 運動鞋 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -25964,7 +25964,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="foot-foot-nw-attack_wave"></a>
 
-## 372. foot · NW · 運動鞋 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 372. foot · NW · 運動鞋 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -26402,7 +26402,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="foot-foot-w-attack_wave"></a>
 
-## 378. foot · W · 運動鞋 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 378. foot · W · 運動鞋 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -26840,7 +26840,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="foot-foot-sw-attack_wave"></a>
 
-## 384. foot · SW · 運動鞋 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 384. foot · SW · 運動鞋 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -27286,7 +27286,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="cape-cape-s-attack_wave"></a>
 
-## 390. cape · S · 短披 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 390. cape · S · 短披 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -27724,7 +27724,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="cape-cape-se-attack_wave"></a>
 
-## 396. cape · SE · 短披 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 396. cape · SE · 短披 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -28162,7 +28162,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="cape-cape-e-attack_wave"></a>
 
-## 402. cape · E · 短披 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 402. cape · E · 短披 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -28600,7 +28600,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="cape-cape-ne-attack_wave"></a>
 
-## 408. cape · NE · 短披 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 408. cape · NE · 短披 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -29038,7 +29038,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="cape-cape-n-attack_wave"></a>
 
-## 414. cape · N · 短披 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 414. cape · N · 短披 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -29476,7 +29476,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="cape-cape-nw-attack_wave"></a>
 
-## 420. cape · NW · 短披 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 420. cape · NW · 短披 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -29914,7 +29914,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="cape-cape-w-attack_wave"></a>
 
-## 426. cape · W · 短披 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 426. cape · W · 短披 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -30352,7 +30352,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 
 <a id="cape-cape-sw-attack_wave"></a>
 
-## 432. cape · SW · 短披 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 432. cape · SW · 短披 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -30853,7 +30853,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-shortsword-s-attack_wave"></a>
 
-## 438. weapon · S · 短劍 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 438. weapon · S · 短劍 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -31357,7 +31357,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-shortsword-se-attack_wave"></a>
 
-## 444. weapon · SE · 短劍 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 444. weapon · SE · 短劍 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -31861,7 +31861,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-shortsword-e-attack_wave"></a>
 
-## 450. weapon · E · 短劍 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 450. weapon · E · 短劍 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -32365,7 +32365,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-shortsword-ne-attack_wave"></a>
 
-## 456. weapon · NE · 短劍 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 456. weapon · NE · 短劍 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -32869,7 +32869,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-shortsword-n-attack_wave"></a>
 
-## 462. weapon · N · 短劍 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 462. weapon · N · 短劍 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -33373,7 +33373,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-shortsword-nw-attack_wave"></a>
 
-## 468. weapon · NW · 短劍 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 468. weapon · NW · 短劍 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -33877,7 +33877,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-shortsword-w-attack_wave"></a>
 
-## 474. weapon · W · 短劍 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 474. weapon · W · 短劍 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -34381,7 +34381,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-shortsword-sw-attack_wave"></a>
 
-## 480. weapon · SW · 短劍 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 480. weapon · SW · 短劍 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -34893,7 +34893,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-tachi-s-attack_wave"></a>
 
-## 486. weapon · S · 太刀 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 486. weapon · S · 太刀 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -35397,7 +35397,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-tachi-se-attack_wave"></a>
 
-## 492. weapon · SE · 太刀 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 492. weapon · SE · 太刀 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -35901,7 +35901,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-tachi-e-attack_wave"></a>
 
-## 498. weapon · E · 太刀 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 498. weapon · E · 太刀 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -36405,7 +36405,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-tachi-ne-attack_wave"></a>
 
-## 504. weapon · NE · 太刀 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 504. weapon · NE · 太刀 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -36909,7 +36909,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-tachi-n-attack_wave"></a>
 
-## 510. weapon · N · 太刀 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 510. weapon · N · 太刀 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -37413,7 +37413,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-tachi-nw-attack_wave"></a>
 
-## 516. weapon · NW · 太刀 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 516. weapon · NW · 太刀 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -37917,7 +37917,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-tachi-w-attack_wave"></a>
 
-## 522. weapon · W · 太刀 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 522. weapon · W · 太刀 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -38421,7 +38421,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-tachi-sw-attack_wave"></a>
 
-## 528. weapon · SW · 太刀 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 528. weapon · SW · 太刀 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -38933,7 +38933,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-rapier-s-attack_wave"></a>
 
-## 534. weapon · S · 細劍 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 534. weapon · S · 細劍 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -39437,7 +39437,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-rapier-se-attack_wave"></a>
 
-## 540. weapon · SE · 細劍 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 540. weapon · SE · 細劍 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -39941,7 +39941,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-rapier-e-attack_wave"></a>
 
-## 546. weapon · E · 細劍 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 546. weapon · E · 細劍 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -40445,7 +40445,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-rapier-ne-attack_wave"></a>
 
-## 552. weapon · NE · 細劍 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 552. weapon · NE · 細劍 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -40949,7 +40949,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-rapier-n-attack_wave"></a>
 
-## 558. weapon · N · 細劍 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 558. weapon · N · 細劍 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -41453,7 +41453,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-rapier-nw-attack_wave"></a>
 
-## 564. weapon · NW · 細劍 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 564. weapon · NW · 細劍 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -41957,7 +41957,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-rapier-w-attack_wave"></a>
 
-## 570. weapon · W · 細劍 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 570. weapon · W · 細劍 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -42461,7 +42461,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-rapier-sw-attack_wave"></a>
 
-## 576. weapon · SW · 細劍 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 576. weapon · SW · 細劍 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -42973,7 +42973,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-waraxe-s-attack_wave"></a>
 
-## 582. weapon · S · 戰斧 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 582. weapon · S · 戰斧 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -43477,7 +43477,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-waraxe-se-attack_wave"></a>
 
-## 588. weapon · SE · 戰斧 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 588. weapon · SE · 戰斧 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -43981,7 +43981,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-waraxe-e-attack_wave"></a>
 
-## 594. weapon · E · 戰斧 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 594. weapon · E · 戰斧 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -44485,7 +44485,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-waraxe-ne-attack_wave"></a>
 
-## 600. weapon · NE · 戰斧 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 600. weapon · NE · 戰斧 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -44989,7 +44989,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-waraxe-n-attack_wave"></a>
 
-## 606. weapon · N · 戰斧 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 606. weapon · N · 戰斧 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -45493,7 +45493,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-waraxe-nw-attack_wave"></a>
 
-## 612. weapon · NW · 戰斧 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 612. weapon · NW · 戰斧 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -45997,7 +45997,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-waraxe-w-attack_wave"></a>
 
-## 618. weapon · W · 戰斧 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 618. weapon · W · 戰斧 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -46501,7 +46501,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-waraxe-sw-attack_wave"></a>
 
-## 624. weapon · SW · 戰斧 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 624. weapon · SW · 戰斧 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -47013,7 +47013,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-mace-s-attack_wave"></a>
 
-## 630. weapon · S · 釘錘 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 630. weapon · S · 釘錘 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -47517,7 +47517,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-mace-se-attack_wave"></a>
 
-## 636. weapon · SE · 釘錘 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 636. weapon · SE · 釘錘 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -48021,7 +48021,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-mace-e-attack_wave"></a>
 
-## 642. weapon · E · 釘錘 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 642. weapon · E · 釘錘 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -48525,7 +48525,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-mace-ne-attack_wave"></a>
 
-## 648. weapon · NE · 釘錘 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 648. weapon · NE · 釘錘 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -49029,7 +49029,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-mace-n-attack_wave"></a>
 
-## 654. weapon · N · 釘錘 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 654. weapon · N · 釘錘 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -49533,7 +49533,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-mace-nw-attack_wave"></a>
 
-## 660. weapon · NW · 釘錘 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 660. weapon · NW · 釘錘 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -50037,7 +50037,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-mace-w-attack_wave"></a>
 
-## 666. weapon · W · 釘錘 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 666. weapon · W · 釘錘 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -50541,7 +50541,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-mace-sw-attack_wave"></a>
 
-## 672. weapon · SW · 釘錘 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 672. weapon · SW · 釘錘 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -51053,7 +51053,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-scimitar-s-attack_wave"></a>
 
-## 678. weapon · S · 彎刀 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 678. weapon · S · 彎刀 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -51557,7 +51557,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-scimitar-se-attack_wave"></a>
 
-## 684. weapon · SE · 彎刀 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 684. weapon · SE · 彎刀 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -52061,7 +52061,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-scimitar-e-attack_wave"></a>
 
-## 690. weapon · E · 彎刀 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 690. weapon · E · 彎刀 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -52565,7 +52565,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-scimitar-ne-attack_wave"></a>
 
-## 696. weapon · NE · 彎刀 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 696. weapon · NE · 彎刀 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -53069,7 +53069,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-scimitar-n-attack_wave"></a>
 
-## 702. weapon · N · 彎刀 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 702. weapon · N · 彎刀 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -53573,7 +53573,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-scimitar-nw-attack_wave"></a>
 
-## 708. weapon · NW · 彎刀 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 708. weapon · NW · 彎刀 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -54077,7 +54077,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-scimitar-w-attack_wave"></a>
 
-## 714. weapon · W · 彎刀 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 714. weapon · W · 彎刀 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|
@@ -54581,7 +54581,7 @@ no weapon leaving the right hand, no original sword drawn (no double weapon), no
 
 <a id="weapon-scimitar-sw-attack_wave"></a>
 
-## 720. weapon · SW · 彎刀 · attack_wave ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）
+## 720. weapon · SW · 彎刀 · attack_wave ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去
 
 | 項 | 值 |
 |---|---|

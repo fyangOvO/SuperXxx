@@ -15,7 +15,7 @@ var _gem: Polygon2D
 func setup(data: Dictionary) -> void:
 	item = data
 	var color: Color = item["color"]
-	global_position = Iso.to_screen(world_pos)
+	global_position = Iso.view_pos(world_pos)
 
 	_gem = Polygon2D.new()
 	_gem.polygon = PackedVector2Array([
@@ -36,7 +36,7 @@ func setup(data: Dictionary) -> void:
 
 func set_world_pos(p: Vector2) -> void:
 	world_pos = p
-	global_position = Iso.to_screen(p)
+	global_position = Iso.view_pos(p)
 
 
 func _process(delta: float) -> void:
@@ -61,7 +61,7 @@ func _update_tip() -> void:
 	var panel := get_tree().get_first_node_in_group("inventory")
 	if panel == null:
 		return
-	var screen := Iso.to_screen(world_pos)
+	var screen := Iso.view_pos(world_pos)
 	if get_viewport().get_mouse_position().distance_to(screen) < 80.0:
 		panel.show_tip(item)
 		_showing = true

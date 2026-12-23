@@ -1,0 +1,11 @@
+{
+  "verdict": "PASS",
+  "nosword": 8,
+  "weapons_ok": 48,
+  "shortsword_exact_composite": 8,
+  "f7_identical_across_weapons": true,
+  "base_palette_size": 64,
+  "failure_count": 0,
+  "failures": [],
+  "note": "独立复测：shortsword A⊕L=B 逐像素核（真值帧有交付）；其余 5 武器合成真值帧未交付，仅核规格/nonempty/y/manifest，合成真值采信生成方 QA + 目视抽检；色板从底表实提。"
+}

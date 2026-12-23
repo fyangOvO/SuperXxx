@@ -26,13 +26,14 @@
 | P0 | 英雄戰士身體 | **8 向整圖 walk 2K + 全 8 向 idle/attack/hurt/dead 32 表已接入**（`hero_<action>_<DIR>.png` 4096×576×8幀，64 色，基線 y=518）；12 分件骨架僅作無表時回落 | 整圖：`pixel_size=0.004816`、`offset.y=13.2`、`flip=false`；8 向原名查找 | 8 向 walk + 8 向 × 4 動作（全 32 表）已接入（2026-12-18 17:41）；hurt 全向 8 幀 4096×576；整圖不疊 gear 分件；授權待補 | `assets/sprites/hero_walk_*.png`、`hero_{idle,attack,hurt,dead}_{S,SE,E,NE,N,NW,W,SW}.png`、`design/reference/hero_8dir_actions/`、`design/reference/hero_8dir_walk/`、`design/spec-card-hero-actions.md`、`design/art-review-hero-se-actions-v1.md` | 8 向 walk 與全向動作已上線（見驗收欄）；略過骨架 gear 疊圖 |
 | P0 | 守軍劍士 | 共用 12 分件；藍色陣營識別 | HeroRig，同錨點 | idle、walk、攻擊、受擊、倒地 | `scripts/guard_soldier.gd` | 佔位，現以英雄骨架著色 |
 | P0 | 水晶/基座 | 核心 1、基座 1、修復圈 1 | 像素貼圖/mesh；統一像素密度與色階 | 常態脈動、碎裂、修復、復原 | `scripts/crystal.gd`、`assets/crystal/*.png` | **已接入**（2026-12-21 P0：pulse 4 幀 / broken 8 幀 / 基座 / 符文圈 / 修復層；見 p0 驗收報告） |
-| P0 | 箭塔 | 主體 1、塔箭 1、模組圖示 7+4 | 靜態結構；模組以材質/掛件分層 | 待機、瞄準、射擊、癱瘓、復原 | `scripts/tower.gd`、`assets/tower/*.png` | **已接入**（2026-12-21 P0：主體 + 4 向塔頂 + 癱瘓態 + 11 模組圖示；塔箭發射物仍程序色塊） |
-| P0 | 兵營 | 建築 1、旗幟/徽記 1 | 靜態結構；守軍沿用 HeroRig | 待機、受損、解鎖提示 | `scripts/barracks.gd` | mesh 佔位 |
-| P0 | 森林敵人 | 8 種 + 巨角鹿王 | 每種按物種 Skeleton3D；共享行走/攻擊/受擊狀態規則（森林狼目前為整圖逐幀過渡稿，見下方接收記錄） | idle、move、attack、special、hurt、death；首領另有登場/階段 | `scripts/enemy.gd`、`assets/sprites/enemy_*.png`、`assets/sprites/wolf_idle.png`、`assets/sprites/wolf_walk.png` | 佔位全身圖；**森林狼已接入正式整圖精靈表（pixellab v3 過渡稿）**，其餘 7 種 + 首領仍佔位 |
-| P0 | 核心戰鬥 VFX | Slash、Wind blades、Hit、Hit暴擊、Muzzle flash、Shatter、Explosion、大爆炸、Gem burst | 透明像素逐格 PNG；AnimatedSprite2D；nearest | 一次性，首尾幀/播放速度資料齊全 | `scripts/fx.gd`、`data/vfx/manifest.json`、`assets/fx/*.png`、`assets/mob/*.png` | **已接入**（2026-12-21 P0：8 核心 VFX + 6 小怪攻擊特效＝14 key 全部註冊；程式特效降為 fallback）；Wind blades 元素彈道仍佔位 |
-| P1 | 元素 VFX | Fire、Ice、Lightning、Poison、Wind、Holy、Dark | 每元素 1 彈道 + 1 命中；共享尺寸/幀速 | 火焰、冰碎、雷擊、毒霧、風刃、聖光、暗影 | `scripts/projectile.gd`、`scripts/elements.gd` | 程式色彩佔位 |
+| P0 | 箭塔 | 主體 1、塔箭 1、模組圖示 7+4 | 靜態結構；模組以材質/掛件分層 | 待機、瞄準、射擊、癱瘓、復原 | `scripts/tower.gd`、`assets/tower/*.png`、`scripts/projectile.gd` | **已接入**（2026-12-21 P0：主體 + 4 向塔頂 + 癱瘓態 + 11 模組圖示；同日補接塔箭 3 幀發射物，無元素塔用貼圖、元素塔優先 P1 元素 shot） |
+| P0 | 兵營 | 建築 1、旗幟/徽記 1 | 靜態結構；守軍沿用 HeroRig | 待機、受損、解鎖提示 | `scripts/barracks.gd`、`assets/barracks/*.png`、`assets/fx/barracks_*.png` | **已接入**（2026-12-21：主體 128×160 / 受損態 / 4 幀旗幟 / 解鎖光環；manifest 31 effects；獨立複測 19/19 + 探針 18/18；見 barracks-acceptance.md） |
+| P0 | 森林敵人 | 8 種 + 巨角鹿王 | 每種按物種 Skeleton3D；共享行走/攻擊/受擊狀態規則（森林狼目前為整圖逐幀過渡稿，見下方接收記錄） | idle、move、attack、special、hurt、death；首領另有登場/階段 | `scripts/enemy.gd`、`assets/sprites/enemy_*.png`、`assets/sprites/wolf_idle.png`、`assets/sprites/wolf_walk.png`、`design/spec-card-forest-enemies.md`、`design/prompts-forest-enemies.md` | 佔位全身圖；**森林狼已接入正式整圖精靈表（pixellab v3 過渡稿）**，其餘 7 種 + 首領仍佔位。2026-12-22 已出 8 kind（boar/bison/swarm/spider/centipede/flower/vine/boss）規格卡 + 可直接發生產的提示詞（40 張橫排表，ID 對齊 wave_manager）；**40 張橫排表（8 kind × 各態）已交付、獨立復測 40/40 PASS、入庫 `assets/sprites/{kind}_{state}.png` 並接入 `scripts/enemy.gd`（缺表回退佔位，戰鬥數值零改動）；見 `design/forest-enemies-pack-acceptance.md`**。wolf 三態 attack/hurt/death 缺口另案：**方案已出**（`design/wolf-three-states-plan.md`，#WOLF-003：3 張 6144×768 表／24 幀、wolf 專屬 26 色與 L1 門、可直接發生產提示詞、A0/A1 接入兩案），待生成 |
+| P0 | 核心戰鬥 VFX | Slash、Wind blades、Hit、Hit暴擊、Muzzle flash、Shatter、Explosion、大爆炸、Gem burst；2026-12-22 擴充 64 個技能/首領/怪物特效 | 透明像素逐格 PNG；AnimatedSprite2D；nearest | 一次性，首尾幀/播放速度資料齊全 | `scripts/fx.gd`、`scripts/skill_fx.gd`、`data/vfx/manifest.json`、`assets/fx/*.png`、`assets/fx/skills/*.png`、`assets/mob/*.png` | **已接入**（2026-12-21 P0：8 核心 VFX + 6 小怪攻擊特效＝14 key 全部註冊；程式特效降為 fallback）；2026-12-22 新增 64 key（manifest 共 96），技能視覺鉤子已接、技能數值尚未實作，見 `design/skill-vfx-expansion-plan.md` |
+| P1 | 元素 VFX | Fire、Ice、Lightning、Poison、Wind、Holy、Dark | 每元素 1 彈道 + 1 命中；共享尺寸/幀速 | 火焰、冰碎、雷擊、毒霧、風刃、聖光、暗影 | `scripts/projectile.gd`、`scripts/fx.gd`、`scripts/elements.gd` | **已接入（14 套，2026-12-21）**：`assets/fx/`，manifest 32 effects（28 P0/P1 + 塔箭 + 兵營旗幟/解鎖 + 飛行劍氣 sword_wave） |
+| P1 | 飛行劍氣本體 | sword_wave（銀白新月氣刃） | 64×32×4 幀橫表，向右飛、引擎旋轉 | 無元素英雄彈道取代程序菱形 | `scripts/hero.gd`、`scripts/projectile.gd`、`assets/fx/sword_wave.png` | **已接入（2026-12-21）**：閉合規格卡 §十缺口；獨立複測 42/42 + 探針 15/15；manifest 32 effects；見 sword_wave-acceptance.md |
 | P1 | 守軍職業 | 劍士、弓手、槍兵各 1 套外觀 | 同 HeroRig；弓/槍武器掛 `wield` | 共用基礎動作；弓加拉弓/射擊，槍加突刺 | barrack tree unlocks | 待製作；目前只實作劍士玩法 |
-| P1 | 英雄裝備外觀 | 9 欄位 × 已解鎖品級；頭、身、頸、手、腿、護腿、鞋、披風、武器 | `gear_<slot>_<direction>.png` 覆蓋骨架掛點 | 待機時輪廓不穿插；武器依手部錨點 | `scripts/equipment.gd`、`scripts/hero_rig.gd` | 部分佔位/缺圖隱藏 |
+| P1 | 英雄裝備外觀 | 9 欄位 × 已解鎖品級；頭、身、頸、手、腿、護腿、鞋、披風、武器 | `gear_<slot>_<direction>.png` 覆蓋骨架掛點 | 待機時輪廓不穿插；武器依手部錨點 | `scripts/equipment.gd`、`scripts/hero_rig.gd` | **全 1920 邏輯張接入（2026-12-22）**：v1 384 張 `hero_gear_*_0118.png` + v2–v5 1296 檔（27 代碼，1536 邏輯張）`gear_{slot}_{code}_{action}_{DIR}.png`，按 grade 0..4 選基底。復測 192/192 + 192/192 + 1296/1296 PASS；探針 63/63、75/75、13/13。武器層 6 種含 attack_wave 48 + 無劍底板 8，復測 56/56 PASS（shortsword 合成恆等式精確成立）。已知取捨：attack_wave F7 收勢幀 6 武器共用短劍外觀（1 幀） |
 | P1 | 掉落/成長 VFX | Gem burst、Level up、Heal、稀有掉落光柱 | 透明像素逐格 PNG；一次性或 loop 標記 | 撿取、升級、治療、稀有掉落 | `scripts/pickup.gd`、HUD | 待素材匯出 |
 | P1 | 森林環境 | 草地、林石、灌木、路徑、出生點提示 | 16/32px tile；環境物件按模組拼接 | 風動/發光素材選做 | `scripts/main.gd`、`assets/sprites/terrain_grass.png` | 佔位地板與石柱 |
 | P2 | 街道敵人/首領 | 8 種 + 黑幫老大 | 人形使用共用人形骨架；車/炸物分開 rig | 遠程、衝撞、自爆、召援等行為動作 | 街道主題待加入 | 待製作 |
@@ -40,6 +41,22 @@
 | P2 | 古代敵人/首領 | 弓兵、騎兵、投石車與首領陣容 | 人形共用骨架；坐騎/攻城器材專用 rig | 拉弓、衝鋒、投石、陣型攻擊 | 古代主題待設計 | 待製作 |
 | P2 | UI 圖示與肖像 | 7 元素、卡片/事件/裝備/技能/敵人圖鑑 | 32/64px 透明 PNG，同一像素密度和像素邊框 | 靜態；hover/選取用色版切換 | `scripts/*_panel.gd` | 文字/色塊佔位 |
 | P2 | 背景音樂與音效 | 主題 BGM；近戰、技能、守軍、敵人、首領、UI | WAV/OGG 命名表；一致響度 | 一次性 SFX；BGM loop | `scripts/sfx.gd`、`scripts/music.gd` | 核心有素材，待守軍與新玩法補齊 |
+
+## 怪物風格參考圖（僅供造型借鑑，不入遊戲素材）
+
+> 2026-12-22 用戶提供 7 張怪物陣容風格圖，原檔歸檔於 `design/reference/monster_style_sets/`。只作剪影分級、配色角色、武器/火焰/披掛處理的造型語言參考；**不得裁切、描圖或直接匯入 `assets/`**。來源與權利人未說明，授權狀態記為「僅內部參考」。
+
+| 檔案 | 主題 | 可借鑑重點 |
+|---|---|---|
+| `01_fire_candle_knights.jpg` | 火焰／燭火 | 盾與旗幟的陣營識別；火焰作局部焦點；重甲＋破布披掛的層次 |
+| `02_void_purple_cult.jpg` | 虛空紫影 | 兜帽／長袍剪影；紫色火焰與法器；觸手與鏈條的危險感 |
+| `03_sunfire_crimson_host.jpg` | 日輪／血金 | 頭冠光輪、巨型盾牌、火焰獸與雕像式 Boss 的體量差 |
+| `04_frost_ice_blue.jpg` | 冰霜藍焰 | 冰藍火焰的色階；鈴、鹿角、鎖鏈、巨盾的道具辨識度 |
+| `05_frost_ice_blue_duplicate.jpg` | 冰霜藍焰（重複） | 與 04 逐位元組相同，保留以還原用戶提供順序 |
+| `06_blood_moon_crimson.jpg` | 血月／緋紅 | 紅月背景光、彎刀／鐮刀、雕像化首領的壓迫感 |
+| `07_poison_forest_green.jpg` | 毒綠／森林 | 苔綠與毒焰；蛙人、藤蔓、樹精等非人形剪影 |
+
+**使用規則**：① 必須轉譯為 [art-direction.md](art-direction.md) 的高精度像素畫、等角 2.5D、8 向角色，不複製白底、平滑筆觸與橢圓落地影；② 元素色只作局部焦點，火焰/靈光改為離散像素色帶；③ 每隻怪物仍要過 [art-gen-defect-ledger.md](art-gen-defect-ledger.md) 的剪影/色階/噪點門檻，驗收後才進 `assets/`。
 
 ## 低精度原型佔位備選來源（不進正式素材）
 
@@ -63,6 +80,10 @@
 | 英雄 SE idle/attack/hurt/dead（含 8 幀版） | `design/reference/hero_se_actions/`、`hero_se_actions_8f/` | 用戶聲明：**委託生成**（取得檔 `hero_se_combat_actions_4pack_64color_512x576.zip`、`...(1).zip`） | **AI 生成服務產出 / 其他**（用戶聲明） | **無憑證檔**（本輪未提供；待補委託/生成紀錄或條款截圖） | **允許商用、改作、再分發**（用戶聲明） | **已登記（依用戶聲明；憑證待補）** |
 | 英雄全 8 向 idle/attack/hurt/dead 32 表 | `assets/sprites/hero_{idle,attack,hurt,dead}_{DIR}.png`、`design/reference/hero_8dir_actions/` | 用戶聲明：**委託生成**（取得檔 `hero_8dir_combat_actions_32sheets_64color_512x576.zip`） | **AI 生成服務產出 / 其他**（用戶聲明） | **無憑證檔**（本輪未提供；待補委託/生成紀錄或條款截圖） | **允許商用、改作、再分發**（用戶聲明） | **已登記（依用戶聲明；憑證待補）** |
 | 低精度原型佔位 | 見上節 | nb3-pixel-character-craft（GitHub） | CC0 1.0（工具/MIT） | 開源授權頁 | 可商用、無署名 | **已登記** |
+| 怪物風格參考圖（7 張） | `design/reference/monster_style_sets/*.jpg` | 用戶提供（來源/權利人未說明） | 未說明／僅內部造型參考 | 無 | 不得直接複用、改作或商用；只借用造型語言 | **已歸檔（僅參考，非遊戲素材）** |
+| 技能特效 103 張（64 基礎 + 39 分級） | `assets/fx/skills/*.png`、`data/skills.json`、`design/vfx-export/pixelfx-skills.json`、`tiers_contact.png` | patch-gg/pixelfx v0.3.1（本地 `tools/pixelfx/`）＋專案色票重繪 | MIT（含 Hugo Duprez / Hollow Crown 的 MIT 改編） | `tools/pixelfx/LICENSE`、`tools/pixelfx/NOTICE.md` | 可商用、改作、再分發 | **已登記**（2026-12-22，103/103 導出成功；分級 13 線 × 3 級） |
+| 主題戰鬥特效 84 張（7 主題 × 11 槽位 + 7 元素） | `assets/fx/skills/unit_*.png`、`element_attack_*.png`、`data/themes_combat.json`、`design/vfx-export/theme_units_contact.png` | patch-gg/pixelfx v0.3.1＋專案色票重繪 | MIT（同上） | `tools/pixelfx/LICENSE`、`tools/pixelfx/NOTICE.md` | 可商用、改作、再分發 | **已登記**（2026-12-22，84/84 導出成功；6 主題為框架預置、英雄素材未做） |
+| 場景氛圍特效 35 張（7 主題 × 5 槽） | `assets/fx/skills/amb_*.png`、`data/scene_ambient.json`、`design/vfx-export/ambient_contact.png` | patch-gg/pixelfx v0.3.1 weather/fire/spawn/arcane/nature 類＋專案色票重繪 | MIT（同上） | `tools/pixelfx/LICENSE`、`tools/pixelfx/NOTICE.md` | 可商用、改作、再分發 | **已登記**（2026-12-22，35/35 導出成功；天候層 add 混合 0.42 透明度，不遮擋戰鬥） |
 
 **登记时间**：2026-12-18 18:00（用戶統一回覆三包，來源/授權類型/範圍相同；憑證欄空白）。
 **仍待補**：三包的委託/生成紀錄或服務條款截圖，存到 `design/reference/asset_licenses/`，把對應列憑證欄改成檔名、狀態改為「已登記（憑證齊）」。 wolf 的 Pixellab 條款原文亦待存檔。
@@ -174,3 +195,79 @@
 | 引擎驗證 | `tools/p0_assets_probe.tscn/.gd` 25/25 PASS（14 key 註冊/播放、水晶 pulse↔broken 切換、塔 4 向+癱瘓）；主場景 0 SCRIPT ERROR；戰鬥閉環探針 29 PASS/0 FAIL 未退化；離屏截圖 `design/reference/p0_core_assets/` |
 | 主線接入 | `crystal.gd`/`tower.gd`/`enemy.gd`/`hero.gd` 換成真貼圖；`fx.gd` 無需改動、開機自動註冊；戰鬥數值零改動。回退點 git tag `route-b-p0-pre-assets` |
 | 狀態 | **已驗收、已落地、已接入主線、引擎驗證通過** |
+
+### 2026-12-21 · P1 元素 VFX 驗收與接入（七元素 · 彈道 + 命中 14 套）
+
+| 項目 | 內容 |
+|---|---|
+| 來源 | `C:/Users/11265/Doubao/chats/2026-12-18/new-chat-2/art_delivery/p1`（程序化高精度像素流水線）；對應提示詞 `design/prompts-p1-elemental-vfx.md` |
+| 內容 | 7 元素（風火冰雷毒光暗）× (彈道 `_shot` 64×64×6 幀 loop + 命中 `_impact` 96×96×6 幀) = 14 套；主色由 `elements.gd` COLORS 換算 HEX |
+| 落地 | `assets/fx/`（14 檔）；VFX 清單合併進 `data/vfx/manifest.json`（14→28 effects）；Godot 4.7.2 匯入完成 |
+| 驗收 | `tools/verify_p1_assets.py` 獨立複測（從 elements.gd 換算主色 + 重建 9 階色票查越界、RGBA 幀姿態比較）14/14 PASS：色數 5–9 (≤40)、同色率最低 0.594、孤立最高 0.61%、alpha 二值、**0 表外色**、7/7 主色與 elements.gd 一致；2 處設計豁免（holy 地面錨定、ice 慢自轉）已獨立核實。原始數據 `design/p1_assets_verify.json`；報告 `design/p1-elemental-vfx-acceptance.md` |
+| 引擎驗證 | `tools/p1_vfx_probe.tscn/.gd` **59/59 PASS**（28 effects 註冊、14 key 播放/6 幀、7 彈道 AnimatedSprite2D+旋轉、holy 地面錨點補償 34.6px）；主場景 0 SCRIPT ERROR；戰鬥閉環 27 PASS（2 項 UI 面板 FAIL 為 pre-P1 既有問題、與本包無關，見報告 §4） |
+| 主線接入 | `projectile.gd` 彈道換 AnimatedSprite2D 按螢幕速度方向旋轉、命中優先 `{element}_impact`；`fx.gd` 加 `get_effect_frames()` + anchor 支援；戰鬥數值零改動。回退點 git tag `route-b-p1-pre-assets` |
+| 狀態 | **已驗收、已落地、已接入主線、引擎驗證通過** |
+
+### 2026-12-21 · 補接塔箭 3 幀發射物（P0 遺留項）
+
+| 項目 | 內容 |
+|---|---|
+| 內容 | `assets/tower/tower_arrow.png`（32×32 × 3 幀）註冊為 manifest `tower_arrow`（12 fps / loop），effects 28 → 29 |
+| 主線接入 | `projectile.gd` 的 `launch()` 加可選 `visual_effect_name`；`_ensure_visual()` 優先順序「元素 shot → 指定貼圖 → 程序菱形」；`tower.gd` 開火傳 `tower_arrow`。無元素塔箭播 3 幀貼圖，帶元素塔仍用 P1 元素 shot，英雄/敵人彈道路徑不變；戰鬥數值零改動 |
+| 引擎驗證 | `tools/tower_arrow_probe.tscn/.gd` **13/13 PASS**（註冊/幀數/loop/旋轉/元素優先/英雄 fallback/塔實際傳參）；P1 探針 59/59 未退化；editor 編譯 0 錯誤；戰鬥閉環 27 PASS / 2 FAIL（既有 UI 時序）/ 2 SKIP |
+| 狀態 | **已接入；所有實機手感問題（含 2 項 UI 面板 FAIL）依約定往後** |
+
+### 2026-12-22 · 主題像素 UI 套件（封面／選單／對話／演出／轉場）
+
+| 項目 | 內容 |
+|---|---|
+| 來源 | **本專案原創**，工具 `tools/gen_pixel_ui.py`（固定種子、可重跑）；無外部素材／字型／程式碼引入，無第三方授權風險 |
+| 內容 | `assets/ui/` 22 張 PNG：九宮格面板／內嵌槽／卡片框／對話框／四態按鈕／血條外框＋5 色填充／分割線／6 個選單圖示／水晶徽記／封面背景；清冊 `assets/ui/manifest.json`（margin 與烘焙倍率） |
+| 風格 | 承接 `design/art-direction.md` 深藍灰／冷青綠／舊金；按用戶回饋對照 `design/vfx-export/skills_contact.png` 改為碎裂像素簇、斷續角花、散落晶塵，**無大直線**。亮色裝飾只落在九宮格角塊，邊緣中段與中心為暗噪點；Godot 端 `AXIS_STRETCH_MODE_STRETCH`，拉開不生金線 |
+| 主線接入 | `scripts/ui_theme.gd`（UiTheme autoload）統一 Theme；`hud.gd` 等 9 支既有 UI 腳本改為委派同一主題，signal／API 不變、戰鬥數值零改動；`project.godot` 啟動場景改為 `scenes/cover.tscn` |
+| 新系統 | `scripts/cover_screen.gd`（封面＋主選單）、`scripts/cover_info_panel.gd`（英雄／裝備／水晶樹／設定）、`scripts/story_dialogue.gd` + `data/ui/dialogue.json`（逐字對話／選項分支）、`scripts/ui_transition.gd`（UiTrans，碎塊溶解／像素擦拭／淡入淡出）、`scripts/ui_cinematic.gd`（AnimationPlayer 章節開場／Boss 登場／通關戰績＋獎勵卡） |
+| 驗證 | `tools/ui_probe.tscn/.gd` **31/31 PASS**（22 貼圖載入、九宮格 margin、四態按鈕、5 色血條、封面選單 6 鍵、4 個子面板、對話分支信號、演出與主場景冒煙）；Godot 4.7.2 headless 匯入 0 剖析錯誤、主場景 180 幀 0 SCRIPT ERROR；離屏截圖 `design/ui-export/shot_*.png`（封面／對話／水晶樹／主 HUD／章節開場／Boss 登場／通關） |
+| 狀態 | **已生成、已接入、引擎驗證通過**；`design/ui-spec.md` 為規格與參考專案授權備註 |
+
+### 2026-12-22 · 字體分層與點陣標題
+
+| 項目 | 內容 |
+|---|---|
+| 首選字體 | Fusion Pixel 12px proportional（HUD）、Ark Pixel 12px proportional（選單／數值），皆為 TakWolf 的 SIL OFL 1.1；`tools/fetch_fonts.py` 可從 GitHub releases 下載並自動寫入 `assets/fonts/`，本機代理 502 時保留了可重跑腳本 |
+| 降級字體 | `assets/fonts/NotoSansTC-Variable.ttf`（長篇內文，既有 OFL）＋ `NotoSerifTC-Variable.ttf`（24px 標題點陣母體，附 `OFL-NotoSerifTC.txt`） |
+| 衍生字集 | `assets/ui/pixel_font_atlas.png/.json`（12px）與 `pixel_title_atlas.png/.json`（24px、1304 字）；由 `tools/gen_pixel_font_atlas.py` 可重跑，二值 alpha，非外部商用素材 |
+| 接入 | `UiTheme.font(kind)` 四層（hud/ui/body/title）自動偵測檔案、缺檔降級；`scripts/pixel_label.gd` 以整數倍繪製標題，舊金＋冰藍光＋暗影 |
+| 驗證 | UI 探針 39/39 PASS（含字體層、24px 標題圖集）；離屏截圖目視封面、章節、Boss、通關標題可讀 |
+
+### 2026-12-23 · 高張力英雄立繪（精緻插畫，非像素）
+
+| 項目 | 內容 |
+|---|---|
+| 來源／工具 | 用戶以 **ChatGPT Images** 生成，角色身份參考 `pixel_chars/hero_swordswoman/upload/1_character.jpg`；提示詞見 `design/hero-key-visual/prompts.md`，母版歸檔 `design/hero-key-visual/hero_promo_chatgpt.jpg`（960×1440） |
+| 授權狀態 | **商用條款待逐項核對**：ChatGPT Images 輸出權利與風格條款需依當時服務條款確認後，方可進入正式商用發布包；目前僅作專案內部主視覺與母版 |
+| 風格定位 | 立繪／宣傳插畫例外（見 `design/art-direction.md`）：精緻幻想插畫、張力滿滿，不做像素化、不降採樣；遊戲內精靈／地圖／UI 仍走像素與 `HeroRig` |
+| 內容 | `assets/ui/hero_promo.jpg`（由母版複製，Godot 已匯入為 CompressedTexture2D）；線性濾波、KEEP_ASPECT_CENTERED |
+| 主線接入 | `cover_screen.gd`（右側 720×900 全高主視覺＋左側重排開放式選單，缺檔降級像素英雄＋水晶）；`story_dialogue.gd`（`portrait == "hero"` 時右側 512×675 立繪）；`cover_info_panel.gd`（英雄頁 230×320 縮略）；`ui_cinematic.gd`（章節開場淡入 0.88、通關 0.36，Boss 登場不用英雄立繪） |
+| 驗證 | Godot 4.7.2 headless 匯入 0 剖析錯誤；控件 rect 探針：封面 `(880,0) 720×900`、對話 `(1056,27) 512×675`、演出 `(880,0) 720×900` 全部可見；UI 探針 28 PASS / 0 FAIL / 0 SCRIPT ERROR |
+| 狀態 | **已接入、引擎驗證通過；授權核對待辦** |
+
+### 2026-12-23 · 三張高張力插畫（封面／劇情半身／Boss 登場）
+
+| 項目 | 內容 |
+|---|---|
+| 來源／工具 | 用戶以 **ChatGPT Images** 生成，角色身份參考 `design/hero-key-visual/hero_promo_chatgpt.jpg` 與 `pixel_chars/hero_swordswoman/upload/1_character.jpg`；提示詞見 `design/hero-key-visual/prompts.md` |
+| 母版歸檔 | `design/hero-key-visual/cover_key_visual.png`（2688×1536）、`hero_portrait_story.png`（1664×2496）、`boss_intro_key_visual.png`（2688×1536） |
+| 遊戲資源 | `assets/ui/cover_key_visual.jpg`（1.01 MB）、`assets/ui/hero_portrait_story.jpg`（0.89 MB）、`assets/ui/boss_intro_visual.jpg`（1.09 MB）；線性濾波、不像素化、不降採樣 |
+| 接入 | `cover_screen.gd`：全屏 16:9 森林主視覺＋左側五段壓暗＋左上點陣標題＋左下浮動按鈕列（280×417、底邊 869 < 900，不遮英雄）；`story_dialogue.gd` 與 `cover_info_panel.gd`：改用 2:3 半身立繪（對話 `(1118,27) 450×675`、檔案縮略 230×320）；`ui_cinematic.play_boss_intro()`：全屏 Boss 插畫淡入 0.92＋警示標題＋震屏，不中斷戰鬥；章節／通關仍用 `hero_promo.jpg` |
+| 授權狀態 | **商用條款待逐項核對**：ChatGPT Images 輸出權利與風格條款須依當時服務條款確認後，方可進入正式商用發布包 |
+| 驗證 | Godot 4.7.2 headless 匯入 0 剖析錯誤；控件 rect 探針全數可見；UI 探針 28 PASS / 0 FAIL / 0 SCRIPT ERROR；無可見視窗、無殘留進程 |
+
+### 2026-12-23 · 高精度像素 UI 重繪＋人物摳圖（實機回饋修正）
+
+| 項目 | 內容 |
+|---|---|
+| 觸發回饋 | 實機截圖指出：UI「毛毛太多」、對話框底色不好看、人物重複、血條需重繪、章節開場不應直接貼帶背景整圖 |
+| UI 重繪 | `tools/gen_pixel_ui.py` 改為 `high-precision-pixel`：1px 描邊＋雙層階梯斜角＋對稱舊金角花＋對稱中心晶鑽；可拉伸區純色無隨機碎屑；血條改實心深槽＋舊金端帽＋無縫分段填充；`hud.gd` 水晶／英雄血條升至 24px、經驗 14px。原創可重跑，無第三方授權 |
+| 人物摳圖 | 以 WorkBuddy 內建摳圖（`buddy-image-processing` matting）為 `hero_promo.jpg`、`hero_portrait_story.jpg` 去背，補齊右腿水晶帶造成的缺口後輸出 `assets/ui/hero_promo_cutout.png`（960×1440 RGBA）與 `assets/ui/hero_portrait_cutout.png`（832×1248 RGBA）；**摳圖衍生自上述 ChatGPT Images 母版，商用條款同樣待核對** |
+| 去重與接入 | `cover_screen.gd` 對話時切換 `cover_bg.png` 像素底並隱藏選單，避免封面英雄與對話立繪重複；`story_dialogue.gd`／`cover_info_panel.gd` 改用透明半身摳圖；`ui_cinematic.gd` 章節／通關改用透明全身摳圖 `(800,0) 680×900`，直接疊於像素戰場；`tools/ui_probe.gd` 同步「天賦星盤」選單名 |
+| 驗證 | Godot 4.7.2 headless 匯入 0 剖析錯誤；UI 探針 28 PASS / 0 FAIL / 0 SCRIPT ERROR；離屏四張實機圖 `design/ui-export/v2_*.png` 目視確認；窗口看門狗全程釘在 `-3000,-3000`、無殘留進程 |

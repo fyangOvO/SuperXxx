@@ -113,19 +113,8 @@ func _pick(card: Dictionary) -> void:
 
 
 func _theme() -> Theme:
-	var theme := Theme.new()
-	var font: Font = load("res://assets/fonts/NotoSansTC-Variable.ttf")
-	if font != null:
-		theme.default_font = font
-	theme.default_font_size = 19
-	return theme
+	return UiTheme.theme()
 
 
-func _style(color: Color) -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.05, 0.07, 0.10, 0.96)
-	box.set_corner_radius_all(10)
-	box.set_content_margin_all(4)
-	box.border_color = color
-	box.set_border_width_all(2)
-	return box
+func _style(_color: Color = UiTheme.COLOR["gold"]) -> StyleBoxTexture:
+	return UiTheme.card()

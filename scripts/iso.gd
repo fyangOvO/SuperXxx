@@ -11,9 +11,18 @@ const HALF_H := 16.0   ## 地磚半高
 const FACINGS_8 := ["S", "SE", "E", "NE", "N", "NW", "W", "SW"]
 
 
-## world (x,z) → 螢幕 (sx,sy)。角色腳底、投射物、特效全部用這個。
+## world (x,z) → 螢幕 (sx,sy)。等角邏輯座標（不含高度）。
 static func to_screen(w: Vector2) -> Vector2:
 	return Vector2((w.x - w.y) * HALF_W, (w.x + w.y) * HALF_H)
+
+
+## world (x,z) → 場景螢幕座標（含森林地形高度抬升）。角色、敵人、掉落物、
+## 投射物與特效的 global_position 都用這個，確保高低地形上腳底對齊。
+static func view_pos(w: Vector2) -> Vector2:
+	var p := Vector2((w.x - w.y) * HALF_W, (w.x + w.y) * HALF_H)
+	if ForestTerrain.map != null:
+		p.y -= ForestTerrain.height_px(w)
+	return p
 
 
 ## 螢幕 (sx,sy) → world (x,z)。滑鼠瞄准用。
@@ -27,7 +36,12 @@ static func to_world(s: Vector2) -> Vector2:
 static func mouse_to_world(camera: Camera2D, mouse_viewport: Vector2) -> Vector2:
 	var viewport_center := camera.get_viewport_rect().size * 0.5
 	var screen := camera.position + (mouse_viewport - viewport_center) / camera.zoom
-	return to_world(screen)
+	var w := to_world(screen)
+	if ForestTerrain.map != null:
+		# 疊代修正高度抬升，讓滑鼠瞄準在高地也對得上
+		for _i in 2:
+			w = to_world(screen + Vector2(0.0, ForestTerrain.height_px(w)))
+	return w
 
 
 ## world 方向 → 8 向 facing 字串。dir 為 world 座標 (x,z)。

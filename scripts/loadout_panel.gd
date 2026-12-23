@@ -43,13 +43,7 @@ func _ready() -> void:
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(560, 0)
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.05, 0.08, 0.13, 0.9)
-	style.border_color = Color(0.31, 0.55, 0.75, 0.8)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(6)
-	style.set_content_margin_all(16)
-	panel.add_theme_stylebox_override("panel", style)
+	panel.add_theme_stylebox_override("panel", UiTheme.panel())
 	centered.add_child(panel)
 
 	_box = VBoxContainer.new()
@@ -58,12 +52,7 @@ func _ready() -> void:
 
 
 func _make_theme() -> Theme:
-	var theme := Theme.new()
-	var font := load("res://assets/fonts/NotoSansTC-Variable.ttf")
-	if font != null:
-		theme.default_font = font
-	theme.default_font_size = 18
-	return theme
+	return UiTheme.theme()
 
 
 func _rebuild() -> void:
@@ -100,7 +89,8 @@ func _rebuild() -> void:
 
 func _make_cycle_button(index: int, is_element: bool) -> Button:
 	var button := Button.new()
-	button.custom_minimum_size = Vector2(150, 34)
+	button.custom_minimum_size = Vector2(150, 44)
+	UiTheme.style_button(button)
 	button.pressed.connect(_on_cycle.bind(index, is_element))
 	return button
 

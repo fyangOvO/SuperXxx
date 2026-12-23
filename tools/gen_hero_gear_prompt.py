@@ -78,6 +78,17 @@ assert set(acts) == {"walk", "idle", "attack", "hurt", "dead", "attack_wave"}, "
 
 ACT_ORDER = ["walk", "idle", "attack", "hurt", "dead", "attack_wave"]
 NO_SWORD_STATUS = "待底圖"
+## 2026-12-21：attack_wave 底表已到（程序化合成、筆觸較粗），封鎖解除但须提醒風格協調。
+COARSE_STATUS = "底表已到"
+COARSE_WARN = " ⚠ 底表為程序化合成、筆觸較粗；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去"
+
+
+def status_warn(st: str) -> str:
+    if NO_SWORD_STATUS in st:
+        return " ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）"
+    if COARSE_STATUS in st:
+        return COARSE_WARN
+    return ""
 
 # ---------- §七 方向表 ----------
 dir_sec = find_sec("七、8 方向替換表")
@@ -169,7 +180,8 @@ def facing_en(d):
 lines = []
 lines.append("# 英雄 gear 覆蓋層 / 無劍底板 · 完整提示詞（可直接複製）")
 lines.append("")
-lines.append("- 日期：2026-12-18")
+import datetime
+lines.append("- 日期：2026-12-18（初版）；attack_wave 底表狀態 2026-12-21 更新（重跑同步）")
 lines.append("- 來源：`design/spec-card-hero-gear-overlay-prompt.md`（`tools/gen_hero_gear_prompt.py` 自動拼裝，改規格卡後重跑即可同步）")
 lines.append("- 適用：`hero_swordswoman_8dir_walk_2K_64colors`（512×576/幀、64 色、基線 y=518、8 向禁鏡像）")
 lines.append("- 本批槽位：" + " / ".join(req))
@@ -180,7 +192,7 @@ lines.append("1. 工具掛**本體表同幀**作底圖：`design/reference/hero_
 lines.append("   - **weapon 槽例外**：必須掛**無劍底板** `design/reference/hero_8dir_nosword/assets/sprites/hero_<動作>_nosword_<DIR>.png` 作底圖；掛含劍版會畫出雙劍。含劍版只可作角度參考。")
 lines.append("2. 中文：整段複製「① 中文正向」＋「② 中文反向」；英文：整段複製「③ English positive」＋「④ English negative」。")
 lines.append("3. 一次只出 1 槽 × 1 動作 × 1 方向；產出後跑量化再接入。")
-lines.append("4. ⛔ 標「待底圖」的 attack_wave 組不可產圖——須先有劍氣 body 表 `hero_attack_wave_<DIR>.png`。")
+lines.append("4. ⚠ attack_wave 組底表已到（`hero_attack_wave_<DIR>.png`，程序化合成、筆觸較粗）；覆蓋層须同像素密度/同筆觸，勿用精緻原畫風格套上去造成違和。")
 lines.append("")
 lines.append("```bash")
 lines.append("python tools/review_hero_8dir_batch.py   # 或 review_hero_actions.py <橫表> <manifest>")
@@ -201,7 +213,7 @@ if "nosword" in req:
         for a in ACT_ORDER:
             n += 1
             st = acts[a]["status"]
-            warn = " ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）" if NO_SWORD_STATUS in st else ""
+            warn = status_warn(st)
             cn_pos = w1_pos.strip() + "\n\n" + fill(
                 "【動作·%s】%s" % (a, acts[a]["cn"]), {}
             ) + "\n\n" + fill("【方向】" + dirs[d]["cn"], {})
@@ -285,7 +297,7 @@ for skey, variant_code, variant_cn, variant_en, slot_desc_cn, slot_desc_en in jo
         for a in ACT_ORDER:
             n += 1
             st = acts[a]["status"]
-            warn = " ⛔ 待底圖（劍氣 body 表未提供，禁止產圖）" if NO_SWORD_STATUS in st else ""
+            warn = status_warn(st)
             mp = {
                 "SLOT_CN": prefix_cn,
                 "SLOT_EN": prefix_en,

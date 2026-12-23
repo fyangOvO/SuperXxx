@@ -1,0 +1,1530 @@
+{
+  "tree": "hero",
+  "nodes": [
+    {
+      "id": "hero_root",
+      "tree": "hero",
+      "name": "守晶者之心",
+      "branch": "root",
+      "tier": 0,
+      "pos": [
+        1018.0,
+        700.0
+      ],
+      "requires": [],
+      "max_rank": 1,
+      "cost": 0,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "root",
+      "desc": "英雄天賦起點",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "stat_str_1",
+      "tree": "hero",
+      "name": "力量 1",
+      "branch": "stat",
+      "tier": 1,
+      "pos": [
+        725.3,
+        525.3
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "stat",
+      "desc": "每級基礎傷害 +2%",
+      "effects": {
+        "hero_damage_pct": 0.02
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "stat_str_2",
+      "tree": "hero",
+      "name": "力量 2",
+      "branch": "stat",
+      "tier": 2,
+      "pos": [
+        667.4,
+        467.4
+      ],
+      "requires": [
+        "stat_str_1"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "stat",
+      "desc": "每級基礎傷害 +2%",
+      "effects": {
+        "hero_damage_pct": 0.02
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "stat_str_3",
+      "tree": "hero",
+      "name": "力量 3",
+      "branch": "stat",
+      "tier": 3,
+      "pos": [
+        609.4,
+        409.4
+      ],
+      "requires": [
+        "stat_str_2"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "stat",
+      "desc": "每級基礎傷害 +2%",
+      "effects": {
+        "hero_damage_pct": 0.02
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "stat_agi_1",
+      "tree": "hero",
+      "name": "敏捷 1",
+      "branch": "stat",
+      "tier": 1,
+      "pos": [
+        1074.7,
+        525.3
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "stat",
+      "desc": "每級攻速 +1.5%、移速 +1%",
+      "effects": {
+        "hero_fire_rate_pct": 0.015,
+        "hero_speed_pct": 0.01
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "stat_agi_2",
+      "tree": "hero",
+      "name": "敏捷 2",
+      "branch": "stat",
+      "tier": 2,
+      "pos": [
+        1132.6,
+        467.4
+      ],
+      "requires": [
+        "stat_agi_1"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "stat",
+      "desc": "每級攻速 +1.5%、移速 +1%",
+      "effects": {
+        "hero_fire_rate_pct": 0.015,
+        "hero_speed_pct": 0.01
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "stat_agi_3",
+      "tree": "hero",
+      "name": "敏捷 3",
+      "branch": "stat",
+      "tier": 3,
+      "pos": [
+        1190.6,
+        409.4
+      ],
+      "requires": [
+        "stat_agi_2"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "stat",
+      "desc": "每級攻速 +1.5%、移速 +1%",
+      "effects": {
+        "hero_fire_rate_pct": 0.015,
+        "hero_speed_pct": 0.01
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "stat_vit_1",
+      "tree": "hero",
+      "name": "體質 1",
+      "branch": "stat",
+      "tier": 1,
+      "pos": [
+        1074.7,
+        874.7
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "stat",
+      "desc": "每級生命 +8",
+      "effects": {
+        "hero_hp_flat": 8.0
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "stat_vit_2",
+      "tree": "hero",
+      "name": "體質 2",
+      "branch": "stat",
+      "tier": 2,
+      "pos": [
+        1132.6,
+        932.6
+      ],
+      "requires": [
+        "stat_vit_1"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "stat",
+      "desc": "每級生命 +8",
+      "effects": {
+        "hero_hp_flat": 8.0
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "stat_vit_3",
+      "tree": "hero",
+      "name": "體質 3",
+      "branch": "stat",
+      "tier": 3,
+      "pos": [
+        1190.6,
+        990.6
+      ],
+      "requires": [
+        "stat_vit_2"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "stat",
+      "desc": "每級生命 +8",
+      "effects": {
+        "hero_hp_flat": 8.0
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "stat_spi_1",
+      "tree": "hero",
+      "name": "精神 1",
+      "branch": "stat",
+      "tier": 1,
+      "pos": [
+        725.3,
+        874.7
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "stat",
+      "desc": "每級冷卻 -1%、吸血 +0.3%",
+      "effects": {
+        "cooldown_pct": -0.01,
+        "lifesteal_pct": 0.003
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "stat_spi_2",
+      "tree": "hero",
+      "name": "精神 2",
+      "branch": "stat",
+      "tier": 2,
+      "pos": [
+        667.4,
+        932.6
+      ],
+      "requires": [
+        "stat_spi_1"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "stat",
+      "desc": "每級冷卻 -1%、吸血 +0.3%",
+      "effects": {
+        "cooldown_pct": -0.01,
+        "lifesteal_pct": 0.003
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "stat_spi_3",
+      "tree": "hero",
+      "name": "精神 3",
+      "branch": "stat",
+      "tier": 3,
+      "pos": [
+        609.4,
+        990.6
+      ],
+      "requires": [
+        "stat_spi_2"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "stat",
+      "desc": "每級冷卻 -1%、吸血 +0.3%",
+      "effects": {
+        "cooldown_pct": -0.01,
+        "lifesteal_pct": 0.003
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "act_charge_1",
+      "tree": "hero",
+      "name": "衝鋒 1",
+      "branch": "act",
+      "tier": 1,
+      "pos": [
+        690.4,
+        643.8
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "act",
+      "desc": "向前衝撞，撞飛並傷害路徑敵人",
+      "effects": {
+        "charge_damage_pct": 0.2
+      },
+      "effects_per_rank": {},
+      "grants": [
+        "hero_act_charge"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "act_charge_2",
+      "tree": "hero",
+      "name": "衝鋒 2",
+      "branch": "act",
+      "tier": 2,
+      "pos": [
+        630.5,
+        627.8
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "act",
+      "desc": "向前衝撞，撞飛並傷害路徑敵人",
+      "effects": {
+        "charge_damage_pct": 0.2
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "act_charge_3",
+      "tree": "hero",
+      "name": "衝鋒 3",
+      "branch": "act",
+      "tier": 3,
+      "pos": [
+        570.6,
+        611.7
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "act",
+      "desc": "向前衝撞，撞飛並傷害路徑敵人",
+      "effects": {
+        "charge_damage_pct": 0.2
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "act_charge_4",
+      "tree": "hero",
+      "name": "衝鋒 4",
+      "branch": "act",
+      "tier": 4,
+      "pos": [
+        510.7,
+        595.7
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "act",
+      "desc": "向前衝撞，撞飛並傷害路徑敵人",
+      "effects": {
+        "charge_damage_pct": 0.2
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "act_charge_5",
+      "tree": "hero",
+      "name": "衝鋒 5",
+      "branch": "act",
+      "tier": 5,
+      "pos": [
+        450.8,
+        579.6
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "act",
+      "desc": "向前衝撞，撞飛並傷害路徑敵人",
+      "effects": {
+        "charge_damage_pct": 0.2
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "act_warcry_1",
+      "tree": "hero",
+      "name": "戰吼 1",
+      "branch": "act",
+      "tier": 1,
+      "pos": [
+        900.0,
+        483.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "act",
+      "desc": "嘲諷周圍敵人並短時減傷",
+      "effects": {
+        "warcry_duration_pct": 0.1,
+        "hero_damage_taken_pct": -0.02
+      },
+      "effects_per_rank": {},
+      "grants": [
+        "hero_act_warcry"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "act_warcry_2",
+      "tree": "hero",
+      "name": "戰吼 2",
+      "branch": "act",
+      "tier": 2,
+      "pos": [
+        900.0,
+        421.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "act",
+      "desc": "嘲諷周圍敵人並短時減傷",
+      "effects": {
+        "warcry_duration_pct": 0.1,
+        "hero_damage_taken_pct": -0.02
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "act_warcry_3",
+      "tree": "hero",
+      "name": "戰吼 3",
+      "branch": "act",
+      "tier": 3,
+      "pos": [
+        900.0,
+        359.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "act",
+      "desc": "嘲諷周圍敵人並短時減傷",
+      "effects": {
+        "warcry_duration_pct": 0.1,
+        "hero_damage_taken_pct": -0.02
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "act_warcry_4",
+      "tree": "hero",
+      "name": "戰吼 4",
+      "branch": "act",
+      "tier": 4,
+      "pos": [
+        900.0,
+        297.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "act",
+      "desc": "嘲諷周圍敵人並短時減傷",
+      "effects": {
+        "warcry_duration_pct": 0.1,
+        "hero_damage_taken_pct": -0.02
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "act_warcry_5",
+      "tree": "hero",
+      "name": "戰吼 5",
+      "branch": "act",
+      "tier": 5,
+      "pos": [
+        900.0,
+        235.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "act",
+      "desc": "嘲諷周圍敵人並短時減傷",
+      "effects": {
+        "warcry_duration_pct": 0.1,
+        "hero_damage_taken_pct": -0.02
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "act_whirl_1",
+      "tree": "hero",
+      "name": "旋風斬 1",
+      "branch": "act",
+      "tier": 1,
+      "pos": [
+        1109.6,
+        643.8
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "act",
+      "desc": "原地旋轉持續範圍傷害",
+      "effects": {
+        "whirl_damage_pct": 0.18
+      },
+      "effects_per_rank": {},
+      "grants": [
+        "hero_act_whirl"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "act_whirl_2",
+      "tree": "hero",
+      "name": "旋風斬 2",
+      "branch": "act",
+      "tier": 2,
+      "pos": [
+        1169.5,
+        627.8
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "act",
+      "desc": "原地旋轉持續範圍傷害",
+      "effects": {
+        "whirl_damage_pct": 0.18
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "act_whirl_3",
+      "tree": "hero",
+      "name": "旋風斬 3",
+      "branch": "act",
+      "tier": 3,
+      "pos": [
+        1229.4,
+        611.7
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "act",
+      "desc": "原地旋轉持續範圍傷害",
+      "effects": {
+        "whirl_damage_pct": 0.18
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "act_whirl_4",
+      "tree": "hero",
+      "name": "旋風斬 4",
+      "branch": "act",
+      "tier": 4,
+      "pos": [
+        1289.3,
+        595.7
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "act",
+      "desc": "原地旋轉持續範圍傷害",
+      "effects": {
+        "whirl_damage_pct": 0.18
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "act_whirl_5",
+      "tree": "hero",
+      "name": "旋風斬 5",
+      "branch": "act",
+      "tier": 5,
+      "pos": [
+        1349.2,
+        579.6
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "act",
+      "desc": "原地旋轉持續範圍傷害",
+      "effects": {
+        "whirl_damage_pct": 0.18
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_crit_1",
+      "tree": "hero",
+      "name": "致命 1",
+      "branch": "pass",
+      "tier": 1,
+      "pos": [
+        1111.3,
+        822.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "暴擊率 +5% / 級",
+      "effects": {
+        "crit_chance_pct": 0.05
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_crit_2",
+      "tree": "hero",
+      "name": "致命 2",
+      "branch": "pass",
+      "tier": 2,
+      "pos": [
+        1184.1,
+        864.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "暴擊率 +5% / 級",
+      "effects": {
+        "crit_chance_pct": 0.05
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_crit_3",
+      "tree": "hero",
+      "name": "致命 3",
+      "branch": "pass",
+      "tier": 3,
+      "pos": [
+        1256.8,
+        906.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "暴擊率 +5% / 級",
+      "effects": {
+        "crit_chance_pct": 0.05
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_pen_1",
+      "tree": "hero",
+      "name": "破甲 1",
+      "branch": "pass",
+      "tier": 1,
+      "pos": [
+        1022.0,
+        911.3
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "無視 15% 護甲 / 級",
+      "effects": {
+        "armor_pen_pct": 0.15
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_pen_2",
+      "tree": "hero",
+      "name": "破甲 2",
+      "branch": "pass",
+      "tier": 2,
+      "pos": [
+        1064.0,
+        984.1
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "無視 15% 護甲 / 級",
+      "effects": {
+        "armor_pen_pct": 0.15
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_pen_3",
+      "tree": "hero",
+      "name": "破甲 3",
+      "branch": "pass",
+      "tier": 3,
+      "pos": [
+        1106.0,
+        1056.8
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "無視 15% 護甲 / 級",
+      "effects": {
+        "armor_pen_pct": 0.15
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_iron_1",
+      "tree": "hero",
+      "name": "鋼鐵意志 1",
+      "branch": "pass",
+      "tier": 1,
+      "pos": [
+        900.0,
+        944.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "受到傷害 -5% / 級",
+      "effects": {
+        "hero_damage_taken_pct": -0.05
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_iron_2",
+      "tree": "hero",
+      "name": "鋼鐵意志 2",
+      "branch": "pass",
+      "tier": 2,
+      "pos": [
+        900.0,
+        1028.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "受到傷害 -5% / 級",
+      "effects": {
+        "hero_damage_taken_pct": -0.05
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_iron_3",
+      "tree": "hero",
+      "name": "鋼鐵意志 3",
+      "branch": "pass",
+      "tier": 3,
+      "pos": [
+        900.0,
+        1112.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "受到傷害 -5% / 級",
+      "effects": {
+        "hero_damage_taken_pct": -0.05
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_blood_1",
+      "tree": "hero",
+      "name": "嗜血 1",
+      "branch": "pass",
+      "tier": 1,
+      "pos": [
+        778.0,
+        911.3
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "擊殺回復生命 +2% / 級",
+      "effects": {
+        "lifesteal_pct": 0.02
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_blood_2",
+      "tree": "hero",
+      "name": "嗜血 2",
+      "branch": "pass",
+      "tier": 2,
+      "pos": [
+        736.0,
+        984.1
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "擊殺回復生命 +2% / 級",
+      "effects": {
+        "lifesteal_pct": 0.02
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_blood_3",
+      "tree": "hero",
+      "name": "嗜血 3",
+      "branch": "pass",
+      "tier": 3,
+      "pos": [
+        694.0,
+        1056.8
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "擊殺回復生命 +2% / 級",
+      "effects": {
+        "lifesteal_pct": 0.02
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_swift_1",
+      "tree": "hero",
+      "name": "疾行 1",
+      "branch": "pass",
+      "tier": 1,
+      "pos": [
+        688.7,
+        822.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "移動速度 +6% / 級",
+      "effects": {
+        "hero_speed_pct": 0.06
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_swift_2",
+      "tree": "hero",
+      "name": "疾行 2",
+      "branch": "pass",
+      "tier": 2,
+      "pos": [
+        615.9,
+        864.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "移動速度 +6% / 級",
+      "effects": {
+        "hero_speed_pct": 0.06
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_swift_3",
+      "tree": "hero",
+      "name": "疾行 3",
+      "branch": "pass",
+      "tier": 3,
+      "pos": [
+        543.2,
+        906.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "移動速度 +6% / 級",
+      "effects": {
+        "hero_speed_pct": 0.06
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_fury_1",
+      "tree": "hero",
+      "name": "戰意 1",
+      "branch": "pass",
+      "tier": 1,
+      "pos": [
+        656.0,
+        700.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "攻擊速度 +8% / 級",
+      "effects": {
+        "hero_fire_rate_pct": 0.08
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_fury_2",
+      "tree": "hero",
+      "name": "戰意 2",
+      "branch": "pass",
+      "tier": 2,
+      "pos": [
+        572.0,
+        700.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "攻擊速度 +8% / 級",
+      "effects": {
+        "hero_fire_rate_pct": 0.08
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_fury_3",
+      "tree": "hero",
+      "name": "戰意 3",
+      "branch": "pass",
+      "tier": 3,
+      "pos": [
+        488.0,
+        700.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "攻擊速度 +8% / 級",
+      "effects": {
+        "hero_fire_rate_pct": 0.08
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_loot_1",
+      "tree": "hero",
+      "name": "尋寶 1",
+      "branch": "pass",
+      "tier": 1,
+      "pos": [
+        688.7,
+        578.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 1,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "金幣與裝備掉落 +10% / 級",
+      "effects": {
+        "gold_drop_pct": 0.1,
+        "equipment_drop_pct": 0.1
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_loot_2",
+      "tree": "hero",
+      "name": "尋寶 2",
+      "branch": "pass",
+      "tier": 2,
+      "pos": [
+        615.9,
+        536.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "金幣與裝備掉落 +10% / 級",
+      "effects": {
+        "gold_drop_pct": 0.1,
+        "equipment_drop_pct": 0.1
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "pass_loot_3",
+      "tree": "hero",
+      "name": "尋寶 3",
+      "branch": "pass",
+      "tier": 3,
+      "pos": [
+        543.2,
+        494.0
+      ],
+      "requires": [
+        "hero_root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "pass",
+      "desc": "金幣與裝備掉落 +10% / 級",
+      "effects": {
+        "gold_drop_pct": 0.1,
+        "equipment_drop_pct": 0.1
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "mast_chain",
+      "tree": "hero",
+      "name": "連斬回響",
+      "branch": "mast",
+      "tier": 6,
+      "pos": [
+        401.1,
+        301.5
+      ],
+      "requires": [
+        "act_charge_3"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "mast",
+      "desc": "近戰第三段附加範圍斬擊",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "hero_mast_chain"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "mast_execute",
+      "tree": "hero",
+      "name": "斬殺",
+      "branch": "mast",
+      "tier": 6,
+      "pos": [
+        586.4,
+        110.2
+      ],
+      "requires": [
+        "pass_crit_2"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "mast",
+      "desc": "對低於 20% 生命敵人傷害 ×2",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "hero_mast_execute"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "mast_parry",
+      "tree": "hero",
+      "name": "格擋反震",
+      "branch": "mast",
+      "tier": 6,
+      "pos": [
+        801.2,
+        46.0
+      ],
+      "requires": [
+        "pass_iron_2"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "mast",
+      "desc": "受擊時機率反彈傷害",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "hero_mast_parry"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "mast_dash",
+      "tree": "hero",
+      "name": "衝鋒二段",
+      "branch": "mast",
+      "tier": 6,
+      "pos": [
+        449.1,
+        301.5
+      ],
+      "requires": [
+        "mast_chain"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "mast",
+      "desc": "衝鋒可連續施放兩次",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "hero_mast_dash"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "mast_taunt",
+      "tree": "hero",
+      "name": "戰吼聚怪",
+      "branch": "mast",
+      "tier": 6,
+      "pos": [
+        1084.1,
+        57.9
+      ],
+      "requires": [
+        "act_warcry_3"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "mast",
+      "desc": "戰吼將周圍敵人拉近",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "hero_mast_taunt"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "mast_storm",
+      "tree": "hero",
+      "name": "旋風吸附",
+      "branch": "mast",
+      "tier": 6,
+      "pos": [
+        1340.8,
+        135.8
+      ],
+      "requires": [
+        "act_whirl_3"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "mast",
+      "desc": "旋風斬持續將敵人捲入中心",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "hero_mast_storm"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "mast_guard",
+      "tree": "hero",
+      "name": "守晶護佑",
+      "branch": "mast",
+      "tier": 6,
+      "pos": [
+        835.2,
+        1316.6
+      ],
+      "requires": [
+        "pass_iron_3"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "mast",
+      "desc": "靠近水晶時英雄與水晶同時減傷",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "hero_mast_guard"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "mast_relic",
+      "tree": "hero",
+      "name": "遺物共鳴",
+      "branch": "mast",
+      "tier": 6,
+      "pos": [
+        321.5,
+        366.0
+      ],
+      "requires": [
+        "pass_loot_2"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "mast",
+      "desc": "裝備套裝效果額外 +1 件生效",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "hero_mast_relic"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "mast_mastery",
+      "tree": "hero",
+      "name": "熟練極意",
+      "branch": "mast",
+      "tier": 6,
+      "pos": [
+        849.2,
+        46.0
+      ],
+      "requires": [
+        "mast_dash",
+        "mast_storm"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "hero_points",
+      "icon": "mast",
+      "desc": "全屬性 +5%、所有天賦效果 +10%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "hero_mast_mastery"
+      ],
+      "implemented": true
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "format_version": 2,
+  "style": "high-precision-pixel",
+  "palette": {
+    "void": "#090E13",
+    "night": "#17212B",
+    "night2": "#1C2833",
+    "slate": "#25333E",
+    "slate_hi": "#34434B",
+    "steel": "#4B5F68",
+    "cyan_dk": "#2F5C5C",
+    "cyan": "#4D8280",
+    "cyan_hi": "#72B2AC",
+    "ice": "#A5D7D8",
+    "ice_hi": "#D6F0F0",
+    "moss": "#52624E",
+    "gold_dk": "#7A6238",
+    "gold": "#B79A60",
+    "gold_hi": "#E0C68A",
+    "text": "#E4ECEF",
+    "danger_dk": "#76372E",
+    "danger": "#C86A54",
+    "danger_hi": "#E89E7C",
+    "violet_dk": "#46345C",
+    "violet": "#7E6098"
+  },
+  "textures": {
+    "panel.png": {
+      "size": [
+        128,
+        128
+      ],
+      "baked_scale": 2,
+      "margin": [
+        28,
+        28,
+        28,
+        28
+      ],
+      "note": "高精度像素面板：倒角雙框＋對稱舊金角花"
+    },
+    "panel_inset.png": {
+      "size": [
+        128,
+        128
+      ],
+      "baked_scale": 2,
+      "margin": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "note": "高精度內嵌槽：暗色倒角＋低調角花"
+    },
+    "btn_normal.png": {
+      "size": [
+        144,
+        56
+      ],
+      "baked_scale": 2,
+      "margin": [
+        20,
+        16,
+        20,
+        16
+      ],
+      "note": "高精度像素按鈕 normal"
+    },
+    "btn_hover.png": {
+      "size": [
+        144,
+        56
+      ],
+      "baked_scale": 2,
+      "margin": [
+        20,
+        16,
+        20,
+        16
+      ],
+      "note": "高精度像素按鈕 hover"
+    },
+    "btn_pressed.png": {
+      "size": [
+        144,
+        56
+      ],
+      "baked_scale": 2,
+      "margin": [
+        20,
+        16,
+        20,
+        16
+      ],
+      "note": "高精度像素按鈕 pressed"
+    },
+    "btn_disabled.png": {
+      "size": [
+        144,
+        56
+      ],
+      "baked_scale": 2,
+      "margin": [
+        20,
+        16,
+        20,
+        16
+      ],
+      "note": "高精度像素按鈕 disabled"
+    },
+    "bar_frame.png": {
+      "size": [
+        80,
+        32
+      ],
+      "baked_scale": 2,
+      "margin": [
+        12,
+        8,
+        12,
+        8
+      ],
+      "note": "高精度血條外框：實心深槽＋舊金端帽"
+    },
+    "bar_fill_crystal.png": {
+      "size": [
+        64,
+        16
+      ],
+      "baked_scale": 2,
+      "margin": [
+        8,
+        4,
+        8,
+        4
+      ],
+      "note": "高精度無縫分段填充 crystal"
+    },
+    "bar_fill_hp.png": {
+      "size": [
+        64,
+        16
+      ],
+      "baked_scale": 2,
+      "margin": [
+        8,
+        4,
+        8,
+        4
+      ],
+      "note": "高精度無縫分段填充 hp"
+    },
+    "bar_fill_xp.png": {
+      "size": [
+        64,
+        16
+      ],
+      "baked_scale": 2,
+      "margin": [
+        8,
+        4,
+        8,
+        4
+      ],
+      "note": "高精度無縫分段填充 xp"
+    },
+    "bar_fill_boss.png": {
+      "size": [
+        64,
+        16
+      ],
+      "baked_scale": 2,
+      "margin": [
+        8,
+        4,
+        8,
+        4
+      ],
+      "note": "高精度無縫分段填充 boss"
+    },
+    "bar_fill_shield.png": {
+      "size": [
+        64,
+        16
+      ],
+      "baked_scale": 2,
+      "margin": [
+        8,
+        4,
+        8,
+        4
+      ],
+      "note": "高精度無縫分段填充 shield"
+    },
+    "card_frame.png": {
+      "size": [
+        224,
+        288
+      ],
+      "baked_scale": 2,
+      "margin": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "note": "高精度卡片框：倒角＋對稱符文角花"
+    },
+    "dialogue.png": {
+      "size": [
+        288,
+        128
+      ],
+      "baked_scale": 2,
+      "margin": [
+        32,
+        24,
+        32,
+        24
+      ],
+      "note": "高精度對話框：乾淨深石板底＋舊金角花"
+    },
+    "divider.png": {
+      "size": [
+        128,
+        24
+      ],
+      "baked_scale": 2,
+      "margin": [
+        28,
+        4,
+        28,
+        4
+      ],
+      "note": "高精度對稱符文分割線＋中心晶鑽"
+    },
+    "icon_play.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "高精度開始圖標：舊金箭頭"
+    },
+    "icon_hero.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "高精度英雄圖標：劍士剪影"
+    },
+    "icon_equip.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "高精度裝備圖標：晶盾與金劍"
+    },
+    "icon_tree.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "高精度水晶樹圖標：晶簇"
+    },
+    "icon_settings.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "高精度設定圖標：舊金齒輪"
+    },
+    "emblem_crystal.png": {
+      "size": [
+        132,
+        132
+      ],
+      "baked_scale": 3,
+      "note": "高精度水晶徽記：刻面晶體＋舊金框"
+    },
+    "cover_bg.png": {
+      "size": [
+        1600,
+        900
+      ],
+      "baked_scale": 4,
+      "note": "高精度像素夜森林備援封面"
+    }
+  }
+}

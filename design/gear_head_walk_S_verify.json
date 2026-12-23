@@ -1,0 +1,91 @@
+{
+  "pack": "gear_head_walk_S",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "name": "both files exist",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "alias byte-identical",
+      "ok": true,
+      "detail": "9851B sha1=773481c4889f"
+    },
+    {
+      "name": "canvas 4096x576 RGBA",
+      "ok": true,
+      "detail": "(4096, 576) RGBA"
+    },
+    {
+      "name": "underlay 4096x576 RGBA",
+      "ok": true,
+      "detail": "(4096, 576) RGBA"
+    },
+    {
+      "name": "alpha binary 0/255",
+      "ok": true,
+      "detail": "values=[0, 255]"
+    },
+    {
+      "name": "colours subset of underlay palette",
+      "ok": true,
+      "detail": "overlay=5 base=64 oop=[]"
+    },
+    {
+      "name": "3x3 grid intact (overlay)",
+      "ok": true,
+      "detail": "cells=33 broken=0"
+    },
+    {
+      "name": "underlay grid consistency",
+      "ok": true,
+      "detail": "blocks=1030 mismatch=0"
+    },
+    {
+      "name": "content within y 60..518",
+      "ok": true,
+      "detail": "y=69..95 x=238..3872"
+    },
+    {
+      "name": "F4=F0..F7=F3",
+      "ok": true,
+      "detail": "hashes=['7073ff8e502d', '72aa4dccbdb2', 'a5523eff94eb', '7143120c7075', '7073ff8e502d', '72aa4dccbdb2', 'a5523eff94eb', '7143120c7075']"
+    },
+    {
+      "name": "4 unique phases",
+      "ok": true,
+      "detail": "unique=4"
+    },
+    {
+      "name": "overlay area <10%",
+      "ok": true,
+      "detail": "ratio=0.76%"
+    },
+    {
+      "name": "same-colour coincidence <=5%",
+      "ok": true,
+      "detail": "1.74%"
+    },
+    {
+      "name": "band top row == base tie row",
+      "ok": true,
+      "detail": "band=[26, 28, 27, 24] tie=[26, 28, 27, 24]"
+    },
+    {
+      "name": "orange tie fully covered",
+      "ok": true,
+      "detail": "residue px=0"
+    },
+    {
+      "name": "no face/eye occlusion",
+      "ok": true,
+      "detail": "px on face-like colours=0"
+    }
+  ],
+  "summary": {
+    "total": 16,
+    "passed": 16
+  },
+  "note": "独立复测：色板从底表 PNG 实际提取，对位/橙圈/网格独立重算，不采信生成方 QA_REPORT。"
+}

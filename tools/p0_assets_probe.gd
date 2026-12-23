@@ -18,7 +18,7 @@ func _ready() -> void:
 	# 1. VFX 清单注册数量与关键 key
 	var man: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/vfx/manifest.json"))
 	var effects: Dictionary = man.get("effects", {})
-	_check("manifest 14 effects", effects.size() == 14, "count=%d" % effects.size())
+	_check("manifest has P0 effects (>=14)", effects.size() >= 14, "count=%d" % effects.size())
 	for key in ["slash", "hit", "explosion", "shatter", "gem_burst",
 			"mob_claw", "mob_charge", "mob_web", "mob_spit", "mob_root", "mob_stomp",
 			"critical_hit", "big_explosion", "muzzle_flash"]:

@@ -26,6 +26,7 @@ const ENEMY_KIND_BY_ID := {
 
 var theme_id := ""
 var arena_half := 24.0
+var spawn_points: Array[Vector2] = []
 var run := 0
 var current_wave := -1
 var alive := 0
@@ -253,6 +254,17 @@ func _finish_wave() -> void:
 
 
 func edge_position() -> Vector2:
+	## 優先使用森林地圖驗證過的出生點（可達、可站立）；舊場景才退回圓周取點。
+	if not spawn_points.is_empty():
+		for _i in 8:
+			var base: Vector2 = spawn_points[_rng.randi_range(0, spawn_points.size() - 1)]
+			var cand := base + Vector2(_rng.randf_range(-2.2, 2.2), _rng.randf_range(-2.2, 2.2))
+			var map := ForestTerrain.map
+			if map == null:
+				return cand
+			if map.is_reachable(cand) and map.is_circle_free(cand, 0.45):
+				return cand
+		return spawn_points[_rng.randi_range(0, spawn_points.size() - 1)]
 	var angle := _rng.randf() * TAU
 	var radius := arena_half - 2.0
 	return Vector2(cos(angle) * radius, sin(angle) * radius)

@@ -1,0 +1,1427 @@
+{
+ "version": 1,
+ "tree": "hero",
+ "canvas": [
+  1920,
+  1920
+ ],
+ "center": [
+  960.0,
+  960.0
+ ],
+ "ring_base": 262.0,
+ "ring_step": 90.0,
+ "ring_count": 8,
+ "incr_radius": 900.0,
+ "min_distance": 12.0,
+ "branches": [
+  {
+   "id": "stat",
+   "name": "四維",
+   "tagline": "基礎屬性",
+   "color": "#86C2EA",
+   "bright": "#E4F4FF",
+   "deep": "#1B3A55",
+   "icon": "badge_stat.png",
+   "legacy": [
+    "stat"
+   ],
+   "sector": [
+    -138.0,
+    -48.0
+   ]
+  },
+  {
+   "id": "act",
+   "name": "主動",
+   "tagline": "技能強化",
+   "color": "#E99B56",
+   "bright": "#FFE2BC",
+   "deep": "#4A2413",
+   "icon": "badge_act.png",
+   "legacy": [
+    "act"
+   ],
+   "sector": [
+    -43.0,
+    35.0
+   ]
+  },
+  {
+   "id": "pass",
+   "name": "被動",
+   "tagline": "被動專精",
+   "color": "#74D6A4",
+   "bright": "#D6FFEA",
+   "deep": "#163F33",
+   "icon": "badge_pass.png",
+   "legacy": [
+    "pass"
+   ],
+   "sector": [
+    40.0,
+    130.0
+   ]
+  },
+  {
+   "id": "mast",
+   "name": "質變",
+   "tagline": "玩法質變",
+   "color": "#B48CE8",
+   "bright": "#EFE0FF",
+   "deep": "#2A1848",
+   "icon": "badge_mast.png",
+   "legacy": [
+    "mast"
+   ],
+   "sector": [
+    132.0,
+    218.0
+   ]
+  }
+ ],
+ "clusters": [
+  {
+   "id": "stat_str",
+   "branch": "stat",
+   "nodes": [
+    "stat_str_1",
+    "stat_str_2",
+    "stat_str_3"
+   ],
+   "trunk": "stat_str_1",
+   "angle": -130.0,
+   "start_ring": 1,
+   "max_depth": 2,
+   "lane": 0,
+   "increment": false
+  },
+  {
+   "id": "stat_agi",
+   "branch": "stat",
+   "nodes": [
+    "stat_agi_1",
+    "stat_agi_2",
+    "stat_agi_3"
+   ],
+   "trunk": "stat_agi_1",
+   "angle": -105.33,
+   "start_ring": 1,
+   "max_depth": 2,
+   "lane": 1,
+   "increment": false
+  },
+  {
+   "id": "stat_vit",
+   "branch": "stat",
+   "nodes": [
+    "stat_vit_1",
+    "stat_vit_2",
+    "stat_vit_3"
+   ],
+   "trunk": "stat_vit_1",
+   "angle": -80.67,
+   "start_ring": 1,
+   "max_depth": 2,
+   "lane": 2,
+   "increment": false
+  },
+  {
+   "id": "stat_spi",
+   "branch": "stat",
+   "nodes": [
+    "stat_spi_1",
+    "stat_spi_2",
+    "stat_spi_3"
+   ],
+   "trunk": "stat_spi_1",
+   "angle": -56.0,
+   "start_ring": 1,
+   "max_depth": 2,
+   "lane": 3,
+   "increment": false
+  },
+  {
+   "id": "act_charge",
+   "branch": "act",
+   "nodes": [
+    "act_charge_1",
+    "act_charge_2",
+    "act_charge_3",
+    "act_charge_4",
+    "act_charge_5"
+   ],
+   "trunk": "act_charge_1",
+   "angle": -37.0,
+   "start_ring": 1,
+   "max_depth": 4,
+   "lane": 0,
+   "increment": false
+  },
+  {
+   "id": "act_warcry",
+   "branch": "act",
+   "nodes": [
+    "act_warcry_1",
+    "act_warcry_2",
+    "act_warcry_3",
+    "act_warcry_4",
+    "act_warcry_5"
+   ],
+   "trunk": "act_warcry_1",
+   "angle": -4.0,
+   "start_ring": 1,
+   "max_depth": 4,
+   "lane": 1,
+   "increment": false
+  },
+  {
+   "id": "act_whirl",
+   "branch": "act",
+   "nodes": [
+    "act_whirl_1",
+    "act_whirl_2",
+    "act_whirl_3",
+    "act_whirl_4",
+    "act_whirl_5"
+   ],
+   "trunk": "act_whirl_1",
+   "angle": 29.0,
+   "start_ring": 1,
+   "max_depth": 4,
+   "lane": 2,
+   "increment": false
+  },
+  {
+   "id": "pass_crit",
+   "branch": "pass",
+   "nodes": [
+    "pass_crit_1",
+    "pass_crit_2",
+    "pass_crit_3"
+   ],
+   "trunk": "pass_crit_1",
+   "angle": 45.0,
+   "start_ring": 1,
+   "max_depth": 2,
+   "lane": 0,
+   "increment": false
+  },
+  {
+   "id": "pass_pen",
+   "branch": "pass",
+   "nodes": [
+    "pass_pen_1",
+    "pass_pen_2",
+    "pass_pen_3"
+   ],
+   "trunk": "pass_pen_1",
+   "angle": 58.33,
+   "start_ring": 1,
+   "max_depth": 2,
+   "lane": 1,
+   "increment": false
+  },
+  {
+   "id": "pass_iron",
+   "branch": "pass",
+   "nodes": [
+    "pass_iron_1",
+    "pass_iron_2",
+    "pass_iron_3"
+   ],
+   "trunk": "pass_iron_1",
+   "angle": 71.67,
+   "start_ring": 1,
+   "max_depth": 2,
+   "lane": 2,
+   "increment": false
+  },
+  {
+   "id": "pass_blood",
+   "branch": "pass",
+   "nodes": [
+    "pass_blood_1",
+    "pass_blood_2",
+    "pass_blood_3"
+   ],
+   "trunk": "pass_blood_1",
+   "angle": 85.0,
+   "start_ring": 1,
+   "max_depth": 2,
+   "lane": 3,
+   "increment": false
+  },
+  {
+   "id": "pass_swift",
+   "branch": "pass",
+   "nodes": [
+    "pass_swift_1",
+    "pass_swift_2",
+    "pass_swift_3"
+   ],
+   "trunk": "pass_swift_1",
+   "angle": 98.33,
+   "start_ring": 1,
+   "max_depth": 2,
+   "lane": 4,
+   "increment": false
+  },
+  {
+   "id": "pass_fury",
+   "branch": "pass",
+   "nodes": [
+    "pass_fury_1",
+    "pass_fury_2",
+    "pass_fury_3"
+   ],
+   "trunk": "pass_fury_1",
+   "angle": 111.67,
+   "start_ring": 1,
+   "max_depth": 2,
+   "lane": 5,
+   "increment": false
+  },
+  {
+   "id": "pass_loot",
+   "branch": "pass",
+   "nodes": [
+    "pass_loot_1",
+    "pass_loot_2",
+    "pass_loot_3"
+   ],
+   "trunk": "pass_loot_1",
+   "angle": 125.0,
+   "start_ring": 1,
+   "max_depth": 2,
+   "lane": 6,
+   "increment": false
+  },
+  {
+   "id": "mast_chain",
+   "branch": "mast",
+   "nodes": [
+    "mast_chain"
+   ],
+   "trunk": "mast_chain",
+   "angle": 137.0,
+   "start_ring": 4,
+   "max_depth": 0,
+   "lane": 0,
+   "increment": false
+  },
+  {
+   "id": "mast_execute",
+   "branch": "mast",
+   "nodes": [
+    "mast_execute"
+   ],
+   "trunk": "mast_execute",
+   "angle": 146.5,
+   "start_ring": 3,
+   "max_depth": 0,
+   "lane": 1,
+   "increment": false
+  },
+  {
+   "id": "mast_parry",
+   "branch": "mast",
+   "nodes": [
+    "mast_parry"
+   ],
+   "trunk": "mast_parry",
+   "angle": 156.0,
+   "start_ring": 4,
+   "max_depth": 0,
+   "lane": 2,
+   "increment": false
+  },
+  {
+   "id": "mast_dash",
+   "branch": "mast",
+   "nodes": [
+    "mast_dash"
+   ],
+   "trunk": "mast_dash",
+   "angle": 165.5,
+   "start_ring": 5,
+   "max_depth": 0,
+   "lane": 3,
+   "increment": false
+  },
+  {
+   "id": "mast_taunt",
+   "branch": "mast",
+   "nodes": [
+    "mast_taunt"
+   ],
+   "trunk": "mast_taunt",
+   "angle": 175.0,
+   "start_ring": 4,
+   "max_depth": 0,
+   "lane": 4,
+   "increment": false
+  },
+  {
+   "id": "mast_storm",
+   "branch": "mast",
+   "nodes": [
+    "mast_storm"
+   ],
+   "trunk": "mast_storm",
+   "angle": 184.5,
+   "start_ring": 4,
+   "max_depth": 0,
+   "lane": 5,
+   "increment": false
+  },
+  {
+   "id": "mast_guard",
+   "branch": "mast",
+   "nodes": [
+    "mast_guard"
+   ],
+   "trunk": "mast_guard",
+   "angle": 194.0,
+   "start_ring": 4,
+   "max_depth": 0,
+   "lane": 6,
+   "increment": false
+  },
+  {
+   "id": "mast_relic",
+   "branch": "mast",
+   "nodes": [
+    "mast_relic"
+   ],
+   "trunk": "mast_relic",
+   "angle": 203.5,
+   "start_ring": 3,
+   "max_depth": 0,
+   "lane": 7,
+   "increment": false
+  },
+  {
+   "id": "mast_mastery",
+   "branch": "mast",
+   "nodes": [
+    "mast_mastery"
+   ],
+   "trunk": "mast_mastery",
+   "angle": 213.0,
+   "start_ring": 6,
+   "max_depth": 0,
+   "lane": 8,
+   "increment": false
+  }
+ ],
+ "nodes": {
+  "hero_root": {
+   "pos": [
+    960.0,
+    960.0
+   ],
+   "r": 0.0,
+   "angle": 0.0,
+   "ring": -1,
+   "branch": "stat",
+   "kind": "core",
+   "cluster": "hero_root",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 132
+  },
+  "stat_str_1": {
+   "pos": [
+    733.7,
+    690.4
+   ],
+   "r": 352.0,
+   "angle": -130.0,
+   "ring": 1,
+   "branch": "stat",
+   "kind": "trunk",
+   "cluster": "stat_str",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 64
+  },
+  "stat_str_2": {
+   "pos": [
+    675.9,
+    621.4
+   ],
+   "r": 442.0,
+   "angle": -130.0,
+   "ring": 2,
+   "branch": "stat",
+   "kind": "normal",
+   "cluster": "stat_str",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 48
+  },
+  "stat_str_3": {
+   "pos": [
+    618.0,
+    552.5
+   ],
+   "r": 532.0,
+   "angle": -130.0,
+   "ring": 3,
+   "branch": "stat",
+   "kind": "key",
+   "cluster": "stat_str",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 72
+  },
+  "stat_agi_1": {
+   "pos": [
+    866.9,
+    620.5
+   ],
+   "r": 352.0,
+   "angle": -105.33,
+   "ring": 1,
+   "branch": "stat",
+   "kind": "trunk",
+   "cluster": "stat_agi",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 64
+  },
+  "stat_agi_2": {
+   "pos": [
+    843.1,
+    533.7
+   ],
+   "r": 442.0,
+   "angle": -105.33,
+   "ring": 2,
+   "branch": "stat",
+   "kind": "normal",
+   "cluster": "stat_agi",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 48
+  },
+  "stat_agi_3": {
+   "pos": [
+    819.3,
+    446.9
+   ],
+   "r": 532.0,
+   "angle": -105.33,
+   "ring": 3,
+   "branch": "stat",
+   "kind": "key",
+   "cluster": "stat_agi",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 72
+  },
+  "stat_vit_1": {
+   "pos": [
+    1017.1,
+    612.7
+   ],
+   "r": 352.0,
+   "angle": -80.67,
+   "ring": 1,
+   "branch": "stat",
+   "kind": "trunk",
+   "cluster": "stat_vit",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 64
+  },
+  "stat_vit_2": {
+   "pos": [
+    1031.7,
+    523.9
+   ],
+   "r": 442.0,
+   "angle": -80.67,
+   "ring": 2,
+   "branch": "stat",
+   "kind": "normal",
+   "cluster": "stat_vit",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 48
+  },
+  "stat_vit_3": {
+   "pos": [
+    1046.3,
+    435.0
+   ],
+   "r": 532.0,
+   "angle": -80.67,
+   "ring": 3,
+   "branch": "stat",
+   "kind": "key",
+   "cluster": "stat_vit",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 72
+  },
+  "stat_spi_1": {
+   "pos": [
+    1156.8,
+    668.2
+   ],
+   "r": 352.0,
+   "angle": -56.0,
+   "ring": 1,
+   "branch": "stat",
+   "kind": "trunk",
+   "cluster": "stat_spi",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 64
+  },
+  "stat_spi_2": {
+   "pos": [
+    1207.2,
+    593.6
+   ],
+   "r": 442.0,
+   "angle": -56.0,
+   "ring": 2,
+   "branch": "stat",
+   "kind": "normal",
+   "cluster": "stat_spi",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 48
+  },
+  "stat_spi_3": {
+   "pos": [
+    1257.5,
+    519.0
+   ],
+   "r": 532.0,
+   "angle": -56.0,
+   "ring": 3,
+   "branch": "stat",
+   "kind": "key",
+   "cluster": "stat_spi",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 72
+  },
+  "act_charge_1": {
+   "pos": [
+    1241.1,
+    748.2
+   ],
+   "r": 352.0,
+   "angle": -37.0,
+   "ring": 1,
+   "branch": "act",
+   "kind": "trunk",
+   "cluster": "act_charge",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 64
+  },
+  "act_charge_2": {
+   "pos": [
+    1313.0,
+    694.0
+   ],
+   "r": 442.0,
+   "angle": -37.0,
+   "ring": 2,
+   "branch": "act",
+   "kind": "normal",
+   "cluster": "act_charge",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 48
+  },
+  "act_charge_3": {
+   "pos": [
+    1384.9,
+    639.8
+   ],
+   "r": 532.0,
+   "angle": -37.0,
+   "ring": 3,
+   "branch": "act",
+   "kind": "normal",
+   "cluster": "act_charge",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 48
+  },
+  "act_charge_4": {
+   "pos": [
+    1456.8,
+    585.7
+   ],
+   "r": 622.0,
+   "angle": -37.0,
+   "ring": 4,
+   "branch": "act",
+   "kind": "normal",
+   "cluster": "act_charge",
+   "is_trunk": false,
+   "depth": 3,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 48
+  },
+  "act_charge_5": {
+   "pos": [
+    1528.6,
+    531.5
+   ],
+   "r": 712.0,
+   "angle": -37.0,
+   "ring": 5,
+   "branch": "act",
+   "kind": "normal",
+   "cluster": "act_charge",
+   "is_trunk": false,
+   "depth": 4,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 48
+  },
+  "act_warcry_1": {
+   "pos": [
+    1311.1,
+    935.4
+   ],
+   "r": 352.0,
+   "angle": -4.0,
+   "ring": 1,
+   "branch": "act",
+   "kind": "trunk",
+   "cluster": "act_warcry",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 64
+  },
+  "act_warcry_2": {
+   "pos": [
+    1400.9,
+    929.2
+   ],
+   "r": 442.0,
+   "angle": -4.0,
+   "ring": 2,
+   "branch": "act",
+   "kind": "normal",
+   "cluster": "act_warcry",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 48
+  },
+  "act_warcry_3": {
+   "pos": [
+    1490.7,
+    922.9
+   ],
+   "r": 532.0,
+   "angle": -4.0,
+   "ring": 3,
+   "branch": "act",
+   "kind": "normal",
+   "cluster": "act_warcry",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 48
+  },
+  "act_warcry_4": {
+   "pos": [
+    1580.5,
+    916.6
+   ],
+   "r": 622.0,
+   "angle": -4.0,
+   "ring": 4,
+   "branch": "act",
+   "kind": "normal",
+   "cluster": "act_warcry",
+   "is_trunk": false,
+   "depth": 3,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 48
+  },
+  "act_warcry_5": {
+   "pos": [
+    1670.3,
+    910.3
+   ],
+   "r": 712.0,
+   "angle": -4.0,
+   "ring": 5,
+   "branch": "act",
+   "kind": "normal",
+   "cluster": "act_warcry",
+   "is_trunk": false,
+   "depth": 4,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 48
+  },
+  "act_whirl_1": {
+   "pos": [
+    1267.9,
+    1130.7
+   ],
+   "r": 352.0,
+   "angle": 29.0,
+   "ring": 1,
+   "branch": "act",
+   "kind": "trunk",
+   "cluster": "act_whirl",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 64
+  },
+  "act_whirl_2": {
+   "pos": [
+    1346.6,
+    1174.3
+   ],
+   "r": 442.0,
+   "angle": 29.0,
+   "ring": 2,
+   "branch": "act",
+   "kind": "normal",
+   "cluster": "act_whirl",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 48
+  },
+  "act_whirl_3": {
+   "pos": [
+    1425.3,
+    1217.9
+   ],
+   "r": 532.0,
+   "angle": 29.0,
+   "ring": 3,
+   "branch": "act",
+   "kind": "normal",
+   "cluster": "act_whirl",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 48
+  },
+  "act_whirl_4": {
+   "pos": [
+    1504.0,
+    1261.6
+   ],
+   "r": 622.0,
+   "angle": 29.0,
+   "ring": 4,
+   "branch": "act",
+   "kind": "normal",
+   "cluster": "act_whirl",
+   "is_trunk": false,
+   "depth": 3,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 48
+  },
+  "act_whirl_5": {
+   "pos": [
+    1582.7,
+    1305.2
+   ],
+   "r": 712.0,
+   "angle": 29.0,
+   "ring": 5,
+   "branch": "act",
+   "kind": "normal",
+   "cluster": "act_whirl",
+   "is_trunk": false,
+   "depth": 4,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 48
+  },
+  "pass_crit_1": {
+   "pos": [
+    1208.9,
+    1208.9
+   ],
+   "r": 352.0,
+   "angle": 45.0,
+   "ring": 1,
+   "branch": "pass",
+   "kind": "trunk",
+   "cluster": "pass_crit",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 64
+  },
+  "pass_crit_2": {
+   "pos": [
+    1272.5,
+    1272.5
+   ],
+   "r": 442.0,
+   "angle": 45.0,
+   "ring": 2,
+   "branch": "pass",
+   "kind": "normal",
+   "cluster": "pass_crit",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 48
+  },
+  "pass_crit_3": {
+   "pos": [
+    1336.2,
+    1336.2
+   ],
+   "r": 532.0,
+   "angle": 45.0,
+   "ring": 3,
+   "branch": "pass",
+   "kind": "normal",
+   "cluster": "pass_crit",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 48
+  },
+  "pass_pen_1": {
+   "pos": [
+    1144.8,
+    1259.6
+   ],
+   "r": 352.0,
+   "angle": 58.33,
+   "ring": 1,
+   "branch": "pass",
+   "kind": "trunk",
+   "cluster": "pass_pen",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 64
+  },
+  "pass_pen_2": {
+   "pos": [
+    1192.0,
+    1336.2
+   ],
+   "r": 442.0,
+   "angle": 58.33,
+   "ring": 2,
+   "branch": "pass",
+   "kind": "normal",
+   "cluster": "pass_pen",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 48
+  },
+  "pass_pen_3": {
+   "pos": [
+    1239.3,
+    1412.8
+   ],
+   "r": 532.0,
+   "angle": 58.33,
+   "ring": 3,
+   "branch": "pass",
+   "kind": "normal",
+   "cluster": "pass_pen",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 48
+  },
+  "pass_iron_1": {
+   "pos": [
+    1070.7,
+    1294.1
+   ],
+   "r": 352.0,
+   "angle": 71.67,
+   "ring": 1,
+   "branch": "pass",
+   "kind": "trunk",
+   "cluster": "pass_iron",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 64
+  },
+  "pass_iron_2": {
+   "pos": [
+    1099.0,
+    1379.6
+   ],
+   "r": 442.0,
+   "angle": 71.67,
+   "ring": 2,
+   "branch": "pass",
+   "kind": "normal",
+   "cluster": "pass_iron",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 48
+  },
+  "pass_iron_3": {
+   "pos": [
+    1127.3,
+    1465.0
+   ],
+   "r": 532.0,
+   "angle": 71.67,
+   "ring": 3,
+   "branch": "pass",
+   "kind": "normal",
+   "cluster": "pass_iron",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 48
+  },
+  "pass_blood_1": {
+   "pos": [
+    990.7,
+    1310.7
+   ],
+   "r": 352.0,
+   "angle": 85.0,
+   "ring": 1,
+   "branch": "pass",
+   "kind": "trunk",
+   "cluster": "pass_blood",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 64
+  },
+  "pass_blood_2": {
+   "pos": [
+    998.5,
+    1400.3
+   ],
+   "r": 442.0,
+   "angle": 85.0,
+   "ring": 2,
+   "branch": "pass",
+   "kind": "normal",
+   "cluster": "pass_blood",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 48
+  },
+  "pass_blood_3": {
+   "pos": [
+    1006.4,
+    1490.0
+   ],
+   "r": 532.0,
+   "angle": 85.0,
+   "ring": 3,
+   "branch": "pass",
+   "kind": "normal",
+   "cluster": "pass_blood",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 48
+  },
+  "pass_swift_1": {
+   "pos": [
+    909.0,
+    1308.3
+   ],
+   "r": 352.0,
+   "angle": 98.33,
+   "ring": 1,
+   "branch": "pass",
+   "kind": "trunk",
+   "cluster": "pass_swift",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 4,
+   "max_rank": 1,
+   "size": 64
+  },
+  "pass_swift_2": {
+   "pos": [
+    895.9,
+    1397.3
+   ],
+   "r": 442.0,
+   "angle": 98.33,
+   "ring": 2,
+   "branch": "pass",
+   "kind": "normal",
+   "cluster": "pass_swift",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 4,
+   "max_rank": 1,
+   "size": 48
+  },
+  "pass_swift_3": {
+   "pos": [
+    882.9,
+    1486.4
+   ],
+   "r": 532.0,
+   "angle": 98.33,
+   "ring": 3,
+   "branch": "pass",
+   "kind": "normal",
+   "cluster": "pass_swift",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 4,
+   "max_rank": 1,
+   "size": 48
+  },
+  "pass_fury_1": {
+   "pos": [
+    830.0,
+    1287.1
+   ],
+   "r": 352.0,
+   "angle": 111.67,
+   "ring": 1,
+   "branch": "pass",
+   "kind": "trunk",
+   "cluster": "pass_fury",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 5,
+   "max_rank": 1,
+   "size": 64
+  },
+  "pass_fury_2": {
+   "pos": [
+    796.8,
+    1370.8
+   ],
+   "r": 442.0,
+   "angle": 111.67,
+   "ring": 2,
+   "branch": "pass",
+   "kind": "normal",
+   "cluster": "pass_fury",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 5,
+   "max_rank": 1,
+   "size": 48
+  },
+  "pass_fury_3": {
+   "pos": [
+    763.6,
+    1454.4
+   ],
+   "r": 532.0,
+   "angle": 111.67,
+   "ring": 3,
+   "branch": "pass",
+   "kind": "normal",
+   "cluster": "pass_fury",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 5,
+   "max_rank": 1,
+   "size": 48
+  },
+  "pass_loot_1": {
+   "pos": [
+    758.1,
+    1248.3
+   ],
+   "r": 352.0,
+   "angle": 125.0,
+   "ring": 1,
+   "branch": "pass",
+   "kind": "trunk",
+   "cluster": "pass_loot",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 6,
+   "max_rank": 1,
+   "size": 64
+  },
+  "pass_loot_2": {
+   "pos": [
+    706.5,
+    1322.1
+   ],
+   "r": 442.0,
+   "angle": 125.0,
+   "ring": 2,
+   "branch": "pass",
+   "kind": "normal",
+   "cluster": "pass_loot",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 6,
+   "max_rank": 1,
+   "size": 48
+  },
+  "pass_loot_3": {
+   "pos": [
+    654.9,
+    1395.8
+   ],
+   "r": 532.0,
+   "angle": 125.0,
+   "ring": 3,
+   "branch": "pass",
+   "kind": "normal",
+   "cluster": "pass_loot",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 6,
+   "max_rank": 1,
+   "size": 48
+  },
+  "mast_chain": {
+   "pos": [
+    505.1,
+    1384.2
+   ],
+   "r": 622.0,
+   "angle": 137.0,
+   "ring": 4,
+   "branch": "mast",
+   "kind": "key",
+   "cluster": "mast_chain",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 72
+  },
+  "mast_execute": {
+   "pos": [
+    516.4,
+    1253.6
+   ],
+   "r": 532.0,
+   "angle": 146.5,
+   "ring": 3,
+   "branch": "mast",
+   "kind": "key",
+   "cluster": "mast_execute",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 72
+  },
+  "mast_parry": {
+   "pos": [
+    391.8,
+    1213.0
+   ],
+   "r": 622.0,
+   "angle": 156.0,
+   "ring": 4,
+   "branch": "mast",
+   "kind": "key",
+   "cluster": "mast_parry",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 72
+  },
+  "mast_dash": {
+   "pos": [
+    270.7,
+    1138.3
+   ],
+   "r": 712.0,
+   "angle": 165.5,
+   "ring": 5,
+   "branch": "mast",
+   "kind": "key",
+   "cluster": "mast_dash",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 72
+  },
+  "mast_taunt": {
+   "pos": [
+    340.4,
+    1014.2
+   ],
+   "r": 622.0,
+   "angle": 175.0,
+   "ring": 4,
+   "branch": "mast",
+   "kind": "key",
+   "cluster": "mast_taunt",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 4,
+   "max_rank": 1,
+   "size": 72
+  },
+  "mast_storm": {
+   "pos": [
+    339.9,
+    911.2
+   ],
+   "r": 622.0,
+   "angle": 184.5,
+   "ring": 4,
+   "branch": "mast",
+   "kind": "key",
+   "cluster": "mast_storm",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 5,
+   "max_rank": 1,
+   "size": 72
+  },
+  "mast_guard": {
+   "pos": [
+    356.5,
+    809.5
+   ],
+   "r": 622.0,
+   "angle": 194.0,
+   "ring": 4,
+   "branch": "mast",
+   "kind": "key",
+   "cluster": "mast_guard",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 6,
+   "max_rank": 1,
+   "size": 72
+  },
+  "mast_relic": {
+   "pos": [
+    472.1,
+    747.9
+   ],
+   "r": 532.0,
+   "angle": 203.5,
+   "ring": 3,
+   "branch": "mast",
+   "kind": "key",
+   "cluster": "mast_relic",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 7,
+   "max_rank": 1,
+   "size": 72
+  },
+  "mast_mastery": {
+   "pos": [
+    287.4,
+    523.2
+   ],
+   "r": 802.0,
+   "angle": 213.0,
+   "ring": 6,
+   "branch": "mast",
+   "kind": "key",
+   "cluster": "mast_mastery",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 8,
+   "max_rank": 1,
+   "size": 72
+  }
+ },
+ "stats": {
+  "nodes": 58,
+  "clusters": 23,
+  "kinds": {
+   "core": 1,
+   "trunk": 14,
+   "normal": 30,
+   "key": 13
+  },
+  "min_pair": [
+   81.7,
+   "pass_fury_1",
+   "pass_loot_1"
+  ],
+  "min_slack": [
+   5.7,
+   "pass_fury_1",
+   "pass_loot_1"
+  ],
+  "issues": []
+ }
+}

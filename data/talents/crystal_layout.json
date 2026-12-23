@@ -1,0 +1,4704 @@
+{
+ "version": 1,
+ "tree": "crystal",
+ "canvas": [
+  2400,
+  2300
+ ],
+ "center": [
+  1200.0,
+  1150.0
+ ],
+ "ring_base": 300.0,
+ "ring_step": 68.0,
+ "incr_radius": 932.0,
+ "min_distance": 66.0,
+ "branches": [
+  {
+   "id": "core",
+   "name": "晶核",
+   "tagline": "生命與修復",
+   "color": "#8FD8F2",
+   "bright": "#E8FBFF",
+   "deep": "#24506E",
+   "icon": "badge_core.png",
+   "legacy": [
+    "core",
+    "incr_core"
+   ],
+   "sector": [
+    -110.5,
+    -72.5
+   ]
+  },
+  {
+   "id": "tower",
+   "name": "箭塔",
+   "tagline": "輸出與強化",
+   "color": "#6FC7A8",
+   "bright": "#D2F8E8",
+   "deep": "#1F5A50",
+   "icon": "badge_tower.png",
+   "legacy": [
+    "tower",
+    "incr_tower"
+   ],
+   "sector": [
+    -67.5,
+    4.5
+   ]
+  },
+  {
+   "id": "defense",
+   "name": "防線",
+   "tagline": "防禦與守軍",
+   "color": "#D9B36C",
+   "bright": "#F8E4B4",
+   "deep": "#5E451F",
+   "icon": "badge_defense.png",
+   "legacy": [
+    "barrack",
+    "incr_barrack"
+   ],
+   "sector": [
+    9.5,
+    49.5
+   ]
+  },
+  {
+   "id": "resonance",
+   "name": "共振",
+   "tagline": "元素與技能",
+   "color": "#B08CE0",
+   "bright": "#EBDCFF",
+   "deep": "#3F2D63",
+   "icon": "badge_resonance.png",
+   "legacy": [
+    "aura",
+    "skill",
+    "element",
+    "incr_aura"
+   ],
+   "sector": [
+    54.5,
+    171.5
+   ]
+  },
+  {
+   "id": "harvest",
+   "name": "收穫",
+   "tagline": "資源與成長",
+   "color": "#7EDB8F",
+   "bright": "#DDFFE4",
+   "deep": "#235432",
+   "icon": "badge_harvest.png",
+   "legacy": [
+    "econ",
+    "event",
+    "armory",
+    "incr_econ"
+   ],
+   "sector": [
+    176.5,
+    244.5
+   ]
+  }
+ ],
+ "legacy_map": {
+  "core": "core",
+  "tower": "tower",
+  "barrack": "defense",
+  "aura": "resonance",
+  "skill": "resonance",
+  "element": "resonance",
+  "econ": "harvest",
+  "event": "harvest",
+  "armory": "harvest",
+  "incr_core": "core",
+  "incr_tower": "tower",
+  "incr_barrack": "defense",
+  "incr_aura": "resonance",
+  "incr_econ": "harvest"
+ },
+ "clusters": [
+  {
+   "id": "core_hp",
+   "branch": "core",
+   "legacy": "core",
+   "nodes": [
+    "core_hp_1",
+    "core_hp_2",
+    "core_hp_3"
+   ],
+   "trunk": "core_hp_1",
+   "angle": -107.9,
+   "start_ring": 0,
+   "max_depth": 2,
+   "lane": 0
+  },
+  {
+   "id": "core_collapse",
+   "branch": "core",
+   "legacy": "core",
+   "nodes": [
+    "core_collapse_1",
+    "core_collapse_2"
+   ],
+   "trunk": "core_collapse_1",
+   "angle": -88.22,
+   "start_ring": 0,
+   "max_depth": 1,
+   "lane": 3
+  },
+  {
+   "id": "core_regen",
+   "branch": "core",
+   "legacy": "core",
+   "nodes": [
+    "core_regen_1",
+    "core_regen_2"
+   ],
+   "trunk": "core_regen_1",
+   "angle": -94.78,
+   "start_ring": 2,
+   "max_depth": 1,
+   "lane": 2
+  },
+  {
+   "id": "core_resist",
+   "branch": "core",
+   "legacy": "core",
+   "nodes": [
+    "core_resist_1",
+    "core_resist_2"
+   ],
+   "trunk": "core_resist_1",
+   "angle": -81.66,
+   "start_ring": 2,
+   "max_depth": 1,
+   "lane": 4
+  },
+  {
+   "id": "core_shatter",
+   "branch": "core",
+   "legacy": "core",
+   "nodes": [
+    "core_shatter_1",
+    "core_shatter_2"
+   ],
+   "trunk": "core_shatter_1",
+   "angle": -75.1,
+   "start_ring": 0,
+   "max_depth": 1,
+   "lane": 5
+  },
+  {
+   "id": "core_shield",
+   "branch": "core",
+   "legacy": "core",
+   "nodes": [
+    "core_shield_1",
+    "core_shield_2"
+   ],
+   "trunk": "core_shield_1",
+   "angle": -101.34,
+   "start_ring": 4,
+   "max_depth": 1,
+   "lane": 1
+  },
+  {
+   "id": "tower_slot",
+   "branch": "tower",
+   "legacy": "tower",
+   "nodes": [
+    "tower_slot_1",
+    "tower_slot_2",
+    "tower_slot_3"
+   ],
+   "trunk": "tower_slot_1",
+   "angle": -64.9,
+   "start_ring": 2,
+   "max_depth": 2,
+   "lane": 0
+  },
+  {
+   "id": "tower_dark",
+   "branch": "tower",
+   "legacy": "tower",
+   "nodes": [
+    "tower_dark_1",
+    "tower_dark_2"
+   ],
+   "trunk": "tower_dark_1",
+   "angle": -31.5,
+   "start_ring": 0,
+   "max_depth": 1,
+   "lane": 7
+  },
+  {
+   "id": "tower_dmg",
+   "branch": "tower",
+   "legacy": "tower",
+   "nodes": [
+    "tower_dmg_1",
+    "tower_dmg_2"
+   ],
+   "trunk": "tower_dmg_1",
+   "angle": -7.64,
+   "start_ring": 0,
+   "max_depth": 1,
+   "lane": 12
+  },
+  {
+   "id": "tower_enh_armorpen",
+   "branch": "tower",
+   "legacy": "tower",
+   "nodes": [
+    "tower_enh_armorpen_1",
+    "tower_enh_armorpen_2"
+   ],
+   "trunk": "tower_enh_armorpen_1",
+   "angle": -26.73,
+   "start_ring": 2,
+   "max_depth": 1,
+   "lane": 8
+  },
+  {
+   "id": "tower_enh_knockback",
+   "branch": "tower",
+   "legacy": "tower",
+   "nodes": [
+    "tower_enh_knockback_1",
+    "tower_enh_knockback_2"
+   ],
+   "trunk": "tower_enh_knockback_1",
+   "angle": -21.96,
+   "start_ring": 4,
+   "max_depth": 1,
+   "lane": 9
+  },
+  {
+   "id": "tower_enh_multi",
+   "branch": "tower",
+   "legacy": "tower",
+   "nodes": [
+    "tower_enh_multi_1",
+    "tower_enh_multi_2"
+   ],
+   "trunk": "tower_enh_multi_1",
+   "angle": -12.41,
+   "start_ring": 2,
+   "max_depth": 1,
+   "lane": 11
+  },
+  {
+   "id": "tower_enh_pierce",
+   "branch": "tower",
+   "legacy": "tower",
+   "nodes": [
+    "tower_enh_pierce_1",
+    "tower_enh_pierce_2"
+   ],
+   "trunk": "tower_enh_pierce_1",
+   "angle": -17.19,
+   "start_ring": 6,
+   "max_depth": 1,
+   "lane": 10
+  },
+  {
+   "id": "tower_fire",
+   "branch": "tower",
+   "legacy": "tower",
+   "nodes": [
+    "tower_fire_1",
+    "tower_fire_2"
+   ],
+   "trunk": "tower_fire_1",
+   "angle": -60.13,
+   "start_ring": 0,
+   "max_depth": 1,
+   "lane": 1
+  },
+  {
+   "id": "tower_ice",
+   "branch": "tower",
+   "legacy": "tower",
+   "nodes": [
+    "tower_ice_1",
+    "tower_ice_2"
+   ],
+   "trunk": "tower_ice_1",
+   "angle": -55.36,
+   "start_ring": 2,
+   "max_depth": 1,
+   "lane": 2
+  },
+  {
+   "id": "tower_light",
+   "branch": "tower",
+   "legacy": "tower",
+   "nodes": [
+    "tower_light_1",
+    "tower_light_2"
+   ],
+   "trunk": "tower_light_1",
+   "angle": -36.27,
+   "start_ring": 2,
+   "max_depth": 1,
+   "lane": 6
+  },
+  {
+   "id": "tower_lightning",
+   "branch": "tower",
+   "legacy": "tower",
+   "nodes": [
+    "tower_lightning_1",
+    "tower_lightning_2"
+   ],
+   "trunk": "tower_lightning_1",
+   "angle": -50.59,
+   "start_ring": 4,
+   "max_depth": 1,
+   "lane": 3
+  },
+  {
+   "id": "tower_poison",
+   "branch": "tower",
+   "legacy": "tower",
+   "nodes": [
+    "tower_poison_1",
+    "tower_poison_2"
+   ],
+   "trunk": "tower_poison_1",
+   "angle": -45.81,
+   "start_ring": 0,
+   "max_depth": 1,
+   "lane": 4
+  },
+  {
+   "id": "tower_range",
+   "branch": "tower",
+   "legacy": "tower",
+   "nodes": [
+    "tower_range_1",
+    "tower_range_2"
+   ],
+   "trunk": "tower_range_1",
+   "angle": 1.9,
+   "start_ring": 2,
+   "max_depth": 1,
+   "lane": 14
+  },
+  {
+   "id": "tower_rate",
+   "branch": "tower",
+   "legacy": "tower",
+   "nodes": [
+    "tower_rate_1",
+    "tower_rate_2"
+   ],
+   "trunk": "tower_rate_1",
+   "angle": -2.87,
+   "start_ring": 4,
+   "max_depth": 1,
+   "lane": 13
+  },
+  {
+   "id": "tower_wind",
+   "branch": "tower",
+   "legacy": "tower",
+   "nodes": [
+    "tower_wind_1",
+    "tower_wind_2"
+   ],
+   "trunk": "tower_wind_1",
+   "angle": -41.04,
+   "start_ring": 4,
+   "max_depth": 1,
+   "lane": 5
+  },
+  {
+   "id": "barrack_archer",
+   "branch": "defense",
+   "legacy": "barrack",
+   "nodes": [
+    "barrack_archer_1",
+    "barrack_archer_2"
+   ],
+   "trunk": "barrack_archer_1",
+   "angle": 35.3,
+   "start_ring": 0,
+   "max_depth": 1,
+   "lane": 4
+  },
+  {
+   "id": "barrack_count",
+   "branch": "defense",
+   "legacy": "barrack",
+   "nodes": [
+    "barrack_count_1",
+    "barrack_count_2"
+   ],
+   "trunk": "barrack_count_1",
+   "angle": 12.1,
+   "start_ring": 0,
+   "max_depth": 1,
+   "lane": 0
+  },
+  {
+   "id": "barrack_hp",
+   "branch": "defense",
+   "legacy": "barrack",
+   "nodes": [
+    "barrack_hp_1",
+    "barrack_hp_2"
+   ],
+   "trunk": "barrack_hp_1",
+   "angle": 46.9,
+   "start_ring": 1,
+   "max_depth": 1,
+   "lane": 6
+  },
+  {
+   "id": "barrack_respawn",
+   "branch": "defense",
+   "legacy": "barrack",
+   "nodes": [
+    "barrack_respawn_1",
+    "barrack_respawn_2"
+   ],
+   "trunk": "barrack_respawn_1",
+   "angle": 23.7,
+   "start_ring": 1,
+   "max_depth": 1,
+   "lane": 2
+  },
+  {
+   "id": "barrack_spear",
+   "branch": "defense",
+   "legacy": "barrack",
+   "nodes": [
+    "barrack_spear_1",
+    "barrack_spear_2"
+   ],
+   "trunk": "barrack_spear_1",
+   "angle": 41.1,
+   "start_ring": 3,
+   "max_depth": 1,
+   "lane": 5
+  },
+  {
+   "id": "barrack_sword",
+   "branch": "defense",
+   "legacy": "barrack",
+   "nodes": [
+    "barrack_sword_1",
+    "barrack_sword_2"
+   ],
+   "trunk": "barrack_sword_1",
+   "angle": 29.5,
+   "start_ring": 3,
+   "max_depth": 1,
+   "lane": 3
+  },
+  {
+   "id": "barrack_troops",
+   "branch": "defense",
+   "legacy": "barrack",
+   "nodes": [
+    "barrack_troops_1",
+    "barrack_troops_2"
+   ],
+   "trunk": "barrack_troops_1",
+   "angle": 17.9,
+   "start_ring": 3,
+   "max_depth": 1,
+   "lane": 1
+  },
+  {
+   "id": "aura_break",
+   "branch": "resonance",
+   "legacy": "aura",
+   "nodes": [
+    "aura_break_1",
+    "aura_break_2"
+   ],
+   "trunk": "aura_break_1",
+   "angle": 66.16,
+   "start_ring": 0,
+   "max_depth": 1,
+   "lane": 3
+  },
+  {
+   "id": "aura_focus",
+   "branch": "resonance",
+   "legacy": "aura",
+   "nodes": [
+    "aura_focus_1",
+    "aura_focus_2"
+   ],
+   "trunk": "aura_focus_1",
+   "angle": 72.21,
+   "start_ring": 2,
+   "max_depth": 1,
+   "lane": 5
+  },
+  {
+   "id": "aura_frost",
+   "branch": "resonance",
+   "legacy": "aura",
+   "nodes": [
+    "aura_frost_1",
+    "aura_frost_2"
+   ],
+   "trunk": "aura_frost_1",
+   "angle": 63.14,
+   "start_ring": 2,
+   "max_depth": 1,
+   "lane": 2
+  },
+  {
+   "id": "aura_guard",
+   "branch": "resonance",
+   "legacy": "aura",
+   "nodes": [
+    "aura_guard_1",
+    "aura_guard_2"
+   ],
+   "trunk": "aura_guard_1",
+   "angle": 69.19,
+   "start_ring": 4,
+   "max_depth": 1,
+   "lane": 4
+  },
+  {
+   "id": "aura_heal",
+   "branch": "resonance",
+   "legacy": "aura",
+   "nodes": [
+    "aura_heal_1",
+    "aura_heal_2"
+   ],
+   "trunk": "aura_heal_1",
+   "angle": 57.1,
+   "start_ring": 4,
+   "max_depth": 1,
+   "lane": 0
+  },
+  {
+   "id": "aura_might",
+   "branch": "resonance",
+   "legacy": "aura",
+   "nodes": [
+    "aura_might_1",
+    "aura_might_2"
+   ],
+   "trunk": "aura_might_1",
+   "angle": 60.12,
+   "start_ring": 6,
+   "max_depth": 1,
+   "lane": 1
+  },
+  {
+   "id": "element_mastery",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "element_mastery_1",
+    "element_mastery_2"
+   ],
+   "trunk": "element_mastery_1",
+   "angle": 165.88,
+   "start_ring": 0,
+   "max_depth": 1,
+   "lane": 36
+  },
+  {
+   "id": "element_pen",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "element_pen_1",
+    "element_pen_2"
+   ],
+   "trunk": "element_pen_1",
+   "angle": 162.86,
+   "start_ring": 2,
+   "max_depth": 1,
+   "lane": 35
+  },
+  {
+   "id": "skill_frenzy",
+   "branch": "resonance",
+   "legacy": "skill",
+   "nodes": [
+    "skill_frenzy_1",
+    "skill_frenzy_2"
+   ],
+   "trunk": "skill_frenzy_1",
+   "angle": 93.36,
+   "start_ring": 0,
+   "max_depth": 1,
+   "lane": 12
+  },
+  {
+   "id": "skill_frost",
+   "branch": "resonance",
+   "legacy": "skill",
+   "nodes": [
+    "skill_frost_1",
+    "skill_frost_2"
+   ],
+   "trunk": "skill_frost_1",
+   "angle": 84.29,
+   "start_ring": 2,
+   "max_depth": 1,
+   "lane": 9
+  },
+  {
+   "id": "skill_guard",
+   "branch": "resonance",
+   "legacy": "skill",
+   "nodes": [
+    "skill_guard_1",
+    "skill_guard_2"
+   ],
+   "trunk": "skill_guard_1",
+   "angle": 90.34,
+   "start_ring": 4,
+   "max_depth": 1,
+   "lane": 11
+  },
+  {
+   "id": "skill_shock",
+   "branch": "resonance",
+   "legacy": "skill",
+   "nodes": [
+    "skill_shock_1",
+    "skill_shock_2"
+   ],
+   "trunk": "skill_shock_1",
+   "angle": 81.27,
+   "start_ring": 4,
+   "max_depth": 1,
+   "lane": 8
+  },
+  {
+   "id": "skill_slot",
+   "branch": "resonance",
+   "legacy": "skill",
+   "nodes": [
+    "skill_slot_1",
+    "skill_slot_2"
+   ],
+   "trunk": "skill_slot_1",
+   "angle": 78.25,
+   "start_ring": 6,
+   "max_depth": 1,
+   "lane": 7
+  },
+  {
+   "id": "skill_wall",
+   "branch": "resonance",
+   "legacy": "skill",
+   "nodes": [
+    "skill_wall_1",
+    "skill_wall_2"
+   ],
+   "trunk": "skill_wall_1",
+   "angle": 87.32,
+   "start_ring": 6,
+   "max_depth": 1,
+   "lane": 10
+  },
+  {
+   "id": "aura_resonance",
+   "branch": "resonance",
+   "legacy": "aura",
+   "nodes": [
+    "aura_resonance"
+   ],
+   "trunk": "aura_resonance",
+   "angle": 75.23,
+   "start_ring": 5,
+   "max_depth": 0,
+   "lane": 6
+  },
+  {
+   "id": "element_resonance",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "element_resonance"
+   ],
+   "trunk": "element_resonance",
+   "angle": 168.9,
+   "start_ring": 4,
+   "max_depth": 0,
+   "lane": 37
+  },
+  {
+   "id": "reaction_fire_dark",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_fire_dark"
+   ],
+   "trunk": "reaction_fire_dark",
+   "angle": 114.51,
+   "start_ring": 0,
+   "max_depth": 0,
+   "lane": 19
+  },
+  {
+   "id": "reaction_fire_ice",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_fire_ice"
+   ],
+   "trunk": "reaction_fire_ice",
+   "angle": 102.42,
+   "start_ring": 2,
+   "max_depth": 0,
+   "lane": 15
+  },
+  {
+   "id": "reaction_fire_light",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_fire_light"
+   ],
+   "trunk": "reaction_fire_light",
+   "angle": 111.49,
+   "start_ring": 1,
+   "max_depth": 0,
+   "lane": 18
+  },
+  {
+   "id": "reaction_fire_lightning",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_fire_lightning"
+   ],
+   "trunk": "reaction_fire_lightning",
+   "angle": 105.45,
+   "start_ring": 3,
+   "max_depth": 0,
+   "lane": 16
+  },
+  {
+   "id": "reaction_fire_poison",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_fire_poison"
+   ],
+   "trunk": "reaction_fire_poison",
+   "angle": 108.47,
+   "start_ring": 4,
+   "max_depth": 0,
+   "lane": 17
+  },
+  {
+   "id": "reaction_fire_wind",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_fire_wind"
+   ],
+   "trunk": "reaction_fire_wind",
+   "angle": 99.4,
+   "start_ring": 4,
+   "max_depth": 0,
+   "lane": 14
+  },
+  {
+   "id": "reaction_ice_dark",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_ice_dark"
+   ],
+   "trunk": "reaction_ice_dark",
+   "angle": 141.71,
+   "start_ring": 0,
+   "max_depth": 0,
+   "lane": 28
+  },
+  {
+   "id": "reaction_ice_light",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_ice_light"
+   ],
+   "trunk": "reaction_ice_light",
+   "angle": 138.68,
+   "start_ring": 1,
+   "max_depth": 0,
+   "lane": 27
+  },
+  {
+   "id": "reaction_ice_lightning",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_ice_lightning"
+   ],
+   "trunk": "reaction_ice_lightning",
+   "angle": 132.64,
+   "start_ring": 2,
+   "max_depth": 0,
+   "lane": 25
+  },
+  {
+   "id": "reaction_ice_poison",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_ice_poison"
+   ],
+   "trunk": "reaction_ice_poison",
+   "angle": 135.66,
+   "start_ring": 3,
+   "max_depth": 0,
+   "lane": 26
+  },
+  {
+   "id": "reaction_light_dark",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_light_dark"
+   ],
+   "trunk": "reaction_light_dark",
+   "angle": 159.84,
+   "start_ring": 4,
+   "max_depth": 0,
+   "lane": 34
+  },
+  {
+   "id": "reaction_lightning_dark",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_lightning_dark"
+   ],
+   "trunk": "reaction_lightning_dark",
+   "angle": 150.77,
+   "start_ring": 1,
+   "max_depth": 0,
+   "lane": 31
+  },
+  {
+   "id": "reaction_lightning_light",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_lightning_light"
+   ],
+   "trunk": "reaction_lightning_light",
+   "angle": 147.75,
+   "start_ring": 2,
+   "max_depth": 0,
+   "lane": 30
+  },
+  {
+   "id": "reaction_lightning_poison",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_lightning_poison"
+   ],
+   "trunk": "reaction_lightning_poison",
+   "angle": 144.73,
+   "start_ring": 3,
+   "max_depth": 0,
+   "lane": 29
+  },
+  {
+   "id": "reaction_poison_dark",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_poison_dark"
+   ],
+   "trunk": "reaction_poison_dark",
+   "angle": 156.81,
+   "start_ring": 5,
+   "max_depth": 0,
+   "lane": 33
+  },
+  {
+   "id": "reaction_poison_light",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_poison_light"
+   ],
+   "trunk": "reaction_poison_light",
+   "angle": 153.79,
+   "start_ring": 3,
+   "max_depth": 0,
+   "lane": 32
+  },
+  {
+   "id": "reaction_wind_dark",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_wind_dark"
+   ],
+   "trunk": "reaction_wind_dark",
+   "angle": 129.62,
+   "start_ring": 4,
+   "max_depth": 0,
+   "lane": 24
+  },
+  {
+   "id": "reaction_wind_ice",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_wind_ice"
+   ],
+   "trunk": "reaction_wind_ice",
+   "angle": 117.53,
+   "start_ring": 2,
+   "max_depth": 0,
+   "lane": 20
+  },
+  {
+   "id": "reaction_wind_light",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_wind_light"
+   ],
+   "trunk": "reaction_wind_light",
+   "angle": 126.6,
+   "start_ring": 1,
+   "max_depth": 0,
+   "lane": 23
+  },
+  {
+   "id": "reaction_wind_lightning",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_wind_lightning"
+   ],
+   "trunk": "reaction_wind_lightning",
+   "angle": 120.55,
+   "start_ring": 3,
+   "max_depth": 0,
+   "lane": 21
+  },
+  {
+   "id": "reaction_wind_poison",
+   "branch": "resonance",
+   "legacy": "element",
+   "nodes": [
+    "reaction_wind_poison"
+   ],
+   "trunk": "reaction_wind_poison",
+   "angle": 123.58,
+   "start_ring": 5,
+   "max_depth": 0,
+   "lane": 22
+  },
+  {
+   "id": "skill_cooldown",
+   "branch": "resonance",
+   "legacy": "skill",
+   "nodes": [
+    "skill_cooldown"
+   ],
+   "trunk": "skill_cooldown",
+   "angle": 96.38,
+   "start_ring": 3,
+   "max_depth": 0,
+   "lane": 13
+  },
+  {
+   "id": "armory_grade",
+   "branch": "harvest",
+   "legacy": "armory",
+   "nodes": [
+    "armory_grade_1",
+    "armory_grade_2",
+    "armory_grade_3",
+    "armory_grade_4"
+   ],
+   "trunk": "armory_grade_1",
+   "angle": 229.94,
+   "start_ring": 0,
+   "max_depth": 3,
+   "lane": 17
+  },
+  {
+   "id": "armory_slot",
+   "branch": "harvest",
+   "legacy": "armory",
+   "nodes": [
+    "armory_slot_1",
+    "armory_slot_2",
+    "armory_slot_3"
+   ],
+   "trunk": "armory_slot_1",
+   "angle": 226.95,
+   "start_ring": 4,
+   "max_depth": 2,
+   "lane": 16
+  },
+  {
+   "id": "econ_essence",
+   "branch": "harvest",
+   "legacy": "econ",
+   "nodes": [
+    "econ_essence_1",
+    "econ_essence_2",
+    "econ_essence_3"
+   ],
+   "trunk": "econ_essence_1",
+   "angle": 179.1,
+   "start_ring": 0,
+   "max_depth": 2,
+   "lane": 0
+  },
+  {
+   "id": "armory_affix",
+   "branch": "harvest",
+   "legacy": "armory",
+   "nodes": [
+    "armory_affix_1",
+    "armory_affix_2"
+   ],
+   "trunk": "armory_affix_1",
+   "angle": 232.93,
+   "start_ring": 5,
+   "max_depth": 1,
+   "lane": 18
+  },
+  {
+   "id": "armory_reforge",
+   "branch": "harvest",
+   "legacy": "armory",
+   "nodes": [
+    "armory_reforge_1",
+    "armory_reforge_2"
+   ],
+   "trunk": "armory_reforge_1",
+   "angle": 235.92,
+   "start_ring": 7,
+   "max_depth": 1,
+   "lane": 19
+  },
+  {
+   "id": "econ_discount",
+   "branch": "harvest",
+   "legacy": "econ",
+   "nodes": [
+    "econ_discount_1",
+    "econ_discount_2"
+   ],
+   "trunk": "econ_discount_1",
+   "angle": 188.07,
+   "start_ring": 2,
+   "max_depth": 1,
+   "lane": 3
+  },
+  {
+   "id": "econ_gold",
+   "branch": "harvest",
+   "legacy": "econ",
+   "nodes": [
+    "econ_gold_1",
+    "econ_gold_2"
+   ],
+   "trunk": "econ_gold_1",
+   "angle": 182.09,
+   "start_ring": 4,
+   "max_depth": 1,
+   "lane": 1
+  },
+  {
+   "id": "econ_startgold",
+   "branch": "harvest",
+   "legacy": "econ",
+   "nodes": [
+    "econ_startgold_1",
+    "econ_startgold_2"
+   ],
+   "trunk": "econ_startgold_1",
+   "angle": 185.08,
+   "start_ring": 6,
+   "max_depth": 1,
+   "lane": 2
+  },
+  {
+   "id": "armory_second_weapon",
+   "branch": "harvest",
+   "legacy": "armory",
+   "nodes": [
+    "armory_second_weapon"
+   ],
+   "trunk": "armory_second_weapon",
+   "angle": 241.9,
+   "start_ring": 2,
+   "max_depth": 0,
+   "lane": 21
+  },
+  {
+   "id": "armory_set_1",
+   "branch": "harvest",
+   "legacy": "armory",
+   "nodes": [
+    "armory_set_1"
+   ],
+   "trunk": "armory_set_1",
+   "angle": 238.91,
+   "start_ring": 6,
+   "max_depth": 0,
+   "lane": 20
+  },
+  {
+   "id": "econ_mercenary",
+   "branch": "harvest",
+   "legacy": "econ",
+   "nodes": [
+    "econ_mercenary"
+   ],
+   "trunk": "econ_mercenary",
+   "angle": 203.02,
+   "start_ring": 0,
+   "max_depth": 0,
+   "lane": 8
+  },
+  {
+   "id": "econ_shield",
+   "branch": "harvest",
+   "legacy": "econ",
+   "nodes": [
+    "econ_shield"
+   ],
+   "trunk": "econ_shield",
+   "angle": 194.05,
+   "start_ring": 1,
+   "max_depth": 0,
+   "lane": 5
+  },
+  {
+   "id": "econ_skill_slot",
+   "branch": "harvest",
+   "legacy": "econ",
+   "nodes": [
+    "econ_skill_slot"
+   ],
+   "trunk": "econ_skill_slot",
+   "angle": 197.04,
+   "start_ring": 2,
+   "max_depth": 0,
+   "lane": 6
+  },
+  {
+   "id": "econ_stock",
+   "branch": "harvest",
+   "legacy": "econ",
+   "nodes": [
+    "econ_stock"
+   ],
+   "trunk": "econ_stock",
+   "angle": 191.06,
+   "start_ring": 4,
+   "max_depth": 0,
+   "lane": 4
+  },
+  {
+   "id": "econ_tower_slot",
+   "branch": "harvest",
+   "legacy": "econ",
+   "nodes": [
+    "econ_tower_slot"
+   ],
+   "trunk": "econ_tower_slot",
+   "angle": 200.03,
+   "start_ring": 3,
+   "max_depth": 0,
+   "lane": 7
+  },
+  {
+   "id": "event_chain",
+   "branch": "harvest",
+   "legacy": "event",
+   "nodes": [
+    "event_chain"
+   ],
+   "trunk": "event_chain",
+   "angle": 223.96,
+   "start_ring": 7,
+   "max_depth": 0,
+   "lane": 15
+  },
+  {
+   "id": "event_expand",
+   "branch": "harvest",
+   "legacy": "event",
+   "nodes": [
+    "event_expand"
+   ],
+   "trunk": "event_expand",
+   "angle": 220.97,
+   "start_ring": 2,
+   "max_depth": 0,
+   "lane": 14
+  },
+  {
+   "id": "event_freq",
+   "branch": "harvest",
+   "legacy": "event",
+   "nodes": [
+    "event_freq"
+   ],
+   "trunk": "event_freq",
+   "angle": 206.01,
+   "start_ring": 1,
+   "max_depth": 0,
+   "lane": 9
+  },
+  {
+   "id": "event_immunity",
+   "branch": "harvest",
+   "legacy": "event",
+   "nodes": [
+    "event_immunity"
+   ],
+   "trunk": "event_immunity",
+   "angle": 217.98,
+   "start_ring": 1,
+   "max_depth": 0,
+   "lane": 13
+  },
+  {
+   "id": "event_preview",
+   "branch": "harvest",
+   "legacy": "event",
+   "nodes": [
+    "event_preview"
+   ],
+   "trunk": "event_preview",
+   "angle": 212.0,
+   "start_ring": 2,
+   "max_depth": 0,
+   "lane": 11
+  },
+  {
+   "id": "event_rarity",
+   "branch": "harvest",
+   "legacy": "event",
+   "nodes": [
+    "event_rarity"
+   ],
+   "trunk": "event_rarity",
+   "angle": 209.0,
+   "start_ring": 3,
+   "max_depth": 0,
+   "lane": 10
+  },
+  {
+   "id": "event_reward",
+   "branch": "harvest",
+   "legacy": "event",
+   "nodes": [
+    "event_reward"
+   ],
+   "trunk": "event_reward",
+   "angle": 214.99,
+   "start_ring": 4,
+   "max_depth": 0,
+   "lane": 12
+  },
+  {
+   "id": "incr_core_hp",
+   "branch": "core",
+   "legacy": "incr",
+   "nodes": [
+    "incr_core_hp"
+   ],
+   "trunk": "incr_core_hp",
+   "angle": -107.0,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_core_shield",
+   "branch": "core",
+   "legacy": "incr",
+   "nodes": [
+    "incr_core_shield"
+   ],
+   "trunk": "incr_core_shield",
+   "angle": -101.34,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_core_regen",
+   "branch": "core",
+   "legacy": "incr",
+   "nodes": [
+    "incr_core_regen"
+   ],
+   "trunk": "incr_core_regen",
+   "angle": -94.78,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_core_resist",
+   "branch": "core",
+   "legacy": "incr",
+   "nodes": [
+    "incr_core_resist"
+   ],
+   "trunk": "incr_core_resist",
+   "angle": -87.75,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_core_collapse",
+   "branch": "core",
+   "legacy": "incr",
+   "nodes": [
+    "incr_core_collapse"
+   ],
+   "trunk": "incr_core_collapse",
+   "angle": -82.13,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_core_shatter",
+   "branch": "core",
+   "legacy": "incr",
+   "nodes": [
+    "incr_core_shatter"
+   ],
+   "trunk": "incr_core_shatter",
+   "angle": -76.0,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_tower_dmg",
+   "branch": "tower",
+   "legacy": "incr",
+   "nodes": [
+    "incr_tower_dmg"
+   ],
+   "trunk": "incr_tower_dmg",
+   "angle": -63.11,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_tower_rate",
+   "branch": "tower",
+   "legacy": "incr",
+   "nodes": [
+    "incr_tower_rate"
+   ],
+   "trunk": "incr_tower_rate",
+   "angle": -57.5,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_tower_range",
+   "branch": "tower",
+   "legacy": "incr",
+   "nodes": [
+    "incr_tower_range"
+   ],
+   "trunk": "incr_tower_range",
+   "angle": -51.89,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_tower_multi",
+   "branch": "tower",
+   "legacy": "incr",
+   "nodes": [
+    "incr_tower_multi"
+   ],
+   "trunk": "incr_tower_multi",
+   "angle": -46.28,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_tower_crit",
+   "branch": "tower",
+   "legacy": "incr",
+   "nodes": [
+    "incr_tower_crit"
+   ],
+   "trunk": "incr_tower_crit",
+   "angle": -40.68,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_tower_slot",
+   "branch": "tower",
+   "legacy": "incr",
+   "nodes": [
+    "incr_tower_slot"
+   ],
+   "trunk": "incr_tower_slot",
+   "angle": -35.05,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_barrack_troops",
+   "branch": "defense",
+   "legacy": "incr",
+   "nodes": [
+    "incr_barrack_troops"
+   ],
+   "trunk": "incr_barrack_troops",
+   "angle": 13.0,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_barrack_respawn",
+   "branch": "defense",
+   "legacy": "incr",
+   "nodes": [
+    "incr_barrack_respawn"
+   ],
+   "trunk": "incr_barrack_respawn",
+   "angle": 18.61,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_barrack_hp",
+   "branch": "defense",
+   "legacy": "incr",
+   "nodes": [
+    "incr_barrack_hp"
+   ],
+   "trunk": "incr_barrack_hp",
+   "angle": 24.22,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_barrack_dmg",
+   "branch": "defense",
+   "legacy": "incr",
+   "nodes": [
+    "incr_barrack_dmg"
+   ],
+   "trunk": "incr_barrack_dmg",
+   "angle": 29.83,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_barrack_block",
+   "branch": "defense",
+   "legacy": "incr",
+   "nodes": [
+    "incr_barrack_block"
+   ],
+   "trunk": "incr_barrack_block",
+   "angle": 35.44,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_barrack_durability",
+   "branch": "defense",
+   "legacy": "incr",
+   "nodes": [
+    "incr_barrack_durability"
+   ],
+   "trunk": "incr_barrack_durability",
+   "angle": 41.04,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_res_aura_radius",
+   "branch": "resonance",
+   "legacy": "incr",
+   "nodes": [
+    "incr_res_aura_radius"
+   ],
+   "trunk": "incr_res_aura_radius",
+   "angle": 64.86,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_res_aura_power",
+   "branch": "resonance",
+   "legacy": "incr",
+   "nodes": [
+    "incr_res_aura_power"
+   ],
+   "trunk": "incr_res_aura_power",
+   "angle": 70.49,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_res_elem_pen",
+   "branch": "resonance",
+   "legacy": "incr",
+   "nodes": [
+    "incr_res_elem_pen"
+   ],
+   "trunk": "incr_res_elem_pen",
+   "angle": 123.36,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_res_reaction",
+   "branch": "resonance",
+   "legacy": "incr",
+   "nodes": [
+    "incr_res_reaction"
+   ],
+   "trunk": "incr_res_reaction",
+   "angle": 128.97,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_res_cd",
+   "branch": "resonance",
+   "legacy": "incr",
+   "nodes": [
+    "incr_res_cd"
+   ],
+   "trunk": "incr_res_cd",
+   "angle": 134.6,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_res_status",
+   "branch": "resonance",
+   "legacy": "incr",
+   "nodes": [
+    "incr_res_status"
+   ],
+   "trunk": "incr_res_status",
+   "angle": 168.0,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_econ_essence",
+   "branch": "harvest",
+   "legacy": "incr",
+   "nodes": [
+    "incr_econ_essence"
+   ],
+   "trunk": "incr_econ_essence",
+   "angle": 180.0,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_econ_gold",
+   "branch": "harvest",
+   "legacy": "incr",
+   "nodes": [
+    "incr_econ_gold"
+   ],
+   "trunk": "incr_econ_gold",
+   "angle": 185.61,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_econ_startgold",
+   "branch": "harvest",
+   "legacy": "incr",
+   "nodes": [
+    "incr_econ_startgold"
+   ],
+   "trunk": "incr_econ_startgold",
+   "angle": 191.22,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_econ_affix",
+   "branch": "harvest",
+   "legacy": "incr",
+   "nodes": [
+    "incr_econ_affix"
+   ],
+   "trunk": "incr_econ_affix",
+   "angle": 216.2,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_econ_grade",
+   "branch": "harvest",
+   "legacy": "incr",
+   "nodes": [
+    "incr_econ_grade"
+   ],
+   "trunk": "incr_econ_grade",
+   "angle": 221.81,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  },
+  {
+   "id": "incr_econ_event",
+   "branch": "harvest",
+   "legacy": "incr",
+   "nodes": [
+    "incr_econ_event"
+   ],
+   "trunk": "incr_econ_event",
+   "angle": 227.43,
+   "start_ring": -1,
+   "max_depth": 0,
+   "increment": true
+  }
+ ],
+ "nodes": {
+  "root": {
+   "pos": [
+    1200.0,
+    1150.0
+   ],
+   "r": 0.0,
+   "angle": 0.0,
+   "ring": -1,
+   "branch": "core",
+   "kind": "core",
+   "cluster": "root",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 132
+  },
+  "core_hp_1": {
+   "pos": [
+    1107.8,
+    864.5
+   ],
+   "r": 300.0,
+   "angle": -107.9,
+   "ring": 0,
+   "branch": "core",
+   "kind": "trunk",
+   "cluster": "core_hp",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 56
+  },
+  "core_hp_2": {
+   "pos": [
+    1086.9,
+    799.8
+   ],
+   "r": 368.0,
+   "angle": -107.9,
+   "ring": 1,
+   "branch": "core",
+   "kind": "normal",
+   "cluster": "core_hp",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 48
+  },
+  "core_hp_3": {
+   "pos": [
+    1066.0,
+    735.1
+   ],
+   "r": 436.0,
+   "angle": -107.9,
+   "ring": 2,
+   "branch": "core",
+   "kind": "normal",
+   "cluster": "core_hp",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 48
+  },
+  "core_collapse_1": {
+   "pos": [
+    1209.3,
+    850.1
+   ],
+   "r": 300.0,
+   "angle": -88.22,
+   "ring": 0,
+   "branch": "core",
+   "kind": "trunk",
+   "cluster": "core_collapse",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 56
+  },
+  "core_collapse_2": {
+   "pos": [
+    1211.4,
+    782.2
+   ],
+   "r": 368.0,
+   "angle": -88.22,
+   "ring": 1,
+   "branch": "core",
+   "kind": "normal",
+   "cluster": "core_collapse",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 48
+  },
+  "core_regen_1": {
+   "pos": [
+    1163.7,
+    715.5
+   ],
+   "r": 436.0,
+   "angle": -94.78,
+   "ring": 2,
+   "branch": "core",
+   "kind": "trunk",
+   "cluster": "core_regen",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 56
+  },
+  "core_regen_2": {
+   "pos": [
+    1158.0,
+    647.8
+   ],
+   "r": 504.0,
+   "angle": -94.78,
+   "ring": 3,
+   "branch": "core",
+   "kind": "normal",
+   "cluster": "core_regen",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 48
+  },
+  "core_resist_1": {
+   "pos": [
+    1263.2,
+    718.6
+   ],
+   "r": 436.0,
+   "angle": -81.66,
+   "ring": 2,
+   "branch": "core",
+   "kind": "trunk",
+   "cluster": "core_resist",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 4,
+   "max_rank": 1,
+   "size": 56
+  },
+  "core_resist_2": {
+   "pos": [
+    1273.1,
+    651.3
+   ],
+   "r": 504.0,
+   "angle": -81.66,
+   "ring": 3,
+   "branch": "core",
+   "kind": "normal",
+   "cluster": "core_resist",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 4,
+   "max_rank": 1,
+   "size": 48
+  },
+  "core_shatter_1": {
+   "pos": [
+    1277.1,
+    860.1
+   ],
+   "r": 300.0,
+   "angle": -75.1,
+   "ring": 0,
+   "branch": "core",
+   "kind": "trunk",
+   "cluster": "core_shatter",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 5,
+   "max_rank": 1,
+   "size": 56
+  },
+  "core_shatter_2": {
+   "pos": [
+    1294.6,
+    794.4
+   ],
+   "r": 368.0,
+   "angle": -75.1,
+   "ring": 1,
+   "branch": "core",
+   "kind": "key",
+   "cluster": "core_shatter",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 5,
+   "max_rank": 1,
+   "size": 60
+  },
+  "core_shield_1": {
+   "pos": [
+    1087.5,
+    589.2
+   ],
+   "r": 572.0,
+   "angle": -101.34,
+   "ring": 4,
+   "branch": "core",
+   "kind": "key",
+   "cluster": "core_shield",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 60
+  },
+  "core_shield_2": {
+   "pos": [
+    1074.2,
+    522.5
+   ],
+   "r": 640.0,
+   "angle": -101.34,
+   "ring": 5,
+   "branch": "core",
+   "kind": "normal",
+   "cluster": "core_shield",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 48
+  },
+  "tower_slot_1": {
+   "pos": [
+    1385.0,
+    755.2
+   ],
+   "r": 436.0,
+   "angle": -64.9,
+   "ring": 2,
+   "branch": "tower",
+   "kind": "trunk",
+   "cluster": "tower_slot",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 56
+  },
+  "tower_slot_2": {
+   "pos": [
+    1413.8,
+    693.6
+   ],
+   "r": 504.0,
+   "angle": -64.9,
+   "ring": 3,
+   "branch": "tower",
+   "kind": "normal",
+   "cluster": "tower_slot",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 48
+  },
+  "tower_slot_3": {
+   "pos": [
+    1442.6,
+    632.0
+   ],
+   "r": 572.0,
+   "angle": -64.9,
+   "ring": 4,
+   "branch": "tower",
+   "kind": "key",
+   "cluster": "tower_slot",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 60
+  },
+  "tower_dark_1": {
+   "pos": [
+    1455.8,
+    993.3
+   ],
+   "r": 300.0,
+   "angle": -31.5,
+   "ring": 0,
+   "branch": "tower",
+   "kind": "trunk",
+   "cluster": "tower_dark",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 7,
+   "max_rank": 1,
+   "size": 56
+  },
+  "tower_dark_2": {
+   "pos": [
+    1513.8,
+    957.7
+   ],
+   "r": 368.0,
+   "angle": -31.5,
+   "ring": 1,
+   "branch": "tower",
+   "kind": "normal",
+   "cluster": "tower_dark",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 7,
+   "max_rank": 1,
+   "size": 48
+  },
+  "tower_dmg_1": {
+   "pos": [
+    1497.3,
+    1110.1
+   ],
+   "r": 300.0,
+   "angle": -7.64,
+   "ring": 0,
+   "branch": "tower",
+   "kind": "trunk",
+   "cluster": "tower_dmg",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 12,
+   "max_rank": 1,
+   "size": 56
+  },
+  "tower_dmg_2": {
+   "pos": [
+    1564.7,
+    1101.1
+   ],
+   "r": 368.0,
+   "angle": -7.64,
+   "ring": 1,
+   "branch": "tower",
+   "kind": "normal",
+   "cluster": "tower_dmg",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 12,
+   "max_rank": 1,
+   "size": 48
+  },
+  "tower_enh_armorpen_1": {
+   "pos": [
+    1589.4,
+    953.9
+   ],
+   "r": 436.0,
+   "angle": -26.73,
+   "ring": 2,
+   "branch": "tower",
+   "kind": "trunk",
+   "cluster": "tower_enh_armorpen",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 8,
+   "max_rank": 1,
+   "size": 56
+  },
+  "tower_enh_armorpen_2": {
+   "pos": [
+    1650.1,
+    923.3
+   ],
+   "r": 504.0,
+   "angle": -26.73,
+   "ring": 3,
+   "branch": "tower",
+   "kind": "normal",
+   "cluster": "tower_enh_armorpen",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 8,
+   "max_rank": 1,
+   "size": 48
+  },
+  "tower_enh_knockback_1": {
+   "pos": [
+    1730.5,
+    936.1
+   ],
+   "r": 572.0,
+   "angle": -21.96,
+   "ring": 4,
+   "branch": "tower",
+   "kind": "trunk",
+   "cluster": "tower_enh_knockback",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 9,
+   "max_rank": 1,
+   "size": 56
+  },
+  "tower_enh_knockback_2": {
+   "pos": [
+    1793.6,
+    910.7
+   ],
+   "r": 640.0,
+   "angle": -21.96,
+   "ring": 5,
+   "branch": "tower",
+   "kind": "normal",
+   "cluster": "tower_enh_knockback",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 9,
+   "max_rank": 1,
+   "size": 48
+  },
+  "tower_enh_multi_1": {
+   "pos": [
+    1625.8,
+    1056.3
+   ],
+   "r": 436.0,
+   "angle": -12.41,
+   "ring": 2,
+   "branch": "tower",
+   "kind": "trunk",
+   "cluster": "tower_enh_multi",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 11,
+   "max_rank": 1,
+   "size": 56
+  },
+  "tower_enh_multi_2": {
+   "pos": [
+    1692.2,
+    1041.7
+   ],
+   "r": 504.0,
+   "angle": -12.41,
+   "ring": 3,
+   "branch": "tower",
+   "kind": "key",
+   "cluster": "tower_enh_multi",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 11,
+   "max_rank": 1,
+   "size": 60
+  },
+  "tower_enh_pierce_1": {
+   "pos": [
+    1876.4,
+    940.8
+   ],
+   "r": 708.0,
+   "angle": -17.19,
+   "ring": 6,
+   "branch": "tower",
+   "kind": "trunk",
+   "cluster": "tower_enh_pierce",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 10,
+   "max_rank": 1,
+   "size": 56
+  },
+  "tower_enh_pierce_2": {
+   "pos": [
+    1941.4,
+    920.7
+   ],
+   "r": 776.0,
+   "angle": -17.19,
+   "ring": 7,
+   "branch": "tower",
+   "kind": "normal",
+   "cluster": "tower_enh_pierce",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 10,
+   "max_rank": 1,
+   "size": 48
+  },
+  "tower_fire_1": {
+   "pos": [
+    1349.4,
+    889.9
+   ],
+   "r": 300.0,
+   "angle": -60.13,
+   "ring": 0,
+   "branch": "tower",
+   "kind": "trunk",
+   "cluster": "tower_fire",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 56
+  },
+  "tower_fire_2": {
+   "pos": [
+    1383.3,
+    830.9
+   ],
+   "r": 368.0,
+   "angle": -60.13,
+   "ring": 1,
+   "branch": "tower",
+   "kind": "normal",
+   "cluster": "tower_fire",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 48
+  },
+  "tower_ice_1": {
+   "pos": [
+    1447.8,
+    791.3
+   ],
+   "r": 436.0,
+   "angle": -55.36,
+   "ring": 2,
+   "branch": "tower",
+   "kind": "trunk",
+   "cluster": "tower_ice",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 56
+  },
+  "tower_ice_2": {
+   "pos": [
+    1486.5,
+    735.4
+   ],
+   "r": 504.0,
+   "angle": -55.36,
+   "ring": 3,
+   "branch": "tower",
+   "kind": "normal",
+   "cluster": "tower_ice",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 48
+  },
+  "tower_light_1": {
+   "pos": [
+    1551.5,
+    892.1
+   ],
+   "r": 436.0,
+   "angle": -36.27,
+   "ring": 2,
+   "branch": "tower",
+   "kind": "trunk",
+   "cluster": "tower_light",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 6,
+   "max_rank": 1,
+   "size": 56
+  },
+  "tower_light_2": {
+   "pos": [
+    1606.3,
+    851.8
+   ],
+   "r": 504.0,
+   "angle": -36.27,
+   "ring": 3,
+   "branch": "tower",
+   "kind": "normal",
+   "cluster": "tower_light",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 6,
+   "max_rank": 1,
+   "size": 48
+  },
+  "tower_lightning_1": {
+   "pos": [
+    1563.2,
+    708.1
+   ],
+   "r": 572.0,
+   "angle": -50.59,
+   "ring": 4,
+   "branch": "tower",
+   "kind": "trunk",
+   "cluster": "tower_lightning",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 56
+  },
+  "tower_lightning_2": {
+   "pos": [
+    1606.4,
+    655.6
+   ],
+   "r": 640.0,
+   "angle": -50.59,
+   "ring": 5,
+   "branch": "tower",
+   "kind": "normal",
+   "cluster": "tower_lightning",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 48
+  },
+  "tower_poison_1": {
+   "pos": [
+    1409.1,
+    934.9
+   ],
+   "r": 300.0,
+   "angle": -45.81,
+   "ring": 0,
+   "branch": "tower",
+   "kind": "trunk",
+   "cluster": "tower_poison",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 4,
+   "max_rank": 1,
+   "size": 56
+  },
+  "tower_poison_2": {
+   "pos": [
+    1456.5,
+    886.1
+   ],
+   "r": 368.0,
+   "angle": -45.81,
+   "ring": 1,
+   "branch": "tower",
+   "kind": "normal",
+   "cluster": "tower_poison",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 4,
+   "max_rank": 1,
+   "size": 48
+  },
+  "tower_range_1": {
+   "pos": [
+    1635.8,
+    1164.5
+   ],
+   "r": 436.0,
+   "angle": 1.9,
+   "ring": 2,
+   "branch": "tower",
+   "kind": "trunk",
+   "cluster": "tower_range",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 14,
+   "max_rank": 1,
+   "size": 56
+  },
+  "tower_range_2": {
+   "pos": [
+    1703.7,
+    1166.7
+   ],
+   "r": 504.0,
+   "angle": 1.9,
+   "ring": 3,
+   "branch": "tower",
+   "kind": "normal",
+   "cluster": "tower_range",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 14,
+   "max_rank": 1,
+   "size": 48
+  },
+  "tower_rate_1": {
+   "pos": [
+    1771.3,
+    1121.3
+   ],
+   "r": 572.0,
+   "angle": -2.87,
+   "ring": 4,
+   "branch": "tower",
+   "kind": "trunk",
+   "cluster": "tower_rate",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 13,
+   "max_rank": 1,
+   "size": 56
+  },
+  "tower_rate_2": {
+   "pos": [
+    1839.2,
+    1117.9
+   ],
+   "r": 640.0,
+   "angle": -2.87,
+   "ring": 5,
+   "branch": "tower",
+   "kind": "normal",
+   "cluster": "tower_rate",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 13,
+   "max_rank": 1,
+   "size": 48
+  },
+  "tower_wind_1": {
+   "pos": [
+    1631.4,
+    774.4
+   ],
+   "r": 572.0,
+   "angle": -41.04,
+   "ring": 4,
+   "branch": "tower",
+   "kind": "trunk",
+   "cluster": "tower_wind",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 5,
+   "max_rank": 1,
+   "size": 56
+  },
+  "tower_wind_2": {
+   "pos": [
+    1682.7,
+    729.8
+   ],
+   "r": 640.0,
+   "angle": -41.04,
+   "ring": 5,
+   "branch": "tower",
+   "kind": "normal",
+   "cluster": "tower_wind",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 5,
+   "max_rank": 1,
+   "size": 48
+  },
+  "barrack_archer_1": {
+   "pos": [
+    1444.8,
+    1323.4
+   ],
+   "r": 300.0,
+   "angle": 35.3,
+   "ring": 0,
+   "branch": "defense",
+   "kind": "trunk",
+   "cluster": "barrack_archer",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 4,
+   "max_rank": 1,
+   "size": 56
+  },
+  "barrack_archer_2": {
+   "pos": [
+    1500.3,
+    1362.7
+   ],
+   "r": 368.0,
+   "angle": 35.3,
+   "ring": 1,
+   "branch": "defense",
+   "kind": "normal",
+   "cluster": "barrack_archer",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 4,
+   "max_rank": 1,
+   "size": 48
+  },
+  "barrack_count_1": {
+   "pos": [
+    1493.3,
+    1212.9
+   ],
+   "r": 300.0,
+   "angle": 12.1,
+   "ring": 0,
+   "branch": "defense",
+   "kind": "trunk",
+   "cluster": "barrack_count",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 56
+  },
+  "barrack_count_2": {
+   "pos": [
+    1559.8,
+    1227.1
+   ],
+   "r": 368.0,
+   "angle": 12.1,
+   "ring": 1,
+   "branch": "defense",
+   "kind": "key",
+   "cluster": "barrack_count",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 60
+  },
+  "barrack_hp_1": {
+   "pos": [
+    1451.4,
+    1418.7
+   ],
+   "r": 368.0,
+   "angle": 46.9,
+   "ring": 1,
+   "branch": "defense",
+   "kind": "trunk",
+   "cluster": "barrack_hp",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 6,
+   "max_rank": 1,
+   "size": 56
+  },
+  "barrack_hp_2": {
+   "pos": [
+    1497.9,
+    1468.4
+   ],
+   "r": 436.0,
+   "angle": 46.9,
+   "ring": 2,
+   "branch": "defense",
+   "kind": "normal",
+   "cluster": "barrack_hp",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 6,
+   "max_rank": 1,
+   "size": 48
+  },
+  "barrack_respawn_1": {
+   "pos": [
+    1537.0,
+    1297.9
+   ],
+   "r": 368.0,
+   "angle": 23.7,
+   "ring": 1,
+   "branch": "defense",
+   "kind": "trunk",
+   "cluster": "barrack_respawn",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 56
+  },
+  "barrack_respawn_2": {
+   "pos": [
+    1599.2,
+    1325.2
+   ],
+   "r": 436.0,
+   "angle": 23.7,
+   "ring": 2,
+   "branch": "defense",
+   "kind": "normal",
+   "cluster": "barrack_respawn",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 48
+  },
+  "barrack_spear_1": {
+   "pos": [
+    1579.8,
+    1481.3
+   ],
+   "r": 504.0,
+   "angle": 41.1,
+   "ring": 3,
+   "branch": "defense",
+   "kind": "trunk",
+   "cluster": "barrack_spear",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 5,
+   "max_rank": 1,
+   "size": 56
+  },
+  "barrack_spear_2": {
+   "pos": [
+    1631.0,
+    1526.0
+   ],
+   "r": 572.0,
+   "angle": 41.1,
+   "ring": 4,
+   "branch": "defense",
+   "kind": "normal",
+   "cluster": "barrack_spear",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 5,
+   "max_rank": 1,
+   "size": 48
+  },
+  "barrack_sword_1": {
+   "pos": [
+    1638.7,
+    1398.2
+   ],
+   "r": 504.0,
+   "angle": 29.5,
+   "ring": 3,
+   "branch": "defense",
+   "kind": "trunk",
+   "cluster": "barrack_sword",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 56
+  },
+  "barrack_sword_2": {
+   "pos": [
+    1697.8,
+    1431.7
+   ],
+   "r": 572.0,
+   "angle": 29.5,
+   "ring": 4,
+   "branch": "defense",
+   "kind": "normal",
+   "cluster": "barrack_sword",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 48
+  },
+  "barrack_troops_1": {
+   "pos": [
+    1679.6,
+    1304.9
+   ],
+   "r": 504.0,
+   "angle": 17.9,
+   "ring": 3,
+   "branch": "defense",
+   "kind": "trunk",
+   "cluster": "barrack_troops",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 56
+  },
+  "barrack_troops_2": {
+   "pos": [
+    1744.3,
+    1325.8
+   ],
+   "r": 572.0,
+   "angle": 17.9,
+   "ring": 4,
+   "branch": "defense",
+   "kind": "normal",
+   "cluster": "barrack_troops",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 48
+  },
+  "aura_break_1": {
+   "pos": [
+    1321.2,
+    1424.4
+   ],
+   "r": 300.0,
+   "angle": 66.16,
+   "ring": 0,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "aura_break",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 56
+  },
+  "aura_break_2": {
+   "pos": [
+    1348.7,
+    1486.6
+   ],
+   "r": 368.0,
+   "angle": 66.16,
+   "ring": 1,
+   "branch": "resonance",
+   "kind": "key",
+   "cluster": "aura_break",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 60
+  },
+  "aura_focus_1": {
+   "pos": [
+    1333.2,
+    1565.1
+   ],
+   "r": 436.0,
+   "angle": 72.21,
+   "ring": 2,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "aura_focus",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 5,
+   "max_rank": 1,
+   "size": 56
+  },
+  "aura_focus_2": {
+   "pos": [
+    1354.0,
+    1629.9
+   ],
+   "r": 504.0,
+   "angle": 72.21,
+   "ring": 3,
+   "branch": "resonance",
+   "kind": "normal",
+   "cluster": "aura_focus",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 5,
+   "max_rank": 1,
+   "size": 48
+  },
+  "aura_frost_1": {
+   "pos": [
+    1397.0,
+    1539.0
+   ],
+   "r": 436.0,
+   "angle": 63.14,
+   "ring": 2,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "aura_frost",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 56
+  },
+  "aura_frost_2": {
+   "pos": [
+    1427.7,
+    1599.6
+   ],
+   "r": 504.0,
+   "angle": 63.14,
+   "ring": 3,
+   "branch": "resonance",
+   "kind": "normal",
+   "cluster": "aura_frost",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 48
+  },
+  "aura_guard_1": {
+   "pos": [
+    1403.2,
+    1684.7
+   ],
+   "r": 572.0,
+   "angle": 69.19,
+   "ring": 4,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "aura_guard",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 4,
+   "max_rank": 1,
+   "size": 56
+  },
+  "aura_guard_2": {
+   "pos": [
+    1427.4,
+    1748.2
+   ],
+   "r": 640.0,
+   "angle": 69.19,
+   "ring": 5,
+   "branch": "resonance",
+   "kind": "normal",
+   "cluster": "aura_guard",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 4,
+   "max_rank": 1,
+   "size": 48
+  },
+  "aura_heal_1": {
+   "pos": [
+    1510.7,
+    1630.3
+   ],
+   "r": 572.0,
+   "angle": 57.1,
+   "ring": 4,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "aura_heal",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 56
+  },
+  "aura_heal_2": {
+   "pos": [
+    1547.6,
+    1687.4
+   ],
+   "r": 640.0,
+   "angle": 57.1,
+   "ring": 5,
+   "branch": "resonance",
+   "kind": "normal",
+   "cluster": "aura_heal",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 48
+  },
+  "aura_might_1": {
+   "pos": [
+    1552.7,
+    1763.9
+   ],
+   "r": 708.0,
+   "angle": 60.12,
+   "ring": 6,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "aura_might",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 56
+  },
+  "aura_might_2": {
+   "pos": [
+    1586.6,
+    1822.9
+   ],
+   "r": 776.0,
+   "angle": 60.12,
+   "ring": 7,
+   "branch": "resonance",
+   "kind": "normal",
+   "cluster": "aura_might",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 48
+  },
+  "element_mastery_1": {
+   "pos": [
+    909.1,
+    1223.2
+   ],
+   "r": 300.0,
+   "angle": 165.88,
+   "ring": 0,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "element_mastery",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 36,
+   "max_rank": 1,
+   "size": 56
+  },
+  "element_mastery_2": {
+   "pos": [
+    843.1,
+    1239.8
+   ],
+   "r": 368.0,
+   "angle": 165.88,
+   "ring": 1,
+   "branch": "resonance",
+   "kind": "normal",
+   "cluster": "element_mastery",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 36,
+   "max_rank": 1,
+   "size": 48
+  },
+  "element_pen_1": {
+   "pos": [
+    783.4,
+    1278.5
+   ],
+   "r": 436.0,
+   "angle": 162.86,
+   "ring": 2,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "element_pen",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 35,
+   "max_rank": 1,
+   "size": 56
+  },
+  "element_pen_2": {
+   "pos": [
+    718.4,
+    1298.6
+   ],
+   "r": 504.0,
+   "angle": 162.86,
+   "ring": 3,
+   "branch": "resonance",
+   "kind": "key",
+   "cluster": "element_pen",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 35,
+   "max_rank": 1,
+   "size": 60
+  },
+  "skill_frenzy_1": {
+   "pos": [
+    1182.4,
+    1449.5
+   ],
+   "r": 300.0,
+   "angle": 93.36,
+   "ring": 0,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "skill_frenzy",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 12,
+   "max_rank": 1,
+   "size": 56
+  },
+  "skill_frenzy_2": {
+   "pos": [
+    1178.4,
+    1517.4
+   ],
+   "r": 368.0,
+   "angle": 93.36,
+   "ring": 1,
+   "branch": "resonance",
+   "kind": "key",
+   "cluster": "skill_frenzy",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 12,
+   "max_rank": 1,
+   "size": 60
+  },
+  "skill_frost_1": {
+   "pos": [
+    1243.3,
+    1583.8
+   ],
+   "r": 436.0,
+   "angle": 84.29,
+   "ring": 2,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "skill_frost",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 9,
+   "max_rank": 1,
+   "size": 56
+  },
+  "skill_frost_2": {
+   "pos": [
+    1250.1,
+    1651.5
+   ],
+   "r": 504.0,
+   "angle": 84.29,
+   "ring": 3,
+   "branch": "resonance",
+   "kind": "key",
+   "cluster": "skill_frost",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 9,
+   "max_rank": 1,
+   "size": 60
+  },
+  "skill_guard_1": {
+   "pos": [
+    1196.6,
+    1722.0
+   ],
+   "r": 572.0,
+   "angle": 90.34,
+   "ring": 4,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "skill_guard",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 11,
+   "max_rank": 1,
+   "size": 56
+  },
+  "skill_guard_2": {
+   "pos": [
+    1196.2,
+    1790.0
+   ],
+   "r": 640.0,
+   "angle": 90.34,
+   "ring": 5,
+   "branch": "resonance",
+   "kind": "key",
+   "cluster": "skill_guard",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 11,
+   "max_rank": 1,
+   "size": 60
+  },
+  "skill_shock_1": {
+   "pos": [
+    1286.8,
+    1715.4
+   ],
+   "r": 572.0,
+   "angle": 81.27,
+   "ring": 4,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "skill_shock",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 8,
+   "max_rank": 1,
+   "size": 56
+  },
+  "skill_shock_2": {
+   "pos": [
+    1297.1,
+    1782.6
+   ],
+   "r": 640.0,
+   "angle": 81.27,
+   "ring": 5,
+   "branch": "resonance",
+   "kind": "normal",
+   "cluster": "skill_shock",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 8,
+   "max_rank": 1,
+   "size": 48
+  },
+  "skill_slot_1": {
+   "pos": [
+    1344.2,
+    1843.2
+   ],
+   "r": 708.0,
+   "angle": 78.25,
+   "ring": 6,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "skill_slot",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 7,
+   "max_rank": 1,
+   "size": 56
+  },
+  "skill_slot_2": {
+   "pos": [
+    1358.0,
+    1909.7
+   ],
+   "r": 776.0,
+   "angle": 78.25,
+   "ring": 7,
+   "branch": "resonance",
+   "kind": "key",
+   "cluster": "skill_slot",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 7,
+   "max_rank": 1,
+   "size": 60
+  },
+  "skill_wall_1": {
+   "pos": [
+    1233.2,
+    1857.2
+   ],
+   "r": 708.0,
+   "angle": 87.32,
+   "ring": 6,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "skill_wall",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 10,
+   "max_rank": 1,
+   "size": 56
+  },
+  "skill_wall_2": {
+   "pos": [
+    1236.3,
+    1925.1
+   ],
+   "r": 776.0,
+   "angle": 87.32,
+   "ring": 7,
+   "branch": "resonance",
+   "kind": "normal",
+   "cluster": "skill_wall",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 10,
+   "max_rank": 1,
+   "size": 48
+  },
+  "aura_resonance": {
+   "pos": [
+    1363.2,
+    1768.9
+   ],
+   "r": 640.0,
+   "angle": 75.23,
+   "ring": 5,
+   "branch": "resonance",
+   "kind": "key",
+   "cluster": "aura_resonance",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 6,
+   "max_rank": 1,
+   "size": 60
+  },
+  "element_resonance": {
+   "pos": [
+    638.7,
+    1260.1
+   ],
+   "r": 572.0,
+   "angle": 168.9,
+   "ring": 4,
+   "branch": "resonance",
+   "kind": "key",
+   "cluster": "element_resonance",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 37,
+   "max_rank": 1,
+   "size": 60
+  },
+  "reaction_fire_dark": {
+   "pos": [
+    1075.5,
+    1423.0
+   ],
+   "r": 300.0,
+   "angle": 114.51,
+   "ring": 0,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_fire_dark",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 19,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_fire_ice": {
+   "pos": [
+    1106.2,
+    1575.8
+   ],
+   "r": 436.0,
+   "angle": 102.42,
+   "ring": 2,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_fire_ice",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 15,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_fire_light": {
+   "pos": [
+    1065.2,
+    1492.4
+   ],
+   "r": 368.0,
+   "angle": 111.49,
+   "ring": 1,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_fire_light",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 18,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_fire_lightning": {
+   "pos": [
+    1065.8,
+    1635.8
+   ],
+   "r": 504.0,
+   "angle": 105.45,
+   "ring": 3,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_fire_lightning",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 16,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_fire_poison": {
+   "pos": [
+    1018.8,
+    1692.5
+   ],
+   "r": 572.0,
+   "angle": 108.47,
+   "ring": 4,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_fire_poison",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 17,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_fire_wind": {
+   "pos": [
+    1106.6,
+    1714.3
+   ],
+   "r": 572.0,
+   "angle": 99.4,
+   "ring": 4,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_fire_wind",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 14,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_ice_dark": {
+   "pos": [
+    964.5,
+    1335.9
+   ],
+   "r": 300.0,
+   "angle": 141.71,
+   "ring": 0,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_ice_dark",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 28,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_ice_light": {
+   "pos": [
+    923.6,
+    1393.0
+   ],
+   "r": 368.0,
+   "angle": 138.68,
+   "ring": 1,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_ice_light",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 27,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_ice_lightning": {
+   "pos": [
+    904.7,
+    1470.7
+   ],
+   "r": 436.0,
+   "angle": 132.64,
+   "ring": 2,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_ice_lightning",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 25,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_ice_poison": {
+   "pos": [
+    839.5,
+    1502.2
+   ],
+   "r": 504.0,
+   "angle": 135.66,
+   "ring": 3,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_ice_poison",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 26,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_light_dark": {
+   "pos": [
+    663.1,
+    1347.2
+   ],
+   "r": 572.0,
+   "angle": 159.84,
+   "ring": 4,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_light_dark",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 34,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_lightning_dark": {
+   "pos": [
+    878.9,
+    1329.7
+   ],
+   "r": 368.0,
+   "angle": 150.77,
+   "ring": 1,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_lightning_dark",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 31,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_lightning_light": {
+   "pos": [
+    831.3,
+    1382.7
+   ],
+   "r": 436.0,
+   "angle": 147.75,
+   "ring": 2,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_lightning_light",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 30,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_lightning_poison": {
+   "pos": [
+    788.5,
+    1441.0
+   ],
+   "r": 504.0,
+   "angle": 144.73,
+   "ring": 3,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_lightning_poison",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 29,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_poison_dark": {
+   "pos": [
+    611.7,
+    1402.0
+   ],
+   "r": 640.0,
+   "angle": 156.81,
+   "ring": 5,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_poison_dark",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 33,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_poison_light": {
+   "pos": [
+    747.8,
+    1372.6
+   ],
+   "r": 504.0,
+   "angle": 153.79,
+   "ring": 3,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_poison_light",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 32,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_wind_dark": {
+   "pos": [
+    835.2,
+    1590.6
+   ],
+   "r": 572.0,
+   "angle": 129.62,
+   "ring": 4,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_wind_dark",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 24,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_wind_ice": {
+   "pos": [
+    998.5,
+    1536.6
+   ],
+   "r": 436.0,
+   "angle": 117.53,
+   "ring": 2,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_wind_ice",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 20,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_wind_light": {
+   "pos": [
+    980.6,
+    1445.4
+   ],
+   "r": 368.0,
+   "angle": 126.6,
+   "ring": 1,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_wind_light",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 23,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_wind_lightning": {
+   "pos": [
+    943.8,
+    1584.0
+   ],
+   "r": 504.0,
+   "angle": 120.55,
+   "ring": 3,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_wind_lightning",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 21,
+   "max_rank": 1,
+   "size": 56
+  },
+  "reaction_wind_poison": {
+   "pos": [
+    846.1,
+    1683.2
+   ],
+   "r": 640.0,
+   "angle": 123.58,
+   "ring": 5,
+   "branch": "resonance",
+   "kind": "trunk",
+   "cluster": "reaction_wind_poison",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 22,
+   "max_rank": 1,
+   "size": 56
+  },
+  "skill_cooldown": {
+   "pos": [
+    1144.0,
+    1650.9
+   ],
+   "r": 504.0,
+   "angle": 96.38,
+   "ring": 3,
+   "branch": "resonance",
+   "kind": "key",
+   "cluster": "skill_cooldown",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 13,
+   "max_rank": 1,
+   "size": 60
+  },
+  "armory_grade_1": {
+   "pos": [
+    1006.9,
+    920.4
+   ],
+   "r": 300.0,
+   "angle": 229.94,
+   "ring": 0,
+   "branch": "harvest",
+   "kind": "trunk",
+   "cluster": "armory_grade",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 17,
+   "max_rank": 1,
+   "size": 56
+  },
+  "armory_grade_2": {
+   "pos": [
+    963.1,
+    868.4
+   ],
+   "r": 368.0,
+   "angle": 229.94,
+   "ring": 1,
+   "branch": "harvest",
+   "kind": "normal",
+   "cluster": "armory_grade",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 17,
+   "max_rank": 1,
+   "size": 48
+  },
+  "armory_grade_3": {
+   "pos": [
+    919.4,
+    816.3
+   ],
+   "r": 436.0,
+   "angle": 229.94,
+   "ring": 2,
+   "branch": "harvest",
+   "kind": "normal",
+   "cluster": "armory_grade",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 17,
+   "max_rank": 1,
+   "size": 48
+  },
+  "armory_grade_4": {
+   "pos": [
+    875.6,
+    764.3
+   ],
+   "r": 504.0,
+   "angle": 229.94,
+   "ring": 3,
+   "branch": "harvest",
+   "kind": "key",
+   "cluster": "armory_grade",
+   "is_trunk": false,
+   "depth": 3,
+   "lane": 17,
+   "max_rank": 1,
+   "size": 60
+  },
+  "armory_slot_1": {
+   "pos": [
+    809.5,
+    732.0
+   ],
+   "r": 572.0,
+   "angle": 226.95,
+   "ring": 4,
+   "branch": "harvest",
+   "kind": "trunk",
+   "cluster": "armory_slot",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 16,
+   "max_rank": 1,
+   "size": 56
+  },
+  "armory_slot_2": {
+   "pos": [
+    763.1,
+    682.3
+   ],
+   "r": 640.0,
+   "angle": 226.95,
+   "ring": 5,
+   "branch": "harvest",
+   "kind": "normal",
+   "cluster": "armory_slot",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 16,
+   "max_rank": 1,
+   "size": 48
+  },
+  "armory_slot_3": {
+   "pos": [
+    716.7,
+    632.6
+   ],
+   "r": 708.0,
+   "angle": 226.95,
+   "ring": 6,
+   "branch": "harvest",
+   "kind": "normal",
+   "cluster": "armory_slot",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 16,
+   "max_rank": 1,
+   "size": 48
+  },
+  "econ_essence_1": {
+   "pos": [
+    900.0,
+    1154.7
+   ],
+   "r": 300.0,
+   "angle": 179.1,
+   "ring": 0,
+   "branch": "harvest",
+   "kind": "trunk",
+   "cluster": "econ_essence",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 56
+  },
+  "econ_essence_2": {
+   "pos": [
+    832.0,
+    1155.8
+   ],
+   "r": 368.0,
+   "angle": 179.1,
+   "ring": 1,
+   "branch": "harvest",
+   "kind": "normal",
+   "cluster": "econ_essence",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 48
+  },
+  "econ_essence_3": {
+   "pos": [
+    764.1,
+    1156.8
+   ],
+   "r": 436.0,
+   "angle": 179.1,
+   "ring": 2,
+   "branch": "harvest",
+   "kind": "key",
+   "cluster": "econ_essence",
+   "is_trunk": false,
+   "depth": 2,
+   "lane": 0,
+   "max_rank": 1,
+   "size": 60
+  },
+  "armory_affix_1": {
+   "pos": [
+    814.2,
+    639.4
+   ],
+   "r": 640.0,
+   "angle": 232.93,
+   "ring": 5,
+   "branch": "harvest",
+   "kind": "trunk",
+   "cluster": "armory_affix",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 18,
+   "max_rank": 1,
+   "size": 56
+  },
+  "armory_affix_2": {
+   "pos": [
+    773.2,
+    585.1
+   ],
+   "r": 708.0,
+   "angle": 232.93,
+   "ring": 6,
+   "branch": "harvest",
+   "kind": "normal",
+   "cluster": "armory_affix",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 18,
+   "max_rank": 1,
+   "size": 48
+  },
+  "armory_reforge_1": {
+   "pos": [
+    765.2,
+    507.3
+   ],
+   "r": 776.0,
+   "angle": 235.92,
+   "ring": 7,
+   "branch": "harvest",
+   "kind": "trunk",
+   "cluster": "armory_reforge",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 19,
+   "max_rank": 1,
+   "size": 56
+  },
+  "armory_reforge_2": {
+   "pos": [
+    727.1,
+    451.0
+   ],
+   "r": 844.0,
+   "angle": 235.92,
+   "ring": 8,
+   "branch": "harvest",
+   "kind": "normal",
+   "cluster": "armory_reforge",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 19,
+   "max_rank": 1,
+   "size": 48
+  },
+  "econ_discount_1": {
+   "pos": [
+    768.3,
+    1088.8
+   ],
+   "r": 436.0,
+   "angle": 188.07,
+   "ring": 2,
+   "branch": "harvest",
+   "kind": "trunk",
+   "cluster": "econ_discount",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 56
+  },
+  "econ_discount_2": {
+   "pos": [
+    701.0,
+    1079.2
+   ],
+   "r": 504.0,
+   "angle": 188.07,
+   "ring": 3,
+   "branch": "harvest",
+   "kind": "normal",
+   "cluster": "econ_discount",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 3,
+   "max_rank": 1,
+   "size": 48
+  },
+  "econ_gold_1": {
+   "pos": [
+    628.4,
+    1129.1
+   ],
+   "r": 572.0,
+   "angle": 182.09,
+   "ring": 4,
+   "branch": "harvest",
+   "kind": "trunk",
+   "cluster": "econ_gold",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 56
+  },
+  "econ_gold_2": {
+   "pos": [
+    560.4,
+    1126.7
+   ],
+   "r": 640.0,
+   "angle": 182.09,
+   "ring": 5,
+   "branch": "harvest",
+   "kind": "normal",
+   "cluster": "econ_gold",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 1,
+   "max_rank": 1,
+   "size": 48
+  },
+  "econ_startgold_1": {
+   "pos": [
+    494.8,
+    1087.3
+   ],
+   "r": 708.0,
+   "angle": 185.08,
+   "ring": 6,
+   "branch": "harvest",
+   "kind": "trunk",
+   "cluster": "econ_startgold",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 56
+  },
+  "econ_startgold_2": {
+   "pos": [
+    427.0,
+    1081.3
+   ],
+   "r": 776.0,
+   "angle": 185.08,
+   "ring": 7,
+   "branch": "harvest",
+   "kind": "normal",
+   "cluster": "econ_startgold",
+   "is_trunk": false,
+   "depth": 1,
+   "lane": 2,
+   "max_rank": 1,
+   "size": 48
+  },
+  "armory_second_weapon": {
+   "pos": [
+    994.6,
+    765.4
+   ],
+   "r": 436.0,
+   "angle": 241.9,
+   "ring": 2,
+   "branch": "harvest",
+   "kind": "key",
+   "cluster": "armory_second_weapon",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 21,
+   "max_rank": 1,
+   "size": 60
+  },
+  "armory_set_1": {
+   "pos": [
+    834.4,
+    543.7
+   ],
+   "r": 708.0,
+   "angle": 238.91,
+   "ring": 6,
+   "branch": "harvest",
+   "kind": "key",
+   "cluster": "armory_set_1",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 20,
+   "max_rank": 1,
+   "size": 60
+  },
+  "econ_mercenary": {
+   "pos": [
+    923.9,
+    1032.7
+   ],
+   "r": 300.0,
+   "angle": 203.02,
+   "ring": 0,
+   "branch": "harvest",
+   "kind": "key",
+   "cluster": "econ_mercenary",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 8,
+   "max_rank": 1,
+   "size": 60
+  },
+  "econ_shield": {
+   "pos": [
+    843.0,
+    1060.6
+   ],
+   "r": 368.0,
+   "angle": 194.05,
+   "ring": 1,
+   "branch": "harvest",
+   "kind": "trunk",
+   "cluster": "econ_shield",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 5,
+   "max_rank": 1,
+   "size": 56
+  },
+  "econ_skill_slot": {
+   "pos": [
+    783.1,
+    1022.2
+   ],
+   "r": 436.0,
+   "angle": 197.04,
+   "ring": 2,
+   "branch": "harvest",
+   "kind": "key",
+   "cluster": "econ_skill_slot",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 6,
+   "max_rank": 1,
+   "size": 60
+  },
+  "econ_stock": {
+   "pos": [
+    638.6,
+    1040.3
+   ],
+   "r": 572.0,
+   "angle": 191.06,
+   "ring": 4,
+   "branch": "harvest",
+   "kind": "trunk",
+   "cluster": "econ_stock",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 4,
+   "max_rank": 1,
+   "size": 56
+  },
+  "econ_tower_slot": {
+   "pos": [
+    726.5,
+    977.3
+   ],
+   "r": 504.0,
+   "angle": 200.03,
+   "ring": 3,
+   "branch": "harvest",
+   "kind": "key",
+   "cluster": "econ_tower_slot",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 7,
+   "max_rank": 1,
+   "size": 60
+  },
+  "event_chain": {
+   "pos": [
+    641.4,
+    611.4
+   ],
+   "r": 776.0,
+   "angle": 223.96,
+   "ring": 7,
+   "branch": "harvest",
+   "kind": "trunk",
+   "cluster": "event_chain",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 15,
+   "max_rank": 1,
+   "size": 56
+  },
+  "event_expand": {
+   "pos": [
+    870.8,
+    864.1
+   ],
+   "r": 436.0,
+   "angle": 220.97,
+   "ring": 2,
+   "branch": "harvest",
+   "kind": "trunk",
+   "cluster": "event_expand",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 14,
+   "max_rank": 1,
+   "size": 56
+  },
+  "event_freq": {
+   "pos": [
+    869.3,
+    988.6
+   ],
+   "r": 368.0,
+   "angle": 206.01,
+   "ring": 1,
+   "branch": "harvest",
+   "kind": "trunk",
+   "cluster": "event_freq",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 9,
+   "max_rank": 1,
+   "size": 56
+  },
+  "event_immunity": {
+   "pos": [
+    909.9,
+    923.6
+   ],
+   "r": 368.0,
+   "angle": 217.98,
+   "ring": 1,
+   "branch": "harvest",
+   "kind": "key",
+   "cluster": "event_immunity",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 13,
+   "max_rank": 1,
+   "size": 60
+  },
+  "event_preview": {
+   "pos": [
+    830.2,
+    919.0
+   ],
+   "r": 436.0,
+   "angle": 212.0,
+   "ring": 2,
+   "branch": "harvest",
+   "kind": "trunk",
+   "cluster": "event_preview",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 11,
+   "max_rank": 1,
+   "size": 56
+  },
+  "event_rarity": {
+   "pos": [
+    759.2,
+    905.6
+   ],
+   "r": 504.0,
+   "angle": 209.0,
+   "ring": 3,
+   "branch": "harvest",
+   "kind": "trunk",
+   "cluster": "event_rarity",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 10,
+   "max_rank": 1,
+   "size": 56
+  },
+  "event_reward": {
+   "pos": [
+    731.4,
+    822.0
+   ],
+   "r": 572.0,
+   "angle": 214.99,
+   "ring": 4,
+   "branch": "harvest",
+   "kind": "trunk",
+   "cluster": "event_reward",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 12,
+   "max_rank": 1,
+   "size": 56
+  },
+  "incr_core_hp": {
+   "pos": [
+    927.5,
+    258.7
+   ],
+   "r": 932.0,
+   "angle": -107.0,
+   "ring": 99,
+   "branch": "core",
+   "kind": "increment",
+   "cluster": "incr_core_hp",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 100,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_core_shield": {
+   "pos": [
+    1016.7,
+    236.2
+   ],
+   "r": 932.0,
+   "angle": -101.34,
+   "ring": 99,
+   "branch": "core",
+   "kind": "increment",
+   "cluster": "incr_core_shield",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 101,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_core_regen": {
+   "pos": [
+    1122.3,
+    221.2
+   ],
+   "r": 932.0,
+   "angle": -94.78,
+   "ring": 99,
+   "branch": "core",
+   "kind": "increment",
+   "cluster": "incr_core_regen",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 102,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_core_resist": {
+   "pos": [
+    1236.5,
+    218.7
+   ],
+   "r": 932.0,
+   "angle": -87.75,
+   "ring": 99,
+   "branch": "core",
+   "kind": "increment",
+   "cluster": "incr_core_resist",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 103,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_core_collapse": {
+   "pos": [
+    1327.7,
+    226.8
+   ],
+   "r": 932.0,
+   "angle": -82.13,
+   "ring": 99,
+   "branch": "core",
+   "kind": "increment",
+   "cluster": "incr_core_collapse",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 104,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_core_shatter": {
+   "pos": [
+    1425.5,
+    245.7
+   ],
+   "r": 932.0,
+   "angle": -76.0,
+   "ring": 99,
+   "branch": "core",
+   "kind": "increment",
+   "cluster": "incr_core_shatter",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 105,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_tower_dmg": {
+   "pos": [
+    1621.5,
+    318.8
+   ],
+   "r": 932.0,
+   "angle": -63.11,
+   "ring": 99,
+   "branch": "tower",
+   "kind": "increment",
+   "cluster": "incr_tower_dmg",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 100,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_tower_rate": {
+   "pos": [
+    1700.7,
+    363.9
+   ],
+   "r": 932.0,
+   "angle": -57.5,
+   "ring": 99,
+   "branch": "tower",
+   "kind": "increment",
+   "cluster": "incr_tower_rate",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 101,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_tower_range": {
+   "pos": [
+    1775.2,
+    416.6
+   ],
+   "r": 932.0,
+   "angle": -51.89,
+   "ring": 99,
+   "branch": "tower",
+   "kind": "increment",
+   "cluster": "incr_tower_range",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 102,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_tower_multi": {
+   "pos": [
+    1844.1,
+    476.4
+   ],
+   "r": 932.0,
+   "angle": -46.28,
+   "ring": 99,
+   "branch": "tower",
+   "kind": "increment",
+   "cluster": "incr_tower_multi",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 103,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_tower_crit": {
+   "pos": [
+    1906.8,
+    542.5
+   ],
+   "r": 932.0,
+   "angle": -40.68,
+   "ring": 99,
+   "branch": "tower",
+   "kind": "increment",
+   "cluster": "incr_tower_crit",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 104,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_tower_slot": {
+   "pos": [
+    1963.0,
+    614.8
+   ],
+   "r": 932.0,
+   "angle": -35.05,
+   "ring": 99,
+   "branch": "tower",
+   "kind": "increment",
+   "cluster": "incr_tower_slot",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 105,
+   "max_rank": 2,
+   "size": 60
+  },
+  "incr_barrack_troops": {
+   "pos": [
+    2108.1,
+    1359.7
+   ],
+   "r": 932.0,
+   "angle": 13.0,
+   "ring": 99,
+   "branch": "defense",
+   "kind": "increment",
+   "cluster": "incr_barrack_troops",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 100,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_barrack_respawn": {
+   "pos": [
+    2083.3,
+    1447.4
+   ],
+   "r": 932.0,
+   "angle": 18.61,
+   "ring": 99,
+   "branch": "defense",
+   "kind": "increment",
+   "cluster": "incr_barrack_respawn",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 101,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_barrack_hp": {
+   "pos": [
+    2050.0,
+    1532.3
+   ],
+   "r": 932.0,
+   "angle": 24.22,
+   "ring": 99,
+   "branch": "defense",
+   "kind": "increment",
+   "cluster": "incr_barrack_hp",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 102,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_barrack_dmg": {
+   "pos": [
+    2008.5,
+    1613.6
+   ],
+   "r": 932.0,
+   "angle": 29.83,
+   "ring": 99,
+   "branch": "defense",
+   "kind": "increment",
+   "cluster": "incr_barrack_dmg",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 103,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_barrack_block": {
+   "pos": [
+    1959.4,
+    1690.4
+   ],
+   "r": 932.0,
+   "angle": 35.44,
+   "ring": 99,
+   "branch": "defense",
+   "kind": "increment",
+   "cluster": "incr_barrack_block",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 104,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_barrack_durability": {
+   "pos": [
+    1902.9,
+    1762.0
+   ],
+   "r": 932.0,
+   "angle": 41.04,
+   "ring": 99,
+   "branch": "defense",
+   "kind": "increment",
+   "cluster": "incr_barrack_durability",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 105,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_res_aura_radius": {
+   "pos": [
+    1595.9,
+    1993.7
+   ],
+   "r": 932.0,
+   "angle": 64.86,
+   "ring": 99,
+   "branch": "resonance",
+   "kind": "increment",
+   "cluster": "incr_res_aura_radius",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 100,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_res_aura_power": {
+   "pos": [
+    1511.3,
+    2028.5
+   ],
+   "r": 932.0,
+   "angle": 70.49,
+   "ring": 99,
+   "branch": "resonance",
+   "kind": "increment",
+   "cluster": "incr_res_aura_power",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 101,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_res_elem_pen": {
+   "pos": [
+    687.5,
+    1928.4
+   ],
+   "r": 932.0,
+   "angle": 123.36,
+   "ring": 99,
+   "branch": "resonance",
+   "kind": "increment",
+   "cluster": "incr_res_elem_pen",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 102,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_res_reaction": {
+   "pos": [
+    613.9,
+    1874.6
+   ],
+   "r": 932.0,
+   "angle": 128.97,
+   "ring": 99,
+   "branch": "resonance",
+   "kind": "increment",
+   "cluster": "incr_res_reaction",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 103,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_res_cd": {
+   "pos": [
+    545.6,
+    1813.6
+   ],
+   "r": 932.0,
+   "angle": 134.6,
+   "ring": 99,
+   "branch": "resonance",
+   "kind": "increment",
+   "cluster": "incr_res_cd",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 104,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_res_status": {
+   "pos": [
+    288.4,
+    1343.8
+   ],
+   "r": 932.0,
+   "angle": 168.0,
+   "ring": 99,
+   "branch": "resonance",
+   "kind": "increment",
+   "cluster": "incr_res_status",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 105,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_econ_essence": {
+   "pos": [
+    268.0,
+    1150.0
+   ],
+   "r": 932.0,
+   "angle": 180.0,
+   "ring": 99,
+   "branch": "harvest",
+   "kind": "increment",
+   "cluster": "incr_econ_essence",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 100,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_econ_gold": {
+   "pos": [
+    272.5,
+    1058.9
+   ],
+   "r": 932.0,
+   "angle": 185.61,
+   "ring": 99,
+   "branch": "harvest",
+   "kind": "increment",
+   "cluster": "incr_econ_gold",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 101,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_econ_startgold": {
+   "pos": [
+    285.8,
+    968.7
+   ],
+   "r": 932.0,
+   "angle": 191.22,
+   "ring": 99,
+   "branch": "harvest",
+   "kind": "increment",
+   "cluster": "incr_econ_startgold",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 102,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_econ_affix": {
+   "pos": [
+    447.9,
+    599.6
+   ],
+   "r": 932.0,
+   "angle": 216.2,
+   "ring": 99,
+   "branch": "harvest",
+   "kind": "increment",
+   "cluster": "incr_econ_affix",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 103,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_econ_grade": {
+   "pos": [
+    505.3,
+    528.7
+   ],
+   "r": 932.0,
+   "angle": 221.81,
+   "ring": 99,
+   "branch": "harvest",
+   "kind": "increment",
+   "cluster": "incr_econ_grade",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 104,
+   "max_rank": 5,
+   "size": 60
+  },
+  "incr_econ_event": {
+   "pos": [
+    569.6,
+    463.6
+   ],
+   "r": 932.0,
+   "angle": 227.43,
+   "ring": 99,
+   "branch": "harvest",
+   "kind": "increment",
+   "cluster": "incr_econ_event",
+   "is_trunk": true,
+   "depth": 0,
+   "lane": 105,
+   "max_rank": 5,
+   "size": 60
+  }
+ },
+ "stats": {
+  "nodes": 175,
+  "clusters": 118,
+  "min_pair": [
+   66.7,
+   "armory_slot_2",
+   "armory_affix_1"
+  ],
+  "cross_cluster_edges": 118,
+  "estimated_crossings": 65,
+  "issues": []
+ }
+}

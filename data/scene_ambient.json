@@ -1,0 +1,83 @@
+{
+ "format_version": 1,
+ "note": "场景氛围框架：5 类氛围槽 × 7 主题，共 35 个特效。slot 值 = [pixelfx source, palette 名]。sky 为全屏天候叠层，其余为落地/立体物件。重新生成：node tools/build_scene_ambient.mjs && node tools/export_pixelfx_skills.mjs ambient",
+ "slot_specs": {
+  "sky": {"kind": "fullscreen", "layer": "sky", "fps": 8, "frames": 20, "blend": "add", "desc": "全屏天候：雨雪雾极光落叶萤火，覆盖整个战场背景"},
+  "landmark": {"kind": "prop", "layer": "focus", "fps": 16, "frames": 16, "desc": "场景地标：营火、火盆、灵焰、日轮、冰晶等固定物件"},
+  "portal": {"kind": "prop", "layer": "focus", "fps": 16, "frames": 16, "desc": "出生/传送门：怪物涌出的入口视觉"},
+  "rune": {"kind": "ground", "layer": "ground", "fps": 12, "frames": 16, "desc": "符文圈：水晶基座/地面法阵"},
+  "ground": {"kind": "ground", "layer": "ground", "fps": 12, "frames": 16, "desc": "地面氛围：雨滴落地、余烬、毒雾、霜裂"}
+ },
+ "themes": [
+  {
+   "id": "modern_forest", "display_name": "現代世界 · 森林", "enabled": true,
+   "slots": {
+    "sky": ["weather/falling-leaves", "wind"],
+    "landmark": ["fire/campfire", "fire"],
+    "portal": ["spawn/spawn-portal", "poison"],
+    "rune": ["arcane/rune-circle", "poison"],
+    "ground": ["water/rain-splash", "water_tide"]
+   }
+  },
+  {
+   "id": "ember_candle", "display_name": "焰燭騎團", "enabled": true,
+   "slots": {
+    "sky": ["weather/god-rays", "fire_ember"],
+    "landmark": ["fire/brazier", "fire"],
+    "portal": ["spawn/spawn-portal", "fire_ember"],
+    "rune": ["arcane/rune-circle", "fire"],
+    "ground": ["fire/campfire", "fire_ember"]
+   }
+  },
+  {
+   "id": "void_cult", "display_name": "虛空教團", "enabled": true,
+   "slots": {
+    "sky": ["weather/aurora", "shadow_void"],
+    "landmark": ["shadow/shadow-flames", "shadow_abyss"],
+    "portal": ["arcane/portal", "shadow_void"],
+    "rune": ["shadow/hex-sigil", "shadow"],
+    "ground": ["nature/poison-cloud", "shadow_abyss"]
+   }
+  },
+  {
+   "id": "sunfire_host", "display_name": "日輪血金", "enabled": true,
+   "slots": {
+    "sky": ["weather/god-rays", "holy_radiant"],
+    "landmark": ["holy/sunburst", "holy_radiant"],
+    "portal": ["holy/holy-pillar", "holy"],
+    "rune": ["arcane/rune-circle", "holy"],
+    "ground": ["holy/heal-aoe", "holy_radiant"]
+   }
+  },
+  {
+   "id": "frost_ice", "display_name": "霜寒冰原", "enabled": true,
+   "slots": {
+    "sky": ["weather/blizzard", "ice_glacial"],
+    "landmark": ["ice/frost-nova", "ice"],
+    "portal": ["spawn/spawn-portal", "ice_glacial"],
+    "rune": ["arcane/rune-circle", "ice"],
+    "ground": ["ice/snowflake-burst", "ice_frost"]
+   }
+  },
+  {
+   "id": "blood_moon", "display_name": "血月緋紅", "enabled": true,
+   "slots": {
+    "sky": ["weather/storm", "blood"],
+    "landmark": ["shadow/eclipse", "blood"],
+    "portal": ["spawn/spawn-portal", "blood"],
+    "rune": ["shadow/hex-sigil", "blood"],
+    "ground": ["shadow/shadow-flames", "blood"]
+   }
+  },
+  {
+   "id": "venom_forest", "display_name": "毒林秘境", "enabled": true,
+   "slots": {
+    "sky": ["weather/fireflies", "poison"],
+    "landmark": ["nature/spore-burst", "poison_acid"],
+    "portal": ["spawn/spawn-portal", "poison_acid"],
+    "rune": ["arcane/rune-circle", "poison"],
+    "ground": ["nature/toxic-puddle", "poison_acid"]
+   }
+  }
+ ]
+}

@@ -1,0 +1,2269 @@
+{
+ "verdict": "PASS",
+ "sheets_checked": 40,
+ "frames_checked": 320,
+ "frame_png_match": "320/320",
+ "manifest_errors": [],
+ "error_count": 0,
+ "errors": [],
+ "warn_count": 4,
+ "warnings": [
+  "boar_death oneshot informational drift cdx=4.25 cdy=44.14 wv=1.10 hv=9.83",
+  "swarm_attack oneshot informational drift cdx=27.85 cdy=7.38 wv=2.50 hv=4.34",
+  "boss_attack oneshot informational drift cdx=42.41 cdy=11.31 wv=1.11 hv=3.67",
+  "boss_spawn oneshot informational drift cdx=5.00 cdy=29.93 wv=2.28 hv=13.88"
+ ],
+ "swarm_coverage_min": 45.25,
+ "boss_phase2": [
+  {
+   "frame": 0,
+   "diff_frac": 0.3862,
+   "unchanged_frac": 0.6366,
+   "warm_shift": 13.58
+  },
+  {
+   "frame": 1,
+   "diff_frac": 0.4126,
+   "unchanged_frac": 0.6099,
+   "warm_shift": 12.83
+  },
+  {
+   "frame": 2,
+   "diff_frac": 0.4266,
+   "unchanged_frac": 0.5967,
+   "warm_shift": 12.34
+  },
+  {
+   "frame": 3,
+   "diff_frac": 0.42,
+   "unchanged_frac": 0.6045,
+   "warm_shift": 12.5
+  },
+  {
+   "frame": 4,
+   "diff_frac": 0.3958,
+   "unchanged_frac": 0.6292,
+   "warm_shift": 13.19
+  },
+  {
+   "frame": 5,
+   "diff_frac": 0.412,
+   "unchanged_frac": 0.6143,
+   "warm_shift": 14.11
+  },
+  {
+   "frame": 6,
+   "diff_frac": 0.4151,
+   "unchanged_frac": 0.6113,
+   "warm_shift": 14.02
+  },
+  {
+   "frame": 7,
+   "diff_frac": 0.4074,
+   "unchanged_frac": 0.6176,
+   "warm_shift": 14.36
+  }
+ ],
+ "sheets": [
+  {
+   "name": "boar_idle",
+   "kind": "boar",
+   "state": "idle",
+   "size": [
+    6144,
+    768
+   ],
+   "coverage": [
+    46.77,
+    47.25
+   ],
+   "colours": [
+    56,
+    56
+   ],
+   "adj": [
+    6.084,
+    6.214
+   ],
+   "jump": [
+    4.418,
+    4.63
+   ],
+   "same": [
+    74.802,
+    75.089
+   ],
+   "iso": [
+    0.267,
+    0.293
+   ],
+   "mono_sq": 14,
+   "bottom_rows": [
+    660,
+    660,
+    660,
+    660,
+    660,
+    660,
+    660,
+    660
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    0.31,
+    4.27
+   ],
+   "wh_diff_pct": [
+    0.55,
+    1.54
+   ],
+   "pairwise_min_diff_px": 13556,
+   "pairwise_min_frac": 0.0489
+  },
+  {
+   "name": "boar_move",
+   "kind": "boar",
+   "state": "move",
+   "size": [
+    6144,
+    768
+   ],
+   "coverage": [
+    46.11,
+    47.19
+   ],
+   "colours": [
+    56,
+    56
+   ],
+   "adj": [
+    6.113,
+    6.298
+   ],
+   "jump": [
+    4.493,
+    4.737
+   ],
+   "same": [
+    74.672,
+    75.077
+   ],
+   "iso": [
+    0.282,
+    0.304
+   ],
+   "mono_sq": 16,
+   "bottom_rows": [
+    660,
+    660,
+    660,
+    660,
+    660,
+    660,
+    660,
+    660
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    5.83,
+    1.82
+   ],
+   "wh_diff_pct": [
+    2.78,
+    1.03
+   ],
+   "pairwise_min_diff_px": 94321,
+   "pairwise_min_frac": 0.3435
+  },
+  {
+   "name": "boar_attack",
+   "kind": "boar",
+   "state": "attack",
+   "size": [
+    6144,
+    768
+   ],
+   "coverage": [
+    46.71,
+    47.22
+   ],
+   "colours": [
+    56,
+    56
+   ],
+   "adj": [
+    6.125,
+    6.24
+   ],
+   "jump": [
+    4.496,
+    4.631
+   ],
+   "same": [
+    74.767,
+    75.131
+   ],
+   "iso": [
+    0.265,
+    0.3
+   ],
+   "mono_sq": 15,
+   "bottom_rows": [
+    660,
+    660,
+    660,
+    660,
+    660,
+    660,
+    660,
+    660
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    18.09,
+    16.57
+   ],
+   "wh_diff_pct": [
+    2.35,
+    4.25
+   ],
+   "pairwise_min_diff_px": 107080,
+   "pairwise_min_frac": 0.3863
+  },
+  {
+   "name": "boar_hurt",
+   "kind": "boar",
+   "state": "hurt",
+   "size": [
+    6144,
+    768
+   ],
+   "coverage": [
+    46.58,
+    47.04
+   ],
+   "colours": [
+    56,
+    57
+   ],
+   "adj": [
+    6.156,
+    6.244
+   ],
+   "jump": [
+    4.568,
+    4.726
+   ],
+   "same": [
+    74.735,
+    75.106
+   ],
+   "iso": [
+    0.267,
+    0.32
+   ],
+   "mono_sq": 16,
+   "bottom_rows": [
+    660,
+    660,
+    660,
+    660,
+    660,
+    660,
+    660,
+    660
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    13.98,
+    3.82
+   ],
+   "wh_diff_pct": [
+    1.11,
+    1.2
+   ],
+   "pairwise_min_diff_px": 70169,
+   "pairwise_min_frac": 0.254
+  },
+  {
+   "name": "boar_death",
+   "kind": "boar",
+   "state": "death",
+   "size": [
+    6144,
+    768
+   ],
+   "coverage": [
+    45.21,
+    46.82
+   ],
+   "colours": [
+    56,
+    56
+   ],
+   "adj": [
+    6.156,
+    6.365
+   ],
+   "jump": [
+    4.501,
+    4.817
+   ],
+   "same": [
+    74.827,
+    75.022
+   ],
+   "iso": [
+    0.282,
+    0.308
+   ],
+   "mono_sq": 14,
+   "bottom_rows": [
+    660,
+    661,
+    661,
+    662,
+    662,
+    662,
+    662,
+    662
+   ],
+   "baseline_drift": 2,
+   "centroid_drift": [
+    4.25,
+    44.14
+   ],
+   "wh_diff_pct": [
+    1.1,
+    9.83
+   ],
+   "pairwise_min_diff_px": 75778,
+   "pairwise_min_frac": 0.2806
+  },
+  {
+   "name": "bison_idle",
+   "kind": "bison",
+   "state": "idle",
+   "size": [
+    6144,
+    768
+   ],
+   "coverage": [
+    45.63,
+    46.11
+   ],
+   "colours": [
+    48,
+    49
+   ],
+   "adj": [
+    5.694,
+    5.811
+   ],
+   "jump": [
+    3.395,
+    3.496
+   ],
+   "same": [
+    74.761,
+    74.915
+   ],
+   "iso": [
+    0.257,
+    0.281
+   ],
+   "mono_sq": 16,
+   "bottom_rows": [
+    660,
+    660,
+    660,
+    660,
+    660,
+    660,
+    660,
+    660
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    0.39,
+    5.67
+   ],
+   "wh_diff_pct": [
+    0.43,
+    1.75
+   ],
+   "pairwise_min_diff_px": 16309,
+   "pairwise_min_frac": 0.0603
+  },
+  {
+   "name": "bison_move",
+   "kind": "bison",
+   "state": "move",
+   "size": [
+    6144,
+    768
+   ],
+   "coverage": [
+    45.15,
+    45.95
+   ],
+   "colours": [
+    48,
+    49
+   ],
+   "adj": [
+    5.628,
+    5.825
+   ],
+   "jump": [
+    3.324,
+    3.501
+   ],
+   "same": [
+    74.591,
+    75.128
+   ],
+   "iso": [
+    0.265,
+    0.297
+   ],
+   "mono_sq": 18,
+   "bottom_rows": [
+    660,
+    660,
+    660,
+    660,
+    660,
+    660,
+    660,
+    660
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    5.39,
+    4.39
+   ],
+   "wh_diff_pct": [
+    1.14,
+    0.87
+   ],
+   "pairwise_min_diff_px": 88524,
+   "pairwise_min_frac": 0.3301
+  },
+  {
+   "name": "bison_attack",
+   "kind": "bison",
+   "state": "attack",
+   "size": [
+    6144,
+    768
+   ],
+   "coverage": [
+    45.26,
+    45.98
+   ],
+   "colours": [
+    48,
+    49
+   ],
+   "adj": [
+    5.792,
+    5.938
+   ],
+   "jump": [
+    3.451,
+    3.529
+   ],
+   "same": [
+    74.327,
+    74.828
+   ],
+   "iso": [
+    0.242,
+    0.285
+   ],
+   "mono_sq": 16,
+   "bottom_rows": [
+    660,
+    660,
+    660,
+    660,
+    660,
+    660,
+    660,
+    660
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    19.69,
+    16.03
+   ],
+   "wh_diff_pct": [
+    1.57,
+    4.15
+   ],
+   "pairwise_min_diff_px": 105214,
+   "pairwise_min_frac": 0.3909
+  },
+  {
+   "name": "bison_hurt",
+   "kind": "bison",
+   "state": "hurt",
+   "size": [
+    6144,
+    768
+   ],
+   "coverage": [
+    45.32,
+    45.96
+   ],
+   "colours": [
+    48,
+    49
+   ],
+   "adj": [
+    5.667,
+    5.84
+   ],
+   "jump": [
+    3.269,
+    3.525
+   ],
+   "same": [
+    74.713,
+    74.949
+   ],
+   "iso": [
+    0.257,
+    0.276
+   ],
+   "mono_sq": 16,
+   "bottom_rows": [
+    660,
+    660,
+    660,
+    660,
+    660,
+    660,
+    660,
+    660
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    14.46,
+    4.88
+   ],
+   "wh_diff_pct": [
+    1.29,
+    1.22
+   ],
+   "pairwise_min_diff_px": 32140,
+   "pairwise_min_frac": 0.1193
+  },
+  {
+   "name": "bison_death",
+   "kind": "bison",
+   "state": "death",
+   "size": [
+    6144,
+    768
+   ],
+   "coverage": [
+    45.36,
+    45.94
+   ],
+   "colours": [
+    48,
+    49
+   ],
+   "adj": [
+    5.745,
+    5.877
+   ],
+   "jump": [
+    3.356,
+    3.528
+   ],
+   "same": [
+    74.437,
+    74.955
+   ],
+   "iso": [
+    0.268,
+    0.283
+   ],
+   "mono_sq": 20,
+   "bottom_rows": [
+    660,
+    660,
+    660,
+    661,
+    661,
+    660,
+    660,
+    660
+   ],
+   "baseline_drift": 1,
+   "centroid_drift": [
+    10.67,
+    25.62
+   ],
+   "wh_diff_pct": [
+    2.28,
+    6.15
+   ],
+   "pairwise_min_diff_px": 84466,
+   "pairwise_min_frac": 0.3146
+  },
+  {
+   "name": "swarm_idle",
+   "kind": "swarm",
+   "state": "idle",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    46.51,
+    46.91
+   ],
+   "colours": [
+    40,
+    42
+   ],
+   "adj": [
+    7.433,
+    7.672
+   ],
+   "jump": [
+    5.284,
+    5.591
+   ],
+   "same": [
+    74.697,
+    75.073
+   ],
+   "iso": [
+    0.659,
+    0.716
+   ],
+   "mono_sq": 19,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    4.08,
+    2.99
+   ],
+   "wh_diff_pct": [
+    1.25,
+    1.93
+   ],
+   "pairwise_min_diff_px": 33702,
+   "pairwise_min_frac": 0.2752
+  },
+  {
+   "name": "swarm_move",
+   "kind": "swarm",
+   "state": "move",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    46.36,
+    47.22
+   ],
+   "colours": [
+    40,
+    42
+   ],
+   "adj": [
+    7.492,
+    7.671
+   ],
+   "jump": [
+    5.342,
+    5.553
+   ],
+   "same": [
+    74.59,
+    74.997
+   ],
+   "iso": [
+    0.675,
+    0.725
+   ],
+   "mono_sq": 19,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    4.5,
+    5.16
+   ],
+   "wh_diff_pct": [
+    1.88,
+    1.92
+   ],
+   "pairwise_min_diff_px": 67823,
+   "pairwise_min_frac": 0.5535
+  },
+  {
+   "name": "swarm_attack",
+   "kind": "swarm",
+   "state": "attack",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    46.91,
+    47.84
+   ],
+   "colours": [
+    41,
+    42
+   ],
+   "adj": [
+    7.611,
+    7.817
+   ],
+   "jump": [
+    5.546,
+    5.749
+   ],
+   "same": [
+    74.746,
+    75.063
+   ],
+   "iso": [
+    0.653,
+    0.723
+   ],
+   "mono_sq": 19,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    27.85,
+    7.38
+   ],
+   "wh_diff_pct": [
+    2.5,
+    4.34
+   ],
+   "pairwise_min_diff_px": 56082,
+   "pairwise_min_frac": 0.4523
+  },
+  {
+   "name": "swarm_hurt",
+   "kind": "swarm",
+   "state": "hurt",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    45.25,
+    49.31
+   ],
+   "colours": [
+    41,
+    42
+   ],
+   "adj": [
+    7.411,
+    7.582
+   ],
+   "jump": [
+    5.31,
+    5.486
+   ],
+   "same": [
+    74.841,
+    75.586
+   ],
+   "iso": [
+    0.618,
+    0.709
+   ],
+   "mono_sq": 19,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    8.88,
+    25.74
+   ],
+   "wh_diff_pct": [
+    2.28,
+    11.65
+   ],
+   "pairwise_min_diff_px": 38666,
+   "pairwise_min_frac": 0.3142
+  },
+  {
+   "name": "swarm_death",
+   "kind": "swarm",
+   "state": "death",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    45.57,
+    46.36
+   ],
+   "colours": [
+    40,
+    42
+   ],
+   "adj": [
+    7.579,
+    7.671
+   ],
+   "jump": [
+    5.396,
+    5.481
+   ],
+   "same": [
+    74.796,
+    75.213
+   ],
+   "iso": [
+    0.655,
+    0.721
+   ],
+   "mono_sq": 19,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    1.4,
+    12.88
+   ],
+   "wh_diff_pct": [
+    4.13,
+    4.91
+   ],
+   "pairwise_min_diff_px": 20697,
+   "pairwise_min_frac": 0.1719
+  },
+  {
+   "name": "spider_idle",
+   "kind": "spider",
+   "state": "idle",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    46.59,
+    46.77
+   ],
+   "colours": [
+    40,
+    42
+   ],
+   "adj": [
+    4.849,
+    5.032
+   ],
+   "jump": [
+    3.492,
+    3.663
+   ],
+   "same": [
+    75.755,
+    76.232
+   ],
+   "iso": [
+    0.311,
+    0.363
+   ],
+   "mono_sq": 19,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    0.81,
+    3.23
+   ],
+   "wh_diff_pct": [
+    0.42,
+    0.0
+   ],
+   "pairwise_min_diff_px": 22710,
+   "pairwise_min_frac": 0.1856
+  },
+  {
+   "name": "spider_move",
+   "kind": "spider",
+   "state": "move",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    45.92,
+    46.88
+   ],
+   "colours": [
+    40,
+    43
+   ],
+   "adj": [
+    4.872,
+    5.057
+   ],
+   "jump": [
+    3.391,
+    3.67
+   ],
+   "same": [
+    75.465,
+    76.212
+   ],
+   "iso": [
+    0.301,
+    0.343
+   ],
+   "mono_sq": 20,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    4.18,
+    3.16
+   ],
+   "wh_diff_pct": [
+    1.46,
+    0.0
+   ],
+   "pairwise_min_diff_px": 45937,
+   "pairwise_min_frac": 0.3772
+  },
+  {
+   "name": "spider_attack",
+   "kind": "spider",
+   "state": "attack",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    46.63,
+    47.92
+   ],
+   "colours": [
+    40,
+    43
+   ],
+   "adj": [
+    4.823,
+    5.025
+   ],
+   "jump": [
+    3.4,
+    3.673
+   ],
+   "same": [
+    75.481,
+    76.02
+   ],
+   "iso": [
+    0.296,
+    0.343
+   ],
+   "mono_sq": 20,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    15.51,
+    15.16
+   ],
+   "wh_diff_pct": [
+    3.98,
+    0.0
+   ],
+   "pairwise_min_diff_px": 33190,
+   "pairwise_min_frac": 0.268
+  },
+  {
+   "name": "spider_hurt",
+   "kind": "spider",
+   "state": "hurt",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    47.05,
+    47.47
+   ],
+   "colours": [
+    40,
+    42
+   ],
+   "adj": [
+    4.823,
+    4.978
+   ],
+   "jump": [
+    3.372,
+    3.599
+   ],
+   "same": [
+    75.474,
+    76.026
+   ],
+   "iso": [
+    0.304,
+    0.342
+   ],
+   "mono_sq": 20,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    9.55,
+    4.93
+   ],
+   "wh_diff_pct": [
+    1.67,
+    0.0
+   ],
+   "pairwise_min_diff_px": 22071,
+   "pairwise_min_frac": 0.1784
+  },
+  {
+   "name": "spider_death",
+   "kind": "spider",
+   "state": "death",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    46.52,
+    50.2
+   ],
+   "colours": [
+    40,
+    43
+   ],
+   "adj": [
+    4.772,
+    4.935
+   ],
+   "jump": [
+    3.432,
+    3.61
+   ],
+   "same": [
+    75.82,
+    76.526
+   ],
+   "iso": [
+    0.275,
+    0.338
+   ],
+   "mono_sq": 20,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    11.47,
+    4.91
+   ],
+   "wh_diff_pct": [
+    4.58,
+    2.42
+   ],
+   "pairwise_min_diff_px": 24614,
+   "pairwise_min_frac": 0.1935
+  },
+  {
+   "name": "centipede_idle",
+   "kind": "centipede",
+   "state": "idle",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    47.63,
+    47.82
+   ],
+   "colours": [
+    41,
+    41
+   ],
+   "adj": [
+    5.652,
+    5.849
+   ],
+   "jump": [
+    8.002,
+    8.368
+   ],
+   "same": [
+    83.491,
+    83.917
+   ],
+   "iso": [
+    0.284,
+    0.318
+   ],
+   "mono_sq": 20,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    0.16,
+    0.21
+   ],
+   "wh_diff_pct": [
+    0.0,
+    0.77
+   ],
+   "pairwise_min_diff_px": 15322,
+   "pairwise_min_frac": 0.1225
+  },
+  {
+   "name": "centipede_move",
+   "kind": "centipede",
+   "state": "move",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    47.4,
+    47.73
+   ],
+   "colours": [
+    41,
+    41
+   ],
+   "adj": [
+    5.668,
+    5.815
+   ],
+   "jump": [
+    8.052,
+    8.277
+   ],
+   "same": [
+    83.632,
+    83.974
+   ],
+   "iso": [
+    0.271,
+    0.315
+   ],
+   "mono_sq": 20,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    2.7,
+    1.92
+   ],
+   "wh_diff_pct": [
+    1.2,
+    2.34
+   ],
+   "pairwise_min_diff_px": 22123,
+   "pairwise_min_frac": 0.1776
+  },
+  {
+   "name": "centipede_attack",
+   "kind": "centipede",
+   "state": "attack",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    46.36,
+    48.43
+   ],
+   "colours": [
+    41,
+    41
+   ],
+   "adj": [
+    5.627,
+    5.834
+   ],
+   "jump": [
+    7.986,
+    8.365
+   ],
+   "same": [
+    83.67,
+    84.027
+   ],
+   "iso": [
+    0.285,
+    0.319
+   ],
+   "mono_sq": 20,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    7.15,
+    8.24
+   ],
+   "wh_diff_pct": [
+    2.43,
+    1.28
+   ],
+   "pairwise_min_diff_px": 22484,
+   "pairwise_min_frac": 0.1801
+  },
+  {
+   "name": "centipede_hurt",
+   "kind": "centipede",
+   "state": "hurt",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    46.15,
+    47.86
+   ],
+   "colours": [
+    41,
+    42
+   ],
+   "adj": [
+    5.582,
+    5.834
+   ],
+   "jump": [
+    7.965,
+    8.309
+   ],
+   "same": [
+    83.639,
+    84.079
+   ],
+   "iso": [
+    0.273,
+    0.313
+   ],
+   "mono_sq": 20,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    5.0,
+    3.19
+   ],
+   "wh_diff_pct": [
+    2.46,
+    1.28
+   ],
+   "pairwise_min_diff_px": 16054,
+   "pairwise_min_frac": 0.1303
+  },
+  {
+   "name": "centipede_death",
+   "kind": "centipede",
+   "state": "death",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    45.4,
+    47.41
+   ],
+   "colours": [
+    41,
+    41
+   ],
+   "adj": [
+    5.734,
+    6.046
+   ],
+   "jump": [
+    8.182,
+    8.898
+   ],
+   "same": [
+    83.306,
+    83.892
+   ],
+   "iso": [
+    0.3,
+    0.332
+   ],
+   "mono_sq": 21,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    1.5,
+    16.28
+   ],
+   "wh_diff_pct": [
+    0.4,
+    6.91
+   ],
+   "pairwise_min_diff_px": 11366,
+   "pairwise_min_frac": 0.0939
+  },
+  {
+   "name": "flower_idle",
+   "kind": "flower",
+   "state": "idle",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    46.71,
+    48.44
+   ],
+   "colours": [
+    40,
+    41
+   ],
+   "adj": [
+    6.252,
+    6.449
+   ],
+   "jump": [
+    7.154,
+    7.554
+   ],
+   "same": [
+    84.432,
+    84.789
+   ],
+   "iso": [
+    0.265,
+    0.296
+   ],
+   "mono_sq": 23,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    2.78,
+    5.33
+   ],
+   "wh_diff_pct": [
+    1.56,
+    1.63
+   ],
+   "pairwise_min_diff_px": 21526,
+   "pairwise_min_frac": 0.1726
+  },
+  {
+   "name": "flower_attack",
+   "kind": "flower",
+   "state": "attack",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    47.4,
+    49.89
+   ],
+   "colours": [
+    40,
+    41
+   ],
+   "adj": [
+    6.123,
+    6.333
+   ],
+   "jump": [
+    7.054,
+    7.434
+   ],
+   "same": [
+    84.491,
+    84.999
+   ],
+   "iso": [
+    0.234,
+    0.269
+   ],
+   "mono_sq": 23,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    9.8,
+    13.57
+   ],
+   "wh_diff_pct": [
+    0.22,
+    4.76
+   ],
+   "pairwise_min_diff_px": 35175,
+   "pairwise_min_frac": 0.2765
+  },
+  {
+   "name": "flower_hurt",
+   "kind": "flower",
+   "state": "hurt",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    46.13,
+    47.53
+   ],
+   "colours": [
+    40,
+    41
+   ],
+   "adj": [
+    6.33,
+    6.452
+   ],
+   "jump": [
+    7.493,
+    7.729
+   ],
+   "same": [
+    84.233,
+    84.479
+   ],
+   "iso": [
+    0.243,
+    0.275
+   ],
+   "mono_sq": 24,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    8.06,
+    6.96
+   ],
+   "wh_diff_pct": [
+    0.0,
+    4.09
+   ],
+   "pairwise_min_diff_px": 13151,
+   "pairwise_min_frac": 0.1069
+  },
+  {
+   "name": "flower_death",
+   "kind": "flower",
+   "state": "death",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    47.1,
+    47.53
+   ],
+   "colours": [
+    40,
+    41
+   ],
+   "adj": [
+    6.085,
+    6.369
+   ],
+   "jump": [
+    7.152,
+    7.53
+   ],
+   "same": [
+    84.366,
+    84.835
+   ],
+   "iso": [
+    0.27,
+    0.289
+   ],
+   "mono_sq": 23,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    11.45,
+    4.15
+   ],
+   "wh_diff_pct": [
+    1.33,
+    2.13
+   ],
+   "pairwise_min_diff_px": 22223,
+   "pairwise_min_frac": 0.1793
+  },
+  {
+   "name": "vine_idle",
+   "kind": "vine",
+   "state": "idle",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    46.19,
+    46.83
+   ],
+   "colours": [
+    41,
+    41
+   ],
+   "adj": [
+    6.132,
+    6.256
+   ],
+   "jump": [
+    6.893,
+    7.081
+   ],
+   "same": [
+    79.813,
+    80.254
+   ],
+   "iso": [
+    0.416,
+    0.45
+   ],
+   "mono_sq": 21,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    4.95,
+    1.07
+   ],
+   "wh_diff_pct": [
+    2.7,
+    1.91
+   ],
+   "pairwise_min_diff_px": 22332,
+   "pairwise_min_frac": 0.1833
+  },
+  {
+   "name": "vine_attack",
+   "kind": "vine",
+   "state": "attack",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    45.61,
+    47.26
+   ],
+   "colours": [
+    41,
+    41
+   ],
+   "adj": [
+    6.176,
+    6.316
+   ],
+   "jump": [
+    6.888,
+    7.12
+   ],
+   "same": [
+    79.747,
+    80.071
+   ],
+   "iso": [
+    0.388,
+    0.474
+   ],
+   "mono_sq": 23,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    16.2,
+    6.95
+   ],
+   "wh_diff_pct": [
+    5.8,
+    6.27
+   ],
+   "pairwise_min_diff_px": 30708,
+   "pairwise_min_frac": 0.2525
+  },
+  {
+   "name": "vine_hurt",
+   "kind": "vine",
+   "state": "hurt",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    45.54,
+    46.2
+   ],
+   "colours": [
+    41,
+    41
+   ],
+   "adj": [
+    6.118,
+    6.354
+   ],
+   "jump": [
+    6.868,
+    7.227
+   ],
+   "same": [
+    79.746,
+    80.041
+   ],
+   "iso": [
+    0.387,
+    0.467
+   ],
+   "mono_sq": 21,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    7.58,
+    3.5
+   ],
+   "wh_diff_pct": [
+    4.07,
+    2.68
+   ],
+   "pairwise_min_diff_px": 30675,
+   "pairwise_min_frac": 0.2557
+  },
+  {
+   "name": "vine_death",
+   "kind": "vine",
+   "state": "death",
+   "size": [
+    4096,
+    512
+   ],
+   "coverage": [
+    46.03,
+    46.46
+   ],
+   "colours": [
+    41,
+    41
+   ],
+   "adj": [
+    6.187,
+    6.416
+   ],
+   "jump": [
+    6.926,
+    7.278
+   ],
+   "same": [
+    79.717,
+    80.234
+   ],
+   "iso": [
+    0.404,
+    0.458
+   ],
+   "mono_sq": 23,
+   "bottom_rows": [
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440,
+    440
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    8.03,
+    3.15
+   ],
+   "wh_diff_pct": [
+    1.67,
+    0.96
+   ],
+   "pairwise_min_diff_px": 9400,
+   "pairwise_min_frac": 0.0775
+  },
+  {
+   "name": "boss_idle",
+   "kind": "boss",
+   "state": "idle",
+   "size": [
+    12288,
+    1536
+   ],
+   "coverage": [
+    46.29,
+    46.41
+   ],
+   "colours": [
+    83,
+    85
+   ],
+   "adj": [
+    4.544,
+    4.641
+   ],
+   "jump": [
+    3.028,
+    3.231
+   ],
+   "same": [
+    76.6,
+    76.811
+   ],
+   "iso": [
+    0.218,
+    0.232
+   ],
+   "mono_sq": 24,
+   "bottom_rows": [
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    3.23,
+    5.16
+   ],
+   "wh_diff_pct": [
+    0.83,
+    1.68
+   ],
+   "pairwise_min_diff_px": 146870,
+   "pairwise_min_frac": 0.1343
+  },
+  {
+   "name": "boss_move",
+   "kind": "boss",
+   "state": "move",
+   "size": [
+    12288,
+    1536
+   ],
+   "coverage": [
+    45.78,
+    47.02
+   ],
+   "colours": [
+    84,
+    85
+   ],
+   "adj": [
+    4.573,
+    4.631
+   ],
+   "jump": [
+    3.078,
+    3.192
+   ],
+   "same": [
+    76.566,
+    76.775
+   ],
+   "iso": [
+    0.221,
+    0.227
+   ],
+   "mono_sq": 24,
+   "bottom_rows": [
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    1.12,
+    7.37
+   ],
+   "wh_diff_pct": [
+    1.25,
+    2.71
+   ],
+   "pairwise_min_diff_px": 309530,
+   "pairwise_min_frac": 0.2841
+  },
+  {
+   "name": "boss_attack",
+   "kind": "boss",
+   "state": "attack",
+   "size": [
+    12288,
+    1536
+   ],
+   "coverage": [
+    45.99,
+    46.66
+   ],
+   "colours": [
+    84,
+    86
+   ],
+   "adj": [
+    4.562,
+    4.634
+   ],
+   "jump": [
+    3.064,
+    3.224
+   ],
+   "same": [
+    76.588,
+    76.868
+   ],
+   "iso": [
+    0.218,
+    0.231
+   ],
+   "mono_sq": 24,
+   "bottom_rows": [
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    42.41,
+    11.31
+   ],
+   "wh_diff_pct": [
+    1.11,
+    3.67
+   ],
+   "pairwise_min_diff_px": 415982,
+   "pairwise_min_frac": 0.3804
+  },
+  {
+   "name": "boss_hurt",
+   "kind": "boss",
+   "state": "hurt",
+   "size": [
+    12288,
+    1536
+   ],
+   "coverage": [
+    45.81,
+    46.55
+   ],
+   "colours": [
+    83,
+    86
+   ],
+   "adj": [
+    4.552,
+    4.618
+   ],
+   "jump": [
+    3.114,
+    3.194
+   ],
+   "same": [
+    76.569,
+    76.746
+   ],
+   "iso": [
+    0.199,
+    0.231
+   ],
+   "mono_sq": 24,
+   "bottom_rows": [
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    16.32,
+    7.86
+   ],
+   "wh_diff_pct": [
+    2.12,
+    7.93
+   ],
+   "pairwise_min_diff_px": 292349,
+   "pairwise_min_frac": 0.2676
+  },
+  {
+   "name": "boss_death",
+   "kind": "boss",
+   "state": "death",
+   "size": [
+    12288,
+    1536
+   ],
+   "coverage": [
+    46.08,
+    46.29
+   ],
+   "colours": [
+    83,
+    85
+   ],
+   "adj": [
+    4.57,
+    4.642
+   ],
+   "jump": [
+    3.12,
+    3.229
+   ],
+   "same": [
+    76.697,
+    76.84
+   ],
+   "iso": [
+    0.219,
+    0.23
+   ],
+   "mono_sq": 24,
+   "bottom_rows": [
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    1.48,
+    17.12
+   ],
+   "wh_diff_pct": [
+    1.1,
+    0.42
+   ],
+   "pairwise_min_diff_px": 246580,
+   "pairwise_min_frac": 0.2264
+  },
+  {
+   "name": "boss_spawn",
+   "kind": "boss",
+   "state": "spawn",
+   "size": [
+    12288,
+    1536
+   ],
+   "coverage": [
+    45.46,
+    46.32
+   ],
+   "colours": [
+    82,
+    86
+   ],
+   "adj": [
+    4.566,
+    4.663
+   ],
+   "jump": [
+    3.128,
+    3.263
+   ],
+   "same": [
+    76.64,
+    76.916
+   ],
+   "iso": [
+    0.192,
+    0.233
+   ],
+   "mono_sq": 23,
+   "bottom_rows": [
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    5.0,
+    29.93
+   ],
+   "wh_diff_pct": [
+    2.28,
+    13.88
+   ],
+   "pairwise_min_diff_px": 24533,
+   "pairwise_min_frac": 0.0226
+  },
+  {
+   "name": "boss_phase2",
+   "kind": "boss",
+   "state": "phase2",
+   "size": [
+    12288,
+    1536
+   ],
+   "coverage": [
+    46.69,
+    46.71
+   ],
+   "colours": [
+    85,
+    89
+   ],
+   "adj": [
+    4.714,
+    4.923
+   ],
+   "jump": [
+    3.255,
+    3.374
+   ],
+   "same": [
+    76.674,
+    76.848
+   ],
+   "iso": [
+    0.208,
+    0.227
+   ],
+   "mono_sq": 24,
+   "bottom_rows": [
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320,
+    1320
+   ],
+   "baseline_drift": 0,
+   "centroid_drift": [
+    10.27,
+    4.31
+   ],
+   "wh_diff_pct": [
+    0.63,
+    4.67
+   ],
+   "pairwise_min_diff_px": 175621,
+   "pairwise_min_frac": 0.1594
+  }
+ ]
+}

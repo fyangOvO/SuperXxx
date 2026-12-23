@@ -43,6 +43,9 @@ func load_sprite_effect_manifest(path: String) -> int:
 		var pixel_size := float(definition.get("pixel_size", 0.018))
 		var loop := bool(definition.get("loop", false))
 		if register_sprite_sheet(effect_name, texture, frame_size, frame_count, fps, pixel_size, loop):
+			var anchor_data: Variant = definition.get("anchor", [])
+			if typeof(anchor_data) == TYPE_ARRAY and anchor_data.size() == 2:
+				_sprite_effects[effect_name]["anchor"] = Vector2(float(anchor_data[0]), float(anchor_data[1]))
 			loaded_count += 1
 	return loaded_count
 
@@ -71,13 +74,45 @@ func register_sprite_sheet(
 			float((index / columns) * frame_size.y),
 			float(frame_size.x), float(frame_size.y))
 		frames.add_frame("effect", frame)
-	_sprite_effects[effect_name] = {"frames": frames, "pixel_size": pixel_size, "loop": loop}
+	_sprite_effects[effect_name] = {
+		"frames": frames, "pixel_size": pixel_size, "loop": loop,
+		"frame_size": Vector2(frame_size), "anchor": Vector2(0.5, 0.5),
+	}
 	return true
+
+
+## 技能特效目錄用：查某個 key 是否已成功註冊（素材缺失時讓上層保留 fallback）。
+func has_effect(effect_name: String) -> bool:
+	return _sprite_effects.has(effect_name)
+
+
+## 取得 manifest 記錄的錨點；沒記錄時用精靈中心。
+func get_effect_anchor(effect_name: String) -> Vector2:
+	var data: Dictionary = _sprite_effects.get(effect_name, {})
+	if data.is_empty():
+		return Vector2(0.5, 0.5)
+	return data.get("anchor", Vector2(0.5, 0.5)) as Vector2
+
+
+## 供投射物等持續性節點借用已註冊的 frames（避免重複解析 manifest）。
+func get_effect_frames(effect_name: String) -> SpriteFrames:
+	var data: Dictionary = _sprite_effects.get(effect_name, {})
+	if data.is_empty():
+		return null
+	return data.get("frames", null) as SpriteFrames
+
+
+## 取得特效單幀尺寸；場景氛圍全屏鋪設時據此縮放到視口。
+func get_effect_frame_size(effect_name: String) -> Vector2:
+	var data: Dictionary = _sprite_effects.get(effect_name, {})
+	if data.is_empty():
+		return Vector2.ZERO
+	return data.get("frame_size", Vector2.ZERO) as Vector2
 
 
 func play_sprite_effect(
 	effect_name: String, world: Vector2, scale := 1.0,
-	tint := Color.WHITE, rotation := 0.0
+	tint := Color.WHITE, rotation := 0.0, anchor := Vector2(0.5, 0.5)
 ) -> AnimatedSprite2D:
 	var data: Dictionary = _sprite_effects.get(effect_name, {})
 	if data.is_empty():
@@ -96,7 +131,14 @@ func play_sprite_effect(
 	var px := float(data["pixel_size"])
 	sprite.scale *= clampf(px / 0.018, 0.2, 3.0)
 	world_node.add_child(sprite)
-	sprite.global_position = Iso.to_screen(world)
+	## anchor 補償：精靈中心預設在 (0.5,0.5)；地面錨定特效（如 holy_impact 0.5,0.86）
+	## 需把精靈上移，讓圖內錨點而不是中心對齊 world 座標。
+	var frame_size: Vector2 = data.get("frame_size", Vector2.ZERO)
+	if frame_size != Vector2.ZERO:
+		var shift := Vector2(0.5, 0.5) - anchor
+		sprite.global_position = Iso.view_pos(world) + shift * frame_size * sprite.scale.x
+	else:
+		sprite.global_position = Iso.view_pos(world)
 	if not bool(data["loop"]):
 		sprite.animation_finished.connect(sprite.queue_free)
 	sprite.play("effect")
@@ -193,7 +235,7 @@ func muzzle(origin: Vector2, dir: Vector2, color := Color(1.0, 0.92, 0.62)) -> v
 	glow.energy = 1.6
 	glow.texture_scale = 0.5
 	add_child(glow)
-	glow.global_position = Iso.to_screen(position)
+	glow.global_position = Iso.view_pos(position)
 	var tween := create_tween()
 	tween.tween_property(glow, "energy", 0.0, 0.12)
 	tween.tween_callback(glow.queue_free)
@@ -251,7 +293,7 @@ func _quad(world: Vector2, start_scale: float, end_scale: float, duration: float
 	pivot.scale = Vector2(start_scale, start_scale)
 	pivot.add_child(quad)
 	world_node.add_child(pivot)
-	pivot.global_position = Iso.to_screen(world)
+	pivot.global_position = Iso.view_pos(world)
 	pivot.z_index = 40
 
 	var tween := create_tween()
@@ -267,7 +309,7 @@ func _add_to_world(node: Node2D, world: Vector2) -> void:
 	if world_node == null:
 		return
 	world_node.add_child(node)
-	node.global_position = Iso.to_screen(world)
+	node.global_position = Iso.view_pos(world)
 	node.z_index = 35
 
 

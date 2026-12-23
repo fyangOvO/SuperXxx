@@ -72,7 +72,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--acc);cursor:point
         <tr><td><input type="checkbox" data-k="m5"></td><td>M5 兵营与小兵</td><td>剑士可玩，弓手/枪兵占位</td><td><span class="badge b-warn">进行中</span></td><td class="note">弓手/枪兵待实现+动画</td></tr>
         <tr><td><input type="checkbox" data-k="m6"></td><td>M6 光环系统</td><td>6 光环 + 共振节点</td><td><span class="badge b-todo">未开始</span></td><td class="note">—</td></tr>
         <tr><td><input type="checkbox" data-k="m7"></td><td>M7 水晶主动技能</td><td>5 技能纯冷却</td><td><span class="badge b-todo">未开始</span></td><td class="note">—</td></tr>
-        <tr><td><input type="checkbox" data-k="m8"></td><td>M8 英雄技能与装备</td><td>10 节点 + 9 槽装备词条</td><td><span class="badge b-warn">进行中</span></td><td class="note">W1 武器层 6 种已接入全 8 向 × 5 动作；其余 8 装扮槽待素材</td></tr>
+        <tr><td><input type="checkbox" data-k="m8"></td><td>M8 英雄技能与装备</td><td>10 节点 + 9 槽装备词条</td><td><span class="badge b-warn">进行中</span></td><td class="note">8 装扮槽 × 5 基底 × 6 动作 × 8 向 = 1920 逻辑张全接入（grade 选变体）；W1 武器层 6 种含 attack_wave 48 张 + 无剑底板 8 张；复测 1296/1296 + 56/56 PASS，探针 13/13。仅剩实机手感</td></tr>
         <tr><td><input type="checkbox" data-k="m9"></td><td>M9 金币商店事件</td><td>掉金币、商人、6 波间事件</td><td><span class="badge b-todo">未开始</span></td><td class="note">—</td></tr>
         <tr><td><input type="checkbox" data-k="m10"></td><td>M10 收尾</td><td>平衡、存档整合、Steam 上架</td><td><span class="badge b-todo">未开始</span></td><td class="note">—</td></tr>
         <tr><td><input type="checkbox" data-k="wp"></td><td>工具 · 窗口停放规则</td><td>启动即最小化到屏幕外，防弹出干扰</td><td><span class="badge b-done">已完成</span></td><td class="note">WindowParker autoload；--show-window 唤醒</td></tr>
@@ -93,9 +93,9 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--acc);cursor:point
         <tr><td><input type="checkbox" data-k="d5"></td><td>D5 换装系统</td><td>gear 9 栏全保留</td><td><span class="badge b-done">已定</span></td><td class="note">—</td></tr>
         <tr><td><input type="checkbox" data-k="d6"></td><td>D6 8 向来源</td><td>8 向全原画，不用翻转</td><td><span class="badge b-done">已定</span></td><td class="note">翻转会错持握/受光/徽记</td></tr>
         <tr><td><input type="checkbox" data-k="d7"></td><td>D7 敌人</td><td>8 种 + 首領，全态逐帧</td><td><span class="badge b-warn">部分</span></td><td class="note">wolf idle/walk 已接入（Pixellab）；其余 7 种待重出</td></tr>
-        <tr><td><input type="checkbox" data-k="d8"></td><td>D8 地砖</td><td>64×32 等角，≥3 变体</td><td><span class="badge b-warn">小样过</span></td><td class="note">需重出放大版匹配 ~384px 角色</td></tr>
-        <tr><td><input type="checkbox" data-k="d9"></td><td>D9 建筑</td><td>水晶/箭塔/兵营全状态</td><td><span class="badge b-red">退货</span></td><td class="note">水晶已退，需重出</td></tr>
-        <tr><td><input type="checkbox" data-k="d10"></td><td>D10 VFX</td><td>核心 + 6 元素 + 成长全组</td><td><span class="badge b-warn">进行中</span></td><td class="note">核心 VFX 素材已入；P1 七元素 14 套提示词已出待生成</td></tr>
+        <tr><td><input type="checkbox" data-k="d8"></td><td>D8 地砖</td><td>64×32 等角，≥3 变体</td><td><span class="badge b-done">已完成</span></td><td class="note">地形素材包 27 档验收 PASS；路线 B TileMapLayer 已铺 2401 格</td></tr>
+        <tr><td><input type="checkbox" data-k="d9"></td><td>D9 建筑</td><td>水晶/箭塔/兵营全状态</td><td><span class="badge b-done">已完成</span></td><td class="note">水晶/箭塔/兵营三件套全部验收入库并接入；兵营含受损态+解锁环</td></tr>
+        <tr><td><input type="checkbox" data-k="d10"></td><td>D10 VFX</td><td>核心 + 6 元素 + 成长全组</td><td><span class="badge b-warn">部分</span></td><td class="note">核心 8 + 七元素 14 + 塔箭 + 兵营旗帜/解锁环 + 飞行剑气 sword_wave 已接入（manifest 32 effects）；成长 VFX（Level up/Heal/稀有光柱）待补</td></tr>
         <tr><td><input type="checkbox" data-k="d11"></td><td>D11 UI</td><td>7 元素 + 卡片/图鉴 + 色版</td><td><span class="badge b-todo">未开始</span></td><td class="note">—</td></tr>
         <tr><td><input type="checkbox" data-k="d12"></td><td>D12 显示口径</td><td>角色 ~384px，相机 zoom 1.0</td><td><span class="badge b-done">已定</span></td><td class="note">—</td></tr>
         <tr><td><input type="checkbox" data-k="d13"></td><td>D13 精度门槛</td><td>量化硬门槛，原始像素态量测</td><td><span class="badge b-done">已定</span></td><td class="note">—</td></tr>
@@ -113,12 +113,12 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--acc);cursor:point
         <tr><td><input type="checkbox" data-k="a1"></td><td>P0</td><td>英雄战士身体</td><td>8 向 × 5 动作整图 + 无剑底板 + 武器层</td><td><span class="badge b-done">已完成</span></td><td class="note">8 向 walk+4 动作 32 表已接；无剑底板 40 + 武器层 240 验收过；W1 双层合成已接入</td></tr>
         <tr><td><input type="checkbox" data-k="a2"></td><td>P0</td><td>守军剑士</td><td>共用 12 分件 + 蓝阵营识别</td><td><span class="badge b-todo">占位</span></td><td class="note">现以英雄骨架着色</td></tr>
         <tr><td><input type="checkbox" data-k="a3"></td><td>P0</td><td>水晶/基座</td><td>核心 1 + 基座 1 + 修复圈 1</td><td><span class="badge b-done">已完成</span></td><td class="note">P0 核心素材包已验收入库（assets/crystal）</td></tr>
-        <tr><td><input type="checkbox" data-k="a4"></td><td>P0</td><td>箭塔</td><td>主体 + 塔箭 + 模块图标 7+4</td><td><span class="badge b-done">已完成</span></td><td class="note">P0 素材已入库（assets/tower）；tower_arrow 发射物待接</td></tr>
-        <tr><td><input type="checkbox" data-k="a5"></td><td>P0</td><td>兵营</td><td>建筑 + 旗帜/徽记</td><td><span class="badge b-warn">部分</span></td><td class="note">P0 建筑素材已入库，兵营专用件待补</td></tr>
-        <tr><td><input type="checkbox" data-k="a6"></td><td>P0</td><td>森林敌人</td><td>8 种 + 巨角鹿王</td><td><span class="badge b-warn">部分</span></td><td class="note">wolf 4 动作已接；P0 敌人素材包已入库（assets/mob），余种待逐帧</td></tr>
+        <tr><td><input type="checkbox" data-k="a4"></td><td>P0</td><td>箭塔</td><td>主体 + 塔箭 + 模块图标 7+4</td><td><span class="badge b-done">已完成</span></td><td class="note">P0 素材已入库（assets/tower）；tower_arrow 3 帧发射物已接入（13/13 PASS）</td></tr>
+        <tr><td><input type="checkbox" data-k="a5"></td><td>P0</td><td>兵营</td><td>建筑 + 旗帜/徽记</td><td><span class="badge b-done">已完成</span></td><td class="note">5 张已入库 assets/barracks + assets/fx；主体/受损/4 帧旗帜/解锁环已接入，探针 18/18 PASS</td></tr>
+        <tr><td><input type="checkbox" data-k="a6"></td><td>P0</td><td>森林敌人</td><td>8 种 + 巨角鹿王</td><td><span class="badge b-warn">部分</span></td><td class="note">wolf 仅 idle/walk 已接（attack/hurt/dead 缺）；assets/mob 是 6 套攻击特效非敌人全身图；余 7 种 + 首领待逐帧</td></tr>
         <tr><td><input type="checkbox" data-k="a7"></td><td>P0</td><td>核心战斗 VFX</td><td>Slash/Wind/Hit/Muzzle/Shatter/Explosion</td><td><span class="badge b-done">已完成</span></td><td class="note">P0 素材已入库（assets/fx），验收入库报告已出</td></tr>
         <tr class="section"><td colspan="6">P1 · 元素与成长</td></tr>
-        <tr><td><input type="checkbox" data-k="a8"></td><td>P1</td><td>元素 VFX</td><td>7 元素 × 弹道+命中 = 14 套</td><td><span class="badge b-warn">待生成</span></td><td class="note">提示词已出（prompts-p1-elemental-vfx.md），等外部平台出图后验收接入</td></tr>
+        <tr><td><input type="checkbox" data-k="a8"></td><td>P1</td><td>元素 VFX</td><td>7 元素 × 弹道+命中 = 14 套</td><td><span class="badge b-done">已完成</span></td><td class="note">14 套已入库 assets/fx 并接入；manifest 29 effects；P1 探针 59/59 PASS</td></tr>
         <tr><td><input type="checkbox" data-k="a9"></td><td>P1</td><td>守军职业</td><td>剑/弓/枪各 1 套</td><td><span class="badge b-todo">未做</span></td><td class="note">仅剑士玩法已实作</td></tr>
         <tr><td><input type="checkbox" data-k="a10"></td><td>P1</td><td>英雄装备外观</td><td>9 栏 × 品级</td><td><span class="badge b-warn">部分</span></td><td class="note">武器槽 6 种已接入；其余 8 槽提示词已备（720 组全量包），待素材</td></tr>
         <tr><td><input type="checkbox" data-k="a11"></td><td>P1</td><td>掉落/成长 VFX</td><td>Gem/Level up/Heal/光柱</td><td><span class="badge b-todo">未做</span></td><td class="note">—</td></tr>

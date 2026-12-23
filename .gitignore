@@ -26,3 +26,9 @@ Thumbs.db
 # 路线B转换前的基线备份，不进版控
 tools/route_b_baseline/
 tools/route_b_baseline.tar.gz
+
+# 清理归档（不参与 Godot 导入，不进版控）
+_archive/*
+!_archive/cleanup-2026-12-23/
+_archive/cleanup-2026-12-23/*
+!_archive/cleanup-2026-12-23/MANIFEST.md

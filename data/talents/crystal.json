@@ -1,0 +1,4560 @@
+{
+  "tree": "crystal",
+  "nodes": [
+    {
+      "id": "root",
+      "tree": "crystal",
+      "name": "水晶核心",
+      "branch": "root",
+      "tier": 0,
+      "pos": [
+        1000.0,
+        800.0
+      ],
+      "requires": [],
+      "max_rank": 1,
+      "cost": 0,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "root",
+      "desc": "起點",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "core_hp_1",
+      "tree": "crystal",
+      "name": "堅岩 I",
+      "branch": "core",
+      "tier": 1,
+      "pos": [
+        924.6,
+        640.3
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 2,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "core",
+      "desc": "水晶生命 +300",
+      "effects": {
+        "crystal_hp_flat": 300.0
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "core_hp_2",
+      "tree": "crystal",
+      "name": "堅岩 II",
+      "branch": "core",
+      "tier": 2,
+      "pos": [
+        888.8,
+        526.4
+      ],
+      "requires": [
+        "core_hp_1"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "core",
+      "desc": "水晶生命 +400",
+      "effects": {
+        "crystal_hp_flat": 400.0
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "core_hp_3",
+      "tree": "crystal",
+      "name": "堅岩 III",
+      "branch": "core",
+      "tier": 3,
+      "pos": [
+        894.8,
+        477.3
+      ],
+      "requires": [
+        "core_hp_2"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "core",
+      "desc": "水晶生命 +600",
+      "effects": {
+        "crystal_hp_flat": 600.0
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "core_shield_1",
+      "tree": "crystal",
+      "name": "護盾 I",
+      "branch": "core",
+      "tier": 2,
+      "pos": [
+        1019.8,
+        541.3
+      ],
+      "requires": [
+        "core_hp_1"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "core",
+      "desc": "開局水晶護盾 150",
+      "effects": {
+        "crystal_shield_flat": 150.0
+      },
+      "effects_per_rank": {},
+      "grants": [
+        "crystal_shield"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "core_shield_2",
+      "tree": "crystal",
+      "name": "護盾 II",
+      "branch": "core",
+      "tier": 3,
+      "pos": [
+        1031.0,
+        668.1
+      ],
+      "requires": [
+        "core_shield_1"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "core",
+      "desc": "開局水晶護盾 250",
+      "effects": {
+        "crystal_shield_flat": 250.0
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "core_regen_1",
+      "tree": "crystal",
+      "name": "再生 I",
+      "branch": "core",
+      "tier": 1,
+      "pos": [
+        906.6,
+        570.9
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "core",
+      "desc": "水晶修復速度 +20%",
+      "effects": {
+        "crystal_repair_per_sec_pct": 0.2
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "core_regen_2",
+      "tree": "crystal",
+      "name": "再生 II",
+      "branch": "core",
+      "tier": 2,
+      "pos": [
+        932.6,
+        506.8
+      ],
+      "requires": [
+        "core_regen_1"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "core",
+      "desc": "水晶修復速度 +35%",
+      "effects": {
+        "crystal_repair_per_sec_pct": 0.35
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "core_collapse_1",
+      "tree": "crystal",
+      "name": "韌性 I",
+      "branch": "core",
+      "tier": 1,
+      "pos": [
+        947.5,
+        595.9
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "core",
+      "desc": "崩解倒數 +10 秒",
+      "effects": {
+        "crystal_collapse_time_flat": 10.0
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "core_collapse_2",
+      "tree": "crystal",
+      "name": "韌性 II",
+      "branch": "core",
+      "tier": 2,
+      "pos": [
+        962.7,
+        544.1
+      ],
+      "requires": [
+        "core_collapse_1"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "core",
+      "desc": "崩解倒數 +15 秒",
+      "effects": {
+        "crystal_collapse_time_flat": 15.0
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "core_resist_1",
+      "tree": "crystal",
+      "name": "抗性 I",
+      "branch": "core",
+      "tier": 3,
+      "pos": [
+        1064.6,
+        701.3
+      ],
+      "requires": [
+        "core_hp_2"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "core",
+      "desc": "水晶受擊減傷 8%",
+      "effects": {
+        "crystal_damage_taken_pct": -0.08
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "core_resist_2",
+      "tree": "crystal",
+      "name": "抗性 II",
+      "branch": "core",
+      "tier": 4,
+      "pos": [
+        993.1,
+        581.0
+      ],
+      "requires": [
+        "core_resist_1"
+      ],
+      "max_rank": 1,
+      "cost": 7,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "core",
+      "desc": "水晶受擊減傷 12%",
+      "effects": {
+        "crystal_damage_taken_pct": -0.12
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "core_shatter_1",
+      "tree": "crystal",
+      "name": "碎晶爆 I",
+      "branch": "core",
+      "tier": 1,
+      "pos": [
+        937.8,
+        686.2
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "core",
+      "desc": "碎裂時 8m 內 150 傷害 + 擊退",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "shatter_nova"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "core_shatter_2",
+      "tree": "crystal",
+      "name": "碎晶爆 II",
+      "branch": "core",
+      "tier": 2,
+      "pos": [
+        989.4,
+        504.2
+      ],
+      "requires": [
+        "core_shatter_1"
+      ],
+      "max_rank": 1,
+      "cost": 7,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "core",
+      "desc": "250 傷害、範圍加大",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "shatter_nova"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_slot_1",
+      "tree": "crystal",
+      "name": "塔座 I",
+      "branch": "tower",
+      "tier": 1,
+      "pos": [
+        1148.1,
+        590.4
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "上限 2 座",
+      "effects": {
+        "tower_limit_flat": 1.0
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "tower_slot_2",
+      "tree": "crystal",
+      "name": "塔座 II",
+      "branch": "tower",
+      "tier": 2,
+      "pos": [
+        1047.7,
+        502.2
+      ],
+      "requires": [
+        "tower_slot_1"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "上限 3 座",
+      "effects": {
+        "tower_limit_flat": 1.0
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "tower_slot_3",
+      "tree": "crystal",
+      "name": "塔座 III",
+      "branch": "tower",
+      "tier": 3,
+      "pos": [
+        1121.0,
+        461.1
+      ],
+      "requires": [
+        "tower_slot_2"
+      ],
+      "max_rank": 1,
+      "cost": 10,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "上限 4 座",
+      "effects": {
+        "tower_limit_flat": 1.0
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "tower_fire_1",
+      "tree": "crystal",
+      "name": "火元素",
+      "branch": "tower",
+      "tier": 1,
+      "pos": [
+        972.3,
+        636.9
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "灼燒 3 傷/秒",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "tower_fire"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_fire_2",
+      "tree": "crystal",
+      "name": "火·爆燃",
+      "branch": "tower",
+      "tier": 2,
+      "pos": [
+        1274.7,
+        581.4
+      ],
+      "requires": [
+        "tower_fire_1"
+      ],
+      "max_rank": 1,
+      "cost": 7,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "擊殺時小範圍爆炸",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "tower_fire_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_ice_1",
+      "tree": "crystal",
+      "name": "冰元素",
+      "branch": "tower",
+      "tier": 1,
+      "pos": [
+        1133.3,
+        635.9
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "減速 25%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "tower_ice"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_ice_2",
+      "tree": "crystal",
+      "name": "冰·凍結",
+      "branch": "tower",
+      "tier": 2,
+      "pos": [
+        1072.1,
+        543.5
+      ],
+      "requires": [
+        "tower_ice_1"
+      ],
+      "max_rank": 1,
+      "cost": 7,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "機率定身 1 秒",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "tower_ice_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_lightning_1",
+      "tree": "crystal",
+      "name": "雷元素",
+      "branch": "tower",
+      "tier": 1,
+      "pos": [
+        1044.5,
+        582.4
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "麻痺 0.5 秒",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "tower_lightning"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_lightning_2",
+      "tree": "crystal",
+      "name": "雷·連鎖",
+      "branch": "tower",
+      "tier": 2,
+      "pos": [
+        1146.5,
+        504.0
+      ],
+      "requires": [
+        "tower_lightning_1"
+      ],
+      "max_rank": 1,
+      "cost": 8,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "跳到第 2 個目標",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "tower_lightning_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_poison_1",
+      "tree": "crystal",
+      "name": "毒元素",
+      "branch": "tower",
+      "tier": 1,
+      "pos": [
+        1213.4,
+        667.0
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "中毒 2 傷/秒",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "tower_poison"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_poison_2",
+      "tree": "crystal",
+      "name": "毒·擴散",
+      "branch": "tower",
+      "tier": 2,
+      "pos": [
+        1098.5,
+        503.4
+      ],
+      "requires": [
+        "tower_poison_1"
+      ],
+      "max_rank": 1,
+      "cost": 7,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "死亡時傳染鄰近",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "tower_poison_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_wind_1",
+      "tree": "crystal",
+      "name": "風元素",
+      "branch": "tower",
+      "tier": 1,
+      "pos": [
+        985.5,
+        682.9
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "攻速 +20%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "tower_wind"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_wind_2",
+      "tree": "crystal",
+      "name": "風·穿透",
+      "branch": "tower",
+      "tier": 2,
+      "pos": [
+        1119.8,
+        548.5
+      ],
+      "requires": [
+        "tower_wind_1"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "一支箭打 2 個",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "tower_wind_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_light_1",
+      "tree": "crystal",
+      "name": "光元素",
+      "branch": "tower",
+      "tier": 1,
+      "pos": [
+        1260.4,
+        676.7
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "對暗屬性敵人 +20%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "tower_light"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_light_2",
+      "tree": "crystal",
+      "name": "光·淨化",
+      "branch": "tower",
+      "tier": 2,
+      "pos": [
+        1205.9,
+        517.3
+      ],
+      "requires": [
+        "tower_light_1"
+      ],
+      "max_rank": 1,
+      "cost": 8,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "驅散敵方增益",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "tower_light_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_dark_1",
+      "tree": "crystal",
+      "name": "暗元素",
+      "branch": "tower",
+      "tier": 1,
+      "pos": [
+        1017.8,
+        622.2
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "吸取 5% 傷害回水晶",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "tower_dark"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_dark_2",
+      "tree": "crystal",
+      "name": "暗·腐蝕",
+      "branch": "tower",
+      "tier": 2,
+      "pos": [
+        1100.2,
+        592.3
+      ],
+      "requires": [
+        "tower_dark_1"
+      ],
+      "max_rank": 1,
+      "cost": 8,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "降低敵人抗性",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "tower_dark_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_enh_armorpen_1",
+      "tree": "crystal",
+      "name": "破刃",
+      "branch": "tower",
+      "tier": 1,
+      "pos": [
+        1129.3,
+        820.4
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "無視 30% 減傷",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "enh_armorpen"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_enh_armorpen_2",
+      "tree": "crystal",
+      "name": "破刃·精英",
+      "branch": "tower",
+      "tier": 2,
+      "pos": [
+        1233.7,
+        556.5
+      ],
+      "requires": [
+        "tower_enh_armorpen_1"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "對精英 +25% 傷害",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "enh_armorpen_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_enh_knockback_1",
+      "tree": "crystal",
+      "name": "擊退",
+      "branch": "tower",
+      "tier": 1,
+      "pos": [
+        1065.9,
+        625.9
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "每次擊退 0.8 公尺",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "enh_knockback"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_enh_knockback_2",
+      "tree": "crystal",
+      "name": "擊退·撞牆",
+      "branch": "tower",
+      "tier": 2,
+      "pos": [
+        1168.1,
+        546.8
+      ],
+      "requires": [
+        "tower_enh_knockback_1"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "撞牆額外傷害",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "enh_knockback_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_enh_pierce_1",
+      "tree": "crystal",
+      "name": "穿透",
+      "branch": "tower",
+      "tier": 1,
+      "pos": [
+        1134.6,
+        691.0
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "穿透 1 個目標",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "enh_pierce"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_enh_pierce_2",
+      "tree": "crystal",
+      "name": "穿透·不衰減",
+      "branch": "tower",
+      "tier": 2,
+      "pos": [
+        1316.4,
+        606.6
+      ],
+      "requires": [
+        "tower_enh_pierce_1"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "穿透不衰減",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "enh_pierce_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_enh_multi_1",
+      "tree": "crystal",
+      "name": "數量",
+      "branch": "tower",
+      "tier": 1,
+      "pos": [
+        1115.3,
+        774.8
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "每發 2 箭",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "enh_multi"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_enh_multi_2",
+      "tree": "crystal",
+      "name": "數量·分裂",
+      "branch": "tower",
+      "tier": 2,
+      "pos": [
+        1195.9,
+        585.9
+      ],
+      "requires": [
+        "tower_enh_multi_1"
+      ],
+      "max_rank": 1,
+      "cost": 8,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "分裂成 3 箭",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "enh_multi_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "tower_dmg_1",
+      "tree": "crystal",
+      "name": "塔傷 I",
+      "branch": "tower",
+      "tier": 1,
+      "pos": [
+        1228.6,
+        712.4
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "傷害 +15%",
+      "effects": {
+        "tower_damage_pct": 0.15
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "tower_dmg_2",
+      "tree": "crystal",
+      "name": "塔傷 II",
+      "branch": "tower",
+      "tier": 2,
+      "pos": [
+        1228.2,
+        621.4
+      ],
+      "requires": [
+        "tower_dmg_1"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "傷害 +15%",
+      "effects": {
+        "tower_damage_pct": 0.15
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "tower_rate_1",
+      "tree": "crystal",
+      "name": "塔速 I",
+      "branch": "tower",
+      "tier": 1,
+      "pos": [
+        1094.7,
+        664.3
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "射速 +12%",
+      "effects": {
+        "tower_fire_rate_pct": 0.12
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "tower_rate_2",
+      "tree": "crystal",
+      "name": "塔速 II",
+      "branch": "tower",
+      "tier": 2,
+      "pos": [
+        1181.1,
+        631.6
+      ],
+      "requires": [
+        "tower_rate_1"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "射速 +12%",
+      "effects": {
+        "tower_fire_rate_pct": 0.12
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "tower_range_1",
+      "tree": "crystal",
+      "name": "塔距 I",
+      "branch": "tower",
+      "tier": 1,
+      "pos": [
+        1181.2,
+        702.5
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "射程 +1 公尺",
+      "effects": {
+        "tower_range_flat": 1.0
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "tower_range_2",
+      "tree": "crystal",
+      "name": "塔距 II",
+      "branch": "tower",
+      "tier": 2,
+      "pos": [
+        1275.2,
+        631.1
+      ],
+      "requires": [
+        "tower_range_1"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "tower",
+      "desc": "射程 +1 公尺",
+      "effects": {
+        "tower_range_flat": 1.0
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "barrack_count_1",
+      "tree": "crystal",
+      "name": "兵營 I",
+      "branch": "barrack",
+      "tier": 1,
+      "pos": [
+        1104.0,
+        728.0
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "barrack",
+      "desc": "1 座兵營",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "barrack_1"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "barrack_count_2",
+      "tree": "crystal",
+      "name": "兵營 II",
+      "branch": "barrack",
+      "tier": 2,
+      "pos": [
+        1275.5,
+        722.4
+      ],
+      "requires": [
+        "barrack_count_1"
+      ],
+      "max_rank": 1,
+      "cost": 9,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "barrack",
+      "desc": "2 座兵營",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "barrack_2"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "barrack_troops_1",
+      "tree": "crystal",
+      "name": "兵力 I",
+      "branch": "barrack",
+      "tier": 1,
+      "pos": [
+        1197.3,
+        748.7
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "barrack",
+      "desc": "每營上限 2 名",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "barrack_troops_1"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "barrack_troops_2",
+      "tree": "crystal",
+      "name": "兵力 II",
+      "branch": "barrack",
+      "tier": 2,
+      "pos": [
+        1307.4,
+        686.6
+      ],
+      "requires": [
+        "barrack_troops_1"
+      ],
+      "max_rank": 1,
+      "cost": 7,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "barrack",
+      "desc": "每營上限 3 名",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "barrack_troops_2"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "barrack_respawn_1",
+      "tree": "crystal",
+      "name": "重生 I",
+      "branch": "barrack",
+      "tier": 1,
+      "pos": [
+        1150.4,
+        739.2
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "barrack",
+      "desc": "重生 5 秒",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "barrack_respawn_1"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "barrack_respawn_2",
+      "tree": "crystal",
+      "name": "重生 II",
+      "branch": "barrack",
+      "tier": 2,
+      "pos": [
+        1290.6,
+        770.9
+      ],
+      "requires": [
+        "barrack_respawn_1"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "barrack",
+      "desc": "重生 3 秒",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "barrack_respawn_2"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "barrack_sword_1",
+      "tree": "crystal",
+      "name": "劍士",
+      "branch": "barrack",
+      "tier": 1,
+      "pos": [
+        1244.2,
+        758.7
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "barrack",
+      "desc": "守軍生命 +30%、攻擊 +25%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "unit_sword"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "barrack_sword_2",
+      "tree": "crystal",
+      "name": "劍士·嘲諷",
+      "branch": "barrack",
+      "tier": 2,
+      "pos": [
+        1328.6,
+        741.6
+      ],
+      "requires": [
+        "barrack_sword_1"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "barrack",
+      "desc": "生命/攻擊再 +20%，攔截範圍擴大",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "unit_sword_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "barrack_archer_1",
+      "tree": "crystal",
+      "name": "弓手",
+      "branch": "barrack",
+      "tier": 1,
+      "pos": [
+        1162.3,
+        785.7
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "barrack",
+      "desc": "遠程輸出（後續版本）",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "unit_archer"
+      ],
+      "implemented": false
+    },
+    {
+      "id": "barrack_archer_2",
+      "tree": "crystal",
+      "name": "弓手·穿透",
+      "branch": "barrack",
+      "tier": 2,
+      "pos": [
+        1256.2,
+        805.2
+      ],
+      "requires": [
+        "barrack_archer_1"
+      ],
+      "max_rank": 1,
+      "cost": 7,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "barrack",
+      "desc": "穿透射擊（後續版本）",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "unit_archer_mastery"
+      ],
+      "implemented": false
+    },
+    {
+      "id": "barrack_spear_1",
+      "tree": "crystal",
+      "name": "槍兵",
+      "branch": "barrack",
+      "tier": 1,
+      "pos": [
+        1209.3,
+        795.1
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "barrack",
+      "desc": "同時攔 2 人（後續版本）",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "unit_spear"
+      ],
+      "implemented": false
+    },
+    {
+      "id": "barrack_spear_2",
+      "tree": "crystal",
+      "name": "槍兵·攔 3",
+      "branch": "barrack",
+      "tier": 2,
+      "pos": [
+        1303.4,
+        817.2
+      ],
+      "requires": [
+        "barrack_spear_1"
+      ],
+      "max_rank": 1,
+      "cost": 7,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "barrack",
+      "desc": "同時攔 3 人（後續版本）",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "unit_spear_mastery"
+      ],
+      "implemented": false
+    },
+    {
+      "id": "barrack_hp_1",
+      "tree": "crystal",
+      "name": "兵營本體 I",
+      "branch": "barrack",
+      "tier": 1,
+      "pos": [
+        1175.8,
+        831.7
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "barrack",
+      "desc": "兵 HP +20%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "barrack_hp_1"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "barrack_hp_2",
+      "tree": "crystal",
+      "name": "兵營本體 II",
+      "branch": "barrack",
+      "tier": 2,
+      "pos": [
+        1269.7,
+        851.3
+      ],
+      "requires": [
+        "barrack_hp_1"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "barrack",
+      "desc": "兵 HP 再 +35%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "barrack_hp_2"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "aura_heal_1",
+      "tree": "crystal",
+      "name": "癒合光環",
+      "branch": "aura",
+      "tier": 1,
+      "pos": [
+        1222.8,
+        841.1
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "aura",
+      "desc": "英雄每秒回 2 生命",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "aura_heal"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "aura_heal_2",
+      "tree": "crystal",
+      "name": "癒合·精通",
+      "branch": "aura",
+      "tier": 2,
+      "pos": [
+        1299.7,
+        888.7
+      ],
+      "requires": [
+        "aura_heal_1"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "aura",
+      "desc": "回血量 +2、半徑 +2m",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "aura_heal_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "aura_might_1",
+      "tree": "crystal",
+      "name": "銳鋒光環",
+      "branch": "aura",
+      "tier": 1,
+      "pos": [
+        1156.7,
+        875.8
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "aura",
+      "desc": "英雄與塔傷害 +10%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "aura_might"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "aura_might_2",
+      "tree": "crystal",
+      "name": "銳鋒·精通",
+      "branch": "aura",
+      "tier": 2,
+      "pos": [
+        1251.0,
+        896.2
+      ],
+      "requires": [
+        "aura_might_1"
+      ],
+      "max_rank": 1,
+      "cost": 8,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "aura",
+      "desc": "對精英額外 +15%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "aura_might_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "aura_frost_1",
+      "tree": "crystal",
+      "name": "霜息光環",
+      "branch": "aura",
+      "tier": 1,
+      "pos": [
+        1204.3,
+        885.4
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "aura",
+      "desc": "敵人移速 -15%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "aura_frost"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "aura_frost_2",
+      "tree": "crystal",
+      "name": "霜息·精通",
+      "branch": "aura",
+      "tier": 2,
+      "pos": [
+        1267.8,
+        941.1
+      ],
+      "requires": [
+        "aura_frost_1"
+      ],
+      "max_rank": 1,
+      "cost": 7,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "aura",
+      "desc": "減速加深至 -25%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "aura_frost_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "aura_break_1",
+      "tree": "crystal",
+      "name": "破甲光環",
+      "branch": "aura",
+      "tier": 1,
+      "pos": [
+        1110.2,
+        864.2
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "aura",
+      "desc": "敵人受到傷害 +10%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "aura_break"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "aura_break_2",
+      "tree": "crystal",
+      "name": "破甲·精通",
+      "branch": "aura",
+      "tier": 2,
+      "pos": [
+        1219.0,
+        931.9
+      ],
+      "requires": [
+        "aura_break_1"
+      ],
+      "max_rank": 1,
+      "cost": 9,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "aura",
+      "desc": "對首領同樣生效",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "aura_break_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "aura_guard_1",
+      "tree": "crystal",
+      "name": "堅壁光環",
+      "branch": "aura",
+      "tier": 1,
+      "pos": [
+        1172.3,
+        921.1
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "aura",
+      "desc": "塔與兵受到傷害 -15%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "aura_guard"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "aura_guard_2",
+      "tree": "crystal",
+      "name": "堅壁·精通",
+      "branch": "aura",
+      "tier": 2,
+      "pos": [
+        1234.8,
+        977.2
+      ],
+      "requires": [
+        "aura_guard_1"
+      ],
+      "max_rank": 1,
+      "cost": 7,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "aura",
+      "desc": "水晶也獲得減傷",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "aura_guard_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "aura_focus_1",
+      "tree": "crystal",
+      "name": "專注光環",
+      "branch": "aura",
+      "tier": 1,
+      "pos": [
+        1123.2,
+        910.4
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "aura",
+      "desc": "塔攻速 +12%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "aura_focus"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "aura_focus_2",
+      "tree": "crystal",
+      "name": "專注·精通",
+      "branch": "aura",
+      "tier": 2,
+      "pos": [
+        1185.9,
+        967.2
+      ],
+      "requires": [
+        "aura_focus_1"
+      ],
+      "max_rank": 1,
+      "cost": 7,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "aura",
+      "desc": "兵攻速 +12%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "aura_focus_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "aura_resonance",
+      "tree": "crystal",
+      "name": "光環共振",
+      "branch": "aura",
+      "tier": 2,
+      "pos": [
+        1139.0,
+        955.7
+      ],
+      "requires": [
+        "aura_heal_1"
+      ],
+      "max_rank": 1,
+      "cost": 8,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "aura",
+      "desc": "半徑衰減 -25% → -15%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "aura_resonance"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "skill_slot_1",
+      "tree": "crystal",
+      "name": "技能槽 I",
+      "branch": "skill",
+      "tier": 1,
+      "pos": [
+        1072.2,
+        893.4
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "skill",
+      "desc": "可用 2 個技能",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "skill_slot_2"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "skill_slot_2",
+      "tree": "crystal",
+      "name": "技能槽 II",
+      "branch": "skill",
+      "tier": 2,
+      "pos": [
+        1217.6,
+        1022.0
+      ],
+      "requires": [
+        "skill_slot_1"
+      ],
+      "max_rank": 1,
+      "cost": 9,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "skill",
+      "desc": "可用 3 個技能",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "skill_slot_3"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "skill_shock_1",
+      "tree": "crystal",
+      "name": "震盪波",
+      "branch": "skill",
+      "tier": 1,
+      "pos": [
+        1124.1,
+        1001.2
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "skill",
+      "desc": "8m 內 300 傷害",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "skill_shock"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "skill_shock_2",
+      "tree": "crystal",
+      "name": "震盪波·精通",
+      "branch": "skill",
+      "tier": 2,
+      "pos": [
+        1170.6,
+        1012.7
+      ],
+      "requires": [
+        "skill_shock_1"
+      ],
+      "max_rank": 1,
+      "cost": 8,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "skill",
+      "desc": "範圍 12m + 擊退",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "skill_shock_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "skill_frost_1",
+      "tree": "crystal",
+      "name": "冰封領域",
+      "branch": "skill",
+      "tier": 1,
+      "pos": [
+        1085.0,
+        939.6
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "skill",
+      "desc": "全場定身 1.5 秒",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "skill_frost"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "skill_frost_2",
+      "tree": "crystal",
+      "name": "冰封·精通",
+      "branch": "skill",
+      "tier": 2,
+      "pos": [
+        1152.2,
+        1092.8
+      ],
+      "requires": [
+        "skill_frost_1"
+      ],
+      "max_rank": 1,
+      "cost": 9,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "skill",
+      "desc": "2.5 秒 + 受傷 +20%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "skill_frost_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "skill_wall_1",
+      "tree": "crystal",
+      "name": "晶壁",
+      "branch": "skill",
+      "tier": 1,
+      "pos": [
+        1089.5,
+        1034.4
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "skill",
+      "desc": "水晶 400 護盾 5 秒",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "skill_wall"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "skill_wall_2",
+      "tree": "crystal",
+      "name": "晶壁·精通",
+      "branch": "skill",
+      "tier": 2,
+      "pos": [
+        1135.5,
+        1047.8
+      ],
+      "requires": [
+        "skill_wall_1"
+      ],
+      "max_rank": 1,
+      "cost": 8,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "skill",
+      "desc": "護盾期間反彈 20% 傷害",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "skill_wall_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "skill_guard_1",
+      "tree": "crystal",
+      "name": "召喚守衛",
+      "branch": "skill",
+      "tier": 1,
+      "pos": [
+        1029.1,
+        914.4
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "skill",
+      "desc": "2 名臨時守衛 15 秒",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "skill_guard"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "skill_guard_2",
+      "tree": "crystal",
+      "name": "守衛·精通",
+      "branch": "skill",
+      "tier": 2,
+      "pos": [
+        1066.8,
+        1123.1
+      ],
+      "requires": [
+        "skill_guard_1"
+      ],
+      "max_rank": 1,
+      "cost": 9,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "skill",
+      "desc": "3 名 + 更強",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "skill_guard_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "skill_frenzy_1",
+      "tree": "crystal",
+      "name": "英雄狂熱",
+      "branch": "skill",
+      "tier": 1,
+      "pos": [
+        1041.6,
+        1032.9
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "skill",
+      "desc": "8 秒攻速 +50%、吸血 15%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "skill_frenzy"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "skill_frenzy_2",
+      "tree": "crystal",
+      "name": "狂熱·精通",
+      "branch": "skill",
+      "tier": 2,
+      "pos": [
+        998.4,
+        1067.3
+      ],
+      "requires": [
+        "skill_frenzy_1"
+      ],
+      "max_rank": 1,
+      "cost": 9,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "skill",
+      "desc": "12 秒 + 傷害 +30%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "skill_frenzy_mastery"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "skill_cooldown",
+      "tree": "crystal",
+      "name": "冷卻共鳴",
+      "branch": "skill",
+      "tier": 1,
+      "pos": [
+        968.1,
+        913.6
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 8,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "skill",
+      "desc": "所有技能冷卻 -20%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "skill_cooldown"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_fire_wind",
+      "tree": "crystal",
+      "name": "煽焰",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        1078.3,
+        987.1
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "火＋風：火傷 +50%，灼燒延長 2 秒",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_fire_wind"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_fire_ice",
+      "tree": "crystal",
+      "name": "融解",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        1093.2,
+        1082.3
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "火＋冰：立即 80 傷害，目標攻速 -20%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_fire_ice"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_fire_lightning",
+      "tree": "crystal",
+      "name": "電漿",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        998.1,
+        950.8
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "火＋雷：3m 內 120 範圍傷害",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_fire_lightning"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_fire_poison",
+      "tree": "crystal",
+      "name": "爆燃",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        1044.5,
+        1080.7
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "火＋毒：4m 內 180 傷害，留火海 3 秒",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_fire_poison"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_fire_light",
+      "tree": "crystal",
+      "name": "淨焰",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        1030.4,
+        986.3
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "火＋光：灼燒期間敵人無法回血",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_fire_light"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_fire_dark",
+      "tree": "crystal",
+      "name": "焦土",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        1017.2,
+        1120.1
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "火＋暗：地面 5 秒焦土，每秒 30 傷",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_fire_dark"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_wind_ice",
+      "tree": "crystal",
+      "name": "霜爆",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        995.6,
+        1019.5
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "風＋冰：凍結 1 秒並擊退 2m",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_wind_ice"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_wind_lightning",
+      "tree": "crystal",
+      "name": "風暴",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        971.1,
+        1106.7
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "風＋雷：雷傷連鎖 3 個目標",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_wind_lightning"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_wind_poison",
+      "tree": "crystal",
+      "name": "毒霧",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        947.5,
+        1029.1
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "風＋毒：毒擴散 4m，全體中毒",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_wind_poison"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_wind_light",
+      "tree": "crystal",
+      "name": "聖風",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        923.7,
+        1114.2
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "風＋光：驅散增益，我方加速 3 秒",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_wind_light"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_wind_dark",
+      "tree": "crystal",
+      "name": "裂隙",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        963.5,
+        984.0
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "風＋暗：吸附 3m 敵人 1 秒，60 傷害",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_wind_dark"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_ice_lightning",
+      "tree": "crystal",
+      "name": "導電",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        917.7,
+        1066.6
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "冰＋雷：凍結中傷害 ×2，麻痺 1.5 秒",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_ice_lightning"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_ice_poison",
+      "tree": "crystal",
+      "name": "凍毒",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        916.0,
+        991.1
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "冰＋毒：減速至 50%，中毒時間 ×2",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_ice_poison"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_ice_light",
+      "tree": "crystal",
+      "name": "折射",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        878.7,
+        1094.5
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "冰＋光：傷害分裂至 2 個額外目標",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_ice_light"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_ice_dark",
+      "tree": "crystal",
+      "name": "寒寂",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        933.8,
+        946.5
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "冰＋暗：凍結 2 秒，期間受傷 +30%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_ice_dark"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_lightning_poison",
+      "tree": "crystal",
+      "name": "痺毒",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        838.2,
+        1068.8
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "雷＋毒：麻痺期間中毒不中斷",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_lightning_poison"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_lightning_light",
+      "tree": "crystal",
+      "name": "聖裁",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        887.1,
+        1029.4
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "雷＋光：對暗 300 傷害，其他 100",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_lightning_light"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_lightning_dark",
+      "tree": "crystal",
+      "name": "暗雷",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        795.1,
+        1037.9
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "雷＋暗：3m 內暈眩 1.2 秒",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_lightning_dark"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_poison_light",
+      "tree": "crystal",
+      "name": "淨化",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        886.8,
+        938.2
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "毒＋光：中毒傷害轉為治療水晶",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_poison_light"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_poison_dark",
+      "tree": "crystal",
+      "name": "瘟疫",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        747.6,
+        1031.8
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "毒＋暗：擊殺時把毒傳給 2 個敵人",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_poison_dark"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "reaction_light_dark",
+      "tree": "crystal",
+      "name": "湮滅",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        868.6,
+        982.4
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "光＋暗：5m 內 200 真實傷害",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_light_dark"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "element_pen_1",
+      "tree": "crystal",
+      "name": "抗性穿透 I",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        761.0,
+        901.5
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "無視敵人 15% 抗性",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "resist_pen_1"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "element_pen_2",
+      "tree": "crystal",
+      "name": "抗性穿透 II",
+      "branch": "element",
+      "tier": 2,
+      "pos": [
+        724.1,
+        990.0
+      ],
+      "requires": [
+        "element_pen_1"
+      ],
+      "max_rank": 1,
+      "cost": 10,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "無視敵人 30% 抗性",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "resist_pen_2"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "element_mastery_1",
+      "tree": "crystal",
+      "name": "反應精通 I",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        879.6,
+        813.8
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "反應傷害 +15%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_mastery_1"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "element_mastery_2",
+      "tree": "crystal",
+      "name": "反應精通 II",
+      "branch": "element",
+      "tier": 2,
+      "pos": [
+        714.6,
+        889.4
+      ],
+      "requires": [
+        "element_mastery_1"
+      ],
+      "max_rank": 1,
+      "cost": 8,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "反應傷害 +30%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reaction_mastery_2"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "element_resonance",
+      "tree": "crystal",
+      "name": "元素共鳴",
+      "branch": "element",
+      "tier": 1,
+      "pos": [
+        697.5,
+        934.9
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 9,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "element",
+      "desc": "反應後返還 30% 狀態時間",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "element_resonance"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "econ_essence_1",
+      "tree": "crystal",
+      "name": "精華收益 I",
+      "branch": "econ",
+      "tier": 1,
+      "pos": [
+        922.2,
+        899.3
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "econ",
+      "desc": "結算精華 +10%",
+      "effects": {
+        "essence_gain_pct": 0.1
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "econ_essence_2",
+      "tree": "crystal",
+      "name": "精華收益 II",
+      "branch": "econ",
+      "tier": 2,
+      "pos": [
+        839.9,
+        1020.9
+      ],
+      "requires": [
+        "econ_essence_1"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "econ",
+      "desc": "結算精華 +20%",
+      "effects": {
+        "essence_gain_pct": 0.2
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "econ_essence_3",
+      "tree": "crystal",
+      "name": "精華收益 III",
+      "branch": "econ",
+      "tier": 3,
+      "pos": [
+        766.1,
+        1076.1
+      ],
+      "requires": [
+        "econ_essence_2"
+      ],
+      "max_rank": 1,
+      "cost": 10,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "econ",
+      "desc": "結算精華 +30%",
+      "effects": {
+        "essence_gain_pct": 0.3
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "econ_gold_1",
+      "tree": "crystal",
+      "name": "金幣掉落 I",
+      "branch": "econ",
+      "tier": 1,
+      "pos": [
+        839.1,
+        934.1
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "econ",
+      "desc": "擊殺金幣 +20%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "gold_drop_1"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "econ_gold_2",
+      "tree": "crystal",
+      "name": "金幣掉落 II",
+      "branch": "econ",
+      "tier": 2,
+      "pos": [
+        773.0,
+        991.1
+      ],
+      "requires": [
+        "econ_gold_1"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "econ",
+      "desc": "擊殺金幣 +35%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "gold_drop_2"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "econ_startgold_1",
+      "tree": "crystal",
+      "name": "初始金幣 I",
+      "branch": "econ",
+      "tier": 1,
+      "pos": [
+        866.4,
+        894.9
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "econ",
+      "desc": "開局 30 金幣",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "start_gold_1"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "econ_startgold_2",
+      "tree": "crystal",
+      "name": "初始金幣 II",
+      "branch": "econ",
+      "tier": 2,
+      "pos": [
+        819.1,
+        977.7
+      ],
+      "requires": [
+        "econ_startgold_1"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "econ",
+      "desc": "開局 60 金幣",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "start_gold_2"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "econ_discount_1",
+      "tree": "crystal",
+      "name": "商店折扣 I",
+      "branch": "econ",
+      "tier": 1,
+      "pos": [
+        791.4,
+        938.6
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "econ",
+      "desc": "商品價格 -15%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "shop_discount_1"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "econ_discount_2",
+      "tree": "crystal",
+      "name": "商店折扣 II",
+      "branch": "econ",
+      "tier": 2,
+      "pos": [
+        744.0,
+        946.4
+      ],
+      "requires": [
+        "econ_discount_1"
+      ],
+      "max_rank": 1,
+      "cost": 7,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "econ",
+      "desc": "商品價格 -25%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "shop_discount_2"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "econ_stock",
+      "tree": "crystal",
+      "name": "商品擴充",
+      "branch": "econ",
+      "tier": 1,
+      "pos": [
+        897.4,
+        858.2
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "econ",
+      "desc": "商店每次多 1 件商品",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "shop_stock"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "econ_shield",
+      "tree": "crystal",
+      "name": "開局護盾",
+      "branch": "econ",
+      "tier": 1,
+      "pos": [
+        818.6,
+        890.7
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "econ",
+      "desc": "開局水晶護盾 200",
+      "effects": {
+        "crystal_shield_flat": 200.0
+      },
+      "effects_per_rank": {},
+      "grants": [
+        "start_shield"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "econ_skill_slot",
+      "tree": "crystal",
+      "name": "額外技能槽",
+      "branch": "econ",
+      "tier": 1,
+      "pos": [
+        848.8,
+        850.3
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 8,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "econ",
+      "desc": "技能槽 +1",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "skill_slot_extra"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "econ_tower_slot",
+      "tree": "crystal",
+      "name": "額外塔座",
+      "branch": "econ",
+      "tier": 1,
+      "pos": [
+        782.8,
+        858.8
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 10,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "econ",
+      "desc": "附屬箭塔上限 +1",
+      "effects": {
+        "tower_limit_flat": 1.0
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "econ_mercenary",
+      "tree": "crystal",
+      "name": "雇傭英雄",
+      "branch": "econ",
+      "tier": 1,
+      "pos": [
+        811.4,
+        820.3
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 7,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "econ",
+      "desc": "商店可買援軍助陣 1 波",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "mercenary"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "event_freq",
+      "tree": "crystal",
+      "name": "事件頻率",
+      "branch": "event",
+      "tier": 1,
+      "pos": [
+        842.1,
+        783.4
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "event",
+      "desc": "每 3 波 → 每 2 波",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "event_freq"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "event_rarity",
+      "tree": "crystal",
+      "name": "稀有提升",
+      "branch": "event",
+      "tier": 1,
+      "pos": [
+        762.4,
+        815.4
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 7,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "event",
+      "desc": "稀有 +15%、傳說 +5% 機率",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "event_rarity"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "event_preview",
+      "tree": "crystal",
+      "name": "事件預覽",
+      "branch": "event",
+      "tier": 1,
+      "pos": [
+        791.0,
+        776.9
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "event",
+      "desc": "開波前顯示下一個事件",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "event_preview"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "event_reward",
+      "tree": "crystal",
+      "name": "事件收益",
+      "branch": "event",
+      "tier": 1,
+      "pos": [
+        821.6,
+        740.0
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "event",
+      "desc": "事件獎勵 +25%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "event_reward"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "event_immunity",
+      "tree": "crystal",
+      "name": "負面免疫",
+      "branch": "event",
+      "tier": 1,
+      "pos": [
+        886.9,
+        766.5
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 8,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "event",
+      "desc": "每局首次負面事件自動無效",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "event_immunity"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "event_expand",
+      "tree": "crystal",
+      "name": "事件擴充",
+      "branch": "event",
+      "tier": 1,
+      "pos": [
+        774.4,
+        731.9
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "event",
+      "desc": "事件池 +2 個新事件",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "event_expand"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "event_chain",
+      "tree": "crystal",
+      "name": "連鎖事件",
+      "branch": "event",
+      "tier": 1,
+      "pos": [
+        805.3,
+        694.9
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "event",
+      "desc": "連續選同類事件得額外獎勵",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "event_chain"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "armory_slot_1",
+      "tree": "crystal",
+      "name": "裝備槽 I",
+      "branch": "armory",
+      "tier": 1,
+      "pos": [
+        860.6,
+        712.1
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "armory",
+      "desc": "解鎖頭、身、鞋",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "gear_head",
+        "gear_body",
+        "gear_foot"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "armory_slot_2",
+      "tree": "crystal",
+      "name": "裝備槽 II",
+      "branch": "armory",
+      "tier": 2,
+      "pos": [
+        758.4,
+        684.7
+      ],
+      "requires": [
+        "armory_slot_1"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "armory",
+      "desc": "解鎖手、腿、護腿",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "gear_hand",
+        "gear_leg",
+        "gear_shin"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "armory_slot_3",
+      "tree": "crystal",
+      "name": "裝備槽 III",
+      "branch": "armory",
+      "tier": 3,
+      "pos": [
+        721.4,
+        624.4
+      ],
+      "requires": [
+        "armory_slot_2"
+      ],
+      "max_rank": 1,
+      "cost": 7,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "armory",
+      "desc": "解鎖首飾、披風",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "gear_neck",
+        "gear_cape"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "armory_grade_1",
+      "tree": "crystal",
+      "name": "品級上限 I",
+      "branch": "armory",
+      "tier": 1,
+      "pos": [
+        844.0,
+        666.6
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "armory",
+      "desc": "可掉落精良",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "grade_1"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "armory_grade_2",
+      "tree": "crystal",
+      "name": "品級上限 II",
+      "branch": "armory",
+      "tier": 2,
+      "pos": [
+        795.6,
+        646.0
+      ],
+      "requires": [
+        "armory_grade_1"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "armory",
+      "desc": "可掉落稀有",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "grade_2"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "armory_grade_3",
+      "tree": "crystal",
+      "name": "品級上限 III",
+      "branch": "armory",
+      "tier": 3,
+      "pos": [
+        749.8,
+        585.8
+      ],
+      "requires": [
+        "armory_grade_2"
+      ],
+      "max_rank": 1,
+      "cost": 8,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "armory",
+      "desc": "可掉落史詩",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "grade_3"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "armory_grade_4",
+      "tree": "crystal",
+      "name": "品級上限 IV",
+      "branch": "armory",
+      "tier": 4,
+      "pos": [
+        684.2,
+        536.9
+      ],
+      "requires": [
+        "armory_grade_3"
+      ],
+      "max_rank": 1,
+      "cost": 11,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "armory",
+      "desc": "可掉落神話",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "grade_4"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "armory_affix_1",
+      "tree": "crystal",
+      "name": "詞條強度 I",
+      "branch": "armory",
+      "tier": 1,
+      "pos": [
+        907.4,
+        723.1
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 3,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "armory",
+      "desc": "詞條數值 +8%",
+      "effects": {
+        "affix_scale_pct": 0.08
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "armory_affix_2",
+      "tree": "crystal",
+      "name": "詞條強度 II",
+      "branch": "armory",
+      "tier": 2,
+      "pos": [
+        797.2,
+        592.6
+      ],
+      "requires": [
+        "armory_affix_1"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "armory",
+      "desc": "詞條數值 +16%",
+      "effects": {
+        "affix_scale_pct": 0.16
+      },
+      "effects_per_rank": {},
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "armory_reforge_1",
+      "tree": "crystal",
+      "name": "重鑄 I",
+      "branch": "armory",
+      "tier": 1,
+      "pos": [
+        837.1,
+        619.2
+      ],
+      "requires": [
+        "root"
+      ],
+      "max_rank": 1,
+      "cost": 4,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "armory",
+      "desc": "波間可重鑄 1 次詞條",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reforge"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "armory_reforge_2",
+      "tree": "crystal",
+      "name": "重鑄 II",
+      "branch": "armory",
+      "tier": 2,
+      "pos": [
+        858.6,
+        573.4
+      ],
+      "requires": [
+        "armory_reforge_1"
+      ],
+      "max_rank": 1,
+      "cost": 6,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "armory",
+      "desc": "重鑄可鎖定 1 條詞條",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "reforge_lock"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "armory_set_1",
+      "tree": "crystal",
+      "name": "套裝 I",
+      "branch": "armory",
+      "tier": 3,
+      "pos": [
+        891.2,
+        675.1
+      ],
+      "requires": [
+        "armory_slot_2"
+      ],
+      "max_rank": 1,
+      "cost": 5,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "armory",
+      "desc": "同元素 2 件 → 元素傷害 +20%",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "set_bonus"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "armory_second_weapon",
+      "tree": "crystal",
+      "name": "第二武器 I",
+      "branch": "armory",
+      "tier": 2,
+      "pos": [
+        884.8,
+        613.6
+      ],
+      "requires": [
+        "armory_grade_1"
+      ],
+      "max_rank": 1,
+      "cost": 8,
+      "cost_step": 0,
+      "currency": "essence",
+      "icon": "armory",
+      "desc": "開局多一把武器詞條抽選",
+      "effects": {},
+      "effects_per_rank": {},
+      "grants": [
+        "second_weapon"
+      ],
+      "implemented": true
+    },
+    {
+      "id": "incr_core_hp",
+      "tree": "crystal",
+      "name": "晶核 · 晶核血量",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        739.7,
+        215.3
+      ],
+      "requires": [
+        "core_hp_1"
+      ],
+      "max_rank": 5,
+      "cost": 4,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_core",
+      "desc": "水晶生命 +120 / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "crystal_hp_flat": 120.0
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_core_shield",
+      "tree": "crystal",
+      "name": "晶核 · 晶核護盾",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        826.4,
+        123.9
+      ],
+      "requires": [
+        "core_shield_1"
+      ],
+      "max_rank": 5,
+      "cost": 4,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_core",
+      "desc": "開局護盾 +40 / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "crystal_shield_flat": 40.0
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_core_regen",
+      "tree": "crystal",
+      "name": "晶核 · 晶核再生",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        946.4,
+        162.2
+      ],
+      "requires": [
+        "core_regen_1"
+      ],
+      "max_rank": 5,
+      "cost": 4,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_core",
+      "desc": "修復速度 +8% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "crystal_repair_per_sec_pct": 0.08
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_core_resist",
+      "tree": "crystal",
+      "name": "晶核 · 晶核減傷",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1058.4,
+        104.4
+      ],
+      "requires": [
+        "core_resist_1"
+      ],
+      "max_rank": 5,
+      "cost": 4,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_core",
+      "desc": "水晶受擊減傷 2% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "crystal_damage_taken_pct": -0.02
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_core_collapse",
+      "tree": "crystal",
+      "name": "晶核 · 晶核韌性",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1144.6,
+        176.1
+      ],
+      "requires": [
+        "core_collapse_1"
+      ],
+      "max_rank": 5,
+      "cost": 4,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_core",
+      "desc": "崩解倒數 +3 秒 / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "crystal_collapse_time_flat": 3.0
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_core_shatter",
+      "tree": "crystal",
+      "name": "晶核 · 碎晶餘韻",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1271.0,
+        156.3
+      ],
+      "requires": [
+        "core_shatter_1"
+      ],
+      "max_rank": 5,
+      "cost": 4,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_core",
+      "desc": "碎晶爆傷害 +40 / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "shatter_damage_pct": 0.4
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_tower_dmg",
+      "tree": "crystal",
+      "name": "箭塔 · 塔傷增幅",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1191.0,
+        188.8
+      ],
+      "requires": [
+        "tower_dmg_1"
+      ],
+      "max_rank": 5,
+      "cost": 5,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_tower",
+      "desc": "附屬箭塔傷害 +4% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "tower_damage_pct": 0.04
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_tower_rate",
+      "tree": "crystal",
+      "name": "箭塔 · 塔速增幅",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1314.5,
+        176.5
+      ],
+      "requires": [
+        "tower_rate_1"
+      ],
+      "max_rank": 5,
+      "cost": 5,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_tower",
+      "desc": "附屬箭塔射速 +3% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "tower_fire_rate_pct": 0.03
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_tower_range",
+      "tree": "crystal",
+      "name": "箭塔 · 塔距增幅",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1368.9,
+        277.0
+      ],
+      "requires": [
+        "tower_range_1"
+      ],
+      "max_rank": 5,
+      "cost": 5,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_tower",
+      "desc": "附屬箭塔射程 +0.3m / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "tower_range_flat": 0.3
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_tower_multi",
+      "tree": "crystal",
+      "name": "箭塔 · 塔彈增幅",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1491.8,
+        304.7
+      ],
+      "requires": [
+        "tower_enh_multi_1"
+      ],
+      "max_rank": 5,
+      "cost": 5,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_tower",
+      "desc": "每發箭數 +1 / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "tower_projectiles_flat": 1.0
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_tower_crit",
+      "tree": "crystal",
+      "name": "箭塔 · 塔暴增幅",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1511.8,
+        415.0
+      ],
+      "requires": [
+        "tower_enh_armorpen_1"
+      ],
+      "max_rank": 5,
+      "cost": 5,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_tower",
+      "desc": "塔暴擊率 +2% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "tower_crit_chance_pct": 0.02
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_tower_slot",
+      "tree": "crystal",
+      "name": "箭塔 · 塔座增幅",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1621.4,
+        481.1
+      ],
+      "requires": [
+        "tower_slot_3"
+      ],
+      "max_rank": 2,
+      "cost": 5,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_tower",
+      "desc": "附屬箭塔上限 +1 / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "tower_limit_flat": 1.0
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_barrack_troops",
+      "tree": "crystal",
+      "name": "防線 · 兵力擴編",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1539.2,
+        454.5
+      ],
+      "requires": [
+        "barrack_troops_1"
+      ],
+      "max_rank": 5,
+      "cost": 4,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_barrack",
+      "desc": "每營兵力上限 +1 / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "barrack_troops_flat": 1.0
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_barrack_respawn",
+      "tree": "crystal",
+      "name": "防線 · 補員加速",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1641.7,
+        524.6
+      ],
+      "requires": [
+        "barrack_respawn_1"
+      ],
+      "max_rank": 5,
+      "cost": 4,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_barrack",
+      "desc": "守軍重生 -0.4 秒 / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "barrack_respawn_flat": -0.4
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_barrack_hp",
+      "tree": "crystal",
+      "name": "防線 · 兵員生命",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1618.8,
+        636.5
+      ],
+      "requires": [
+        "barrack_hp_1"
+      ],
+      "max_rank": 5,
+      "cost": 4,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_barrack",
+      "desc": "守軍生命 +8% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "barrack_hp_pct": 0.08
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_barrack_dmg",
+      "tree": "crystal",
+      "name": "防線 · 兵員攻擊",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1695.1,
+        736.7
+      ],
+      "requires": [
+        "barrack_sword_1"
+      ],
+      "max_rank": 5,
+      "cost": 4,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_barrack",
+      "desc": "守軍攻擊 +8% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "barrack_damage_pct": 0.08
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_barrack_block",
+      "tree": "crystal",
+      "name": "防線 · 攔截廣度",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1639.4,
+        834.1
+      ],
+      "requires": [
+        "barrack_count_1"
+      ],
+      "max_rank": 5,
+      "cost": 4,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_barrack",
+      "desc": "同時攔截 +1 敵 / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "barrack_block_flat": 1.0
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_barrack_durability",
+      "tree": "crystal",
+      "name": "防線 · 兵營耐久",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1681.0,
+        955.1
+      ],
+      "requires": [
+        "barrack_count_1"
+      ],
+      "max_rank": 5,
+      "cost": 4,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_barrack",
+      "desc": "兵營承受傷害 -10% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "barrack_damage_taken_pct": -0.1
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_res_aura_radius",
+      "tree": "crystal",
+      "name": "共振 · 光環半徑",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1635.2,
+        881.9
+      ],
+      "requires": [
+        "aura_resonance"
+      ],
+      "max_rank": 5,
+      "cost": 6,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_aura",
+      "desc": "所有光環半徑 +0.25m / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "aura_radius_flat": 0.25
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_res_aura_power",
+      "tree": "crystal",
+      "name": "共振 · 光環強度",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1668.6,
+        1001.5
+      ],
+      "requires": [
+        "aura_might_1"
+      ],
+      "max_rank": 5,
+      "cost": 6,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_aura",
+      "desc": "光環效果 +3% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "aura_power_pct": 0.03
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_res_elem_pen",
+      "tree": "crystal",
+      "name": "共振 · 元素穿透",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1579.1,
+        1072.5
+      ],
+      "requires": [
+        "element_pen_1"
+      ],
+      "max_rank": 5,
+      "cost": 6,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_aura",
+      "desc": "無視抗性 +3% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "resist_pen_pct": 0.03
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_res_reaction",
+      "tree": "crystal",
+      "name": "共振 · 反應增傷",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1573.2,
+        1198.4
+      ],
+      "requires": [
+        "element_mastery_1"
+      ],
+      "max_rank": 5,
+      "cost": 6,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_aura",
+      "desc": "元素反應傷害 +5% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "reaction_mastery_pct": 0.05
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_res_cd",
+      "tree": "crystal",
+      "name": "共振 · 冷卻縮減",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1457.3,
+        1247.8
+      ],
+      "requires": [
+        "skill_cooldown"
+      ],
+      "max_rank": 5,
+      "cost": 6,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_aura",
+      "desc": "水晶技能冷卻 -3% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "cooldown_pct": -0.03
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_res_status",
+      "tree": "crystal",
+      "name": "共振 · 狀態延長",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        1410.3,
+        1364.7
+      ],
+      "requires": [
+        "element_resonance"
+      ],
+      "max_rank": 5,
+      "cost": 6,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_aura",
+      "desc": "元素狀態持續 +5% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "status_duration_pct": 0.05
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_econ_essence",
+      "tree": "crystal",
+      "name": "收穫 · 精華增益",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        623.8,
+        1317.8
+      ],
+      "requires": [
+        "econ_essence_1"
+      ],
+      "max_rank": 5,
+      "cost": 5,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_econ",
+      "desc": "結算精華 +4% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "essence_gain_pct": 0.04
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_econ_gold",
+      "tree": "crystal",
+      "name": "收穫 · 金幣掉落",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        501.3,
+        1288.4
+      ],
+      "requires": [
+        "econ_gold_1"
+      ],
+      "max_rank": 5,
+      "cost": 5,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_econ",
+      "desc": "擊殺金幣 +5% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "gold_drop_pct": 0.05
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_econ_startgold",
+      "tree": "crystal",
+      "name": "收穫 · 開局金幣",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        474.5,
+        1165.3
+      ],
+      "requires": [
+        "econ_startgold_1"
+      ],
+      "max_rank": 5,
+      "cost": 5,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_econ",
+      "desc": "開局金幣 +15 / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "start_gold_flat": 15.0
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_econ_affix",
+      "tree": "crystal",
+      "name": "收穫 · 詞綴錘鍊",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        368.4,
+        1097.2
+      ],
+      "requires": [
+        "armory_affix_1"
+      ],
+      "max_rank": 5,
+      "cost": 5,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_econ",
+      "desc": "裝備詞綴數值 +3% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "affix_scale_pct": 0.03
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_econ_grade",
+      "tree": "crystal",
+      "name": "收穫 · 掉落品級",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        383.6,
+        972.1
+      ],
+      "requires": [
+        "armory_grade_2"
+      ],
+      "max_rank": 5,
+      "cost": 5,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_econ",
+      "desc": "高品級掉落權重 +5% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "drop_grade_pct": 0.05
+      },
+      "grants": [],
+      "implemented": true
+    },
+    {
+      "id": "incr_econ_event",
+      "tree": "crystal",
+      "name": "收穫 · 事件收益",
+      "branch": "incr",
+      "tier": 5,
+      "pos": [
+        305.8,
+        873.0
+      ],
+      "requires": [
+        "event_reward"
+      ],
+      "max_rank": 5,
+      "cost": 5,
+      "cost_step": 2,
+      "currency": "essence",
+      "icon": "incr_econ",
+      "desc": "事件獎勵 +5% / 級",
+      "effects": {},
+      "effects_per_rank": {
+        "event_reward_pct": 0.05
+      },
+      "grants": [],
+      "implemented": true
+    }
+  ]
+}

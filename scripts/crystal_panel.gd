@@ -63,6 +63,14 @@ func toggle() -> void:
 		refresh()
 
 
+func close() -> void:
+	_panel.visible = false
+
+
+func is_open() -> bool:
+	return _panel.visible
+
+
 func refresh() -> void:
 	if _box == null:
 		return
@@ -117,9 +125,9 @@ func _node_button(id: String) -> Control:
 		color = Color("#ffd166") if available else Color("#6f8194")
 
 	var button := Button.new()
-	button.flat = true
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.custom_minimum_size = Vector2(780, 0)
+	button.custom_minimum_size = Vector2(780, 52)
+	UiTheme.style_button(button, color)
 	var status := "已解鎖" if unlocked else ("尚未推出" if not implemented else "%d 精華" % cost)
 	button.text = "　%s　·　%s　·　%s" % [
 		String(node.get("name", id)),
@@ -144,22 +152,11 @@ func _on_unlock(id: String) -> void:
 
 
 func _theme() -> Theme:
-	var theme := Theme.new()
-	var font: Font = load("res://assets/fonts/NotoSansTC-Variable.ttf")
-	if font != null:
-		theme.default_font = font
-	theme.default_font_size = 16
-	return theme
+	return UiTheme.theme()
 
 
-func _style() -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.04, 0.06, 0.09, 0.96)
-	box.set_corner_radius_all(10)
-	box.set_content_margin_all(18)
-	box.border_color = Color(0.32, 0.45, 0.6, 0.7)
-	box.set_border_width_all(1)
-	return box
+func _style() -> StyleBoxTexture:
+	return UiTheme.panel()
 
 
 func _label(text: String, size: int, color: Color) -> Label:

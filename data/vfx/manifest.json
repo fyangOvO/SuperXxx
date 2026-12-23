@@ -304,6 +304,6532 @@
    "enabled": true,
    "path": "res://assets/mob/mob_stomp.png",
    "pixel_size": 0.018
+  },
+  "wind_shot": {
+   "enabled": true,
+   "path": "res://assets/fx/wind_shot.png",
+   "frame_size": [
+    64,
+    64
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": true,
+   "source": "art_delivery/p1/vfx/wind_shot.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "element": "wind",
+   "element_zh": "風",
+   "main_hex": "#8CF2B2",
+   "colours_max": 7,
+   "note": "2-3 rotating crescent wind blades in arrow formation, teal #4D8280 rim, 4 trailing air strands; flies right, tail left",
+   "drift": {
+    "centroid_dx": 0.9,
+    "centroid_dy": 0.3,
+    "centroid_drift": 0.9,
+    "w_drift_pct": 0,
+    "h_drift_pct": 0
+   }
+  },
+  "wind_impact": {
+   "enabled": true,
+   "path": "res://assets/fx/wind_impact.png",
+   "frame_size": [
+    96,
+    96
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "source": "art_delivery/p1/vfx/wind_impact.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "element": "wind",
+   "element_zh": "風",
+   "main_hex": "#8CF2B2",
+   "colours_max": 5,
+   "note": "3-4 discrete wind-blade rings expanding + centre cross pressure star shrinking + left-hugging ground airflow tails (knock-back asymmetry)",
+   "drift": {
+    "centroid_dx": 2.1,
+    "centroid_dy": 0.3,
+    "centroid_drift": 2.2,
+    "w_drift_pct": 144.4,
+    "h_drift_pct": 122.2
+   }
+  },
+  "fire_shot": {
+   "enabled": true,
+   "path": "res://assets/fx/fire_shot.png",
+   "frame_size": [
+    64,
+    64
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": true,
+   "source": "art_delivery/p1/vfx/fire_shot.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "element": "fire",
+   "element_zh": "火",
+   "main_hex": "#FF8C40",
+   "colours_max": 6,
+   "note": "flame comet: lumpy fireball with small warm-white core, flicking tongues, 3 ember specks; flies right",
+   "drift": {
+    "centroid_dx": 0.5,
+    "centroid_dy": 0.3,
+    "centroid_drift": 0.6,
+    "w_drift_pct": 0,
+    "h_drift_pct": 2.6
+   }
+  },
+  "fire_impact": {
+   "enabled": true,
+   "path": "res://assets/fx/fire_impact.png",
+   "frame_size": [
+    96,
+    96
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "source": "art_delivery/p1/vfx/fire_impact.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "element": "fire",
+   "element_zh": "火",
+   "main_hex": "#FF8C40",
+   "colours_max": 7,
+   "note": "centre flash -> lobed fireball -> breaking petals -> slate #34434B smoke torus -> wisps; 8 embers fly outward",
+   "drift": {
+    "centroid_dx": 1.7,
+    "centroid_dy": 3.6,
+    "centroid_drift": 4,
+    "w_drift_pct": 175,
+    "h_drift_pct": 168.8
+   }
+  },
+  "ice_shot": {
+   "enabled": true,
+   "path": "res://assets/fx/ice_shot.png",
+   "frame_size": [
+    64,
+    64
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": true,
+   "source": "art_delivery/p1/vfx/ice_shot.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "element": "ice",
+   "element_zh": "冰",
+   "main_hex": "#8CD9FF",
+   "colours_max": 7,
+   "note": "hex crystal with 4 lit/shadow facets + ridge glint sliding along the spine, trailing ice shards & 2x2 dust; flies right",
+   "drift": {
+    "centroid_dx": 0.1,
+    "centroid_dy": 0,
+    "centroid_drift": 0.1,
+    "w_drift_pct": 2,
+    "h_drift_pct": 0
+   }
+  },
+  "ice_impact": {
+   "enabled": true,
+   "path": "res://assets/fx/ice_impact.png",
+   "frame_size": [
+    96,
+    96
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "source": "art_delivery/p1/vfx/ice_impact.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "element": "ice",
+   "element_zh": "冰",
+   "main_hex": "#8CD9FF",
+   "colours_max": 5,
+   "note": "radial faceted crystal shards + expanding dashed frost ring + contracting bright inner frost ring (slow-down read) + snow specks",
+   "drift": {
+    "centroid_dx": 0.6,
+    "centroid_dy": 0.4,
+    "centroid_drift": 0.7,
+    "w_drift_pct": 100,
+    "h_drift_pct": 116.7
+   }
+  },
+  "lightning_shot": {
+   "enabled": true,
+   "path": "res://assets/fx/lightning_shot.png",
+   "frame_size": [
+    64,
+    64
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": true,
+   "source": "art_delivery/p1/vfx/lightning_shot.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "element": "lightning",
+   "element_zh": "雷",
+   "main_hex": "#FFEB66",
+   "colours_max": 5,
+   "note": "jagged core bolt + twin envelope arcs (main arc + shorter lower arc) with forks & node sparks, re-branching every frame; flies right",
+   "drift": {
+    "centroid_dx": 0.7,
+    "centroid_dy": 1.4,
+    "centroid_drift": 1.5,
+    "w_drift_pct": 0,
+    "h_drift_pct": 0
+   }
+  },
+  "lightning_impact": {
+   "enabled": true,
+   "path": "res://assets/fx/lightning_impact.png",
+   "frame_size": [
+    96,
+    96
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "source": "art_delivery/p1/vfx/lightning_impact.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "element": "lightning",
+   "element_zh": "雷",
+   "main_hex": "#FFEB66",
+   "colours_max": 5,
+   "note": "8-point starburst + 6 jagged forked bolts growing outward -> outer arcs -> spark nodes",
+   "drift": {
+    "centroid_dx": 0,
+    "centroid_dy": 0,
+    "centroid_drift": 0,
+    "w_drift_pct": 121.1,
+    "h_drift_pct": 126.3
+   }
+  },
+  "poison_shot": {
+   "enabled": true,
+   "path": "res://assets/fx/poison_shot.png",
+   "frame_size": [
+    64,
+    64
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": true,
+   "source": "art_delivery/p1/vfx/poison_shot.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "element": "poison",
+   "element_zh": "毒",
+   "main_hex": "#B2FF73",
+   "colours_max": 8,
+   "note": "sticky glob (moss #52624E dark side) + 3 orbiting bubbles + droplet tail strands; flies right",
+   "drift": {
+    "centroid_dx": 1,
+    "centroid_dy": 0.5,
+    "centroid_drift": 1.1,
+    "w_drift_pct": 2,
+    "h_drift_pct": 2.6
+   }
+  },
+  "poison_impact": {
+   "enabled": true,
+   "path": "res://assets/fx/poison_impact.png",
+   "frame_size": [
+    96,
+    96
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "source": "art_delivery/p1/vfx/poison_impact.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "element": "poison",
+   "element_zh": "毒",
+   "main_hex": "#B2FF73",
+   "colours_max": 6,
+   "note": "glob -> 6-lobe splash crown -> broken crown + droplets -> discrete fog clumps + rising bubbles -> <=2px corrosion stain (floor)",
+   "drift": {
+    "centroid_dx": 1.5,
+    "centroid_dy": 5.7,
+    "centroid_drift": 5.9,
+    "w_drift_pct": 219,
+    "h_drift_pct": 289.5
+   }
+  },
+  "holy_shot": {
+   "enabled": true,
+   "path": "res://assets/fx/holy_shot.png",
+   "frame_size": [
+    64,
+    64
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": true,
+   "source": "art_delivery/p1/vfx/holy_shot.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "element": "holy",
+   "element_zh": "光",
+   "main_hex": "#FFFAB8",
+   "colours_max": 7,
+   "note": "4-point star core + fixed forward lance + two 4-feather wings (flapping) + old-gold star points; flies right",
+   "drift": {
+    "centroid_dx": 0.2,
+    "centroid_dy": 0.2,
+    "centroid_drift": 0.3,
+    "w_drift_pct": 2.3,
+    "h_drift_pct": 0
+   }
+  },
+  "holy_impact": {
+   "enabled": true,
+   "path": "res://assets/fx/holy_impact.png",
+   "frame_size": [
+    96,
+    96
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "source": "art_delivery/p1/vfx/holy_impact.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "element": "holy",
+   "element_zh": "光",
+   "main_hex": "#FFFAB8",
+   "colours_max": 8,
+   "note": "floor-anchored light pillar rising bottom->top + two 4-feather wings spreading + rising healing motes + old-gold star points; anchor = floor point"
+  },
+  "dark_shot": {
+   "enabled": true,
+   "path": "res://assets/fx/dark_shot.png",
+   "frame_size": [
+    64,
+    64
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": true,
+   "source": "art_delivery/p1/vfx/dark_shot.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "element": "dark",
+   "element_zh": "暗",
+   "main_hex": "#9E73E6",
+   "colours_max": 9,
+   "note": "purple shadow blob, 1-step dark-red vampiric rim on the front edge + drips, 3 wavy shadow threads; flies right",
+   "drift": {
+    "centroid_dx": 0.8,
+    "centroid_dy": 0.3,
+    "centroid_drift": 0.9,
+    "w_drift_pct": 2,
+    "h_drift_pct": 3.6
+   }
+  },
+  "dark_impact": {
+   "enabled": true,
+   "path": "res://assets/fx/dark_impact.png",
+   "frame_size": [
+    96,
+    96
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "source": "art_delivery/p1/vfx/dark_impact.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "element": "dark",
+   "element_zh": "暗",
+   "main_hex": "#9E73E6",
+   "colours_max": 8,
+   "note": "purple flash -> tendril core -> expanding erosion ring with outward spikes + red siphon threads curving inward (garnish) -> shrinking core + red motes",
+   "drift": {
+    "centroid_dx": 1.9,
+    "centroid_dy": 1.7,
+    "centroid_drift": 2.5,
+    "w_drift_pct": 394.4,
+    "h_drift_pct": 400
+   }
+  },
+  "tower_arrow": {
+   "enabled": true,
+   "path": "res://assets/tower/tower_arrow.png",
+   "frame_size": [
+    32,
+    32
+   ],
+   "frame_count": 3,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": true,
+   "source": "art_delivery/p0/tower/tower_arrow.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "colours_max": 13,
+   "note": "P0 arrow tower projectile: wood shaft, slate-blue head, old-gold fletching; 3-frame flight drift; flies right"
+  },
+  "barracks_banner": {
+   "enabled": true,
+   "path": "res://assets/fx/barracks_banner.png",
+   "frame_size": [
+    48,
+    96
+   ],
+   "frame_count": 4,
+   "fps": 8,
+   "pixel_size": 0.018,
+   "loop": true,
+   "source": "art_delivery/barracks/barracks_banner_wave.png",
+   "duration_s": 0.5,
+   "anchor": [
+    0.1667,
+    0.9167
+   ],
+   "colours_max": 19,
+   "note": "barracks banner idle wave: pole bottom px(8,88) fixed, guard-blue cloth; 4 distinct poses"
+  },
+  "barracks_unlock": {
+   "enabled": true,
+   "path": "res://assets/fx/barracks_unlock.png",
+   "frame_size": [
+    192,
+    96
+   ],
+   "frame_count": 4,
+   "fps": 8,
+   "pixel_size": 0.018,
+   "loop": true,
+   "source": "art_delivery/barracks/barracks_unlock.png",
+   "duration_s": 0.5,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "colours_max": 17,
+   "note": "barracks unlock hint: iso 2:1 ellipse ground ring, old-gold band + guard-blue glow, 7 runes; centre transparent, seamless loop"
+  },
+  "sword_wave": {
+   "enabled": true,
+   "path": "res://assets/fx/sword_wave.png",
+   "frame_size": [
+    64,
+    32
+   ],
+   "frame_count": 4,
+   "fps": 16,
+   "pixel_size": 0.018,
+   "loop": true,
+   "source": "art_delivery/sword_wave/sword_wave.png",
+   "duration_s": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "colours_max": 16,
+   "main_hex": "#E5EBEE",
+   "note": "hero sword qi projectile: silver crescent qi-blade, bright sharp tip right, 3-4 discrete cyan trailing streaks left; flies right, baked horizontal, engine rotates by velocity"
+  },
+  "skill_slash_crescent": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_slash_crescent.png",
+   "frame_size": [
+    136,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.3235,
+    0.8846
+   ],
+   "source": "pixelfx melee/sword-slash",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "hero_melee",
+   "owner": "hero",
+   "element": "none",
+   "name": "新月劍斬",
+   "palette": "ice",
+   "duration_s": 0.333
+  },
+  "skill_slash_double": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_slash_double.png",
+   "frame_size": [
+    164,
+    108
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.2683,
+    0.8519
+   ],
+   "source": "pixelfx melee/double-slash",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "hero_melee",
+   "owner": "hero",
+   "element": "wind",
+   "name": "交錯雙斬",
+   "palette": "wind",
+   "duration_s": 0.333
+  },
+  "skill_slash_spin": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_slash_spin.png",
+   "frame_size": [
+    208,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8077
+   ],
+   "source": "pixelfx melee/spin-slash",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "hero_melee",
+   "owner": "hero",
+   "element": "wind",
+   "name": "旋身劍環",
+   "palette": "wind",
+   "duration_s": 0.333
+  },
+  "skill_cleave_heavy": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_cleave_heavy.png",
+   "frame_size": [
+    208,
+    116
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.3269,
+    0.8276
+   ],
+   "source": "pixelfx melee/heavy-cleave",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "hero_melee",
+   "owner": "hero",
+   "element": "fire",
+   "name": "烈焰重斬",
+   "palette": "fire",
+   "duration_s": 0.333
+  },
+  "skill_thrust_spear": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_thrust_spear.png",
+   "frame_size": [
+    196,
+    76
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1735,
+    0.8158
+   ],
+   "source": "pixelfx melee/thrust",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "hero_melee",
+   "owner": "hero",
+   "element": "none",
+   "name": "貫穿突刺",
+   "palette": "ice",
+   "duration_s": 0.25
+  },
+  "skill_scythe_reap": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_scythe_reap.png",
+   "frame_size": [
+    184,
+    116
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.4565,
+    0.8448
+   ],
+   "source": "pixelfx melee/scythe-reap",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "hero_melee",
+   "owner": "hero",
+   "element": "dark",
+   "name": "幽影鐮割",
+   "palette": "shadow",
+   "duration_s": 0.333
+  },
+  "skill_parry_flash": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_parry_flash.png",
+   "frame_size": [
+    200,
+    112
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8571
+   ],
+   "source": "pixelfx impacts/parry",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "hero_melee",
+   "owner": "hero",
+   "element": "holy",
+   "name": "格擋反震",
+   "palette": "holy",
+   "duration_s": 0.333
+  },
+  "skill_dash_strike": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_dash_strike.png",
+   "frame_size": [
+    372,
+    156
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1774,
+    0.8718
+   ],
+   "source": "pixelfx moves/dash-strike",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "hero_melee",
+   "owner": "hero",
+   "element": "wind",
+   "name": "疾影斬",
+   "palette": "wind",
+   "duration_s": 0.333
+  },
+  "skill_fireball": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_fireball.png",
+   "frame_size": [
+    136,
+    56
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8235,
+    0.5
+   ],
+   "source": "pixelfx fire/fireball",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "element",
+   "owner": "hero",
+   "element": "fire",
+   "name": "火球術",
+   "palette": "fire",
+   "duration_s": 0.333
+  },
+  "skill_fire_impact": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_fire_impact.png",
+   "frame_size": [
+    300,
+    240
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8167
+   ],
+   "source": "pixelfx explosions/small-explosion",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "element",
+   "owner": "hero",
+   "element": "fire",
+   "name": "爆燃命中",
+   "palette": "fire",
+   "duration_s": 0.333
+  },
+  "skill_water_orb": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_water_orb.png",
+   "frame_size": [
+    100,
+    108
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9259
+   ],
+   "source": "pixelfx water/water-orb",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "element",
+   "owner": "hero",
+   "element": "ice",
+   "name": "水球術",
+   "palette": "ice",
+   "duration_s": 0.333
+  },
+  "skill_water_burst": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_water_burst.png",
+   "frame_size": [
+    176,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.78
+   ],
+   "source": "pixelfx water/splash",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "element",
+   "owner": "hero",
+   "element": "ice",
+   "name": "水花爆散",
+   "palette": "ice",
+   "duration_s": 0.333
+  },
+  "skill_ice_lance": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_ice_lance.png",
+   "frame_size": [
+    176,
+    64
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8295,
+    0.5
+   ],
+   "source": "pixelfx ice/ice-lance",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "element",
+   "owner": "hero",
+   "element": "ice",
+   "name": "寒冰長槍",
+   "palette": "ice",
+   "duration_s": 0.333
+  },
+  "skill_frost_nova": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_frost_nova.png",
+   "frame_size": [
+    288,
+    192
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7813
+   ],
+   "source": "pixelfx ice/frost-nova",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "element",
+   "owner": "hero",
+   "element": "ice",
+   "name": "霜之新星",
+   "palette": "ice",
+   "duration_s": 0.333
+  },
+  "skill_lightning_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_lightning_bolt.png",
+   "frame_size": [
+    136,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8846
+   ],
+   "source": "pixelfx lightning/ball-lightning",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "element",
+   "owner": "hero",
+   "element": "lightning",
+   "name": "雷球",
+   "palette": "lightning",
+   "duration_s": 0.333
+  },
+  "skill_thunderclap": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_thunderclap.png",
+   "frame_size": [
+    288,
+    156
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7949
+   ],
+   "source": "pixelfx lightning/thunderclap",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "element",
+   "owner": "hero",
+   "element": "lightning",
+   "name": "雷暴",
+   "palette": "lightning",
+   "duration_s": 0.333
+  },
+  "skill_poison_orb": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_poison_orb.png",
+   "frame_size": [
+    256,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "source": "pixelfx nature/poison-cloud",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "element",
+   "owner": "hero",
+   "element": "poison",
+   "name": "毒霧球",
+   "palette": "poison",
+   "duration_s": 0.333
+  },
+  "skill_toxic_burst": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_toxic_burst.png",
+   "frame_size": [
+    184,
+    116
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8621
+   ],
+   "source": "pixelfx nature/acid-splash",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "element",
+   "owner": "hero",
+   "element": "poison",
+   "name": "腐蝕濺射",
+   "palette": "poison",
+   "duration_s": 0.333
+  },
+  "skill_holy_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_holy_bolt.png",
+   "frame_size": [
+    208,
+    112
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1154,
+    0.9286
+   ],
+   "source": "pixelfx projectiles/magic-missile",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "element",
+   "owner": "hero",
+   "element": "holy",
+   "name": "聖光彈",
+   "palette": "holy",
+   "duration_s": 0.333
+  },
+  "skill_holy_smite": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_holy_smite.png",
+   "frame_size": [
+    224,
+    176
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8409
+   ],
+   "source": "pixelfx holy/smite",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "element",
+   "owner": "hero",
+   "element": "holy",
+   "name": "神聖裁決",
+   "palette": "holy",
+   "duration_s": 0.333
+  },
+  "skill_shadow_orb": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_shadow_orb.png",
+   "frame_size": [
+    168,
+    160
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9375
+   ],
+   "source": "pixelfx shadow/void-orb",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "element",
+   "owner": "hero",
+   "element": "dark",
+   "name": "虛空球",
+   "palette": "shadow",
+   "duration_s": 0.333
+  },
+  "skill_shadow_burst": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_shadow_burst.png",
+   "frame_size": [
+    280,
+    248
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8306
+   ],
+   "source": "pixelfx shadow/dark-explosion",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "element",
+   "owner": "hero",
+   "element": "dark",
+   "name": "暗影爆裂",
+   "palette": "shadow",
+   "duration_s": 0.333
+  },
+  "skill_shield_divine": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_shield_divine.png",
+   "frame_size": [
+    88,
+    84
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8095
+   ],
+   "source": "pixelfx holy/divine-shield",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "defense",
+   "owner": "hero",
+   "element": "holy",
+   "name": "神聖屏障",
+   "palette": "holy",
+   "duration_s": 0.333
+  },
+  "skill_shield_force": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_shield_force.png",
+   "frame_size": [
+    184,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.413,
+    0.8077
+   ],
+   "source": "pixelfx scifi/force-field",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "defense",
+   "owner": "hero",
+   "element": "ice",
+   "name": "力場護盾",
+   "palette": "ice",
+   "duration_s": 0.333
+  },
+  "skill_shield_block": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_shield_block.png",
+   "frame_size": [
+    148,
+    104
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.2703,
+    0.8462
+   ],
+   "source": "pixelfx impacts/shield-block",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "defense",
+   "owner": "hero",
+   "element": "none",
+   "name": "盾擊反震",
+   "palette": "ice",
+   "duration_s": 0.25
+  },
+  "skill_barrier_hex": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_barrier_hex.png",
+   "frame_size": [
+    168,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.875
+   ],
+   "source": "pixelfx shadow/hex-sigil",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "defense",
+   "owner": "hero",
+   "element": "dark",
+   "name": "咒印結界",
+   "palette": "shadow",
+   "duration_s": 0.333
+  },
+  "skill_ward_rune": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_ward_rune.png",
+   "frame_size": [
+    136,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "source": "pixelfx arcane/rune-circle",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "defense",
+   "owner": "crystal",
+   "element": "arcane",
+   "name": "符文守衛",
+   "palette": "arcane",
+   "duration_s": 0.333
+  },
+  "skill_absorb_emp": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_absorb_emp.png",
+   "frame_size": [
+    152,
+    116
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7241
+   ],
+   "source": "pixelfx scifi/emp-blast",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "defense",
+   "owner": "crystal",
+   "element": "lightning",
+   "name": "吸收脈衝",
+   "palette": "lightning",
+   "duration_s": 0.333
+  },
+  "skill_tide_fire": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_tide_fire.png",
+   "frame_size": [
+    224,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7188
+   ],
+   "source": "pixelfx fire/fire-ring",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate",
+   "owner": "hero",
+   "element": "fire",
+   "name": "焰潮",
+   "palette": "fire",
+   "duration_s": 0.333
+  },
+  "skill_tide_ice": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_tide_ice.png",
+   "frame_size": [
+    128,
+    116
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8793
+   ],
+   "source": "pixelfx ice/blizzard-vortex",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate",
+   "owner": "hero",
+   "element": "ice",
+   "name": "冰潮",
+   "palette": "ice",
+   "duration_s": 0.333
+  },
+  "skill_tide_storm": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_tide_storm.png",
+   "frame_size": [
+    168,
+    176
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9318
+   ],
+   "source": "pixelfx lightning/storm-cloud",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate",
+   "owner": "hero",
+   "element": "lightning",
+   "name": "雷潮",
+   "palette": "lightning",
+   "duration_s": 0.333
+  },
+  "skill_tide_shadow": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_tide_shadow.png",
+   "frame_size": [
+    184,
+    132
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9394
+   ],
+   "source": "pixelfx shadow/black-hole",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate",
+   "owner": "hero",
+   "element": "dark",
+   "name": "暗潮",
+   "palette": "shadow",
+   "duration_s": 0.333
+  },
+  "skill_meteor_fall": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_meteor_fall.png",
+   "frame_size": [
+    272,
+    232
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5515,
+    0.8966
+   ],
+   "source": "pixelfx fire/meteor",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate",
+   "owner": "hero",
+   "element": "fire",
+   "name": "隕石術",
+   "palette": "fire",
+   "duration_s": 0.333
+  },
+  "skill_star_fall": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_star_fall.png",
+   "frame_size": [
+    232,
+    172
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5345,
+    0.8721
+   ],
+   "source": "pixelfx arcane/star-fall",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate",
+   "owner": "hero",
+   "element": "arcane",
+   "name": "星隕",
+   "palette": "arcane",
+   "duration_s": 0.333
+  },
+  "skill_quake": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_quake.png",
+   "frame_size": [
+    288,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8462
+   ],
+   "source": "pixelfx nature/quake",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate",
+   "owner": "hero",
+   "element": "earth",
+   "name": "地裂",
+   "palette": "earth",
+   "duration_s": 0.333
+  },
+  "skill_tornado": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_tornado.png",
+   "frame_size": [
+    196,
+    168
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9048
+   ],
+   "source": "pixelfx nature/tornado",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate",
+   "owner": "hero",
+   "element": "wind",
+   "name": "旋風",
+   "palette": "wind",
+   "duration_s": 0.333
+  },
+  "boss_ground_pound": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/boss_ground_pound.png",
+   "frame_size": [
+    304,
+    204
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8235
+   ],
+   "source": "pixelfx moves/ground-pound",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "boss",
+   "owner": "boss",
+   "element": "earth",
+   "name": "首領·碎地",
+   "palette": "earth",
+   "duration_s": 0.333
+  },
+  "boss_earth_stomp": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/boss_earth_stomp.png",
+   "frame_size": [
+    290,
+    142
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1724,
+    0.9014
+   ],
+   "source": "pixelfx moves/earth-stomp",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "boss",
+   "owner": "boss",
+   "element": "earth",
+   "name": "首領·踏地",
+   "palette": "earth",
+   "duration_s": 0.333
+  },
+  "boss_meteor_call": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/boss_meteor_call.png",
+   "frame_size": [
+    380,
+    240
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.2421,
+    0.8833
+   ],
+   "source": "pixelfx moves/meteor-call",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "boss",
+   "owner": "boss",
+   "element": "fire",
+   "name": "首領·喚星",
+   "palette": "fire",
+   "duration_s": 0.333
+  },
+  "boss_lightning_call": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/boss_lightning_call.png",
+   "frame_size": [
+    290,
+    266
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1448,
+    0.8684
+   ],
+   "source": "pixelfx moves/lightning-call",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "boss",
+   "owner": "boss",
+   "element": "lightning",
+   "name": "首領·雷罰",
+   "palette": "lightning",
+   "duration_s": 0.333
+  },
+  "boss_holy_smite": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/boss_holy_smite.png",
+   "frame_size": [
+    252,
+    182
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1667,
+    0.8297
+   ],
+   "source": "pixelfx moves/holy-smite",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "boss",
+   "owner": "boss",
+   "element": "holy",
+   "name": "首領·審判",
+   "palette": "holy",
+   "duration_s": 0.333
+  },
+  "boss_shadow_nova": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/boss_shadow_nova.png",
+   "frame_size": [
+    136,
+    116
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.931
+   ],
+   "source": "pixelfx shadow/necro-skulls",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "boss",
+   "owner": "boss",
+   "element": "dark",
+   "name": "首領·亡靈潮",
+   "palette": "shadow",
+   "duration_s": 0.333
+  },
+  "boss_soul_drain": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/boss_soul_drain.png",
+   "frame_size": [
+    208,
+    120
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1923,
+    0.9167
+   ],
+   "source": "pixelfx shadow/soul-drain",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "boss",
+   "owner": "boss",
+   "element": "dark",
+   "name": "首領·汲魂",
+   "palette": "shadow",
+   "duration_s": 0.333
+  },
+  "boss_life_steal": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/boss_life_steal.png",
+   "frame_size": [
+    184,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1957,
+    0.92
+   ],
+   "source": "pixelfx shadow/life-steal",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "boss",
+   "owner": "boss",
+   "element": "blood",
+   "name": "首領·血契",
+   "palette": "blood",
+   "duration_s": 0.333
+  },
+  "boss_sunburst": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/boss_sunburst.png",
+   "frame_size": [
+    128,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "source": "pixelfx holy/sunburst",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "boss",
+   "owner": "boss",
+   "element": "holy",
+   "name": "首領·日冕",
+   "palette": "holy",
+   "duration_s": 0.333
+  },
+  "boss_big_explosion": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/boss_big_explosion.png",
+   "frame_size": [
+    360,
+    300
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8733
+   ],
+   "source": "pixelfx explosions/big-explosion",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "boss",
+   "owner": "boss",
+   "element": "fire",
+   "name": "首領·終末爆",
+   "palette": "fire",
+   "duration_s": 0.333
+  },
+  "mob_claw_upgrade": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/mob_claw_upgrade.png",
+   "frame_size": [
+    128,
+    96
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.2813,
+    0.875
+   ],
+   "source": "pixelfx melee/claw-swipe",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "monster",
+   "owner": "mob",
+   "element": "blood",
+   "name": "野獸·利爪",
+   "palette": "blood",
+   "duration_s": 0.333
+  },
+  "mob_dagger_flurry": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/mob_dagger_flurry.png",
+   "frame_size": [
+    148,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.2432,
+    0.8269
+   ],
+   "source": "pixelfx melee/dagger-flurry",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "monster",
+   "owner": "mob",
+   "element": "dark",
+   "name": "刺客·連刃",
+   "palette": "shadow",
+   "duration_s": 0.333
+  },
+  "mob_hammer_smash": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/mob_hammer_smash.png",
+   "frame_size": [
+    208,
+    112
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.3846,
+    0.8214
+   ],
+   "source": "pixelfx melee/hammer-smash",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "monster",
+   "owner": "mob",
+   "element": "earth",
+   "name": "重甲·錘擊",
+   "palette": "earth",
+   "duration_s": 0.333
+  },
+  "mob_web_upgrade": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/mob_web_upgrade.png",
+   "frame_size": [
+    128,
+    96
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8125
+   ],
+   "source": "pixelfx nature/root-snare",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "monster",
+   "owner": "mob",
+   "element": "poison",
+   "name": "蛛后·纏網",
+   "palette": "poison",
+   "duration_s": 0.333
+  },
+  "mob_vine_whip": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/mob_vine_whip.png",
+   "frame_size": [
+    216,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.2778,
+    0.8906
+   ],
+   "source": "pixelfx nature/vine-whip",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "monster",
+   "owner": "mob",
+   "element": "poison",
+   "name": "藤妖·鞭擊",
+   "palette": "poison",
+   "duration_s": 0.333
+  },
+  "mob_spore_burst": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/mob_spore_burst.png",
+   "frame_size": [
+    212,
+    132
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8939
+   ],
+   "source": "pixelfx nature/spore-burst",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "monster",
+   "owner": "mob",
+   "element": "poison",
+   "name": "孢子·爆散",
+   "palette": "poison",
+   "duration_s": 0.333
+  },
+  "mob_acid_puddle": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/mob_acid_puddle.png",
+   "frame_size": [
+    176,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "source": "pixelfx nature/toxic-puddle",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "monster",
+   "owner": "mob",
+   "element": "poison",
+   "name": "毒物·腐蝕潭",
+   "palette": "poison",
+   "duration_s": 0.333
+  },
+  "mob_ground_slam": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/mob_ground_slam.png",
+   "frame_size": [
+    288,
+    208
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7885
+   ],
+   "source": "pixelfx impacts/ground-slam",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "monster",
+   "owner": "mob",
+   "element": "earth",
+   "name": "野豬·震撼",
+   "palette": "earth",
+   "duration_s": 0.333
+  },
+  "mob_bullet_impact": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/mob_bullet_impact.png",
+   "frame_size": [
+    152,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.7632,
+    0.84
+   ],
+   "source": "pixelfx impacts/bullet-impact",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "monster",
+   "owner": "mob",
+   "element": "ice",
+   "name": "遠程·彈著",
+   "palette": "ice",
+   "duration_s": 0.333
+  },
+  "mob_ricochet": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/mob_ricochet.png",
+   "frame_size": [
+    232,
+    84
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.2759,
+    0.7143
+   ],
+   "source": "pixelfx impacts/ricochet",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "monster",
+   "owner": "mob",
+   "element": "lightning",
+   "name": "遠程·跳彈",
+   "palette": "lightning",
+   "duration_s": 0.333
+  },
+  "skill_haste": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_haste.png",
+   "frame_size": [
+    100,
+    56
+   ],
+   "frame_count": 6,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.64,
+    0.8571
+   ],
+   "source": "pixelfx status/haste",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "utility",
+   "owner": "hero",
+   "element": "wind",
+   "name": "疾行",
+   "palette": "wind",
+   "duration_s": 0.5
+  },
+  "skill_rage": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_rage.png",
+   "frame_size": [
+    80,
+    80
+   ],
+   "frame_count": 6,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.875
+   ],
+   "source": "pixelfx status/rage",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "utility",
+   "owner": "hero",
+   "element": "fire",
+   "name": "狂戰",
+   "palette": "fire",
+   "duration_s": 0.5
+  },
+  "skill_frozen": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_frozen.png",
+   "frame_size": [
+    72,
+    64
+   ],
+   "frame_count": 6,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8438
+   ],
+   "source": "pixelfx status/frozen",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "utility",
+   "owner": "mob",
+   "element": "ice",
+   "name": "冰封",
+   "palette": "ice",
+   "duration_s": 0.5
+  },
+  "skill_burning": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/skill_burning.png",
+   "frame_size": [
+    72,
+    80
+   ],
+   "frame_count": 6,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.875
+   ],
+   "source": "pixelfx status/burning",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "utility",
+   "owner": "mob",
+   "element": "fire",
+   "name": "燃燒",
+   "palette": "fire",
+   "duration_s": 0.5
+  },
+  "pickup_crystal_shard": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/pickup_crystal_shard.png",
+   "frame_size": [
+    64,
+    76
+   ],
+   "frame_count": 6,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8947
+   ],
+   "source": "pixelfx pickups/crystal-shard",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "pickup",
+   "owner": "pickup",
+   "element": "ice",
+   "name": "水晶碎片",
+   "palette": "ice",
+   "duration_s": 0.5
+  },
+  "pickup_power_star": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/pickup_power_star.png",
+   "frame_size": [
+    88,
+    84
+   ],
+   "frame_count": 6,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9048
+   ],
+   "source": "pixelfx pickups/power-star",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "pickup",
+   "owner": "pickup",
+   "element": "holy",
+   "name": "強化星芒",
+   "palette": "holy",
+   "duration_s": 0.5
+  },
+  "ui_level_up": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/ui_level_up.png",
+   "frame_size": [
+    176,
+    138
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8261
+   ],
+   "source": "pixelfx ui/level-up",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ui",
+   "owner": "hud",
+   "element": "holy",
+   "name": "升級提示",
+   "palette": "holy",
+   "duration_s": 0.667
+  },
+  "ui_crit_number": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/ui_crit_number.png",
+   "frame_size": [
+    152,
+    120
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "source": "pixelfx ui/crit-number",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ui",
+   "owner": "hud",
+   "element": "blood",
+   "name": "暴擊數字",
+   "palette": "blood",
+   "duration_s": 0.667
+  },
+  "tier_fire_1": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_fire_1.png",
+   "frame_size": [
+    136,
+    56
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8235,
+    0.5
+   ],
+   "source": "pixelfx fire/fireball",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "火",
+   "name": "火球術·火球術",
+   "palette": "fire",
+   "duration_s": 0.333,
+   "line": "fire",
+   "kind": "shot",
+   "tier": 1,
+   "count": 1,
+   "scale": 1,
+   "damage": 1,
+   "spread": 0,
+   "hit": "skill_fire_impact"
+  },
+  "tier_fire_2": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_fire_2.png",
+   "frame_size": [
+    136,
+    56
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8235,
+    0.5
+   ],
+   "source": "pixelfx fire/fireball",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "火",
+   "name": "火球術·烈焰連珠",
+   "palette": "fire_ember",
+   "duration_s": 0.333,
+   "line": "fire",
+   "kind": "shot",
+   "tier": 2,
+   "count": 2,
+   "scale": 1.2,
+   "damage": 1.18,
+   "spread": 0.14,
+   "hit": "skill_fire_impact"
+  },
+  "tier_fire_3": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_fire_3.png",
+   "frame_size": [
+    136,
+    56
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8235,
+    0.5
+   ],
+   "source": "pixelfx fire/fireball",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "火",
+   "name": "火球術·流星火雨",
+   "palette": "fire_white",
+   "duration_s": 0.333,
+   "line": "fire",
+   "kind": "shot",
+   "tier": 3,
+   "count": 3,
+   "scale": 1.42,
+   "damage": 1.42,
+   "spread": 0.2,
+   "hit": "skill_fire_impact"
+  },
+  "tier_water_1": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_water_1.png",
+   "frame_size": [
+    100,
+    108
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9259
+   ],
+   "source": "pixelfx water/water-orb",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "冰",
+   "name": "水球術·水球術",
+   "palette": "ice",
+   "duration_s": 0.333,
+   "line": "water",
+   "kind": "shot",
+   "tier": 1,
+   "count": 1,
+   "scale": 1,
+   "damage": 1,
+   "spread": 0,
+   "hit": "skill_water_burst"
+  },
+  "tier_water_2": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_water_2.png",
+   "frame_size": [
+    100,
+    108
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9259
+   ],
+   "source": "pixelfx water/water-orb",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "冰",
+   "name": "水球術·潮汐水球",
+   "palette": "water_tide",
+   "duration_s": 0.333,
+   "line": "water",
+   "kind": "shot",
+   "tier": 2,
+   "count": 2,
+   "scale": 1.22,
+   "damage": 1.18,
+   "spread": 0.15,
+   "hit": "skill_water_burst"
+  },
+  "tier_water_3": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_water_3.png",
+   "frame_size": [
+    100,
+    108
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9259
+   ],
+   "source": "pixelfx water/water-orb",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "冰",
+   "name": "水球術·深淵水球",
+   "palette": "water_abyss",
+   "duration_s": 0.333,
+   "line": "water",
+   "kind": "shot",
+   "tier": 3,
+   "count": 3,
+   "scale": 1.46,
+   "damage": 1.44,
+   "spread": 0.21,
+   "hit": "skill_water_burst"
+  },
+  "tier_ice_1": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_ice_1.png",
+   "frame_size": [
+    176,
+    64
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8295,
+    0.5
+   ],
+   "source": "pixelfx ice/ice-lance",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "冰",
+   "name": "寒冰槍·寒冰槍",
+   "palette": "ice",
+   "duration_s": 0.333,
+   "line": "ice",
+   "kind": "shot",
+   "tier": 1,
+   "count": 1,
+   "scale": 1,
+   "damage": 1,
+   "spread": 0,
+   "hit": "skill_water_burst"
+  },
+  "tier_ice_2": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_ice_2.png",
+   "frame_size": [
+    176,
+    64
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8295,
+    0.5
+   ],
+   "source": "pixelfx ice/ice-lance",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "冰",
+   "name": "寒冰槍·霜稜槍",
+   "palette": "ice_frost",
+   "duration_s": 0.333,
+   "line": "ice",
+   "kind": "shot",
+   "tier": 2,
+   "count": 2,
+   "scale": 1.18,
+   "damage": 1.16,
+   "spread": 0.13,
+   "hit": "skill_water_burst"
+  },
+  "tier_ice_3": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_ice_3.png",
+   "frame_size": [
+    176,
+    64
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8295,
+    0.5
+   ],
+   "source": "pixelfx ice/ice-lance",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "冰",
+   "name": "寒冰槍·極寒冰矛",
+   "palette": "ice_glacial",
+   "duration_s": 0.333,
+   "line": "ice",
+   "kind": "shot",
+   "tier": 3,
+   "count": 3,
+   "scale": 1.38,
+   "damage": 1.4,
+   "spread": 0.19,
+   "hit": "skill_water_burst"
+  },
+  "tier_lightning_1": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_lightning_1.png",
+   "frame_size": [
+    136,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8846
+   ],
+   "source": "pixelfx lightning/ball-lightning",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "雷",
+   "name": "雷球·雷球",
+   "palette": "lightning",
+   "duration_s": 0.333,
+   "line": "lightning",
+   "kind": "shot",
+   "tier": 1,
+   "count": 1,
+   "scale": 1,
+   "damage": 1,
+   "spread": 0,
+   "hit": "skill_thunderclap"
+  },
+  "tier_lightning_2": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_lightning_2.png",
+   "frame_size": [
+    136,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8846
+   ],
+   "source": "pixelfx lightning/ball-lightning",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "雷",
+   "name": "雷球·蒼雷球",
+   "palette": "lightning_azure",
+   "duration_s": 0.333,
+   "line": "lightning",
+   "kind": "shot",
+   "tier": 2,
+   "count": 2,
+   "scale": 1.2,
+   "damage": 1.18,
+   "spread": 0.15,
+   "hit": "skill_thunderclap"
+  },
+  "tier_lightning_3": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_lightning_3.png",
+   "frame_size": [
+    136,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8846
+   ],
+   "source": "pixelfx lightning/ball-lightning",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "雷",
+   "name": "雷球·天罰雷球",
+   "palette": "lightning_white",
+   "duration_s": 0.333,
+   "line": "lightning",
+   "kind": "shot",
+   "tier": 3,
+   "count": 3,
+   "scale": 1.42,
+   "damage": 1.45,
+   "spread": 0.21,
+   "hit": "skill_thunderclap"
+  },
+  "tier_poison_1": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_poison_1.png",
+   "frame_size": [
+    256,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "source": "pixelfx nature/poison-cloud",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "毒",
+   "name": "毒霧球·毒霧球",
+   "palette": "poison",
+   "duration_s": 0.333,
+   "line": "poison",
+   "kind": "shot",
+   "tier": 1,
+   "count": 1,
+   "scale": 1,
+   "damage": 1,
+   "spread": 0,
+   "hit": "skill_toxic_burst"
+  },
+  "tier_poison_2": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_poison_2.png",
+   "frame_size": [
+    256,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "source": "pixelfx nature/poison-cloud",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "毒",
+   "name": "毒霧球·腐蝕毒球",
+   "palette": "poison_acid",
+   "duration_s": 0.333,
+   "line": "poison",
+   "kind": "shot",
+   "tier": 2,
+   "count": 2,
+   "scale": 1.22,
+   "damage": 1.18,
+   "spread": 0.15,
+   "hit": "skill_toxic_burst"
+  },
+  "tier_poison_3": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_poison_3.png",
+   "frame_size": [
+    256,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "source": "pixelfx nature/poison-cloud",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "毒",
+   "name": "毒霧球·瘴氣毒球",
+   "palette": "poison_violet",
+   "duration_s": 0.333,
+   "line": "poison",
+   "kind": "shot",
+   "tier": 3,
+   "count": 3,
+   "scale": 1.44,
+   "damage": 1.42,
+   "spread": 0.21,
+   "hit": "skill_toxic_burst"
+  },
+  "tier_holy_1": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_holy_1.png",
+   "frame_size": [
+    208,
+    112
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1154,
+    0.9286
+   ],
+   "source": "pixelfx projectiles/magic-missile",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "光",
+   "name": "聖光彈·聖光彈",
+   "palette": "holy",
+   "duration_s": 0.333,
+   "line": "holy",
+   "kind": "shot",
+   "tier": 1,
+   "count": 1,
+   "scale": 1,
+   "damage": 1,
+   "spread": 0,
+   "hit": "skill_holy_smite"
+  },
+  "tier_holy_2": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_holy_2.png",
+   "frame_size": [
+    208,
+    112
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1154,
+    0.9286
+   ],
+   "source": "pixelfx projectiles/magic-missile",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "光",
+   "name": "聖光彈·審判光彈",
+   "palette": "holy_pure",
+   "duration_s": 0.333,
+   "line": "holy",
+   "kind": "shot",
+   "tier": 2,
+   "count": 2,
+   "scale": 1.2,
+   "damage": 1.18,
+   "spread": 0.14,
+   "hit": "skill_holy_smite"
+  },
+  "tier_holy_3": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_holy_3.png",
+   "frame_size": [
+    208,
+    112
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1154,
+    0.9286
+   ],
+   "source": "pixelfx projectiles/magic-missile",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "光",
+   "name": "聖光彈·聖裁光彈",
+   "palette": "holy_radiant",
+   "duration_s": 0.333,
+   "line": "holy",
+   "kind": "shot",
+   "tier": 3,
+   "count": 3,
+   "scale": 1.42,
+   "damage": 1.44,
+   "spread": 0.2,
+   "hit": "skill_holy_smite"
+  },
+  "tier_shadow_1": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_shadow_1.png",
+   "frame_size": [
+    168,
+    160
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9375
+   ],
+   "source": "pixelfx shadow/void-orb",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "暗",
+   "name": "虛空球·虛空球",
+   "palette": "shadow",
+   "duration_s": 0.333,
+   "line": "shadow",
+   "kind": "shot",
+   "tier": 1,
+   "count": 1,
+   "scale": 1,
+   "damage": 1,
+   "spread": 0,
+   "hit": "skill_shadow_burst"
+  },
+  "tier_shadow_2": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_shadow_2.png",
+   "frame_size": [
+    168,
+    160
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9375
+   ],
+   "source": "pixelfx shadow/void-orb",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "暗",
+   "name": "虛空球·深淵暗球",
+   "palette": "shadow_abyss",
+   "duration_s": 0.333,
+   "line": "shadow",
+   "kind": "shot",
+   "tier": 2,
+   "count": 2,
+   "scale": 1.22,
+   "damage": 1.18,
+   "spread": 0.15,
+   "hit": "skill_shadow_burst"
+  },
+  "tier_shadow_3": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_shadow_3.png",
+   "frame_size": [
+    168,
+    160
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9375
+   ],
+   "source": "pixelfx shadow/void-orb",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "暗",
+   "name": "虛空球·虛空吞噬",
+   "palette": "shadow_void",
+   "duration_s": 0.333,
+   "line": "shadow",
+   "kind": "shot",
+   "tier": 3,
+   "count": 3,
+   "scale": 1.46,
+   "damage": 1.46,
+   "spread": 0.21,
+   "hit": "skill_shadow_burst"
+  },
+  "tier_tornado_1": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_tornado_1.png",
+   "frame_size": [
+    196,
+    168
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9048
+   ],
+   "source": "pixelfx nature/tornado",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate_tiers",
+   "owner": "hero",
+   "element": "風",
+   "name": "旋風·旋風",
+   "palette": "wind",
+   "duration_s": 0.333,
+   "line": "tornado",
+   "kind": "ultimate",
+   "tier": 1,
+   "count": 1,
+   "scale": 1,
+   "damage": 1,
+   "spread": 0,
+   "hit": ""
+  },
+  "tier_tornado_2": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_tornado_2.png",
+   "frame_size": [
+    196,
+    168
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9048
+   ],
+   "source": "pixelfx nature/tornado",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate_tiers",
+   "owner": "hero",
+   "element": "風",
+   "name": "旋風·暴風龍卷",
+   "palette": "wind_storm",
+   "duration_s": 0.333,
+   "line": "tornado",
+   "kind": "ultimate",
+   "tier": 2,
+   "count": 2,
+   "scale": 1.3,
+   "damage": 1.25,
+   "spread": 0.45,
+   "hit": ""
+  },
+  "tier_tornado_3": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_tornado_3.png",
+   "frame_size": [
+    196,
+    168
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9048
+   ],
+   "source": "pixelfx nature/tornado",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate_tiers",
+   "owner": "hero",
+   "element": "風",
+   "name": "旋風·虛空龍卷",
+   "palette": "wind_void",
+   "duration_s": 0.333,
+   "line": "tornado",
+   "kind": "ultimate",
+   "tier": 3,
+   "count": 3,
+   "scale": 1.62,
+   "damage": 1.55,
+   "spread": 0.52,
+   "hit": ""
+  },
+  "tier_tide_fire_1": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_tide_fire_1.png",
+   "frame_size": [
+    224,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7188
+   ],
+   "source": "pixelfx fire/fire-ring",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate_tiers",
+   "owner": "hero",
+   "element": "火",
+   "name": "焰潮·焰潮",
+   "palette": "fire",
+   "duration_s": 0.333,
+   "line": "tide_fire",
+   "kind": "ultimate",
+   "tier": 1,
+   "count": 1,
+   "scale": 1,
+   "damage": 1,
+   "spread": 0,
+   "hit": ""
+  },
+  "tier_tide_fire_2": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_tide_fire_2.png",
+   "frame_size": [
+    224,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7188
+   ],
+   "source": "pixelfx fire/fire-ring",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate_tiers",
+   "owner": "hero",
+   "element": "火",
+   "name": "焰潮·烈焰潮",
+   "palette": "fire_ember",
+   "duration_s": 0.333,
+   "line": "tide_fire",
+   "kind": "ultimate",
+   "tier": 2,
+   "count": 2,
+   "scale": 1.3,
+   "damage": 1.25,
+   "spread": 0.45,
+   "hit": ""
+  },
+  "tier_tide_fire_3": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_tide_fire_3.png",
+   "frame_size": [
+    224,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7188
+   ],
+   "source": "pixelfx fire/fire-ring",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate_tiers",
+   "owner": "hero",
+   "element": "火",
+   "name": "焰潮·末日焰潮",
+   "palette": "fire_white",
+   "duration_s": 0.333,
+   "line": "tide_fire",
+   "kind": "ultimate",
+   "tier": 3,
+   "count": 3,
+   "scale": 1.62,
+   "damage": 1.55,
+   "spread": 0.52,
+   "hit": ""
+  },
+  "tier_tide_ice_1": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_tide_ice_1.png",
+   "frame_size": [
+    128,
+    116
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8793
+   ],
+   "source": "pixelfx ice/blizzard-vortex",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate_tiers",
+   "owner": "hero",
+   "element": "冰",
+   "name": "冰潮·冰潮",
+   "palette": "ice",
+   "duration_s": 0.333,
+   "line": "tide_ice",
+   "kind": "ultimate",
+   "tier": 1,
+   "count": 1,
+   "scale": 1,
+   "damage": 1,
+   "spread": 0,
+   "hit": ""
+  },
+  "tier_tide_ice_2": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_tide_ice_2.png",
+   "frame_size": [
+    128,
+    116
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8793
+   ],
+   "source": "pixelfx ice/blizzard-vortex",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate_tiers",
+   "owner": "hero",
+   "element": "冰",
+   "name": "冰潮·極寒冰潮",
+   "palette": "ice_frost",
+   "duration_s": 0.333,
+   "line": "tide_ice",
+   "kind": "ultimate",
+   "tier": 2,
+   "count": 2,
+   "scale": 1.3,
+   "damage": 1.25,
+   "spread": 0.45,
+   "hit": ""
+  },
+  "tier_tide_ice_3": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_tide_ice_3.png",
+   "frame_size": [
+    128,
+    116
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8793
+   ],
+   "source": "pixelfx ice/blizzard-vortex",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate_tiers",
+   "owner": "hero",
+   "element": "冰",
+   "name": "冰潮·永凍冰潮",
+   "palette": "ice_glacial",
+   "duration_s": 0.333,
+   "line": "tide_ice",
+   "kind": "ultimate",
+   "tier": 3,
+   "count": 3,
+   "scale": 1.62,
+   "damage": 1.55,
+   "spread": 0.52,
+   "hit": ""
+  },
+  "tier_tide_storm_1": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_tide_storm_1.png",
+   "frame_size": [
+    168,
+    176
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9318
+   ],
+   "source": "pixelfx lightning/storm-cloud",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate_tiers",
+   "owner": "hero",
+   "element": "雷",
+   "name": "雷潮·雷潮",
+   "palette": "lightning",
+   "duration_s": 0.333,
+   "line": "tide_storm",
+   "kind": "ultimate",
+   "tier": 1,
+   "count": 1,
+   "scale": 1,
+   "damage": 1,
+   "spread": 0,
+   "hit": ""
+  },
+  "tier_tide_storm_2": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_tide_storm_2.png",
+   "frame_size": [
+    168,
+    176
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9318
+   ],
+   "source": "pixelfx lightning/storm-cloud",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate_tiers",
+   "owner": "hero",
+   "element": "雷",
+   "name": "雷潮·雷暴潮",
+   "palette": "lightning_azure",
+   "duration_s": 0.333,
+   "line": "tide_storm",
+   "kind": "ultimate",
+   "tier": 2,
+   "count": 2,
+   "scale": 1.3,
+   "damage": 1.25,
+   "spread": 0.45,
+   "hit": ""
+  },
+  "tier_tide_storm_3": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_tide_storm_3.png",
+   "frame_size": [
+    168,
+    176
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9318
+   ],
+   "source": "pixelfx lightning/storm-cloud",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate_tiers",
+   "owner": "hero",
+   "element": "雷",
+   "name": "雷潮·天罰雷潮",
+   "palette": "lightning_white",
+   "duration_s": 0.333,
+   "line": "tide_storm",
+   "kind": "ultimate",
+   "tier": 3,
+   "count": 3,
+   "scale": 1.62,
+   "damage": 1.55,
+   "spread": 0.52,
+   "hit": ""
+  },
+  "tier_tide_shadow_1": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_tide_shadow_1.png",
+   "frame_size": [
+    184,
+    132
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9394
+   ],
+   "source": "pixelfx shadow/black-hole",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate_tiers",
+   "owner": "hero",
+   "element": "暗",
+   "name": "暗潮·暗潮",
+   "palette": "shadow",
+   "duration_s": 0.333,
+   "line": "tide_shadow",
+   "kind": "ultimate",
+   "tier": 1,
+   "count": 1,
+   "scale": 1,
+   "damage": 1,
+   "spread": 0,
+   "hit": ""
+  },
+  "tier_tide_shadow_2": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_tide_shadow_2.png",
+   "frame_size": [
+    184,
+    132
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9394
+   ],
+   "source": "pixelfx shadow/black-hole",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate_tiers",
+   "owner": "hero",
+   "element": "暗",
+   "name": "暗潮·深淵暗潮",
+   "palette": "shadow_abyss",
+   "duration_s": 0.333,
+   "line": "tide_shadow",
+   "kind": "ultimate",
+   "tier": 2,
+   "count": 2,
+   "scale": 1.3,
+   "damage": 1.25,
+   "spread": 0.45,
+   "hit": ""
+  },
+  "tier_tide_shadow_3": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_tide_shadow_3.png",
+   "frame_size": [
+    184,
+    132
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9394
+   ],
+   "source": "pixelfx shadow/black-hole",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ultimate_tiers",
+   "owner": "hero",
+   "element": "暗",
+   "name": "暗潮·虛空暗潮",
+   "palette": "shadow_void",
+   "duration_s": 0.333,
+   "line": "tide_shadow",
+   "kind": "ultimate",
+   "tier": 3,
+   "count": 3,
+   "scale": 1.62,
+   "damage": 1.55,
+   "spread": 0.52,
+   "hit": ""
+  },
+  "tier_slash_1": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_slash_1.png",
+   "frame_size": [
+    136,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.3235,
+    0.8846
+   ],
+   "source": "pixelfx melee/sword-slash",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "風",
+   "name": "劍斬·新月劍斬",
+   "palette": "ice",
+   "duration_s": 0.333,
+   "line": "slash",
+   "kind": "melee",
+   "tier": 1,
+   "count": 1,
+   "scale": 1,
+   "damage": 1,
+   "spread": 0,
+   "hit": ""
+  },
+  "tier_slash_2": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_slash_2.png",
+   "frame_size": [
+    136,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.3235,
+    0.8846
+   ],
+   "source": "pixelfx melee/sword-slash",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "風",
+   "name": "劍斬·交錯雙斬",
+   "palette": "wind_storm",
+   "duration_s": 0.333,
+   "line": "slash",
+   "kind": "melee",
+   "tier": 2,
+   "count": 2,
+   "scale": 1.26,
+   "damage": 1.25,
+   "spread": 0.5,
+   "hit": ""
+  },
+  "tier_slash_3": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/tier_slash_3.png",
+   "frame_size": [
+    136,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.3235,
+    0.8846
+   ],
+   "source": "pixelfx melee/sword-slash",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "shot_tiers",
+   "owner": "hero",
+   "element": "風",
+   "name": "劍斬·烈焰重斬",
+   "palette": "fire_white",
+   "duration_s": 0.333,
+   "line": "slash",
+   "kind": "melee",
+   "tier": 3,
+   "count": 3,
+   "scale": 1.56,
+   "damage": 1.55,
+   "spread": 0.6,
+   "hit": ""
+  },
+  "unit_modern_forest_mob_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_forest_mob_bolt.png",
+   "frame_size": [
+    212,
+    132
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8939
+   ],
+   "source": "pixelfx nature/spore-burst",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "mob",
+   "element": "poison",
+   "name": "現代世界 · 森林·普通怪物弹道",
+   "palette": "poison",
+   "duration_s": 0.25,
+   "theme": "modern_forest",
+   "slot": "mob_bolt",
+   "slot_kind": "projectile"
+  },
+  "unit_modern_forest_mob_special": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_forest_mob_special.png",
+   "frame_size": [
+    128,
+    96
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8125
+   ],
+   "source": "pixelfx nature/root-snare",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "mob",
+   "element": "poison",
+   "name": "現代世界 · 森林·怪物特殊攻击弹道",
+   "palette": "poison",
+   "duration_s": 0.333,
+   "theme": "modern_forest",
+   "slot": "mob_special",
+   "slot_kind": "projectile"
+  },
+  "unit_modern_forest_boss_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_forest_boss_bolt.png",
+   "frame_size": [
+    196,
+    168
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9048
+   ],
+   "source": "pixelfx nature/tornado",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "boss",
+   "element": "poison",
+   "name": "現代世界 · 森林·Boss 技能弹道",
+   "palette": "wind",
+   "duration_s": 0.333,
+   "theme": "modern_forest",
+   "slot": "boss_bolt",
+   "slot_kind": "projectile"
+  },
+  "unit_modern_forest_boss_nova": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_forest_boss_nova.png",
+   "frame_size": [
+    288,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8462
+   ],
+   "source": "pixelfx nature/quake",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "boss",
+   "element": "poison",
+   "name": "現代世界 · 森林·Boss 大招范围",
+   "palette": "earth",
+   "duration_s": 0.333,
+   "theme": "modern_forest",
+   "slot": "boss_nova",
+   "slot_kind": "aoe"
+  },
+  "unit_modern_forest_crystal_aura": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_forest_crystal_aura.png",
+   "frame_size": [
+    136,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "source": "pixelfx arcane/rune-circle",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "poison",
+   "name": "現代世界 · 森林·水晶光环",
+   "palette": "poison",
+   "duration_s": 0.667,
+   "theme": "modern_forest",
+   "slot": "crystal_aura",
+   "slot_kind": "aura"
+  },
+  "unit_modern_forest_crystal_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_forest_crystal_attack.png",
+   "frame_size": [
+    264,
+    100
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.0985,
+    0.84
+   ],
+   "source": "pixelfx arcane/arcane-beam",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "poison",
+   "name": "現代世界 · 森林·水晶自动攻击",
+   "palette": "wind",
+   "duration_s": 0.25,
+   "theme": "modern_forest",
+   "slot": "crystal_attack",
+   "slot_kind": "projectile"
+  },
+  "unit_modern_forest_crystal_active": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_forest_crystal_active.png",
+   "frame_size": [
+    256,
+    136
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7647
+   ],
+   "source": "pixelfx holy/heal-aoe",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "poison",
+   "name": "現代世界 · 森林·水晶主动技能",
+   "palette": "poison",
+   "duration_s": 0.333,
+   "theme": "modern_forest",
+   "slot": "crystal_active",
+   "slot_kind": "aoe"
+  },
+  "unit_modern_forest_tower_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_forest_tower_attack.png",
+   "frame_size": [
+    112,
+    32
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8214,
+    0.5
+   ],
+   "source": "pixelfx projectiles/arrow",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "poison",
+   "name": "現代世界 · 森林·箭塔攻击弹道",
+   "palette": "wind",
+   "duration_s": 0.25,
+   "theme": "modern_forest",
+   "slot": "tower_attack",
+   "slot_kind": "projectile"
+  },
+  "unit_modern_forest_tower_revive": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_forest_tower_revive.png",
+   "frame_size": [
+    128,
+    150
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9067
+   ],
+   "source": "pixelfx spawn/respawn-beam",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "poison",
+   "name": "現代世界 · 森林·复苏箭塔修复特效",
+   "palette": "holy",
+   "duration_s": 0.667,
+   "theme": "modern_forest",
+   "slot": "tower_revive",
+   "slot_kind": "aura"
+  },
+  "unit_modern_forest_soldier_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_forest_soldier_attack.png",
+   "frame_size": [
+    136,
+    104
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.3235,
+    0.8846
+   ],
+   "source": "pixelfx melee/sword-slash",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "poison",
+   "name": "現代世界 · 森林·小士兵攻击",
+   "palette": "wind",
+   "duration_s": 0.25,
+   "theme": "modern_forest",
+   "slot": "soldier_attack",
+   "slot_kind": "melee"
+  },
+  "unit_modern_forest_soldier_elite": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_forest_soldier_elite.png",
+   "frame_size": [
+    148,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.2432,
+    0.8269
+   ],
+   "source": "pixelfx melee/dagger-flurry",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "poison",
+   "name": "現代世界 · 森林·精英士兵技能",
+   "palette": "wind",
+   "duration_s": 0.333,
+   "theme": "modern_forest",
+   "slot": "soldier_elite",
+   "slot_kind": "aoe"
+  },
+  "unit_ember_candle_mob_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_ember_candle_mob_bolt.png",
+   "frame_size": [
+    136,
+    56
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8235,
+    0.5
+   ],
+   "source": "pixelfx fire/fireball",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "mob",
+   "element": "fire",
+   "name": "焰燭騎團·普通怪物弹道",
+   "palette": "fire",
+   "duration_s": 0.25,
+   "theme": "ember_candle",
+   "slot": "mob_bolt",
+   "slot_kind": "projectile"
+  },
+  "unit_ember_candle_mob_special": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_ember_candle_mob_special.png",
+   "frame_size": [
+    184,
+    256
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9063
+   ],
+   "source": "pixelfx fire/flame-pillar",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "mob",
+   "element": "fire",
+   "name": "焰燭騎團·怪物特殊攻击弹道",
+   "palette": "fire_ember",
+   "duration_s": 0.333,
+   "theme": "ember_candle",
+   "slot": "mob_special",
+   "slot_kind": "projectile"
+  },
+  "unit_ember_candle_boss_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_ember_candle_boss_bolt.png",
+   "frame_size": [
+    272,
+    232
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5515,
+    0.8966
+   ],
+   "source": "pixelfx fire/meteor",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "boss",
+   "element": "fire",
+   "name": "焰燭騎團·Boss 技能弹道",
+   "palette": "fire_ember",
+   "duration_s": 0.333,
+   "theme": "ember_candle",
+   "slot": "boss_bolt",
+   "slot_kind": "projectile"
+  },
+  "unit_ember_candle_boss_nova": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_ember_candle_boss_nova.png",
+   "frame_size": [
+    224,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7188
+   ],
+   "source": "pixelfx fire/fire-ring",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "boss",
+   "element": "fire",
+   "name": "焰燭騎團·Boss 大招范围",
+   "palette": "fire_white",
+   "duration_s": 0.333,
+   "theme": "ember_candle",
+   "slot": "boss_nova",
+   "slot_kind": "aoe"
+  },
+  "unit_ember_candle_crystal_aura": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_ember_candle_crystal_aura.png",
+   "frame_size": [
+    112,
+    148
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9189
+   ],
+   "source": "pixelfx fire/brazier",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "fire",
+   "name": "焰燭騎團·水晶光环",
+   "palette": "fire",
+   "duration_s": 0.667,
+   "theme": "ember_candle",
+   "slot": "crystal_aura",
+   "slot_kind": "aura"
+  },
+  "unit_ember_candle_crystal_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_ember_candle_crystal_attack.png",
+   "frame_size": [
+    136,
+    56
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8235,
+    0.5
+   ],
+   "source": "pixelfx fire/fireball",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "fire",
+   "name": "焰燭騎團·水晶自动攻击",
+   "palette": "fire_ember",
+   "duration_s": 0.25,
+   "theme": "ember_candle",
+   "slot": "crystal_attack",
+   "slot_kind": "projectile"
+  },
+  "unit_ember_candle_crystal_active": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_ember_candle_crystal_active.png",
+   "frame_size": [
+    224,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7188
+   ],
+   "source": "pixelfx fire/fire-ring",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "fire",
+   "name": "焰燭騎團·水晶主动技能",
+   "palette": "fire_white",
+   "duration_s": 0.333,
+   "theme": "ember_candle",
+   "slot": "crystal_active",
+   "slot_kind": "aoe"
+  },
+  "unit_ember_candle_tower_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_ember_candle_tower_attack.png",
+   "frame_size": [
+    128,
+    32
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8438,
+    0.5
+   ],
+   "source": "pixelfx projectiles/laser-bolt",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "fire",
+   "name": "焰燭騎團·箭塔攻击弹道",
+   "palette": "fire",
+   "duration_s": 0.25,
+   "theme": "ember_candle",
+   "slot": "tower_attack",
+   "slot_kind": "projectile"
+  },
+  "unit_ember_candle_tower_revive": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_ember_candle_tower_revive.png",
+   "frame_size": [
+    128,
+    150
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9067
+   ],
+   "source": "pixelfx spawn/respawn-beam",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "fire",
+   "name": "焰燭騎團·复苏箭塔修复特效",
+   "palette": "fire_ember",
+   "duration_s": 0.667,
+   "theme": "ember_candle",
+   "slot": "tower_revive",
+   "slot_kind": "aura"
+  },
+  "unit_ember_candle_soldier_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_ember_candle_soldier_attack.png",
+   "frame_size": [
+    208,
+    116
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.3269,
+    0.8276
+   ],
+   "source": "pixelfx melee/heavy-cleave",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "fire",
+   "name": "焰燭騎團·小士兵攻击",
+   "palette": "fire",
+   "duration_s": 0.25,
+   "theme": "ember_candle",
+   "slot": "soldier_attack",
+   "slot_kind": "melee"
+  },
+  "unit_ember_candle_soldier_elite": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_ember_candle_soldier_elite.png",
+   "frame_size": [
+    216,
+    136
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.3889,
+    0.7794
+   ],
+   "source": "pixelfx impacts/crit-hit",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "fire",
+   "name": "焰燭騎團·精英士兵技能",
+   "palette": "fire_ember",
+   "duration_s": 0.333,
+   "theme": "ember_candle",
+   "slot": "soldier_elite",
+   "slot_kind": "aoe"
+  },
+  "unit_void_cult_mob_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_void_cult_mob_bolt.png",
+   "frame_size": [
+    168,
+    160
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9375
+   ],
+   "source": "pixelfx shadow/void-orb",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "mob",
+   "element": "shadow",
+   "name": "虛空教團·普通怪物弹道",
+   "palette": "shadow",
+   "duration_s": 0.25,
+   "theme": "void_cult",
+   "slot": "mob_bolt",
+   "slot_kind": "projectile"
+  },
+  "unit_void_cult_mob_special": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_void_cult_mob_special.png",
+   "frame_size": [
+    208,
+    120
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1923,
+    0.9167
+   ],
+   "source": "pixelfx shadow/soul-drain",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "mob",
+   "element": "shadow",
+   "name": "虛空教團·怪物特殊攻击弹道",
+   "palette": "shadow_abyss",
+   "duration_s": 0.333,
+   "theme": "void_cult",
+   "slot": "mob_special",
+   "slot_kind": "projectile"
+  },
+  "unit_void_cult_boss_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_void_cult_boss_bolt.png",
+   "frame_size": [
+    136,
+    116
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.931
+   ],
+   "source": "pixelfx shadow/necro-skulls",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "boss",
+   "element": "shadow",
+   "name": "虛空教團·Boss 技能弹道",
+   "palette": "shadow_void",
+   "duration_s": 0.333,
+   "theme": "void_cult",
+   "slot": "boss_bolt",
+   "slot_kind": "projectile"
+  },
+  "unit_void_cult_boss_nova": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_void_cult_boss_nova.png",
+   "frame_size": [
+    184,
+    132
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9394
+   ],
+   "source": "pixelfx shadow/black-hole",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "boss",
+   "element": "shadow",
+   "name": "虛空教團·Boss 大招范围",
+   "palette": "shadow_void",
+   "duration_s": 0.333,
+   "theme": "void_cult",
+   "slot": "boss_nova",
+   "slot_kind": "aoe"
+  },
+  "unit_void_cult_crystal_aura": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_void_cult_crystal_aura.png",
+   "frame_size": [
+    168,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.875
+   ],
+   "source": "pixelfx shadow/hex-sigil",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "shadow",
+   "name": "虛空教團·水晶光环",
+   "palette": "shadow",
+   "duration_s": 0.667,
+   "theme": "void_cult",
+   "slot": "crystal_aura",
+   "slot_kind": "aura"
+  },
+  "unit_void_cult_crystal_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_void_cult_crystal_attack.png",
+   "frame_size": [
+    168,
+    160
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9375
+   ],
+   "source": "pixelfx shadow/void-orb",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "shadow",
+   "name": "虛空教團·水晶自动攻击",
+   "palette": "shadow_abyss",
+   "duration_s": 0.25,
+   "theme": "void_cult",
+   "slot": "crystal_attack",
+   "slot_kind": "projectile"
+  },
+  "unit_void_cult_crystal_active": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_void_cult_crystal_active.png",
+   "frame_size": [
+    280,
+    248
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8306
+   ],
+   "source": "pixelfx shadow/dark-explosion",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "shadow",
+   "name": "虛空教團·水晶主动技能",
+   "palette": "shadow_void",
+   "duration_s": 0.333,
+   "theme": "void_cult",
+   "slot": "crystal_active",
+   "slot_kind": "aoe"
+  },
+  "unit_void_cult_tower_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_void_cult_tower_attack.png",
+   "frame_size": [
+    128,
+    32
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8438,
+    0.5
+   ],
+   "source": "pixelfx projectiles/laser-bolt",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "shadow",
+   "name": "虛空教團·箭塔攻击弹道",
+   "palette": "shadow",
+   "duration_s": 0.25,
+   "theme": "void_cult",
+   "slot": "tower_attack",
+   "slot_kind": "projectile"
+  },
+  "unit_void_cult_tower_revive": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_void_cult_tower_revive.png",
+   "frame_size": [
+    208,
+    150
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8133
+   ],
+   "source": "pixelfx spawn/spawn-portal",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "shadow",
+   "name": "虛空教團·复苏箭塔修复特效",
+   "palette": "shadow",
+   "duration_s": 0.667,
+   "theme": "void_cult",
+   "slot": "tower_revive",
+   "slot_kind": "aura"
+  },
+  "unit_void_cult_soldier_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_void_cult_soldier_attack.png",
+   "frame_size": [
+    148,
+    104
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.2432,
+    0.8269
+   ],
+   "source": "pixelfx melee/dagger-flurry",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "shadow",
+   "name": "虛空教團·小士兵攻击",
+   "palette": "shadow",
+   "duration_s": 0.25,
+   "theme": "void_cult",
+   "slot": "soldier_attack",
+   "slot_kind": "melee"
+  },
+  "unit_void_cult_soldier_elite": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_void_cult_soldier_elite.png",
+   "frame_size": [
+    184,
+    116
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.4565,
+    0.8448
+   ],
+   "source": "pixelfx melee/scythe-reap",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "shadow",
+   "name": "虛空教團·精英士兵技能",
+   "palette": "shadow_void",
+   "duration_s": 0.333,
+   "theme": "void_cult",
+   "slot": "soldier_elite",
+   "slot_kind": "aoe"
+  },
+  "unit_sunfire_host_mob_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_sunfire_host_mob_bolt.png",
+   "frame_size": [
+    120,
+    52
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.7667,
+    0.5
+   ],
+   "source": "pixelfx projectiles/energy-disc",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "mob",
+   "element": "holy",
+   "name": "日輪血金·普通怪物弹道",
+   "palette": "holy",
+   "duration_s": 0.25,
+   "theme": "sunfire_host",
+   "slot": "mob_bolt",
+   "slot_kind": "projectile"
+  },
+  "unit_sunfire_host_mob_special": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_sunfire_host_mob_special.png",
+   "frame_size": [
+    224,
+    176
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8409
+   ],
+   "source": "pixelfx holy/smite",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "mob",
+   "element": "holy",
+   "name": "日輪血金·怪物特殊攻击弹道",
+   "palette": "holy_radiant",
+   "duration_s": 0.333,
+   "theme": "sunfire_host",
+   "slot": "mob_special",
+   "slot_kind": "projectile"
+  },
+  "unit_sunfire_host_boss_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_sunfire_host_boss_bolt.png",
+   "frame_size": [
+    128,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "source": "pixelfx holy/sunburst",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "boss",
+   "element": "holy",
+   "name": "日輪血金·Boss 技能弹道",
+   "palette": "holy",
+   "duration_s": 0.333,
+   "theme": "sunfire_host",
+   "slot": "boss_bolt",
+   "slot_kind": "projectile"
+  },
+  "unit_sunfire_host_boss_nova": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_sunfire_host_boss_nova.png",
+   "frame_size": [
+    360,
+    300
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8733
+   ],
+   "source": "pixelfx explosions/big-explosion",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "boss",
+   "element": "holy",
+   "name": "日輪血金·Boss 大招范围",
+   "palette": "blood",
+   "duration_s": 0.333,
+   "theme": "sunfire_host",
+   "slot": "boss_nova",
+   "slot_kind": "aoe"
+  },
+  "unit_sunfire_host_crystal_aura": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_sunfire_host_crystal_aura.png",
+   "frame_size": [
+    56,
+    80
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.875
+   ],
+   "source": "pixelfx holy/halo",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "holy",
+   "name": "日輪血金·水晶光环",
+   "palette": "holy_radiant",
+   "duration_s": 0.667,
+   "theme": "sunfire_host",
+   "slot": "crystal_aura",
+   "slot_kind": "aura"
+  },
+  "unit_sunfire_host_crystal_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_sunfire_host_crystal_attack.png",
+   "frame_size": [
+    264,
+    100
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.0985,
+    0.84
+   ],
+   "source": "pixelfx arcane/arcane-beam",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "holy",
+   "name": "日輪血金·水晶自动攻击",
+   "palette": "holy",
+   "duration_s": 0.25,
+   "theme": "sunfire_host",
+   "slot": "crystal_attack",
+   "slot_kind": "projectile"
+  },
+  "unit_sunfire_host_crystal_active": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_sunfire_host_crystal_active.png",
+   "frame_size": [
+    256,
+    136
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7647
+   ],
+   "source": "pixelfx holy/heal-aoe",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "holy",
+   "name": "日輪血金·水晶主动技能",
+   "palette": "holy_radiant",
+   "duration_s": 0.333,
+   "theme": "sunfire_host",
+   "slot": "crystal_active",
+   "slot_kind": "aoe"
+  },
+  "unit_sunfire_host_tower_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_sunfire_host_tower_attack.png",
+   "frame_size": [
+    112,
+    32
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8214,
+    0.5
+   ],
+   "source": "pixelfx projectiles/arrow",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "holy",
+   "name": "日輪血金·箭塔攻击弹道",
+   "palette": "holy",
+   "duration_s": 0.25,
+   "theme": "sunfire_host",
+   "slot": "tower_attack",
+   "slot_kind": "projectile"
+  },
+  "unit_sunfire_host_tower_revive": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_sunfire_host_tower_revive.png",
+   "frame_size": [
+    128,
+    150
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9067
+   ],
+   "source": "pixelfx spawn/respawn-beam",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "holy",
+   "name": "日輪血金·复苏箭塔修复特效",
+   "palette": "holy_radiant",
+   "duration_s": 0.667,
+   "theme": "sunfire_host",
+   "slot": "tower_revive",
+   "slot_kind": "aura"
+  },
+  "unit_sunfire_host_soldier_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_sunfire_host_soldier_attack.png",
+   "frame_size": [
+    196,
+    76
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1735,
+    0.8158
+   ],
+   "source": "pixelfx melee/thrust",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "holy",
+   "name": "日輪血金·小士兵攻击",
+   "palette": "holy",
+   "duration_s": 0.25,
+   "theme": "sunfire_host",
+   "slot": "soldier_attack",
+   "slot_kind": "melee"
+  },
+  "unit_sunfire_host_soldier_elite": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_sunfire_host_soldier_elite.png",
+   "frame_size": [
+    200,
+    112
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8571
+   ],
+   "source": "pixelfx impacts/parry",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "holy",
+   "name": "日輪血金·精英士兵技能",
+   "palette": "holy_radiant",
+   "duration_s": 0.333,
+   "theme": "sunfire_host",
+   "slot": "soldier_elite",
+   "slot_kind": "aoe"
+  },
+  "unit_frost_ice_mob_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_frost_ice_mob_bolt.png",
+   "frame_size": [
+    176,
+    64
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8295,
+    0.5
+   ],
+   "source": "pixelfx ice/ice-lance",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "mob",
+   "element": "ice",
+   "name": "霜寒冰原·普通怪物弹道",
+   "palette": "ice",
+   "duration_s": 0.25,
+   "theme": "frost_ice",
+   "slot": "mob_bolt",
+   "slot_kind": "projectile"
+  },
+  "unit_frost_ice_mob_special": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_frost_ice_mob_special.png",
+   "frame_size": [
+    288,
+    192
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7813
+   ],
+   "source": "pixelfx ice/frost-nova",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "mob",
+   "element": "ice",
+   "name": "霜寒冰原·怪物特殊攻击弹道",
+   "palette": "ice_frost",
+   "duration_s": 0.333,
+   "theme": "frost_ice",
+   "slot": "mob_special",
+   "slot_kind": "projectile"
+  },
+  "unit_frost_ice_boss_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_frost_ice_boss_bolt.png",
+   "frame_size": [
+    128,
+    116
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8793
+   ],
+   "source": "pixelfx ice/blizzard-vortex",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "boss",
+   "element": "ice",
+   "name": "霜寒冰原·Boss 技能弹道",
+   "palette": "ice_glacial",
+   "duration_s": 0.333,
+   "theme": "frost_ice",
+   "slot": "boss_bolt",
+   "slot_kind": "projectile"
+  },
+  "unit_frost_ice_boss_nova": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_frost_ice_boss_nova.png",
+   "frame_size": [
+    288,
+    192
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7813
+   ],
+   "source": "pixelfx ice/frost-nova",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "boss",
+   "element": "ice",
+   "name": "霜寒冰原·Boss 大招范围",
+   "palette": "ice_glacial",
+   "duration_s": 0.333,
+   "theme": "frost_ice",
+   "slot": "boss_nova",
+   "slot_kind": "aoe"
+  },
+  "unit_frost_ice_crystal_aura": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_frost_ice_crystal_aura.png",
+   "frame_size": [
+    136,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "source": "pixelfx arcane/rune-circle",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "ice",
+   "name": "霜寒冰原·水晶光环",
+   "palette": "ice",
+   "duration_s": 0.667,
+   "theme": "frost_ice",
+   "slot": "crystal_aura",
+   "slot_kind": "aura"
+  },
+  "unit_frost_ice_crystal_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_frost_ice_crystal_attack.png",
+   "frame_size": [
+    176,
+    64
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8295,
+    0.5
+   ],
+   "source": "pixelfx ice/ice-lance",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "ice",
+   "name": "霜寒冰原·水晶自动攻击",
+   "palette": "ice_glacial",
+   "duration_s": 0.25,
+   "theme": "frost_ice",
+   "slot": "crystal_attack",
+   "slot_kind": "projectile"
+  },
+  "unit_frost_ice_crystal_active": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_frost_ice_crystal_active.png",
+   "frame_size": [
+    288,
+    192
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7813
+   ],
+   "source": "pixelfx ice/frost-nova",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "ice",
+   "name": "霜寒冰原·水晶主动技能",
+   "palette": "ice_glacial",
+   "duration_s": 0.333,
+   "theme": "frost_ice",
+   "slot": "crystal_active",
+   "slot_kind": "aoe"
+  },
+  "unit_frost_ice_tower_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_frost_ice_tower_attack.png",
+   "frame_size": [
+    112,
+    32
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8214,
+    0.5
+   ],
+   "source": "pixelfx projectiles/arrow",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "ice",
+   "name": "霜寒冰原·箭塔攻击弹道",
+   "palette": "ice",
+   "duration_s": 0.25,
+   "theme": "frost_ice",
+   "slot": "tower_attack",
+   "slot_kind": "projectile"
+  },
+  "unit_frost_ice_tower_revive": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_frost_ice_tower_revive.png",
+   "frame_size": [
+    128,
+    150
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9067
+   ],
+   "source": "pixelfx spawn/respawn-beam",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "ice",
+   "name": "霜寒冰原·复苏箭塔修复特效",
+   "palette": "ice",
+   "duration_s": 0.667,
+   "theme": "frost_ice",
+   "slot": "tower_revive",
+   "slot_kind": "aura"
+  },
+  "unit_frost_ice_soldier_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_frost_ice_soldier_attack.png",
+   "frame_size": [
+    196,
+    76
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1735,
+    0.8158
+   ],
+   "source": "pixelfx melee/thrust",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "ice",
+   "name": "霜寒冰原·小士兵攻击",
+   "palette": "ice",
+   "duration_s": 0.25,
+   "theme": "frost_ice",
+   "slot": "soldier_attack",
+   "slot_kind": "melee"
+  },
+  "unit_frost_ice_soldier_elite": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_frost_ice_soldier_elite.png",
+   "frame_size": [
+    216,
+    136
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.3889,
+    0.7794
+   ],
+   "source": "pixelfx impacts/crit-hit",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "ice",
+   "name": "霜寒冰原·精英士兵技能",
+   "palette": "ice_glacial",
+   "duration_s": 0.333,
+   "theme": "frost_ice",
+   "slot": "soldier_elite",
+   "slot_kind": "aoe"
+  },
+  "unit_blood_moon_mob_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_blood_moon_mob_bolt.png",
+   "frame_size": [
+    200,
+    40
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.92,
+    0.45
+   ],
+   "source": "pixelfx projectiles/bullet-tracer",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "mob",
+   "element": "blood",
+   "name": "血月緋紅·普通怪物弹道",
+   "palette": "blood",
+   "duration_s": 0.25,
+   "theme": "blood_moon",
+   "slot": "mob_bolt",
+   "slot_kind": "projectile"
+  },
+  "unit_blood_moon_mob_special": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_blood_moon_mob_special.png",
+   "frame_size": [
+    184,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1957,
+    0.92
+   ],
+   "source": "pixelfx shadow/life-steal",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "mob",
+   "element": "blood",
+   "name": "血月緋紅·怪物特殊攻击弹道",
+   "palette": "blood",
+   "duration_s": 0.333,
+   "theme": "blood_moon",
+   "slot": "mob_special",
+   "slot_kind": "projectile"
+  },
+  "unit_blood_moon_boss_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_blood_moon_boss_bolt.png",
+   "frame_size": [
+    184,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1957,
+    0.92
+   ],
+   "source": "pixelfx shadow/life-steal",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "boss",
+   "element": "blood",
+   "name": "血月緋紅·Boss 技能弹道",
+   "palette": "blood",
+   "duration_s": 0.333,
+   "theme": "blood_moon",
+   "slot": "boss_bolt",
+   "slot_kind": "projectile"
+  },
+  "unit_blood_moon_boss_nova": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_blood_moon_boss_nova.png",
+   "frame_size": [
+    224,
+    200
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "source": "pixelfx explosions/plasma-explosion",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "boss",
+   "element": "blood",
+   "name": "血月緋紅·Boss 大招范围",
+   "palette": "blood",
+   "duration_s": 0.333,
+   "theme": "blood_moon",
+   "slot": "boss_nova",
+   "slot_kind": "aoe"
+  },
+  "unit_blood_moon_crystal_aura": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_blood_moon_crystal_aura.png",
+   "frame_size": [
+    168,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.875
+   ],
+   "source": "pixelfx shadow/hex-sigil",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "blood",
+   "name": "血月緋紅·水晶光环",
+   "palette": "blood",
+   "duration_s": 0.667,
+   "theme": "blood_moon",
+   "slot": "crystal_aura",
+   "slot_kind": "aura"
+  },
+  "unit_blood_moon_crystal_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_blood_moon_crystal_attack.png",
+   "frame_size": [
+    120,
+    52
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.7667,
+    0.5
+   ],
+   "source": "pixelfx projectiles/energy-disc",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "blood",
+   "name": "血月緋紅·水晶自动攻击",
+   "palette": "blood",
+   "duration_s": 0.25,
+   "theme": "blood_moon",
+   "slot": "crystal_attack",
+   "slot_kind": "projectile"
+  },
+  "unit_blood_moon_crystal_active": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_blood_moon_crystal_active.png",
+   "frame_size": [
+    300,
+    240
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8167
+   ],
+   "source": "pixelfx explosions/small-explosion",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "blood",
+   "name": "血月緋紅·水晶主动技能",
+   "palette": "blood",
+   "duration_s": 0.333,
+   "theme": "blood_moon",
+   "slot": "crystal_active",
+   "slot_kind": "aoe"
+  },
+  "unit_blood_moon_tower_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_blood_moon_tower_attack.png",
+   "frame_size": [
+    128,
+    32
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8438,
+    0.5
+   ],
+   "source": "pixelfx projectiles/laser-bolt",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "blood",
+   "name": "血月緋紅·箭塔攻击弹道",
+   "palette": "blood",
+   "duration_s": 0.25,
+   "theme": "blood_moon",
+   "slot": "tower_attack",
+   "slot_kind": "projectile"
+  },
+  "unit_blood_moon_tower_revive": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_blood_moon_tower_revive.png",
+   "frame_size": [
+    96,
+    140
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "source": "pixelfx spawn/soul-rise",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "blood",
+   "name": "血月緋紅·复苏箭塔修复特效",
+   "palette": "blood",
+   "duration_s": 0.667,
+   "theme": "blood_moon",
+   "slot": "tower_revive",
+   "slot_kind": "aura"
+  },
+  "unit_blood_moon_soldier_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_blood_moon_soldier_attack.png",
+   "frame_size": [
+    128,
+    96
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.2813,
+    0.875
+   ],
+   "source": "pixelfx melee/claw-swipe",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "blood",
+   "name": "血月緋紅·小士兵攻击",
+   "palette": "blood",
+   "duration_s": 0.25,
+   "theme": "blood_moon",
+   "slot": "soldier_attack",
+   "slot_kind": "melee"
+  },
+  "unit_blood_moon_soldier_elite": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_blood_moon_soldier_elite.png",
+   "frame_size": [
+    208,
+    116
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.3269,
+    0.8276
+   ],
+   "source": "pixelfx melee/heavy-cleave",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "blood",
+   "name": "血月緋紅·精英士兵技能",
+   "palette": "blood",
+   "duration_s": 0.333,
+   "theme": "blood_moon",
+   "slot": "soldier_elite",
+   "slot_kind": "aoe"
+  },
+  "unit_venom_forest_mob_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_venom_forest_mob_bolt.png",
+   "frame_size": [
+    212,
+    132
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8939
+   ],
+   "source": "pixelfx nature/spore-burst",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "mob",
+   "element": "poison_acid",
+   "name": "毒林秘境·普通怪物弹道",
+   "palette": "poison_acid",
+   "duration_s": 0.25,
+   "theme": "venom_forest",
+   "slot": "mob_bolt",
+   "slot_kind": "projectile"
+  },
+  "unit_venom_forest_mob_special": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_venom_forest_mob_special.png",
+   "frame_size": [
+    216,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.2778,
+    0.8906
+   ],
+   "source": "pixelfx nature/vine-whip",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "mob",
+   "element": "poison_acid",
+   "name": "毒林秘境·怪物特殊攻击弹道",
+   "palette": "poison_acid",
+   "duration_s": 0.333,
+   "theme": "venom_forest",
+   "slot": "mob_special",
+   "slot_kind": "projectile"
+  },
+  "unit_venom_forest_boss_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_venom_forest_boss_bolt.png",
+   "frame_size": [
+    256,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "source": "pixelfx nature/poison-cloud",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "boss",
+   "element": "poison_acid",
+   "name": "毒林秘境·Boss 技能弹道",
+   "palette": "poison_violet",
+   "duration_s": 0.333,
+   "theme": "venom_forest",
+   "slot": "boss_bolt",
+   "slot_kind": "projectile"
+  },
+  "unit_venom_forest_boss_nova": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_venom_forest_boss_nova.png",
+   "frame_size": [
+    176,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "source": "pixelfx nature/toxic-puddle",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "boss",
+   "element": "poison_acid",
+   "name": "毒林秘境·Boss 大招范围",
+   "palette": "poison_violet",
+   "duration_s": 0.333,
+   "theme": "venom_forest",
+   "slot": "boss_nova",
+   "slot_kind": "aoe"
+  },
+  "unit_venom_forest_crystal_aura": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_venom_forest_crystal_aura.png",
+   "frame_size": [
+    124,
+    120
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "source": "pixelfx nature/healing-bloom",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "poison_acid",
+   "name": "毒林秘境·水晶光环",
+   "palette": "poison_acid",
+   "duration_s": 0.667,
+   "theme": "venom_forest",
+   "slot": "crystal_aura",
+   "slot_kind": "aura"
+  },
+  "unit_venom_forest_crystal_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_venom_forest_crystal_attack.png",
+   "frame_size": [
+    184,
+    116
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8621
+   ],
+   "source": "pixelfx nature/acid-splash",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "poison_acid",
+   "name": "毒林秘境·水晶自动攻击",
+   "palette": "poison_acid",
+   "duration_s": 0.25,
+   "theme": "venom_forest",
+   "slot": "crystal_attack",
+   "slot_kind": "projectile"
+  },
+  "unit_venom_forest_crystal_active": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_venom_forest_crystal_active.png",
+   "frame_size": [
+    212,
+    132
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8939
+   ],
+   "source": "pixelfx nature/spore-burst",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "poison_acid",
+   "name": "毒林秘境·水晶主动技能",
+   "palette": "poison_violet",
+   "duration_s": 0.333,
+   "theme": "venom_forest",
+   "slot": "crystal_active",
+   "slot_kind": "aoe"
+  },
+  "unit_venom_forest_tower_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_venom_forest_tower_attack.png",
+   "frame_size": [
+    112,
+    32
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8214,
+    0.5
+   ],
+   "source": "pixelfx projectiles/arrow",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "poison_acid",
+   "name": "毒林秘境·箭塔攻击弹道",
+   "palette": "poison_acid",
+   "duration_s": 0.25,
+   "theme": "venom_forest",
+   "slot": "tower_attack",
+   "slot_kind": "projectile"
+  },
+  "unit_venom_forest_tower_revive": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_venom_forest_tower_revive.png",
+   "frame_size": [
+    128,
+    150
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9067
+   ],
+   "source": "pixelfx spawn/respawn-beam",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "poison_acid",
+   "name": "毒林秘境·复苏箭塔修复特效",
+   "palette": "poison_acid",
+   "duration_s": 0.667,
+   "theme": "venom_forest",
+   "slot": "tower_revive",
+   "slot_kind": "aura"
+  },
+  "unit_venom_forest_soldier_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_venom_forest_soldier_attack.png",
+   "frame_size": [
+    128,
+    96
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.2813,
+    0.875
+   ],
+   "source": "pixelfx melee/claw-swipe",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "poison_acid",
+   "name": "毒林秘境·小士兵攻击",
+   "palette": "poison_acid",
+   "duration_s": 0.25,
+   "theme": "venom_forest",
+   "slot": "soldier_attack",
+   "slot_kind": "melee"
+  },
+  "unit_venom_forest_soldier_elite": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_venom_forest_soldier_elite.png",
+   "frame_size": [
+    148,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.2432,
+    0.8269
+   ],
+   "source": "pixelfx melee/dagger-flurry",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "poison_acid",
+   "name": "毒林秘境·精英士兵技能",
+   "palette": "poison_violet",
+   "duration_s": 0.333,
+   "theme": "venom_forest",
+   "slot": "soldier_elite",
+   "slot_kind": "aoe"
+  },
+  "element_attack_火": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/element_attack_火.png",
+   "frame_size": [
+    136,
+    56
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8235,
+    0.5
+   ],
+   "source": "pixelfx fire/fireball",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "hero",
+   "element": "火",
+   "name": "元素攻擊·火",
+   "palette": "fire",
+   "duration_s": 0.333,
+   "theme": "global",
+   "slot": "element_attack_火",
+   "slot_kind": "projectile"
+  },
+  "element_attack_冰": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/element_attack_冰.png",
+   "frame_size": [
+    176,
+    64
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8295,
+    0.5
+   ],
+   "source": "pixelfx ice/ice-lance",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "hero",
+   "element": "冰",
+   "name": "元素攻擊·冰",
+   "palette": "ice",
+   "duration_s": 0.333,
+   "theme": "global",
+   "slot": "element_attack_冰",
+   "slot_kind": "projectile"
+  },
+  "element_attack_雷": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/element_attack_雷.png",
+   "frame_size": [
+    136,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8846
+   ],
+   "source": "pixelfx lightning/ball-lightning",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "hero",
+   "element": "雷",
+   "name": "元素攻擊·雷",
+   "palette": "lightning",
+   "duration_s": 0.333,
+   "theme": "global",
+   "slot": "element_attack_雷",
+   "slot_kind": "projectile"
+  },
+  "element_attack_毒": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/element_attack_毒.png",
+   "frame_size": [
+    256,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "source": "pixelfx nature/poison-cloud",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "hero",
+   "element": "毒",
+   "name": "元素攻擊·毒",
+   "palette": "poison",
+   "duration_s": 0.333,
+   "theme": "global",
+   "slot": "element_attack_毒",
+   "slot_kind": "projectile"
+  },
+  "element_attack_光": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/element_attack_光.png",
+   "frame_size": [
+    208,
+    112
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.1154,
+    0.9286
+   ],
+   "source": "pixelfx projectiles/magic-missile",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "hero",
+   "element": "光",
+   "name": "元素攻擊·光",
+   "palette": "holy",
+   "duration_s": 0.333,
+   "theme": "global",
+   "slot": "element_attack_光",
+   "slot_kind": "projectile"
+  },
+  "element_attack_暗": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/element_attack_暗.png",
+   "frame_size": [
+    168,
+    160
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9375
+   ],
+   "source": "pixelfx shadow/void-orb",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "hero",
+   "element": "暗",
+   "name": "元素攻擊·暗",
+   "palette": "shadow",
+   "duration_s": 0.333,
+   "theme": "global",
+   "slot": "element_attack_暗",
+   "slot_kind": "projectile"
+  },
+  "element_attack_風": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/element_attack_風.png",
+   "frame_size": [
+    196,
+    168
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9048
+   ],
+   "source": "pixelfx nature/tornado",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "hero",
+   "element": "風",
+   "name": "元素攻擊·風",
+   "palette": "wind",
+   "duration_s": 0.333,
+   "theme": "global",
+   "slot": "element_attack_風",
+   "slot_kind": "projectile"
+  },
+  "amb_modern_forest_sky": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_modern_forest_sky.png",
+   "frame_size": [
+    320,
+    180
+   ],
+   "frame_count": 20,
+   "fps": 8,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.9444
+   ],
+   "source": "pixelfx weather/falling-leaves",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "現代世界 · 森林·全屏天候",
+   "palette": "wind",
+   "duration_s": 2.5,
+   "theme": "modern_forest",
+   "slot": "sky",
+   "slot_kind": "fullscreen",
+   "layer": "sky",
+   "blend": "add"
+  },
+  "amb_modern_forest_landmark": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_modern_forest_landmark.png",
+   "frame_size": [
+    128,
+    128
+   ],
+   "frame_count": 16,
+   "fps": 16,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.875
+   ],
+   "source": "pixelfx fire/campfire",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "現代世界 · 森林·场景地标",
+   "palette": "fire",
+   "duration_s": 1,
+   "theme": "modern_forest",
+   "slot": "landmark",
+   "slot_kind": "prop",
+   "layer": "focus",
+   "blend": "normal"
+  },
+  "amb_modern_forest_portal": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_modern_forest_portal.png",
+   "frame_size": [
+    208,
+    150
+   ],
+   "frame_count": 16,
+   "fps": 16,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.8133
+   ],
+   "source": "pixelfx spawn/spawn-portal",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "現代世界 · 森林·出生/传送门",
+   "palette": "poison",
+   "duration_s": 1,
+   "theme": "modern_forest",
+   "slot": "portal",
+   "slot_kind": "prop",
+   "layer": "focus",
+   "blend": "normal"
+  },
+  "amb_modern_forest_rune": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_modern_forest_rune.png",
+   "frame_size": [
+    136,
+    100
+   ],
+   "frame_count": 16,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "source": "pixelfx arcane/rune-circle",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "現代世界 · 森林·符文圈",
+   "palette": "poison",
+   "duration_s": 1.333,
+   "theme": "modern_forest",
+   "slot": "rune",
+   "slot_kind": "ground",
+   "layer": "ground",
+   "blend": "normal"
+  },
+  "amb_modern_forest_ground": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_modern_forest_ground.png",
+   "frame_size": [
+    176,
+    80
+   ],
+   "frame_count": 16,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.625
+   ],
+   "source": "pixelfx water/rain-splash",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "現代世界 · 森林·地面氛围",
+   "palette": "water_tide",
+   "duration_s": 1.333,
+   "theme": "modern_forest",
+   "slot": "ground",
+   "slot_kind": "ground",
+   "layer": "ground",
+   "blend": "normal"
+  },
+  "amb_ember_candle_sky": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_ember_candle_sky.png",
+   "frame_size": [
+    320,
+    180
+   ],
+   "frame_count": 20,
+   "fps": 8,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.9444
+   ],
+   "source": "pixelfx weather/god-rays",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "焰燭騎團·全屏天候",
+   "palette": "fire_ember",
+   "duration_s": 2.5,
+   "theme": "ember_candle",
+   "slot": "sky",
+   "slot_kind": "fullscreen",
+   "layer": "sky",
+   "blend": "add"
+  },
+  "amb_ember_candle_landmark": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_ember_candle_landmark.png",
+   "frame_size": [
+    112,
+    148
+   ],
+   "frame_count": 16,
+   "fps": 16,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.9189
+   ],
+   "source": "pixelfx fire/brazier",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "焰燭騎團·场景地标",
+   "palette": "fire",
+   "duration_s": 1,
+   "theme": "ember_candle",
+   "slot": "landmark",
+   "slot_kind": "prop",
+   "layer": "focus",
+   "blend": "normal"
+  },
+  "amb_ember_candle_portal": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_ember_candle_portal.png",
+   "frame_size": [
+    208,
+    150
+   ],
+   "frame_count": 16,
+   "fps": 16,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.8133
+   ],
+   "source": "pixelfx spawn/spawn-portal",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "焰燭騎團·出生/传送门",
+   "palette": "fire_ember",
+   "duration_s": 1,
+   "theme": "ember_candle",
+   "slot": "portal",
+   "slot_kind": "prop",
+   "layer": "focus",
+   "blend": "normal"
+  },
+  "amb_ember_candle_rune": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_ember_candle_rune.png",
+   "frame_size": [
+    136,
+    100
+   ],
+   "frame_count": 16,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "source": "pixelfx arcane/rune-circle",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "焰燭騎團·符文圈",
+   "palette": "fire",
+   "duration_s": 1.333,
+   "theme": "ember_candle",
+   "slot": "rune",
+   "slot_kind": "ground",
+   "layer": "ground",
+   "blend": "normal"
+  },
+  "amb_ember_candle_ground": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_ember_candle_ground.png",
+   "frame_size": [
+    128,
+    128
+   ],
+   "frame_count": 16,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.875
+   ],
+   "source": "pixelfx fire/campfire",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "焰燭騎團·地面氛围",
+   "palette": "fire_ember",
+   "duration_s": 1.333,
+   "theme": "ember_candle",
+   "slot": "ground",
+   "slot_kind": "ground",
+   "layer": "ground",
+   "blend": "normal"
+  },
+  "amb_void_cult_sky": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_void_cult_sky.png",
+   "frame_size": [
+    320,
+    180
+   ],
+   "frame_count": 20,
+   "fps": 8,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    1
+   ],
+   "source": "pixelfx weather/aurora",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "虛空教團·全屏天候",
+   "palette": "shadow_void",
+   "duration_s": 2.5,
+   "theme": "void_cult",
+   "slot": "sky",
+   "slot_kind": "fullscreen",
+   "layer": "sky",
+   "blend": "add"
+  },
+  "amb_void_cult_landmark": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_void_cult_landmark.png",
+   "frame_size": [
+    104,
+    112
+   ],
+   "frame_count": 16,
+   "fps": 16,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.9107
+   ],
+   "source": "pixelfx shadow/shadow-flames",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "虛空教團·场景地标",
+   "palette": "shadow_abyss",
+   "duration_s": 1,
+   "theme": "void_cult",
+   "slot": "landmark",
+   "slot_kind": "prop",
+   "layer": "focus",
+   "blend": "normal"
+  },
+  "amb_void_cult_portal": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_void_cult_portal.png",
+   "frame_size": [
+    152,
+    116
+   ],
+   "frame_count": 16,
+   "fps": 16,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.9138
+   ],
+   "source": "pixelfx arcane/portal",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "虛空教團·出生/传送门",
+   "palette": "shadow_void",
+   "duration_s": 1,
+   "theme": "void_cult",
+   "slot": "portal",
+   "slot_kind": "prop",
+   "layer": "focus",
+   "blend": "normal"
+  },
+  "amb_void_cult_rune": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_void_cult_rune.png",
+   "frame_size": [
+    168,
+    128
+   ],
+   "frame_count": 16,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.875
+   ],
+   "source": "pixelfx shadow/hex-sigil",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "虛空教團·符文圈",
+   "palette": "shadow",
+   "duration_s": 1.333,
+   "theme": "void_cult",
+   "slot": "rune",
+   "slot_kind": "ground",
+   "layer": "ground",
+   "blend": "normal"
+  },
+  "amb_void_cult_ground": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_void_cult_ground.png",
+   "frame_size": [
+    256,
+    100
+   ],
+   "frame_count": 16,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "source": "pixelfx nature/poison-cloud",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "虛空教團·地面氛围",
+   "palette": "shadow_abyss",
+   "duration_s": 1.333,
+   "theme": "void_cult",
+   "slot": "ground",
+   "slot_kind": "ground",
+   "layer": "ground",
+   "blend": "normal"
+  },
+  "amb_sunfire_host_sky": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_sunfire_host_sky.png",
+   "frame_size": [
+    320,
+    180
+   ],
+   "frame_count": 20,
+   "fps": 8,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.9444
+   ],
+   "source": "pixelfx weather/god-rays",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "日輪血金·全屏天候",
+   "palette": "holy_radiant",
+   "duration_s": 2.5,
+   "theme": "sunfire_host",
+   "slot": "sky",
+   "slot_kind": "fullscreen",
+   "layer": "sky",
+   "blend": "add"
+  },
+  "amb_sunfire_host_landmark": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_sunfire_host_landmark.png",
+   "frame_size": [
+    128,
+    128
+   ],
+   "frame_count": 16,
+   "fps": 16,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "source": "pixelfx holy/sunburst",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "日輪血金·场景地标",
+   "palette": "holy_radiant",
+   "duration_s": 1,
+   "theme": "sunfire_host",
+   "slot": "landmark",
+   "slot_kind": "prop",
+   "layer": "focus",
+   "blend": "normal"
+  },
+  "amb_sunfire_host_portal": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_sunfire_host_portal.png",
+   "frame_size": [
+    192,
+    232
+   ],
+   "frame_count": 16,
+   "fps": 16,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.8793
+   ],
+   "source": "pixelfx holy/holy-pillar",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "日輪血金·出生/传送门",
+   "palette": "holy",
+   "duration_s": 1,
+   "theme": "sunfire_host",
+   "slot": "portal",
+   "slot_kind": "prop",
+   "layer": "focus",
+   "blend": "normal"
+  },
+  "amb_sunfire_host_rune": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_sunfire_host_rune.png",
+   "frame_size": [
+    136,
+    100
+   ],
+   "frame_count": 16,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "source": "pixelfx arcane/rune-circle",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "日輪血金·符文圈",
+   "palette": "holy",
+   "duration_s": 1.333,
+   "theme": "sunfire_host",
+   "slot": "rune",
+   "slot_kind": "ground",
+   "layer": "ground",
+   "blend": "normal"
+  },
+  "amb_sunfire_host_ground": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_sunfire_host_ground.png",
+   "frame_size": [
+    256,
+    136
+   ],
+   "frame_count": 16,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.7647
+   ],
+   "source": "pixelfx holy/heal-aoe",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "日輪血金·地面氛围",
+   "palette": "holy_radiant",
+   "duration_s": 1.333,
+   "theme": "sunfire_host",
+   "slot": "ground",
+   "slot_kind": "ground",
+   "layer": "ground",
+   "blend": "normal"
+  },
+  "amb_frost_ice_sky": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_frost_ice_sky.png",
+   "frame_size": [
+    320,
+    180
+   ],
+   "frame_count": 20,
+   "fps": 8,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.9444
+   ],
+   "source": "pixelfx weather/blizzard",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "霜寒冰原·全屏天候",
+   "palette": "ice_glacial",
+   "duration_s": 2.5,
+   "theme": "frost_ice",
+   "slot": "sky",
+   "slot_kind": "fullscreen",
+   "layer": "sky",
+   "blend": "add"
+  },
+  "amb_frost_ice_landmark": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_frost_ice_landmark.png",
+   "frame_size": [
+    288,
+    192
+   ],
+   "frame_count": 16,
+   "fps": 16,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.7813
+   ],
+   "source": "pixelfx ice/frost-nova",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "霜寒冰原·场景地标",
+   "palette": "ice",
+   "duration_s": 1,
+   "theme": "frost_ice",
+   "slot": "landmark",
+   "slot_kind": "prop",
+   "layer": "focus",
+   "blend": "normal"
+  },
+  "amb_frost_ice_portal": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_frost_ice_portal.png",
+   "frame_size": [
+    208,
+    150
+   ],
+   "frame_count": 16,
+   "fps": 16,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.8133
+   ],
+   "source": "pixelfx spawn/spawn-portal",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "霜寒冰原·出生/传送门",
+   "palette": "ice_glacial",
+   "duration_s": 1,
+   "theme": "frost_ice",
+   "slot": "portal",
+   "slot_kind": "prop",
+   "layer": "focus",
+   "blend": "normal"
+  },
+  "amb_frost_ice_rune": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_frost_ice_rune.png",
+   "frame_size": [
+    136,
+    100
+   ],
+   "frame_count": 16,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "source": "pixelfx arcane/rune-circle",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "霜寒冰原·符文圈",
+   "palette": "ice",
+   "duration_s": 1.333,
+   "theme": "frost_ice",
+   "slot": "rune",
+   "slot_kind": "ground",
+   "layer": "ground",
+   "blend": "normal"
+  },
+  "amb_frost_ice_ground": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_frost_ice_ground.png",
+   "frame_size": [
+    140,
+    120
+   ],
+   "frame_count": 16,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.8833
+   ],
+   "source": "pixelfx ice/snowflake-burst",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "霜寒冰原·地面氛围",
+   "palette": "ice_frost",
+   "duration_s": 1.333,
+   "theme": "frost_ice",
+   "slot": "ground",
+   "slot_kind": "ground",
+   "layer": "ground",
+   "blend": "normal"
+  },
+  "amb_blood_moon_sky": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_blood_moon_sky.png",
+   "frame_size": [
+    320,
+    180
+   ],
+   "frame_count": 20,
+   "fps": 8,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.9444
+   ],
+   "source": "pixelfx weather/storm",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "血月緋紅·全屏天候",
+   "palette": "blood",
+   "duration_s": 2.5,
+   "theme": "blood_moon",
+   "slot": "sky",
+   "slot_kind": "fullscreen",
+   "layer": "sky",
+   "blend": "add"
+  },
+  "amb_blood_moon_landmark": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_blood_moon_landmark.png",
+   "frame_size": [
+    160,
+    144
+   ],
+   "frame_count": 16,
+   "fps": 16,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "source": "pixelfx shadow/eclipse",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "血月緋紅·场景地标",
+   "palette": "blood",
+   "duration_s": 1,
+   "theme": "blood_moon",
+   "slot": "landmark",
+   "slot_kind": "prop",
+   "layer": "focus",
+   "blend": "normal"
+  },
+  "amb_blood_moon_portal": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_blood_moon_portal.png",
+   "frame_size": [
+    208,
+    150
+   ],
+   "frame_count": 16,
+   "fps": 16,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.8133
+   ],
+   "source": "pixelfx spawn/spawn-portal",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "血月緋紅·出生/传送门",
+   "palette": "blood",
+   "duration_s": 1,
+   "theme": "blood_moon",
+   "slot": "portal",
+   "slot_kind": "prop",
+   "layer": "focus",
+   "blend": "normal"
+  },
+  "amb_blood_moon_rune": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_blood_moon_rune.png",
+   "frame_size": [
+    168,
+    128
+   ],
+   "frame_count": 16,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.875
+   ],
+   "source": "pixelfx shadow/hex-sigil",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "血月緋紅·符文圈",
+   "palette": "blood",
+   "duration_s": 1.333,
+   "theme": "blood_moon",
+   "slot": "rune",
+   "slot_kind": "ground",
+   "layer": "ground",
+   "blend": "normal"
+  },
+  "amb_blood_moon_ground": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_blood_moon_ground.png",
+   "frame_size": [
+    104,
+    112
+   ],
+   "frame_count": 16,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.9107
+   ],
+   "source": "pixelfx shadow/shadow-flames",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "血月緋紅·地面氛围",
+   "palette": "blood",
+   "duration_s": 1.333,
+   "theme": "blood_moon",
+   "slot": "ground",
+   "slot_kind": "ground",
+   "layer": "ground",
+   "blend": "normal"
+  },
+  "amb_venom_forest_sky": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_venom_forest_sky.png",
+   "frame_size": [
+    320,
+    180
+   ],
+   "frame_count": 20,
+   "fps": 8,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.9444
+   ],
+   "source": "pixelfx weather/fireflies",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "毒林秘境·全屏天候",
+   "palette": "poison",
+   "duration_s": 2.5,
+   "theme": "venom_forest",
+   "slot": "sky",
+   "slot_kind": "fullscreen",
+   "layer": "sky",
+   "blend": "add"
+  },
+  "amb_venom_forest_landmark": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_venom_forest_landmark.png",
+   "frame_size": [
+    212,
+    132
+   ],
+   "frame_count": 16,
+   "fps": 16,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.8939
+   ],
+   "source": "pixelfx nature/spore-burst",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "毒林秘境·场景地标",
+   "palette": "poison_acid",
+   "duration_s": 1,
+   "theme": "venom_forest",
+   "slot": "landmark",
+   "slot_kind": "prop",
+   "layer": "focus",
+   "blend": "normal"
+  },
+  "amb_venom_forest_portal": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_venom_forest_portal.png",
+   "frame_size": [
+    208,
+    150
+   ],
+   "frame_count": 16,
+   "fps": 16,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.8133
+   ],
+   "source": "pixelfx spawn/spawn-portal",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "毒林秘境·出生/传送门",
+   "palette": "poison_acid",
+   "duration_s": 1,
+   "theme": "venom_forest",
+   "slot": "portal",
+   "slot_kind": "prop",
+   "layer": "focus",
+   "blend": "normal"
+  },
+  "amb_venom_forest_rune": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_venom_forest_rune.png",
+   "frame_size": [
+    136,
+    100
+   ],
+   "frame_count": 16,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "source": "pixelfx arcane/rune-circle",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "毒林秘境·符文圈",
+   "palette": "poison",
+   "duration_s": 1.333,
+   "theme": "venom_forest",
+   "slot": "rune",
+   "slot_kind": "ground",
+   "layer": "ground",
+   "blend": "normal"
+  },
+  "amb_venom_forest_ground": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/amb_venom_forest_ground.png",
+   "frame_size": [
+    176,
+    100
+   ],
+   "frame_count": 16,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "source": "pixelfx nature/toxic-puddle",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "ambient",
+   "owner": "scene",
+   "name": "毒林秘境·地面氛围",
+   "palette": "poison_acid",
+   "duration_s": 1.333,
+   "theme": "venom_forest",
+   "slot": "ground",
+   "slot_kind": "ground",
+   "layer": "ground",
+   "blend": "normal"
   }
  },
  "notes": [

@@ -1,0 +1,1687 @@
+{
+ "style": "HD Pixel Art",
+ "baked_scale": 2,
+ "palette": {
+  "void": "#070B10",
+  "outline": "#05080C",
+  "night": "#0E161F",
+  "night2": "#131E28",
+  "slate": "#1D2B36",
+  "slate_hi": "#2A3D4A",
+  "steel": "#3C5360",
+  "steel_hi": "#5C7684",
+  "gold_deep": "#3F2C14",
+  "gold_dk": "#6E5026",
+  "gold": "#A57C3C",
+  "gold_hi": "#D9B36C",
+  "gold_pale": "#F6E6BE",
+  "ice_deep": "#17384C",
+  "ice_dk": "#25506E",
+  "ice": "#4C8FB8",
+  "ice_hi": "#8FD8F2",
+  "ice_pale": "#E6FAFF",
+  "white": "#FFFFFF",
+  "mint_bright": "#8AF0DC",
+  "branches": {
+   "core": {
+    "deep": "#17384C",
+    "dark": "#25506E",
+    "base": "#4C8FB8",
+    "hi": "#8FD8F2",
+    "pale": "#E6FAFF"
+   },
+   "tower": {
+    "deep": "#123C3A",
+    "dark": "#1F5A50",
+    "base": "#3E9C86",
+    "hi": "#6FC7A8",
+    "pale": "#D2F8E8"
+   },
+   "defense": {
+    "deep": "#3F2C14",
+    "dark": "#5E451F",
+    "base": "#A57A3E",
+    "hi": "#D9B36C",
+    "pale": "#F8E4B4"
+   },
+   "resonance": {
+    "deep": "#241740",
+    "dark": "#3F2D63",
+    "base": "#7556AD",
+    "hi": "#B08CE0",
+    "pale": "#EBDCFF"
+   },
+   "harvest": {
+    "deep": "#173A24",
+    "dark": "#235432",
+    "base": "#4A9A5C",
+    "hi": "#7EDB8F",
+    "pale": "#DDFFE4"
+   },
+   "stat": {
+    "deep": "#1B3A55",
+    "dark": "#2C5A80",
+    "base": "#4F8CBC",
+    "hi": "#86C2EA",
+    "pale": "#E4F4FF"
+   },
+   "act": {
+    "deep": "#4A2413",
+    "dark": "#7A3D1F",
+    "base": "#BE6B33",
+    "hi": "#E99B56",
+    "pale": "#FFE2BC"
+   },
+   "pass": {
+    "deep": "#163F33",
+    "dark": "#235F4A",
+    "base": "#3E9475",
+    "hi": "#74D6A4",
+    "pale": "#D6FFEA"
+   },
+   "mast": {
+    "deep": "#2A1848",
+    "dark": "#452B6E",
+    "base": "#7A55B5",
+    "hi": "#B48CE8",
+    "pale": "#EFE0FF"
+   }
+  },
+  "hero_branches": {
+   "stat": {
+    "deep": "#1B3A55",
+    "dark": "#2C5A80",
+    "base": "#4F8CBC",
+    "hi": "#86C2EA",
+    "pale": "#E4F4FF"
+   },
+   "act": {
+    "deep": "#4A2413",
+    "dark": "#7A3D1F",
+    "base": "#BE6B33",
+    "hi": "#E99B56",
+    "pale": "#FFE2BC"
+   },
+   "pass": {
+    "deep": "#163F33",
+    "dark": "#235F4A",
+    "base": "#3E9475",
+    "hi": "#74D6A4",
+    "pale": "#D6FFEA"
+   },
+   "mast": {
+    "deep": "#2A1848",
+    "dark": "#452B6E",
+    "base": "#7A55B5",
+    "hi": "#B48CE8",
+    "pale": "#EFE0FF"
+   }
+  }
+ },
+ "files": {
+  "core_crystal.png": {
+   "size": [
+    144,
+    144
+   ],
+   "art": [
+    72,
+    72
+   ],
+   "note": "中央大型多面水晶核心"
+  },
+  "badge_core.png": {
+   "size": [
+    60,
+    60
+   ],
+   "art": [
+    30,
+    30
+   ],
+   "note": "分支徽章 core"
+  },
+  "badge_tower.png": {
+   "size": [
+    60,
+    60
+   ],
+   "art": [
+    30,
+    30
+   ],
+   "note": "分支徽章 tower"
+  },
+  "badge_defense.png": {
+   "size": [
+    60,
+    60
+   ],
+   "art": [
+    30,
+    30
+   ],
+   "note": "分支徽章 defense"
+  },
+  "badge_resonance.png": {
+   "size": [
+    60,
+    60
+   ],
+   "art": [
+    30,
+    30
+   ],
+   "note": "分支徽章 resonance"
+  },
+  "badge_harvest.png": {
+   "size": [
+    60,
+    60
+   ],
+   "art": [
+    30,
+    30
+   ],
+   "note": "分支徽章 harvest"
+  },
+  "node_normal_core_dim.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "dim"
+  },
+  "node_normal_core_lit.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "lit"
+  },
+  "node_trunk_core_dim.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "dim"
+  },
+  "node_trunk_core_lit.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "lit"
+  },
+  "node_trunk_core_max.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "max"
+  },
+  "node_key_core_dim.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "dim"
+  },
+  "node_key_core_lit.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "lit"
+  },
+  "node_key_core_max.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "max"
+  },
+  "node_incr_core_dim.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "increment",
+   "state": "dim"
+  },
+  "node_incr_core_lit.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "increment",
+   "state": "lit"
+  },
+  "node_incr_core_max.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "increment",
+   "state": "max"
+  },
+  "node_normal_core_avail.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "normal",
+   "state": "avail"
+  },
+  "node_normal_tower_dim.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "dim"
+  },
+  "node_normal_tower_lit.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "lit"
+  },
+  "node_trunk_tower_dim.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "dim"
+  },
+  "node_trunk_tower_lit.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "lit"
+  },
+  "node_trunk_tower_max.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "max"
+  },
+  "node_key_tower_dim.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "dim"
+  },
+  "node_key_tower_lit.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "lit"
+  },
+  "node_key_tower_max.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "max"
+  },
+  "node_incr_tower_dim.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "increment",
+   "state": "dim"
+  },
+  "node_incr_tower_lit.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "increment",
+   "state": "lit"
+  },
+  "node_incr_tower_max.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "increment",
+   "state": "max"
+  },
+  "node_normal_tower_avail.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "normal",
+   "state": "avail"
+  },
+  "node_normal_defense_dim.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "dim"
+  },
+  "node_normal_defense_lit.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "lit"
+  },
+  "node_trunk_defense_dim.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "dim"
+  },
+  "node_trunk_defense_lit.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "lit"
+  },
+  "node_trunk_defense_max.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "max"
+  },
+  "node_key_defense_dim.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "dim"
+  },
+  "node_key_defense_lit.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "lit"
+  },
+  "node_key_defense_max.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "max"
+  },
+  "node_incr_defense_dim.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "increment",
+   "state": "dim"
+  },
+  "node_incr_defense_lit.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "increment",
+   "state": "lit"
+  },
+  "node_incr_defense_max.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "increment",
+   "state": "max"
+  },
+  "node_normal_defense_avail.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "normal",
+   "state": "avail"
+  },
+  "node_normal_resonance_dim.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "dim"
+  },
+  "node_normal_resonance_lit.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "lit"
+  },
+  "node_trunk_resonance_dim.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "dim"
+  },
+  "node_trunk_resonance_lit.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "lit"
+  },
+  "node_trunk_resonance_max.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "max"
+  },
+  "node_key_resonance_dim.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "dim"
+  },
+  "node_key_resonance_lit.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "lit"
+  },
+  "node_key_resonance_max.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "max"
+  },
+  "node_incr_resonance_dim.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "increment",
+   "state": "dim"
+  },
+  "node_incr_resonance_lit.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "increment",
+   "state": "lit"
+  },
+  "node_incr_resonance_max.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "increment",
+   "state": "max"
+  },
+  "node_normal_resonance_avail.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "normal",
+   "state": "avail"
+  },
+  "node_normal_harvest_dim.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "dim"
+  },
+  "node_normal_harvest_lit.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "lit"
+  },
+  "node_trunk_harvest_dim.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "dim"
+  },
+  "node_trunk_harvest_lit.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "lit"
+  },
+  "node_trunk_harvest_max.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "max"
+  },
+  "node_key_harvest_dim.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "dim"
+  },
+  "node_key_harvest_lit.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "lit"
+  },
+  "node_key_harvest_max.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "max"
+  },
+  "node_incr_harvest_dim.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "increment",
+   "state": "dim"
+  },
+  "node_incr_harvest_lit.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "increment",
+   "state": "lit"
+  },
+  "node_incr_harvest_max.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "increment",
+   "state": "max"
+  },
+  "node_normal_harvest_avail.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "normal",
+   "state": "avail"
+  },
+  "hero_core.png": {
+   "size": [
+    144,
+    144
+   ],
+   "art": [
+    72,
+    72
+   ],
+   "note": "英雄星盤中央紋章核心（盾徽＋守晶之劍＋金冠＋羽翼）"
+  },
+  "badge_stat.png": {
+   "size": [
+    60,
+    60
+   ],
+   "art": [
+    30,
+    30
+   ],
+   "note": "英雄星域徽章 stat"
+  },
+  "badge_act.png": {
+   "size": [
+    60,
+    60
+   ],
+   "art": [
+    30,
+    30
+   ],
+   "note": "英雄星域徽章 act"
+  },
+  "badge_pass.png": {
+   "size": [
+    60,
+    60
+   ],
+   "art": [
+    30,
+    30
+   ],
+   "note": "英雄星域徽章 pass"
+  },
+  "badge_mast.png": {
+   "size": [
+    60,
+    60
+   ],
+   "art": [
+    30,
+    30
+   ],
+   "note": "英雄星域徽章 mast"
+  },
+  "node_normal_stat_dim.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "dim",
+   "tree": "hero"
+  },
+  "node_normal_stat_lit.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "lit",
+   "tree": "hero"
+  },
+  "node_normal_stat_avail.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "normal",
+   "state": "avail",
+   "tree": "hero"
+  },
+  "node_trunk_stat_dim.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "dim",
+   "tree": "hero"
+  },
+  "node_trunk_stat_lit.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "lit",
+   "tree": "hero"
+  },
+  "node_trunk_stat_max.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "max",
+   "tree": "hero"
+  },
+  "node_key_stat_dim.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "dim",
+   "tree": "hero"
+  },
+  "node_key_stat_lit.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "lit",
+   "tree": "hero"
+  },
+  "node_key_stat_max.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "max",
+   "tree": "hero"
+  },
+  "node_normal_act_dim.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "dim",
+   "tree": "hero"
+  },
+  "node_normal_act_lit.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "lit",
+   "tree": "hero"
+  },
+  "node_normal_act_avail.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "normal",
+   "state": "avail",
+   "tree": "hero"
+  },
+  "node_trunk_act_dim.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "dim",
+   "tree": "hero"
+  },
+  "node_trunk_act_lit.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "lit",
+   "tree": "hero"
+  },
+  "node_trunk_act_max.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "max",
+   "tree": "hero"
+  },
+  "node_key_act_dim.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "dim",
+   "tree": "hero"
+  },
+  "node_key_act_lit.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "lit",
+   "tree": "hero"
+  },
+  "node_key_act_max.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "max",
+   "tree": "hero"
+  },
+  "node_normal_pass_dim.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "dim",
+   "tree": "hero"
+  },
+  "node_normal_pass_lit.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "lit",
+   "tree": "hero"
+  },
+  "node_normal_pass_avail.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "normal",
+   "state": "avail",
+   "tree": "hero"
+  },
+  "node_trunk_pass_dim.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "dim",
+   "tree": "hero"
+  },
+  "node_trunk_pass_lit.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "lit",
+   "tree": "hero"
+  },
+  "node_trunk_pass_max.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "max",
+   "tree": "hero"
+  },
+  "node_key_pass_dim.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "dim",
+   "tree": "hero"
+  },
+  "node_key_pass_lit.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "lit",
+   "tree": "hero"
+  },
+  "node_key_pass_max.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "max",
+   "tree": "hero"
+  },
+  "node_normal_mast_dim.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "dim",
+   "tree": "hero"
+  },
+  "node_normal_mast_lit.png": {
+   "size": [
+    48,
+    48
+   ],
+   "art": [
+    24,
+    24
+   ],
+   "kind": "normal",
+   "state": "lit",
+   "tree": "hero"
+  },
+  "node_normal_mast_avail.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "normal",
+   "state": "avail",
+   "tree": "hero"
+  },
+  "node_trunk_mast_dim.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "dim",
+   "tree": "hero"
+  },
+  "node_trunk_mast_lit.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "lit",
+   "tree": "hero"
+  },
+  "node_trunk_mast_max.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ],
+   "kind": "trunk",
+   "state": "max",
+   "tree": "hero"
+  },
+  "node_key_mast_dim.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "dim",
+   "tree": "hero"
+  },
+  "node_key_mast_lit.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "lit",
+   "tree": "hero"
+  },
+  "node_key_mast_max.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ],
+   "kind": "key",
+   "state": "max",
+   "tree": "hero"
+  },
+  "overlay_avail_64.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ]
+  },
+  "overlay_max_64.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ]
+  },
+  "overlay_select_64.png": {
+   "size": [
+    64,
+    64
+   ],
+   "art": [
+    32,
+    32
+   ]
+  },
+  "overlay_avail_72.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ]
+  },
+  "overlay_max_72.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ]
+  },
+  "overlay_select_72.png": {
+   "size": [
+    72,
+    72
+   ],
+   "art": [
+    36,
+    36
+   ]
+  },
+  "icon_lock.png": {
+   "size": [
+    24,
+    24
+   ],
+   "art": [
+    12,
+    12
+   ]
+  },
+  "pip_empty.png": {
+   "size": [
+    12,
+    20
+   ],
+   "art": [
+    6,
+    10
+   ]
+  },
+  "pip_full.png": {
+   "size": [
+    12,
+    20
+   ],
+   "art": [
+    6,
+    10
+   ]
+  },
+  "pip_gold.png": {
+   "size": [
+    12,
+    20
+   ],
+   "art": [
+    6,
+    10
+   ]
+  },
+  "pip_next.png": {
+   "size": [
+    12,
+    20
+   ],
+   "art": [
+    6,
+    10
+   ]
+  },
+  "tpanel.png": {
+   "size": [
+    128,
+    128
+   ],
+   "art": [
+    64,
+    64
+   ],
+   "margin": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "note": "星盤面板九宮格"
+  },
+  "tpanel_inset.png": {
+   "size": [
+    96,
+    96
+   ],
+   "art": [
+    48,
+    48
+   ],
+   "margin": [
+    20,
+    20,
+    20,
+    20
+   ],
+   "note": "內嵌凹槽九宮格"
+  },
+  "tbtn_normal.png": {
+   "size": [
+    144,
+    56
+   ],
+   "art": [
+    72,
+    28
+   ],
+   "margin": [
+    20,
+    16,
+    20,
+    16
+   ],
+   "note": "按鈕 normal"
+  },
+  "tbtn_hover.png": {
+   "size": [
+    144,
+    56
+   ],
+   "art": [
+    72,
+    28
+   ],
+   "margin": [
+    20,
+    16,
+    20,
+    16
+   ],
+   "note": "按鈕 hover"
+  },
+  "tbtn_pressed.png": {
+   "size": [
+    144,
+    56
+   ],
+   "art": [
+    72,
+    28
+   ],
+   "margin": [
+    20,
+    16,
+    20,
+    16
+   ],
+   "note": "按鈕 pressed"
+  },
+  "tbtn_disabled.png": {
+   "size": [
+    144,
+    56
+   ],
+   "art": [
+    72,
+    28
+   ],
+   "margin": [
+    20,
+    16,
+    20,
+    16
+   ],
+   "note": "按鈕 disabled"
+  },
+  "line_h.png": {
+   "size": [
+    16,
+    8
+   ],
+   "art": [
+    8,
+    4
+   ],
+   "note": "像素連接線（水平 tile）"
+  },
+  "line_v.png": {
+   "size": [
+    8,
+    16
+   ],
+   "art": [
+    4,
+    8
+   ],
+   "note": "像素連接線（垂直 tile）"
+  },
+  "line_corner.png": {
+   "size": [
+    16,
+    16
+   ],
+   "art": [
+    8,
+    8
+   ],
+   "note": "像素連接線（轉角 tile）"
+  },
+  "icon_essence.png": {
+   "size": [
+    32,
+    32
+   ],
+   "art": [
+    16,
+    16
+   ]
+  }
+ }
+}

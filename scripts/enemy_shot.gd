@@ -15,6 +15,8 @@ var life := 2.6
 var world_pos := Vector2.ZERO
 var _velocity := Vector2.ZERO
 var _sprite: Polygon2D
+var _anim: AnimatedSprite2D
+var visual_effect := ""
 
 
 func _ready() -> void:
@@ -34,10 +36,24 @@ func launch(
 	dmg: float,
 	slow: float,
 	slow_duration: float,
-	tint: Color
+	tint: Color,
+	visual_effect_name := ""
 ) -> void:
+	visual_effect = visual_effect_name
+	if not visual_effect.is_empty():
+		var fx := get_node_or_null("/root/Fx")
+		var frames: SpriteFrames = fx.get("get_effect_frames").call(visual_effect) if fx != null else null
+		if frames != null:
+			_anim = AnimatedSprite2D.new()
+			_anim.sprite_frames = frames
+			_anim.animation = "effect"
+			_anim.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			_anim.z_index = 30
+			add_child(_anim)
+			_anim.play("effect")
+			_sprite.visible = false
 	world_pos = from
-	global_position = Iso.to_screen(world_pos)
+	global_position = Iso.view_pos(world_pos)
 	target = aim
 	speed = shot_speed
 	damage = dmg
@@ -59,7 +75,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_velocity = _velocity.lerp(to.normalized() * speed, clampf(HOMING * delta, 0.0, 1.0))
 	world_pos += _velocity * delta
-	global_position = Iso.to_screen(world_pos)
+	global_position = Iso.view_pos(world_pos)
 	life -= delta
 	if life <= 0.0:
 		queue_free()

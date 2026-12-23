@@ -1,8 +1,8 @@
 extends Node
-## 底層硬性規則：遊戲視窗一啟動就「移到螢幕外 + 最小化」，避免突然彈出干擾。
+## 開發用工具：只在命令列帶 `--park` 時，把遊戲視窗「移到螢幕外 + 最小化」，
+## 避免自動化/背景起遊戲時彈窗干擾。
 ##
-## 任何啟動方式（編輯器 F5 / 命令列 / 雙擊 exe）都生效。
-## 喚醒：啟動時帶 `--show-window` 參數，視窗才會正常顯示。
+## 預設不帶參數時視窗正常顯示（玩家 F5 / 雙擊 exe 的行為）。
 ## 除錯：帶 `--park-debug` 會打印停放座標與最終視窗模式。
 
 const PARK_MARGIN := 5000  ## 螢幕外偏移，越大越不可能被視窗管理器拉回
@@ -12,8 +12,8 @@ func _ready() -> void:
 	# headless / 無視窗伺服器直接略過，避免 API 報錯
 	if DisplayServer.get_name() == "headless":
 		return
-	# 喚醒開關：玩家想正常玩時帶 --show-window
-	if OS.get_cmdline_args().has("--show-window"):
+	# 只有明確要求停放時才處置視窗
+	if not OS.get_cmdline_args().has("--park"):
 		return
 	# 等一幀，確保視窗已建立完成再處置
 	await get_tree().process_frame

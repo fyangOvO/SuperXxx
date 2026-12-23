@@ -76,5 +76,15 @@
 
 - 截圖中開局配置面板（LoadoutPanel，CanvasLayer）仍可見：截圖腳本.hide 被 main._process 每幀重設所致，僅止於截圖腳本，不影響實際遊戲與素材渲染
 - 一次性 VFX 時長 0.17–0.42 秒，實機截圖時機落在播放中段，專項探針已確認播放正常
-- 塔箭本體仍為程序化色塊（Projectile Polygon2D）：tower/arrow.png（3 幀）已交付但本次未接入發射物，屬後續可選優化，不阻塞可玩性
+- 塔箭本體已於 2026-12-21 補接：`tower_arrow.png`（3 幀）註冊進 manifest，無元素塔彈改播貼圖；元素塔仍優先播 P1 元素彈道（見 §7）
 - `critical_hit` 依機率觸發，headless 隨機種子下未必幀幀可見；特效註冊與播放路徑已由探針確認
+
+## 7. 補接：塔箭 3 幀發射物（2026-12-21）
+
+- `data/vfx/manifest.json` 新增 `tower_arrow`：`res://assets/tower/tower_arrow.png`，32×32 × 3 幀、12 fps、loop=true；effects 總數 28 → **29**
+- `scripts/projectile.gd`：`launch()` 末尾新增可選 `visual_effect_name`；`_ensure_visual()` 優先順序改為「元素 shot → 指定貼圖 → 程序菱形」，動畫建立仍懶初始化
+- `scripts/tower.gd`：開火時傳入 `ARROW_EFFECT = "tower_arrow"`；無元素塔箭用 3 幀貼圖，帶元素塔仍用 P1 元素 shot（6 幀），英雄無元素路徑與程序菱形 fallback 不變
+- 發射物旋轉沿用 P1 的螢幕空間方向（`Iso.to_screen(velocity).angle()`），素材水平向右、尾羽在左，與元素彈道一致
+- 驗證：`tools/tower_arrow_probe.tscn/.gd` **13/13 PASS**（manifest/幀數/loop/旋轉/優先級/英雄回落/塔實際傳參）；P1 探針 59/59 未退化；editor 編譯 0 錯誤
+- 戰鬥閉環探針 27 PASS / 2 FAIL / 2 SKIP：2 項 FAIL 為既有的 I/K 面板 UI 時序問題（已於 P1 報告用基線對比證明與素材無關），依約定實機手感問題往後
+- 回退：還原上述 3 檔 + 刪除 2 個探針檔即可；塔箭 PNG 本身未改動

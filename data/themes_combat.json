@@ -1,0 +1,154 @@
+{
+ "format_version": 1,
+ "note": "主题战斗框架：每个主题定义英雄/怪物弹道/Boss弹道/水晶/箭塔/士兵/元素的特效槽位。slot 值 = [pixelfx source, palette 名]；展开后 id 即 VFX manifest key。enabled=false 的主题为预置，特效提前制作。",
+ "slot_specs": {
+  "mob_bolt": {"kind": "projectile", "fps": 24, "frames": 6, "desc": "普通怪物弹道"},
+  "mob_special": {"kind": "projectile", "fps": 24, "frames": 8, "desc": "怪物特殊攻击弹道"},
+  "boss_bolt": {"kind": "projectile", "fps": 24, "frames": 8, "desc": "Boss 技能弹道"},
+  "boss_nova": {"kind": "aoe", "fps": 24, "frames": 8, "desc": "Boss 大招范围"},
+  "crystal_aura": {"kind": "aura", "fps": 12, "frames": 8, "desc": "水晶光环"},
+  "crystal_attack": {"kind": "projectile", "fps": 24, "frames": 6, "desc": "水晶自动攻击"},
+  "crystal_active": {"kind": "aoe", "fps": 24, "frames": 8, "desc": "水晶主动技能"},
+  "tower_attack": {"kind": "projectile", "fps": 24, "frames": 6, "desc": "箭塔攻击弹道"},
+  "tower_revive": {"kind": "aura", "fps": 12, "frames": 8, "desc": "复苏箭塔修复特效"},
+  "soldier_attack": {"kind": "melee", "fps": 24, "frames": 6, "desc": "小士兵攻击"},
+  "soldier_elite": {"kind": "aoe", "fps": 24, "frames": 8, "desc": "精英士兵技能"}
+ },
+ "element_attacks": {
+  "火": ["fire/fireball", "fire"],
+  "冰": ["ice/ice-lance", "ice"],
+  "雷": ["lightning/ball-lightning", "lightning"],
+  "毒": ["nature/poison-cloud", "poison"],
+  "光": ["projectiles/magic-missile", "holy"],
+  "暗": ["shadow/void-orb", "shadow"],
+  "風": ["nature/tornado", "wind"]
+ },
+ "themes": [
+  {
+   "id": "modern_forest", "display_name": "現代世界 · 森林", "enabled": true,
+   "palette": "poison", "accent": "wind",
+   "hero": {"id": "hero_swordswoman", "name": "女劍士", "implemented": true, "lines": ["slash", "fire", "tide_fire"]},
+   "slots": {
+    "mob_bolt": ["nature/spore-burst", "poison"],
+    "mob_special": ["nature/root-snare", "poison"],
+    "boss_bolt": ["nature/tornado", "wind"],
+    "boss_nova": ["nature/quake", "earth"],
+    "crystal_aura": ["arcane/rune-circle", "poison"],
+    "crystal_attack": ["arcane/arcane-beam", "wind"],
+    "crystal_active": ["holy/heal-aoe", "poison"],
+    "tower_attack": ["projectiles/arrow", "wind"],
+    "tower_revive": ["spawn/respawn-beam", "holy"],
+    "soldier_attack": ["melee/sword-slash", "wind"],
+    "soldier_elite": ["melee/dagger-flurry", "wind"]
+   }
+  },
+  {
+   "id": "ember_candle", "display_name": "焰燭騎團", "enabled": false,
+   "palette": "fire", "accent": "fire_ember",
+   "hero": {"id": "hero_ember_knight", "name": "焰燭騎士", "implemented": false, "lines": ["slash", "fire", "tide_fire"]},
+   "slots": {
+    "mob_bolt": ["fire/fireball", "fire"],
+    "mob_special": ["fire/flame-pillar", "fire_ember"],
+    "boss_bolt": ["fire/meteor", "fire_ember"],
+    "boss_nova": ["fire/fire-ring", "fire_white"],
+    "crystal_aura": ["fire/brazier", "fire"],
+    "crystal_attack": ["fire/fireball", "fire_ember"],
+    "crystal_active": ["fire/fire-ring", "fire_white"],
+    "tower_attack": ["projectiles/laser-bolt", "fire"],
+    "tower_revive": ["spawn/respawn-beam", "fire_ember"],
+    "soldier_attack": ["melee/heavy-cleave", "fire"],
+    "soldier_elite": ["impacts/crit-hit", "fire_ember"]
+   }
+  },
+  {
+   "id": "void_cult", "display_name": "虛空教團", "enabled": false,
+   "palette": "shadow", "accent": "shadow_void",
+   "hero": {"id": "hero_void_mage", "name": "虛空術士", "implemented": false, "lines": ["slash", "shadow", "tide_shadow"]},
+   "slots": {
+    "mob_bolt": ["shadow/void-orb", "shadow"],
+    "mob_special": ["shadow/soul-drain", "shadow_abyss"],
+    "boss_bolt": ["shadow/necro-skulls", "shadow_void"],
+    "boss_nova": ["shadow/black-hole", "shadow_void"],
+    "crystal_aura": ["shadow/hex-sigil", "shadow"],
+    "crystal_attack": ["shadow/void-orb", "shadow_abyss"],
+    "crystal_active": ["shadow/dark-explosion", "shadow_void"],
+    "tower_attack": ["projectiles/laser-bolt", "shadow"],
+    "tower_revive": ["spawn/spawn-portal", "shadow"],
+    "soldier_attack": ["melee/dagger-flurry", "shadow"],
+    "soldier_elite": ["melee/scythe-reap", "shadow_void"]
+   }
+  },
+  {
+   "id": "sunfire_host", "display_name": "日輪血金", "enabled": false,
+   "palette": "holy", "accent": "blood",
+   "hero": {"id": "hero_sunfire_priest", "name": "日輪祭司", "implemented": false, "lines": ["slash", "holy", "tide_fire"]},
+   "slots": {
+    "mob_bolt": ["projectiles/energy-disc", "holy"],
+    "mob_special": ["holy/smite", "holy_radiant"],
+    "boss_bolt": ["holy/sunburst", "holy"],
+    "boss_nova": ["explosions/big-explosion", "blood"],
+    "crystal_aura": ["holy/halo", "holy_radiant"],
+    "crystal_attack": ["arcane/arcane-beam", "holy"],
+    "crystal_active": ["holy/heal-aoe", "holy_radiant"],
+    "tower_attack": ["projectiles/arrow", "holy"],
+    "tower_revive": ["spawn/respawn-beam", "holy_radiant"],
+    "soldier_attack": ["melee/thrust", "holy"],
+    "soldier_elite": ["impacts/parry", "holy_radiant"]
+   }
+  },
+  {
+   "id": "frost_ice", "display_name": "霜寒冰原", "enabled": false,
+   "palette": "ice", "accent": "ice_glacial",
+   "hero": {"id": "hero_frost_hunter", "name": "霜寒獵人", "implemented": false, "lines": ["slash", "ice", "tide_ice"]},
+   "slots": {
+    "mob_bolt": ["ice/ice-lance", "ice"],
+    "mob_special": ["ice/frost-nova", "ice_frost"],
+    "boss_bolt": ["ice/blizzard-vortex", "ice_glacial"],
+    "boss_nova": ["ice/frost-nova", "ice_glacial"],
+    "crystal_aura": ["arcane/rune-circle", "ice"],
+    "crystal_attack": ["ice/ice-lance", "ice_glacial"],
+    "crystal_active": ["ice/frost-nova", "ice_glacial"],
+    "tower_attack": ["projectiles/arrow", "ice"],
+    "tower_revive": ["spawn/respawn-beam", "ice"],
+    "soldier_attack": ["melee/thrust", "ice"],
+    "soldier_elite": ["impacts/crit-hit", "ice_glacial"]
+   }
+  },
+  {
+   "id": "blood_moon", "display_name": "血月緋紅", "enabled": false,
+   "palette": "blood", "accent": "shadow_void",
+   "hero": {"id": "hero_blood_warrior", "name": "血月戰士", "implemented": false, "lines": ["slash", "shadow", "tide_shadow"]},
+   "slots": {
+    "mob_bolt": ["projectiles/bullet-tracer", "blood"],
+    "mob_special": ["shadow/life-steal", "blood"],
+    "boss_bolt": ["shadow/life-steal", "blood"],
+    "boss_nova": ["explosions/plasma-explosion", "blood"],
+    "crystal_aura": ["shadow/hex-sigil", "blood"],
+    "crystal_attack": ["projectiles/energy-disc", "blood"],
+    "crystal_active": ["explosions/small-explosion", "blood"],
+    "tower_attack": ["projectiles/laser-bolt", "blood"],
+    "tower_revive": ["spawn/soul-rise", "blood"],
+    "soldier_attack": ["melee/claw-swipe", "blood"],
+    "soldier_elite": ["melee/heavy-cleave", "blood"]
+   }
+  },
+  {
+   "id": "venom_forest", "display_name": "毒林秘境", "enabled": false,
+   "palette": "poison_acid", "accent": "poison_violet",
+   "hero": {"id": "hero_venom_ranger", "name": "毒林遊俠", "implemented": false, "lines": ["slash", "poison", "tide_shadow"]},
+   "slots": {
+    "mob_bolt": ["nature/spore-burst", "poison_acid"],
+    "mob_special": ["nature/vine-whip", "poison_acid"],
+    "boss_bolt": ["nature/poison-cloud", "poison_violet"],
+    "boss_nova": ["nature/toxic-puddle", "poison_violet"],
+    "crystal_aura": ["nature/healing-bloom", "poison_acid"],
+    "crystal_attack": ["nature/acid-splash", "poison_acid"],
+    "crystal_active": ["nature/spore-burst", "poison_violet"],
+    "tower_attack": ["projectiles/arrow", "poison_acid"],
+    "tower_revive": ["spawn/respawn-beam", "poison_acid"],
+    "soldier_attack": ["melee/claw-swipe", "poison_acid"],
+    "soldier_elite": ["melee/dagger-flurry", "poison_violet"]
+   }
+  }
+ ]
+}

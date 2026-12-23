@@ -49,9 +49,7 @@ func _show(ids: Array[String]) -> void:
 	_box.add_child(_label("共 %d 個可玩主題" % ids.size(), 16, Color("#9fb3c8")))
 
 	for theme_id in ids:
-		var button := Button.new()
-		button.text = ThemeCatalog.theme_display_name(theme_id)
-		button.custom_minimum_size = Vector2(360, 48)
+		var button := UiTheme.make_button(ThemeCatalog.theme_display_name(theme_id), Vector2(360, 52))
 		button.pressed.connect(_on_theme_pressed.bind(theme_id))
 		_box.add_child(button)
 		_buttons[theme_id] = button
@@ -73,22 +71,11 @@ func _on_theme_pressed(theme_id: String) -> void:
 
 
 func _theme() -> Theme:
-	var theme := Theme.new()
-	var font: Font = load("res://assets/fonts/NotoSansTC-Variable.ttf")
-	if font != null:
-		theme.default_font = font
-	theme.default_font_size = 18
-	return theme
+	return UiTheme.theme()
 
 
-func _style() -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.04, 0.06, 0.09, 0.98)
-	box.set_corner_radius_all(10)
-	box.set_content_margin_all(28)
-	box.border_color = Color(0.32, 0.45, 0.6, 0.7)
-	box.set_border_width_all(1)
-	return box
+func _style() -> StyleBoxTexture:
+	return UiTheme.panel()
 
 
 func _label(text: String, size: int, color: Color) -> Label:

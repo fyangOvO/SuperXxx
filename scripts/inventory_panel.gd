@@ -104,6 +104,16 @@ func toggle() -> void:
 		hide_tip()
 
 
+func close() -> void:
+	if _panel.visible:
+		_panel.visible = false
+		hide_tip()
+
+
+func is_open() -> bool:
+	return _panel.visible
+
+
 func show_tip(item: Dictionary, compare := false) -> void:
 	_tip_label.text = describe(item, compare)
 	_tip.visible = true
@@ -166,12 +176,11 @@ func _reforge() -> void:
 
 func _locked_row(title: String) -> Control:
 	var button := Button.new()
-	button.flat = true
 	button.disabled = true
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.text = "%s  （未解鎖 · 軍械庫）" % title
 	button.add_theme_font_size_override("font_size", 19)
-	button.add_theme_color_override("font_color", Color("#4a5a6b"))
+	UiTheme.style_button(button, UiTheme.COLOR["slate_hi"])
 	return button
 
 
@@ -231,12 +240,10 @@ func _row(slot_title: String, item: Dictionary, clickable: bool) -> Control:
 		text = String(item["name"])
 		color = item["color"]
 	var button := Button.new()
-	button.flat = true
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.text = "%s  %s" % [slot_title, text] if slot_title != "" else "  " + text
 	button.add_theme_font_size_override("font_size", 19)
-	button.add_theme_color_override("font_color", color)
-	button.add_theme_color_override("font_hover_color", Color.WHITE)
+	UiTheme.style_button(button, color)
 	if item.is_empty():
 		button.disabled = true
 		return button
@@ -255,22 +262,11 @@ func _row(slot_title: String, item: Dictionary, clickable: bool) -> Control:
 
 
 func _theme() -> Theme:
-	var theme := Theme.new()
-	var font: Font = load("res://assets/fonts/NotoSansTC-Variable.ttf")
-	if font != null:
-		theme.default_font = font
-	theme.default_font_size = 19
-	return theme
+	return UiTheme.theme()
 
 
-func _style(color: Color) -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = color
-	box.set_corner_radius_all(10)
-	box.set_content_margin_all(18)
-	box.border_color = Color(0.32, 0.45, 0.6, 0.7)
-	box.set_border_width_all(1)
-	return box
+func _style(_color: Color = UiTheme.COLOR["night"]) -> StyleBoxTexture:
+	return UiTheme.panel()
 
 
 func _label(text: String, size: int, color: Color) -> Label:

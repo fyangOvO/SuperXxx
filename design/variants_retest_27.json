@@ -1,0 +1,380 @@
+{
+  "verdict": "PASS",
+  "scope": "27 unique variant codes / 1296 sheets / 1536 logical sheets",
+  "hard_gates": {
+    "passed": 1296,
+    "total": 1296,
+    "total_painted_px": 48643281,
+    "empty_frames": 96,
+    "base_palette": 64,
+    "disk_extra": [],
+    "disk_missing": [],
+    "alias_issues": []
+  },
+  "pack": {
+    "sheets": 1296,
+    "previews": 1296,
+    "gifs": 1296,
+    "zip_members": 1296,
+    "zip_issues": [],
+    "bad_preview": [],
+    "bad_gif": []
+  },
+  "code_count": 27,
+  "code_stats": {
+    "head/beret": {
+      "variants": [
+        2
+      ],
+      "sheets": 48,
+      "total_px": 615672,
+      "px_min": 5958,
+      "px_max": 14184,
+      "empty_frames": 0,
+      "errors": [],
+      "min_pair_diff_px": 617724
+    },
+    "head/crown": {
+      "variants": [
+        5
+      ],
+      "sheets": 48,
+      "total_px": 200313,
+      "px_min": 3483,
+      "px_max": 4320,
+      "empty_frames": 0,
+      "errors": [],
+      "min_pair_diff_px": 617724
+    },
+    "head/helmet": {
+      "variants": [
+        4
+      ],
+      "sheets": 48,
+      "total_px": 565839,
+      "px_min": 6030,
+      "px_max": 17082,
+      "empty_frames": 0,
+      "errors": [],
+      "min_pair_diff_px": 649773
+    },
+    "head/hood": {
+      "variants": [
+        3
+      ],
+      "sheets": 48,
+      "total_px": 774630,
+      "px_min": 8055,
+      "px_max": 29889,
+      "empty_frames": 0,
+      "errors": [],
+      "min_pair_diff_px": 914364
+    },
+    "body/holyrobe": {
+      "variants": [
+        5
+      ],
+      "sheets": 48,
+      "total_px": 3468087,
+      "px_min": 36198,
+      "px_max": 108216,
+      "empty_frames": 0,
+      "errors": [],
+      "min_pair_diff_px": 2917152
+    },
+    "body/jacket": {
+      "variants": [
+        2
+      ],
+      "sheets": 48,
+      "total_px": 3468087,
+      "px_min": 36198,
+      "px_max": 108216,
+      "empty_frames": 0,
+      "errors": [],
+      "min_pair_diff_px": 1616580
+    },
+    "body/leather": {
+      "variants": [
+        3
+      ],
+      "sheets": 48,
+      "total_px": 3468087,
+      "px_min": 36198,
+      "px_max": 108216,
+      "empty_frames": 0,
+      "errors": [],
+      "min_pair_diff_px": 2977137
+    },
+    "body/warrobe": {
+      "variants": [
+        4
+      ],
+      "sheets": 48,
+      "total_px": 3468087,
+      "px_min": 36198,
+      "px_max": 108216,
+      "empty_frames": 0,
+      "errors": [],
+      "min_pair_diff_px": 1616580
+    },
+    "neck/armlet": {
+      "variants": [
+        3
+      ],
+      "sheets": 48,
+      "total_px": 130086,
+      "px_min": 720,
+      "px_max": 3024,
+      "empty_frames": 2,
+      "errors": [],
+      "min_pair_diff_px": 148167
+    },
+    "neck/necklace": {
+      "variants": [
+        2
+      ],
+      "sheets": 48,
+      "total_px": 19620,
+      "px_min": 171,
+      "px_max": 792,
+      "empty_frames": 10,
+      "errors": [],
+      "min_pair_diff_px": 20520
+    },
+    "neck/pendant": {
+      "variants": [
+        4
+      ],
+      "sheets": 48,
+      "total_px": 22311,
+      "px_min": 171,
+      "px_max": 1008,
+      "empty_frames": 10,
+      "errors": [],
+      "min_pair_diff_px": 19809
+    },
+    "neck/sigil": {
+      "variants": [
+        5
+      ],
+      "sheets": 48,
+      "total_px": 22302,
+      "px_min": 162,
+      "px_max": 936,
+      "empty_frames": 10,
+      "errors": [],
+      "min_pair_diff_px": 19809
+    },
+    "hand/glove": {
+      "variants": [
+        2
+      ],
+      "sheets": 48,
+      "total_px": 157545,
+      "px_min": 1692,
+      "px_max": 4797,
+      "empty_frames": 6,
+      "errors": [],
+      "min_pair_diff_px": 118674
+    },
+    "hand/katar": {
+      "variants": [
+        4
+      ],
+      "sheets": 48,
+      "total_px": 127872,
+      "px_min": 1269,
+      "px_max": 3915,
+      "empty_frames": 6,
+      "errors": [],
+      "min_pair_diff_px": 118674
+    },
+    "hand/knuckle": {
+      "variants": [
+        3
+      ],
+      "sheets": 48,
+      "total_px": 72882,
+      "px_min": 954,
+      "px_max": 2340,
+      "empty_frames": 6,
+      "errors": [],
+      "min_pair_diff_px": 100413
+    },
+    "hand/runglove": {
+      "variants": [
+        5
+      ],
+      "sheets": 48,
+      "total_px": 94302,
+      "px_min": 1197,
+      "px_max": 2862,
+      "empty_frames": 6,
+      "errors": [],
+      "min_pair_diff_px": 100413
+    },
+    "leg/leggings": {
+      "variants": [
+        2
+      ],
+      "sheets": 48,
+      "total_px": 3982032,
+      "px_min": 30636,
+      "px_max": 108477,
+      "empty_frames": 0,
+      "errors": [],
+      "min_pair_diff_px": 3660669
+    },
+    "leg/legplate": {
+      "variants": [
+        4,
+        5
+      ],
+      "sheets": 48,
+      "total_px": 2113137,
+      "px_min": 22374,
+      "px_max": 74178,
+      "empty_frames": 0,
+      "errors": [],
+      "min_pair_diff_px": 2112975
+    },
+    "leg/warskirt": {
+      "variants": [
+        3
+      ],
+      "sheets": 48,
+      "total_px": 1606239,
+      "px_min": 15948,
+      "px_max": 59778,
+      "empty_frames": 0,
+      "errors": [],
+      "min_pair_diff_px": 2112975
+    },
+    "shin/greave": {
+      "variants": [
+        3,
+        4,
+        5
+      ],
+      "sheets": 48,
+      "total_px": 1859904,
+      "px_min": 7578,
+      "px_max": 62523,
+      "empty_frames": 5,
+      "errors": [],
+      "min_pair_diff_px": 1733643
+    },
+    "shin/shinplate": {
+      "variants": [
+        2
+      ],
+      "sheets": 48,
+      "total_px": 1704348,
+      "px_min": 6552,
+      "px_max": 59481,
+      "empty_frames": 5,
+      "errors": [],
+      "min_pair_diff_px": 1733643
+    },
+    "foot/ankleboot": {
+      "variants": [
+        2
+      ],
+      "sheets": 48,
+      "total_px": 900675,
+      "px_min": 8280,
+      "px_max": 29862,
+      "empty_frames": 10,
+      "errors": [],
+      "min_pair_diff_px": 907515
+    },
+    "foot/tallboot": {
+      "variants": [
+        3
+      ],
+      "sheets": 48,
+      "total_px": 1315656,
+      "px_min": 11367,
+      "px_max": 39870,
+      "empty_frames": 10,
+      "errors": [],
+      "min_pair_diff_px": 907515
+    },
+    "foot/warboot": {
+      "variants": [
+        4,
+        5
+      ],
+      "sheets": 48,
+      "total_px": 1230381,
+      "px_min": 10611,
+      "px_max": 38088,
+      "empty_frames": 10,
+      "errors": [],
+      "min_pair_diff_px": 1023129
+    },
+    "cape/cape": {
+      "variants": [
+        2
+      ],
+      "sheets": 48,
+      "total_px": 4396428,
+      "px_min": 55530,
+      "px_max": 128997,
+      "empty_frames": 0,
+      "errors": [],
+      "min_pair_diff_px": 6619473
+    },
+    "cape/cloak": {
+      "variants": [
+        3
+      ],
+      "sheets": 48,
+      "total_px": 5855157,
+      "px_min": 65853,
+      "px_max": 166536,
+      "empty_frames": 0,
+      "errors": [],
+      "min_pair_diff_px": 6619473
+    },
+    "cape/longrobe": {
+      "variants": [
+        4,
+        5
+      ],
+      "sheets": 48,
+      "total_px": 7003602,
+      "px_min": 69732,
+      "px_max": 202932,
+      "empty_frames": 0,
+      "errors": [],
+      "min_pair_diff_px": 7037766
+    }
+  },
+  "code_diff": {
+    "min_pair_diff_px": 19809,
+    "pair_count": 34,
+    "identical_group_count": 0,
+    "identical_group_examples": []
+  },
+  "warnings": {
+    "identical_code_frames": 0,
+    "note": "窄身/遮挡帧中不同 neck 代码像素相同；属美术现状，整体代码差异仍显著"
+  },
+  "engine_table": {
+    "found": true,
+    "slots_checked": 8,
+    "errors": [],
+    "integrated_sheets": 1296,
+    "missing_sheets": []
+  },
+  "contacts": [
+    "D:\\超級混亂\\design\\variants_retest_contact\\contact_idle_S_1.png",
+    "D:\\超級混亂\\design\\variants_retest_contact\\contact_idle_S_2.png",
+    "D:\\超級混亂\\design\\variants_retest_contact\\contact_idle_S_3.png",
+    "D:\\超級混亂\\design\\variants_retest_contact\\contact_overview_27.png"
+  ],
+  "failure_count": 0,
+  "failures": []
+}

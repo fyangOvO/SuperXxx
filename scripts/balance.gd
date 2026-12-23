@@ -21,6 +21,7 @@ const BASE := {
 	"crystal_damage_taken": 0.0,
 	"tower_range": 12.0,
 	"essence_gain": 0.0,
+	"start_gold": 0.0,
 }
 
 ## 局內卡片加成，開新局時清空
@@ -43,16 +44,25 @@ const AFFIX_KEY := {
 const AFFIX_FLAT := ["hp_flat", "armor"]
 
 
+func _talent_scale() -> float:
+	## 英雄質變「熟練極意」：所有天賦效果 +10%
+	return 1.1 if Meta.has_feature("hero_mast_mastery") else 1.0
+
+
 func value(key: String) -> float:
 	var base := float(BASE.get(key, 0.0))
-	var flat := Meta.bonus_flat(key) + float(equipment_flat.get(key, 0.0))
-	var pct := Meta.bonus_pct(key) + float(run_bonus.get(key, 0.0)) + float(equipment_pct.get(key, 0.0))
+	var scale := _talent_scale()
+	var flat := Meta.bonus_flat(key) * scale + float(equipment_flat.get(key, 0.0))
+	var pct := Meta.bonus_pct(key) * scale + float(run_bonus.get(key, 0.0)) + float(equipment_pct.get(key, 0.0))
+	## 英雄質變「熟練極意」：全屬性 +5%
+	if Meta.has_feature("hero_mast_mastery") and (key == "hero_hp" or key == "hero_damage" or key == "hero_fire_rate" or key == "hero_speed"):
+		pct += 0.05
 	return (base + flat) * (1.0 + pct)
 
 
 func total_pct(key: String) -> float:
 	## 純百分比類的 key（暴擊、元素傷害）沒有基礎值，不能走 value()，要單獨讀。
-	return Meta.bonus_pct(key) + float(run_bonus.get(key, 0.0)) + float(equipment_pct.get(key, 0.0))
+	return Meta.bonus_pct(key) * _talent_scale() + float(run_bonus.get(key, 0.0)) + float(equipment_pct.get(key, 0.0))
 
 
 func apply_equipment(slots: Dictionary) -> void:
@@ -70,16 +80,19 @@ func apply_equipment(slots: Dictionary) -> void:
 			if AFFIX_FLAT.has(affix):
 				equipment_flat[key] = float(equipment_flat.get(key, 0.0)) + amount
 			else:
-				equipment_pct[key] = float(equipment_pct.get(key, 0.0)) + amount / 100.0
+				## 冷卻縮減詞條存成負值，與天賦 cooldown_pct（負值＝減 CD）同號。
+				var signed_amount := -amount if affix == "cooldown" else amount
+				equipment_pct[key] = float(equipment_pct.get(key, 0.0)) + signed_amount / 100.0
 		if item.has("damage"):
 			equipment_flat["hero_damage"] = float(equipment_flat.get("hero_damage", 0.0)) + float(item["damage"])
 	_apply_set_bonus(slots)
 
 
 func _apply_set_bonus(slots: Dictionary) -> void:
-	## 軍械庫套裝 I：兩件同元素 → 元素傷害 +20%，同元素只算一次。
+	## 軍械庫套裝 I：兩件同元素 → 元素傷害 +20%；英雄質變「遺物共鳴」只需 1 件。
 	if not Meta.has_feature("set_bonus"):
 		return
+	var needed := 1 if Meta.has_feature("hero_mast_relic") else 2
 	var counts := {}
 	for slot_name in slots:
 		var item: Dictionary = slots[slot_name]
@@ -88,7 +101,7 @@ func _apply_set_bonus(slots: Dictionary) -> void:
 			continue
 		counts[element] = int(counts.get(element, 0)) + 1
 	for element in counts:
-		if int(counts[element]) >= 2:
+		if int(counts[element]) >= needed:
 			equipment_pct["element_damage"] = float(equipment_pct.get("element_damage", 0.0)) + 0.2
 			return
 

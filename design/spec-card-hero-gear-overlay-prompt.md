@@ -18,7 +18,7 @@
 | 動作 | walk / idle / attack / hurt / dead 五動作先做；`attack_wave` 待劍氣 body 表到齊 |
 | 色板 | 英雄 64 色鎖定色板為上限；裝備可用額外色但須隨素材提交「裝備色板」並登記 |
 
-**前置依賴（必讀）**：`attack_wave`（劍氣）的 body 表目前 0 張（`design/spec-card-hero-wave-actions.md`，素材未提供）。覆蓋層與無劍底板的 attack_wave 幀必須以劍氣 body 表為底圖逐幀對位，故本卡 §六 的 attack_wave 段標為「待底圖」，提示詞可先拼但**不可據此產圖**。
+**前置依賴（2026-12-21 更新）**：`attack_wave`（劍氣）的 body 表 8 向已到貨（`art_delivery/hero_attack_wave/`，`design/prompts-hero-attack-wave.md`），封鎖解除、**可據此產圖**。注意：該底表為**程序化 rig 合成**，袖管/拳頭筆觸較官方原畫粗、站樁式無弓步；覆蓋層必須與底表同像素密度/同筆觸，勿用精緻原畫風格套在較粗底表上造成違和。飛行劍氣本體另見 `sword_wave`（已接入），與本動作表互補。
 
 ---
 
@@ -145,7 +145,7 @@ NEGATIVE: full character drawn, body or face or hair or other clothing included,
 | attack | 18 fps 單次 8 幀：後撤蓄力→舉劍→F4 前衝命中→收勢→F7 回 idle F0；護腕/護手貼持劍手不脫手不變形，披風在挥劍時向後甩；裝備不得擋住劍身 | 18 fps one-shot, 8 frames: wind-up → raise sword → F4 lunge impact → recover → F7 back to idle F0; bracer/glove sticks to the sword hand with no slip or deformation, cape sweeps back on the swing; equipment never blocks the blade | ✅ 已有 |
 | hurt | 12 fps 單次 8 幀：後仰→最大後仰→回正→護胸起身→歸位；頭部飾品前甩、披風隨後仰滯後、護腕貼手腕；水平質心可位移但裝備不得脫離部位 | 12 fps one-shot, 8 frames: recoil → max recoil → recover → guard-and-rise → settle; head accessories whip forward, cape lags on recoil, bracer stays on the wrist; horizontal centroid may shift but equipment never detaches | ✅ 已有 |
 | dead | 10 fps 單次 8 幀：中招→跪倒→側倒→着地→躺平→F6=F7 保持；披風/飄帶鋪開貼地不穿地（最低 pixel ≤518）、頭飾不掉不漂浮、鞋底朝上時仍對位 | 10 fps one-shot, 8 frames: hit → kneel → fall sideways → impact → lie flat → F6=F7 hold; cape/ribbons spread on the ground without clipping (lowest pixel <=518), headgear stays on, shoes align even sole-up | ✅ 已有 |
-| attack_wave | 18 fps 單次 8 幀：站樁水平推送、質心水平位移 ≤12px；F3 劍氣脫手視覺幀，氣刃只在 F3/F4；護腕貼手腕、披風向後小幅擺；**須以劍氣 body 表 hero_attack_wave_<DIR>.png 同幀為底圖** | 18 fps one-shot, 8 frames: grounded horizontal push, centroid shift <=12 px; F3 is the wave-release visual frame, blade-energy only on F3/F4; bracer stays on wrist, cape sways slightly back; **must use the wave body sheet hero_attack_wave_<DIR>.png as same-frame underlay** | ⛔ 待底圖（劍氣 body 表 0 張） |
+| attack_wave | 18 fps 單次 8 幀：站樁水平推送、質心水平位移 ≤12px；F3 劍氣脫手視覺幀，氣刃只在 F3/F4；護腕貼手腕、披風向後小幅擺；**須以劍氣 body 表 hero_attack_wave_<DIR>.png 同幀為底圖** | 18 fps one-shot, 8 frames: grounded horizontal push, centroid shift <=12 px; F3 is the wave-release visual frame, blade-energy only on F3/F4; bracer stays on wrist, cape sways slightly back; **must use the wave body sheet hero_attack_wave_<DIR>.png as same-frame underlay** | ✅ 底表已到（程序化合成、筆觸較粗；覆蓋層须同風格） |
 
 ---
 
@@ -234,7 +234,7 @@ python tools/gen_hero_gear_prompt.py all             # 全部槽 + 武器 + 無�
 | 事項 | 提供方 | 現況 |
 |---|---|---|
 | 每槽變體選哪套（預設為每槽第 1 項） | 你 | 待定；不指定則按 §五預設定案 |
-| attack_wave body 8 表 | 你生成（見 `spec-card-hero-wave-actions.md`） | 待素材；未到齊前 attack_wave 覆蓋層不可產圖 |
+| attack_wave body 8 表 | 玩家生成（見 `spec-card-hero-wave-actions.md`） | 已到貨（2026-12-21，程序化合成）；覆蓋層可產圖，须同筆觸風格 |
 | 素材來源/授權/憑證 | 你 | 生成後進集中授權表 |
 | 裝備色板（若用 64 色外顏色） | 隨素材提交 | 待定 |
 | 引擎接入（§五清單） | 我，素材驗收後 | 排隊中；本輪不改程式 |

@@ -1,0 +1,413 @@
+{
+  "version": 1,
+  "theme": "modern_forest",
+  "pixel_density": "1 地磚 = 64×32 px 等角菱形；1 世界單位 = 1 格；角色身高約 64 px；鏡頭縮放 0.55 / 1.0",
+  "light": "左上 315° 冷主光；右下冷反光；選擇性 #17212B 1–2px 輪廓",
+  "palette": {
+    "night": "#17212B",
+    "slate": "#34434B",
+    "moss": "#52624E",
+    "cyan": "#4D8280",
+    "ice": "#A5D7D8",
+    "gold": "#B79A60"
+  },
+  "terrain_atlas": {
+    "path": "res://assets/terrain/tileset_atlas.png",
+    "cols": 6,
+    "rows": 4,
+    "tile": [
+      64,
+      32
+    ],
+    "margin": 8,
+    "gutter": 8,
+    "status": "final",
+    "tiles": {
+      "grass_light": {
+        "row": 0,
+        "cols": [
+          0,
+          1,
+          2
+        ]
+      },
+      "grass_mid": {
+        "row": 0,
+        "cols": [
+          3,
+          4,
+          5
+        ]
+      },
+      "grass_dark": {
+        "row": 1,
+        "cols": [
+          0,
+          1,
+          2
+        ]
+      },
+      "wetstone": {
+        "row": 1,
+        "cols": [
+          3,
+          4,
+          5
+        ]
+      },
+      "dirt": {
+        "row": 2,
+        "cols": [
+          0,
+          1,
+          2
+        ]
+      },
+      "leaf": {
+        "row": 2,
+        "cols": [
+          3,
+          4,
+          5
+        ]
+      },
+      "gravel": {
+        "row": 3,
+        "cols": [
+          0,
+          1,
+          2
+        ]
+      },
+      "path_corner": {
+        "row": 3,
+        "cols": [
+          3,
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "forest_atlas": {
+    "path": "res://assets/forest/forest_extra.png",
+    "cols": 6,
+    "rows": 2,
+    "tile": [
+      64,
+      32
+    ],
+    "margin": 8,
+    "gutter": 8,
+    "status": "final",
+    "replacement_entry": "覆蓋 assets/forest/forest_extra.png（440×168；6×2 格、邊距 8、間距 80×40，格 64×32）",
+    "tiles": {
+      "water": {
+        "row": 0,
+        "cols": [
+          0,
+          1,
+          2
+        ],
+        "spec": "深淺冷青三階水色＋細浪峰亮線（虛線）＋零星冰藍反光點，3 變體不同相位，低對比"
+      },
+      "shore": {
+        "row": 0,
+        "cols": [
+          3,
+          4,
+          5
+        ],
+        "spec": "濕卵石岸：圓石左上受光、右下暗面，水緣泡沫線與淺水帶，苔與濕礫填縫，3 變體"
+      },
+      "bridge_h": {
+        "row": 1,
+        "col": 0,
+        "spec": "沿世界 x 方向橋面：橫向木板（7 板）＋板縫、木紋、舊金釘、兩側欄杆樑與立柱、邊緣苔"
+      },
+      "bridge_v": {
+        "row": 1,
+        "col": 1,
+        "spec": "沿世界 z 方向橋面（同橋面轉向）"
+      },
+      "ramp": {
+        "row": 1,
+        "cols": [
+          2,
+          3,
+          4
+        ],
+        "spec": "石階坡道：3 階石階、踏板切石板縫＋受光踏面＋階差暗面，3 變體錯位，低對比"
+      },
+      "terrace": {
+        "row": 1,
+        "col": 5,
+        "spec": "石階台地頂面：6 塊不規則石板（Voronoi 砌縫）、受光倒角、縫隙苔蘚、細裂紋"
+      }
+    }
+  },
+  "ramps": {
+    "status": "final",
+    "dir": "res://assets/forest/ramps/",
+    "manifest": "res://assets/forest/ramps/ramps.json",
+    "generator": "tools/forest_ramp_kit.py (make_ramps，由 tools/gen_forest_assets.py 呼叫)",
+    "spec": "每條 config.ramps 坡道一張等角條帶：踏面嚴格垂直於該坡道世界軸向（0.46 世界/階）、沿軸向連續高度 lerp(from_h,to_h,t)、交錯石板接縫、兩側路緣石、可見側 8px 擋土裙牆、遠側 1px 暗緣；石板/裂縫/苔蘚以世界座標雜訊生成，非逐格重複貼圖",
+    "runtime": "forest_battlefield.gd 先核對幾何簽名（from/to/width/from_h/to_h/elevation_px）再使用；不符或欠檔時該坡道退回 forest_extra 舊石階磚。坡道格底磚改鋪 terrace 岩面，並允許崖面封住量化高度縫",
+    "entries": {
+      "ramp_plateau_south": {
+        "file": "ramp_plateau_south.png",
+        "size": [
+          314,
+          356
+        ],
+        "anchor": [
+          -2317,
+          128
+        ]
+      },
+      "ramp_plateau_west": {
+        "file": "ramp_plateau_west.png",
+        "size": [
+          914,
+          206
+        ],
+        "anchor": [
+          -3225,
+          -293
+        ]
+      },
+      "ramp_plateau_east": {
+        "file": "ramp_plateau_east.png",
+        "size": [
+          244,
+          410
+        ],
+        "anchor": [
+          -2026,
+          21
+        ]
+      },
+      "ramp_hill_south": {
+        "file": "ramp_hill_south.png",
+        "size": [
+          414,
+          228
+        ],
+        "anchor": [
+          913,
+          -1187
+        ]
+      }
+    }
+  },
+  "cliffs": {
+    "status": "final",
+    "replacement_entry": "覆蓋 assets/forest/cliff_{left,right}_{10,20}.png（寬 32；高 26／36）",
+    "variants": [
+      {
+        "file": "res://assets/forest/cliff_left_10.png",
+        "drop_px": 10,
+        "use": "z+ 落差的 1 級崖面"
+      },
+      {
+        "file": "res://assets/forest/cliff_right_10.png",
+        "drop_px": 10,
+        "use": "x+ 落差的 1 級崖面"
+      },
+      {
+        "file": "res://assets/forest/cliff_left_20.png",
+        "drop_px": 20,
+        "use": "z+ 落差 2 級崖面"
+      },
+      {
+        "file": "res://assets/forest/cliff_right_20.png",
+        "drop_px": 20,
+        "use": "x+ 落差 2 級崖面"
+      }
+    ],
+    "spec": "32 px 寬三角形崖面：頂緣苔蘚覆簷＋亮唇、波狀岩層（受光稜線／層間暗縫）、垂直裂紋、垂根、底部夜幕暗面"
+  },
+  "buildings": {
+    "note": "建築狀態貼圖與碰撞規則見 data/forest/forest_buildings.json；此處列出美術規格",
+    "wood_shed": {
+      "status": "final",
+      "size": [
+        160,
+        176
+      ],
+      "states": {
+        "base": "木棚完好：石板地基、暖色木板雙牆、青灰瓦片攢尖屋頂（瓦列交錯＋板縫倒角＋苔蘚）、拱門鐵箍與舊金門環、暖光窗格、懸掛冰晶燈籠、屋簷投影",
+        "damaged": "生命值 ≤55%：右坡屋頂撕裂破洞（露出椽木、炭化橫木、暖色餘燼與垂落碎瓦）、右牆缺板露暗面與木刺、左牆裂縫與薄片缺口、窗上燻黑、門板鬆脫、燈籠轉暗",
+        "rubble": "殘骸：焦痕地面、塌落青瓦屋面、傾倒牆板、交錯斷樑與斷椽、散落木板、地基石塊、微亮燈籠、塵點與新芽，破壞後不阻擋通行"
+      },
+      "replacement_entry": "覆蓋 assets/forest/props/wood_shed_{base,damaged,rubble}.png",
+      "canvas": [
+        160,
+        176
+      ],
+      "anchor": [
+        80,
+        162
+      ]
+    },
+    "fence": {
+      "status": "final",
+      "size": [
+        208,
+        112
+      ],
+      "states": {
+        "base": "木柵欄完好：三根削角木柱（左緣受光、右緣暗面、雕環）、雙橫樑隨地勢微 V 形、麻繩綁紮、石基座與苔",
+        "damaged": "右柱外傾、上橫樑斷成三段（一段上翹、一段垂落）、下橫樑裂開、樑端木刺、綁繩鬆脫",
+        "rubble": "殘骸：左側斷樁、兩柱相倚塌落的柵段（橫樑下垂相連）、散落木板與木屑、基座石與草花"
+      },
+      "replacement_entry": "覆蓋 assets/forest/props/fence_{base,damaged,rubble}.png",
+      "canvas": [
+        208,
+        112
+      ],
+      "anchor": [
+        104,
+        98
+      ]
+    },
+    "ruin_arch": {
+      "status": "final",
+      "size": [
+        192,
+        184
+      ],
+      "states": {
+        "base": "不可破壞遺跡拱門：石砌左柱（柱頭／柱腳倒角、裂縫）、右柱斷頂、拱券楔石分縫、右端崩口露新碴、拱頂寶石雕刻拱心石（舊金菱形符文＋冰藍微光）、苔蘚覆蓋、垂藤、腳邊碎石與草花"
+      },
+      "replacement_entry": "覆蓋 assets/forest/props/ruin_arch.png",
+      "canvas": [
+        192,
+        184
+      ],
+      "anchor": [
+        96,
+        170
+      ]
+    },
+    "rock_wall": {
+      "status": "final",
+      "size": [
+        176,
+        128
+      ],
+      "states": {
+        "base": "不可破壞遠古岩壁：五塊稜角巨石（冷光穹頂著色、左上邊緣亮框、裂紋與岩階棱線）、岩頂苔帽、地衣與舊金礦點、基部卵石與草叢"
+      },
+      "replacement_entry": "覆蓋 assets/forest/props/rock_wall.png",
+      "canvas": [
+        176,
+        128
+      ],
+      "anchor": [
+        88,
+        112
+      ]
+    },
+    "ruin_pillar": {
+      "status": "final",
+      "size": [
+        192,
+        192
+      ],
+      "states": {
+        "base": "沿用 assets/terrain/objects/pillar_a.png"
+      }
+    }
+  },
+  "trees": {
+    "status": "final",
+    "files": [
+      "res://assets/forest/props/tree_a.png",
+      "res://assets/forest/props/tree_b.png",
+      "res://assets/forest/props/tree_c.png"
+    ],
+    "replacement_entry": "覆蓋 assets/forest/props/tree_{a,b,c}.png；錨點為底部中央（a: 64,152；b/c: 56,168）",
+    "variants": [
+      {
+        "file": "res://assets/forest/props/tree_a.png",
+        "canvas": [
+          128,
+          160
+        ],
+        "anchor": [
+          64,
+          152
+        ],
+        "spec": "闊葉大樹：深根擴展樹幹（左亮右暗樹皮溝紋）、六團前後遮疊樹冠、受光葉簇弧、暗部葉洞、少量舊金果實"
+      },
+      {
+        "file": "res://assets/forest/props/tree_b.png",
+        "canvas": [
+          112,
+          176
+        ],
+        "anchor": [
+          56,
+          168
+        ],
+        "spec": "高瘦闊葉樹：細長淺褐樹幹、五團堆疊樹冠、舊金果實點綴"
+      },
+      {
+        "file": "res://assets/forest/props/tree_c.png",
+        "canvas": [
+          112,
+          176
+        ],
+        "anchor": [
+          56,
+          168
+        ],
+        "spec": "針葉杉：五層下垂枝裙（鋸齒枝梢＋外斜枝紋理）、細尖樹梢、可見樹幹與根"
+      }
+    ]
+  },
+  "ground_scatter": {
+    "status": "final",
+    "files": "res://assets/terrain/objects/{grass,bush,flower,mushroom,fern}_*.png",
+    "note": "以 MultiMeshInstance2D 批次繪製，只做視覺，不阻擋移動"
+  },
+  "portraits": {
+    "direction": "A 硬邊限色（硬邊 alpha 0/255、限色 ≤24、1px 夜幕描邊、最近鄰顯示）",
+    "dialogue_halfbody": {
+      "path": "res://assets/ui/hero_portrait_cutout_pixel.png",
+      "size": [
+        832,
+        1248
+      ],
+      "usage": "劇情對話／英雄資訊半身立繪（StoryDialogue、CoverInfoPanel）"
+    },
+    "chapter_fullbody": {
+      "path": "res://assets/ui/hero_promo_cutout_pixel.png",
+      "size": [
+        960,
+        1440
+      ],
+      "usage": "章節開場／通關全身立繪（UiCinematic）；小腿遮罩缺口已於 make_cutout_styles.py 修復"
+    },
+    "generator": "tools/make_cutout_styles.py",
+    "fallback": [
+      "res://assets/ui/hero_portrait_cutout_pixel.png",
+      "res://assets/ui/hero_portrait_cutout.png",
+      "res://assets/ui/hero_portrait_story.jpg",
+      "res://assets/ui/hero_promo_cutout_pixel.png",
+      "res://assets/ui/hero_promo_cutout.png",
+      "res://assets/ui/hero_promo.jpg"
+    ],
+    "runtime_entry": "UiTheme.hero_art(half_body: bool)；缺失時逐級回退，全部缺失回傳 null（隱藏立繪，仍顯示台詞與選項）"
+  },
+  "generator": {
+    "script": "tools/gen_forest_assets.py",
+    "kit": "tools/forest_art_kit.py",
+    "ramp_kit": "tools/forest_ramp_kit.py",
+    "run": "python tools/gen_forest_assets.py",
+    "method": "固定種子程序繪製；色階取自專案色票，Bayer 4×4 有序抖動取代平滑漸層；每張輸出 MEDIANCUT 限色 ≤26 色、alpha 僅 0/255（含 2 階抖動硬邊陰影）、1px 夜幕 #0B1219 描邊，最近鄰顯示",
+    "note": "所有森林素材已由佔位升級為同風格完稿（status: final）；仍不是最終美術，覆蓋同名同尺寸 PNG 即可替換，不需改碰撞、錨點、資料或生成程式",
+    "palette_limit": 26
+  }
+}

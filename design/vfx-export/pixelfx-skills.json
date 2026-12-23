@@ -1,0 +1,1017 @@
+[
+ {
+  "id": "amb_modern_forest_sky",
+  "name": "現代世界 · 森林·全屏天候",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "weather/falling-leaves",
+  "palette": "wind",
+  "frame_size": [
+   320,
+   180
+  ],
+  "frame_count": 20,
+  "source_frame_start": 40,
+  "fps": 8,
+  "pivot": [
+   160,
+   170
+  ],
+  "anchor": [
+   0.5,
+   0.9444
+  ],
+  "bytes": 146959,
+  "theme": "modern_forest",
+  "slot": "sky",
+  "slot_kind": "fullscreen",
+  "layer": "sky",
+  "blend": "add"
+ },
+ {
+  "id": "amb_modern_forest_landmark",
+  "name": "現代世界 · 森林·场景地标",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "fire/campfire",
+  "palette": "fire",
+  "frame_size": [
+   128,
+   128
+  ],
+  "frame_count": 16,
+  "source_frame_start": 31,
+  "fps": 16,
+  "pivot": [
+   64,
+   112
+  ],
+  "anchor": [
+   0.5,
+   0.875
+  ],
+  "bytes": 180752,
+  "theme": "modern_forest",
+  "slot": "landmark",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_modern_forest_portal",
+  "name": "現代世界 · 森林·出生/传送门",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "spawn/spawn-portal",
+  "palette": "poison",
+  "frame_size": [
+   208,
+   150
+  ],
+  "frame_count": 16,
+  "source_frame_start": 9,
+  "fps": 16,
+  "pivot": [
+   104,
+   122
+  ],
+  "anchor": [
+   0.5,
+   0.8133
+  ],
+  "bytes": 240241,
+  "theme": "modern_forest",
+  "slot": "portal",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_modern_forest_rune",
+  "name": "現代世界 · 森林·符文圈",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "arcane/rune-circle",
+  "palette": "poison",
+  "frame_size": [
+   136,
+   100
+  ],
+  "frame_count": 16,
+  "source_frame_start": 20,
+  "fps": 12,
+  "pivot": [
+   68,
+   80
+  ],
+  "anchor": [
+   0.5,
+   0.8
+  ],
+  "bytes": 181503,
+  "theme": "modern_forest",
+  "slot": "rune",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_modern_forest_ground",
+  "name": "現代世界 · 森林·地面氛围",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "water/rain-splash",
+  "palette": "water_tide",
+  "frame_size": [
+   176,
+   80
+  ],
+  "frame_count": 16,
+  "source_frame_start": 1,
+  "fps": 12,
+  "pivot": [
+   88,
+   50
+  ],
+  "anchor": [
+   0.5,
+   0.625
+  ],
+  "bytes": 107959,
+  "theme": "modern_forest",
+  "slot": "ground",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_ember_candle_sky",
+  "name": "焰燭騎團·全屏天候",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "weather/god-rays",
+  "palette": "fire_ember",
+  "frame_size": [
+   320,
+   180
+  ],
+  "frame_count": 20,
+  "source_frame_start": 27,
+  "fps": 8,
+  "pivot": [
+   160,
+   170
+  ],
+  "anchor": [
+   0.5,
+   0.9444
+  ],
+  "bytes": 859207,
+  "theme": "ember_candle",
+  "slot": "sky",
+  "slot_kind": "fullscreen",
+  "layer": "sky",
+  "blend": "add"
+ },
+ {
+  "id": "amb_ember_candle_landmark",
+  "name": "焰燭騎團·场景地标",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "fire/brazier",
+  "palette": "fire",
+  "frame_size": [
+   112,
+   148
+  ],
+  "frame_count": 16,
+  "source_frame_start": 0,
+  "fps": 16,
+  "pivot": [
+   56,
+   136
+  ],
+  "anchor": [
+   0.5,
+   0.9189
+  ],
+  "bytes": 217782,
+  "theme": "ember_candle",
+  "slot": "landmark",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_ember_candle_portal",
+  "name": "焰燭騎團·出生/传送门",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "spawn/spawn-portal",
+  "palette": "fire_ember",
+  "frame_size": [
+   208,
+   150
+  ],
+  "frame_count": 16,
+  "source_frame_start": 9,
+  "fps": 16,
+  "pivot": [
+   104,
+   122
+  ],
+  "anchor": [
+   0.5,
+   0.8133
+  ],
+  "bytes": 241682,
+  "theme": "ember_candle",
+  "slot": "portal",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_ember_candle_rune",
+  "name": "焰燭騎團·符文圈",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "arcane/rune-circle",
+  "palette": "fire",
+  "frame_size": [
+   136,
+   100
+  ],
+  "frame_count": 16,
+  "source_frame_start": 20,
+  "fps": 12,
+  "pivot": [
+   68,
+   80
+  ],
+  "anchor": [
+   0.5,
+   0.8
+  ],
+  "bytes": 190429,
+  "theme": "ember_candle",
+  "slot": "rune",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_ember_candle_ground",
+  "name": "焰燭騎團·地面氛围",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "fire/campfire",
+  "palette": "fire_ember",
+  "frame_size": [
+   128,
+   128
+  ],
+  "frame_count": 16,
+  "source_frame_start": 18,
+  "fps": 12,
+  "pivot": [
+   64,
+   112
+  ],
+  "anchor": [
+   0.5,
+   0.875
+  ],
+  "bytes": 177127,
+  "theme": "ember_candle",
+  "slot": "ground",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_void_cult_sky",
+  "name": "虛空教團·全屏天候",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "weather/aurora",
+  "palette": "shadow_void",
+  "frame_size": [
+   320,
+   180
+  ],
+  "frame_count": 20,
+  "source_frame_start": 42,
+  "fps": 8,
+  "pivot": [
+   160,
+   180
+  ],
+  "anchor": [
+   0.5,
+   1
+  ],
+  "bytes": 1196644,
+  "theme": "void_cult",
+  "slot": "sky",
+  "slot_kind": "fullscreen",
+  "layer": "sky",
+  "blend": "add"
+ },
+ {
+  "id": "amb_void_cult_landmark",
+  "name": "虛空教團·场景地标",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "shadow/shadow-flames",
+  "palette": "shadow_abyss",
+  "frame_size": [
+   104,
+   112
+  ],
+  "frame_count": 16,
+  "source_frame_start": 0,
+  "fps": 16,
+  "pivot": [
+   52,
+   102
+  ],
+  "anchor": [
+   0.5,
+   0.9107
+  ],
+  "bytes": 110721,
+  "theme": "void_cult",
+  "slot": "landmark",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_void_cult_portal",
+  "name": "虛空教團·出生/传送门",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "arcane/portal",
+  "palette": "shadow_void",
+  "frame_size": [
+   152,
+   116
+  ],
+  "frame_count": 16,
+  "source_frame_start": 16,
+  "fps": 16,
+  "pivot": [
+   76,
+   106
+  ],
+  "anchor": [
+   0.5,
+   0.9138
+  ],
+  "bytes": 214435,
+  "theme": "void_cult",
+  "slot": "portal",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_void_cult_rune",
+  "name": "虛空教團·符文圈",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "shadow/hex-sigil",
+  "palette": "shadow",
+  "frame_size": [
+   168,
+   128
+  ],
+  "frame_count": 16,
+  "source_frame_start": 24,
+  "fps": 12,
+  "pivot": [
+   84,
+   112
+  ],
+  "anchor": [
+   0.5,
+   0.875
+  ],
+  "bytes": 111697,
+  "theme": "void_cult",
+  "slot": "rune",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_void_cult_ground",
+  "name": "虛空教團·地面氛围",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "nature/poison-cloud",
+  "palette": "shadow_abyss",
+  "frame_size": [
+   256,
+   100
+  ],
+  "frame_count": 16,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   128,
+   86
+  ],
+  "anchor": [
+   0.5,
+   0.86
+  ],
+  "bytes": 216392,
+  "theme": "void_cult",
+  "slot": "ground",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_sunfire_host_sky",
+  "name": "日輪血金·全屏天候",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "weather/god-rays",
+  "palette": "holy_radiant",
+  "frame_size": [
+   320,
+   180
+  ],
+  "frame_count": 20,
+  "source_frame_start": 27,
+  "fps": 8,
+  "pivot": [
+   160,
+   170
+  ],
+  "anchor": [
+   0.5,
+   0.9444
+  ],
+  "bytes": 872059,
+  "theme": "sunfire_host",
+  "slot": "sky",
+  "slot_kind": "fullscreen",
+  "layer": "sky",
+  "blend": "add"
+ },
+ {
+  "id": "amb_sunfire_host_landmark",
+  "name": "日輪血金·场景地标",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "holy/sunburst",
+  "palette": "holy_radiant",
+  "frame_size": [
+   128,
+   128
+  ],
+  "frame_count": 16,
+  "source_frame_start": 4,
+  "fps": 16,
+  "pivot": [
+   64,
+   64
+  ],
+  "anchor": [
+   0.5,
+   0.5
+  ],
+  "bytes": 148843,
+  "theme": "sunfire_host",
+  "slot": "landmark",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_sunfire_host_portal",
+  "name": "日輪血金·出生/传送门",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "holy/holy-pillar",
+  "palette": "holy",
+  "frame_size": [
+   192,
+   232
+  ],
+  "frame_count": 16,
+  "source_frame_start": 3,
+  "fps": 16,
+  "pivot": [
+   96,
+   204
+  ],
+  "anchor": [
+   0.5,
+   0.8793
+  ],
+  "bytes": 259759,
+  "theme": "sunfire_host",
+  "slot": "portal",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_sunfire_host_rune",
+  "name": "日輪血金·符文圈",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "arcane/rune-circle",
+  "palette": "holy",
+  "frame_size": [
+   136,
+   100
+  ],
+  "frame_count": 16,
+  "source_frame_start": 20,
+  "fps": 12,
+  "pivot": [
+   68,
+   80
+  ],
+  "anchor": [
+   0.5,
+   0.8
+  ],
+  "bytes": 190074,
+  "theme": "sunfire_host",
+  "slot": "rune",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_sunfire_host_ground",
+  "name": "日輪血金·地面氛围",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "holy/heal-aoe",
+  "palette": "holy_radiant",
+  "frame_size": [
+   256,
+   136
+  ],
+  "frame_count": 16,
+  "source_frame_start": 1,
+  "fps": 12,
+  "pivot": [
+   128,
+   104
+  ],
+  "anchor": [
+   0.5,
+   0.7647
+  ],
+  "bytes": 213472,
+  "theme": "sunfire_host",
+  "slot": "ground",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_frost_ice_sky",
+  "name": "霜寒冰原·全屏天候",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "weather/blizzard",
+  "palette": "ice_glacial",
+  "frame_size": [
+   320,
+   180
+  ],
+  "frame_count": 20,
+  "source_frame_start": 28,
+  "fps": 8,
+  "pivot": [
+   160,
+   170
+  ],
+  "anchor": [
+   0.5,
+   0.9444
+  ],
+  "bytes": 459740,
+  "theme": "frost_ice",
+  "slot": "sky",
+  "slot_kind": "fullscreen",
+  "layer": "sky",
+  "blend": "add"
+ },
+ {
+  "id": "amb_frost_ice_landmark",
+  "name": "霜寒冰原·场景地标",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "ice/frost-nova",
+  "palette": "ice",
+  "frame_size": [
+   288,
+   192
+  ],
+  "frame_count": 16,
+  "source_frame_start": 0,
+  "fps": 16,
+  "pivot": [
+   144,
+   150
+  ],
+  "anchor": [
+   0.5,
+   0.7813
+  ],
+  "bytes": 183438,
+  "theme": "frost_ice",
+  "slot": "landmark",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_frost_ice_portal",
+  "name": "霜寒冰原·出生/传送门",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "spawn/spawn-portal",
+  "palette": "ice_glacial",
+  "frame_size": [
+   208,
+   150
+  ],
+  "frame_count": 16,
+  "source_frame_start": 9,
+  "fps": 16,
+  "pivot": [
+   104,
+   122
+  ],
+  "anchor": [
+   0.5,
+   0.8133
+  ],
+  "bytes": 223520,
+  "theme": "frost_ice",
+  "slot": "portal",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_frost_ice_rune",
+  "name": "霜寒冰原·符文圈",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "arcane/rune-circle",
+  "palette": "ice",
+  "frame_size": [
+   136,
+   100
+  ],
+  "frame_count": 16,
+  "source_frame_start": 20,
+  "fps": 12,
+  "pivot": [
+   68,
+   80
+  ],
+  "anchor": [
+   0.5,
+   0.8
+  ],
+  "bytes": 186753,
+  "theme": "frost_ice",
+  "slot": "rune",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_frost_ice_ground",
+  "name": "霜寒冰原·地面氛围",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "ice/snowflake-burst",
+  "palette": "ice_frost",
+  "frame_size": [
+   140,
+   120
+  ],
+  "frame_count": 16,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   70,
+   106
+  ],
+  "anchor": [
+   0.5,
+   0.8833
+  ],
+  "bytes": 123435,
+  "theme": "frost_ice",
+  "slot": "ground",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_blood_moon_sky",
+  "name": "血月緋紅·全屏天候",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "weather/storm",
+  "palette": "blood",
+  "frame_size": [
+   320,
+   180
+  ],
+  "frame_count": 20,
+  "source_frame_start": 14,
+  "fps": 8,
+  "pivot": [
+   160,
+   170
+  ],
+  "anchor": [
+   0.5,
+   0.9444
+  ],
+  "bytes": 684529,
+  "theme": "blood_moon",
+  "slot": "sky",
+  "slot_kind": "fullscreen",
+  "layer": "sky",
+  "blend": "add"
+ },
+ {
+  "id": "amb_blood_moon_landmark",
+  "name": "血月緋紅·场景地标",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "shadow/eclipse",
+  "palette": "blood",
+  "frame_size": [
+   160,
+   144
+  ],
+  "frame_count": 16,
+  "source_frame_start": 0,
+  "fps": 16,
+  "pivot": [
+   80,
+   72
+  ],
+  "anchor": [
+   0.5,
+   0.5
+  ],
+  "bytes": 182724,
+  "theme": "blood_moon",
+  "slot": "landmark",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_blood_moon_portal",
+  "name": "血月緋紅·出生/传送门",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "spawn/spawn-portal",
+  "palette": "blood",
+  "frame_size": [
+   208,
+   150
+  ],
+  "frame_count": 16,
+  "source_frame_start": 9,
+  "fps": 16,
+  "pivot": [
+   104,
+   122
+  ],
+  "anchor": [
+   0.5,
+   0.8133
+  ],
+  "bytes": 243725,
+  "theme": "blood_moon",
+  "slot": "portal",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_blood_moon_rune",
+  "name": "血月緋紅·符文圈",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "shadow/hex-sigil",
+  "palette": "blood",
+  "frame_size": [
+   168,
+   128
+  ],
+  "frame_count": 16,
+  "source_frame_start": 24,
+  "fps": 12,
+  "pivot": [
+   84,
+   112
+  ],
+  "anchor": [
+   0.5,
+   0.875
+  ],
+  "bytes": 114249,
+  "theme": "blood_moon",
+  "slot": "rune",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_blood_moon_ground",
+  "name": "血月緋紅·地面氛围",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "shadow/shadow-flames",
+  "palette": "blood",
+  "frame_size": [
+   104,
+   112
+  ],
+  "frame_count": 16,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   52,
+   102
+  ],
+  "anchor": [
+   0.5,
+   0.9107
+  ],
+  "bytes": 119353,
+  "theme": "blood_moon",
+  "slot": "ground",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_venom_forest_sky",
+  "name": "毒林秘境·全屏天候",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "weather/fireflies",
+  "palette": "poison",
+  "frame_size": [
+   320,
+   180
+  ],
+  "frame_count": 20,
+  "source_frame_start": 0,
+  "fps": 8,
+  "pivot": [
+   160,
+   170
+  ],
+  "anchor": [
+   0.5,
+   0.9444
+  ],
+  "bytes": 181897,
+  "theme": "venom_forest",
+  "slot": "sky",
+  "slot_kind": "fullscreen",
+  "layer": "sky",
+  "blend": "add"
+ },
+ {
+  "id": "amb_venom_forest_landmark",
+  "name": "毒林秘境·场景地标",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "nature/spore-burst",
+  "palette": "poison_acid",
+  "frame_size": [
+   212,
+   132
+  ],
+  "frame_count": 16,
+  "source_frame_start": 19,
+  "fps": 16,
+  "pivot": [
+   106,
+   118
+  ],
+  "anchor": [
+   0.5,
+   0.8939
+  ],
+  "bytes": 202178,
+  "theme": "venom_forest",
+  "slot": "landmark",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_venom_forest_portal",
+  "name": "毒林秘境·出生/传送门",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "spawn/spawn-portal",
+  "palette": "poison_acid",
+  "frame_size": [
+   208,
+   150
+  ],
+  "frame_count": 16,
+  "source_frame_start": 9,
+  "fps": 16,
+  "pivot": [
+   104,
+   122
+  ],
+  "anchor": [
+   0.5,
+   0.8133
+  ],
+  "bytes": 242567,
+  "theme": "venom_forest",
+  "slot": "portal",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_venom_forest_rune",
+  "name": "毒林秘境·符文圈",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "arcane/rune-circle",
+  "palette": "poison",
+  "frame_size": [
+   136,
+   100
+  ],
+  "frame_count": 16,
+  "source_frame_start": 20,
+  "fps": 12,
+  "pivot": [
+   68,
+   80
+  ],
+  "anchor": [
+   0.5,
+   0.8
+  ],
+  "bytes": 181503,
+  "theme": "venom_forest",
+  "slot": "rune",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_venom_forest_ground",
+  "name": "毒林秘境·地面氛围",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "nature/toxic-puddle",
+  "palette": "poison_acid",
+  "frame_size": [
+   176,
+   100
+  ],
+  "frame_count": 16,
+  "source_frame_start": 23,
+  "fps": 12,
+  "pivot": [
+   88,
+   86
+  ],
+  "anchor": [
+   0.5,
+   0.86
+  ],
+  "bytes": 107938,
+  "theme": "venom_forest",
+  "slot": "ground",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ }
+]

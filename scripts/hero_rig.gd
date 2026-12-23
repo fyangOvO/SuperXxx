@@ -23,6 +23,9 @@ const GEAR_PARTS := [
 	"gear_leg_l", "gear_leg_r", "gear_shin_l", "gear_shin_r",
 	"gear_foot_l", "gear_foot_r", "cape",
 ]
+## W1 裝扮整圖覆蓋層：8 槽各一張 4096×576×8幀 sprite sheet，與 weapon_overlay 同構。
+## 與骨骼 GEAR_PARTS（分件、守軍用）分開：整圖用戶 hero，逐幀與 body 對位。
+const GEAR_OVERLAYS := ["head", "body", "neck", "hand", "leg", "shin", "foot", "cape"]
 
 ## 骨骼 [name, parent]，與 P3 轉換器 BONE_TREE 一致
 const BONES := {
@@ -116,11 +119,21 @@ func _build_skeleton() -> void:
 	var order := ["root", "spine", "chest", "head", "arm_l", "forearm_l", "hand_l",
 		"arm_r", "forearm_r", "hand_r", "thigh_l", "shin_l", "foot_l",
 		"thigh_r", "shin_r", "foot_r"]
+	## 末端骨沒有子骨可自動推導長度，會產生尺度 0 的 rest transform；
+	## 明確給 1px 長度，避免 Godot 在各幀 inverse transform 時報 det == 0。
+	var parents: Dictionary = {}
+	for bname in order:
+		parents[String(BONES[bname][0])] = true
 	for bname in order:
 		var entry: Array = BONES[bname]
 		var bone := Bone2D.new()
 		bone.name = bname
 		bone.position = entry[1]
+		# 末端骨沒有子骨可自動推導長度，明確給 1px 長度，
+		# 避免 rest transform 尺度為 0 而在 inverse 時報 det == 0
+		if not parents.has(bname):
+			bone.set_autocalculate_length_and_angle(false)
+			bone.length = 1.0
 		var parent: String = entry[0]
 		if parent == "":
 			_skeleton.add_child(bone)
@@ -146,6 +159,18 @@ func _build_parts() -> void:
 	weapon_layer.visible = false
 	add_child(weapon_layer)
 	_parts["weapon_overlay"] = weapon_layer
+	## W1 裝扮整圖覆蓋層（8 槽）：與 body 同級掛 rig 根，逐幀與 body 對位。
+	## z_index=5 與 body 同層但要蓋在 body 上（同層按添加順序，後加者在上），
+	## 且低於 weapon_overlay(6)，讓武器永遠在最前。
+	for slot_name in GEAR_OVERLAYS:
+		var gear_layer := Sprite2D.new()
+		gear_layer.name = "Sprite_gear_" + slot_name
+		gear_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		gear_layer.z_index = 5
+		gear_layer.visible = false
+		add_child(gear_layer)
+		## 前綴 flat_ 避免與骨骼分件 GEAR_PARTS 的 gear_head/gear_body/... 鍵名衝突
+		_parts["flat_" + slot_name] = gear_layer
 	## 其餘部件掛對應骨骼
 	for part_name in PARTS:
 		if part_name == "body":
@@ -233,6 +258,30 @@ func sync_weapon_frame(frame: int) -> void:
 		sprite.frame = clampi(frame, 0, sprite.hframes - 1)
 
 
+func set_gear_overlay(slot_name: String, texture: Texture2D, hframes := 1) -> void:
+	## 裝扮整圖覆蓋層：與 body 用同一套 flat 對齊，逐幀座標完全一致。
+	var sprite := _parts.get("flat_" + slot_name) as Sprite2D
+	if sprite == null:
+		return
+	if texture == null:
+		sprite.texture = null
+		sprite.visible = false
+		return
+	sprite.texture = texture
+	sprite.hframes = maxi(hframes, 1)
+	sprite.frame = 0
+	sprite.visible = true
+	_apply_flat_body(sprite, texture)
+
+
+func sync_gear_frame(frame: int) -> void:
+	## 8 槽裝扮層與 body 同步幀索引。
+	for slot_name in GEAR_OVERLAYS:
+		var sprite := _parts.get("flat_" + slot_name) as Sprite2D
+		if sprite != null and sprite.visible:
+			sprite.frame = clampi(frame, 0, sprite.hframes - 1)
+
+
 func _apply_flat_body(sprite: Sprite2D, texture: Texture2D) -> void:
 	## 整圖逐幀：依貼圖高度自動定標，讓角色顯示身高 ≈64px，腳底對齊 rig 原點。
 	var hires := texture.get_height() > HIRES_MIN_HEIGHT
@@ -247,22 +296,51 @@ func _apply_flat_body(sprite: Sprite2D, texture: Texture2D) -> void:
 	sprite.offset = Vector2(0.0, -(baseline - frame_h * 0.5) * scale)
 
 
-func apply_character_skin(direction: String, tint := Color.WHITE, show_weapon := true) -> bool:
-	set_direction(direction)
+## 8 向擴展：S/N/E 已具備分件，W 由 E 水平鏡像；斜向優先找自身分件，
+## 缺少時退回最近的正向並視需要鏡像（例如 NW → N 鏡像、SW → S 鏡像），
+## 全部缺失才回傳 false 讓 hero.gd 退回整圖 sprite。
+const DIR8_FALLBACK := {
+	"S": ["S"], "N": ["N"], "E": ["E"], "W": ["E"],
+	"SE": ["E", "S"], "NE": ["E", "N"], "NW": ["N"], "SW": ["S"],
+}
+const DIR8_FLIP := {"W": true, "NW": true, "SW": true}
+
+
+func _has_body_parts(direction: String) -> bool:
 	for part_name in BODY_PARTS:
 		if not ResourceLoader.exists(_body_part_path(part_name, direction)):
-			hide_character_parts()
 			return false
+	return true
+
+
+func resolve_direction(direction: String) -> Dictionary:
+	if _has_body_parts(direction):
+		return {"dir": direction, "flip": bool(DIR8_FLIP.get(direction, false))}
+	var chain: Array = DIR8_FALLBACK.get(direction, ["S"])
+	for candidate in chain:
+		if _has_body_parts(String(candidate)):
+			return {"dir": String(candidate), "flip": bool(DIR8_FLIP.get(direction, false))}
+	return {"dir": "S", "flip": false}
+
+
+func apply_character_skin(direction: String, tint := Color.WHITE, show_weapon := true) -> bool:
+	var resolved := resolve_direction(direction)
+	var real_dir := String(resolved["dir"])
+	if not _has_body_parts(real_dir):
+		hide_character_parts()
+		return false
+	set_direction(real_dir)
+	set_flip(bool(resolved["flip"]))
 	for part_name in BODY_PARTS:
-		set_part(part_name, load(_body_part_path(part_name, direction)))
+		set_part(part_name, load(_body_part_path(part_name, real_dir)))
 	_flat_body = false
 	var body_sprite: Sprite2D = _parts.get("body") as Sprite2D
 	if body_sprite != null:
 		body_sprite.visible = false
-	var weapon_path := "res://assets/sprites/weapon_r_%s.png" % direction
+	var weapon_path := "res://assets/sprites/weapon_r_%s.png" % real_dir
 	set_part("wield", load(weapon_path) if show_weapon and ResourceLoader.exists(weapon_path) else null)
 	for part_name in GEAR_PARTS:
-		var path := "res://assets/sprites/%s_%s.png" % [part_name, direction]
+		var path := "res://assets/sprites/%s_%s.png" % [part_name, real_dir]
 		set_part(part_name, load(path) if ResourceLoader.exists(path) else null)
 	set_character_tint(tint)
 	return true
@@ -275,6 +353,8 @@ func hide_character_parts() -> void:
 		set_part(part_name, null)
 	set_part("wield", null)
 	set_weapon_overlay(null)
+	for slot_name in GEAR_OVERLAYS:
+		set_gear_overlay(slot_name, null)
 
 
 func set_character_tint(tint: Color) -> void:
