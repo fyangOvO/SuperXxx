@@ -1,5 +1,7 @@
 # 森林狼 attack / hurt / death 三態缺口方案（另案）
 
+> **执行进度（2026-12-23 16:05，分支 `cleanup/2026-12`）**：**3 张主表已按本文规格补齐并入库** `assets/sprites/wolf_{attack,hurt,death}.png`（各 6144×768 / 8 帧 / 24 帧，Godot 已生成 `.import`）；按 A0 接入将 `WOLF_ATTACK_TIME`/`WOLF_HURT_TIME` 调为 `8.0/12.0`（0.667s），未触碰战斗数值。因方案 §5 提及的 `build/forest_enemies/` 不在本机，生成路线改为本地重建等价程序化画师 `tools/wolf_three_states_gen.py`：从 `wolf_idle.png` F0 分解部位、沿用 26 色锁色板与眼睛/颈圈/毛流做姿态重组（零新色、原生 1:1 像素格、二值 alpha）。独立验收 `tools/verify_wolf_three_states.py` → `design/wolf_three_states_audit.json`：**24/24 帧 L1 全过、total_errs=0**（攻击/受击严格质心 ≤26px、宽高 ≤12%；死亡侧倒质心 24.3px ≤26，宽高变化按 §3「一次性动作放宽」记信息性警告）。回归探针全过。**仍未做**：§2 配套逐帧 PNG / manifest / QA / SELF_REPORT / contact 与 §8 第 4 条的两个旧探针 `tools/wolf_probe.gd`、`tools/wolf_actions_probe.gd` 修复。
+
 - 編號：規格卡 #WOLF-003（承接 #WOLF-001 idle、#WOLF-002 move）
 - 日期：2026-12-23
 - 性質：**素材缺口方案**，只管素材與其接入路徑；技能線與實機手感不在範圍內

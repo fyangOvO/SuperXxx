@@ -26,7 +26,7 @@
   "data/ambient_units.json",
   "data/theme_units.json"
  ],
- "assets_total": 3762,
+ "assets_total": 3765,
  "unused_assets": [
   "assets/_source/.gdignore",
   "assets/_source/_contact-battle.png",
@@ -1407,8 +1407,8 @@
    35704
   ],
   "assets/sprites": [
-   78003065,
-   78003065
+   78476539,
+   78476539
   ],
   "assets/terrain": [
    170570,

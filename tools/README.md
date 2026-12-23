@@ -10,6 +10,7 @@
 |---|---|
 | `audit_project.py`、`audit_report.json` | 全工程引用可達性、孤立腳本／資料／素材、重複檔、工具鏈專用資料（`tool_only_data`）；`python tools/audit_project.py --json tools/audit_report.json` |
 | `verify_talent_data.py`、`talent_verify_report.json`、`validate_talents.py` | 雙星盤節點 ID／前置／效果鍵／grants 驗證（145 / 175 / 58） |
+| `verify_wolf_three_states.py`、`design/wolf_three_states_audit.json` | 狼三態 3 表／24 幀獨立復測（26 色鎖色板、覆蓋、基線、幀間差異） |
 | `verify_*.py`（14 支） | 美術批次與素材驗收：`verify_barracks_assets`、`verify_forest_pack`、`verify_forest_pack_independent`、`verify_forest_sample`、`verify_gear_batch`、`verify_gear_batch_rest`、`verify_gear_head_walk_S`、`verify_map_assets`、`verify_neck_fix`、`verify_p0_assets`、`verify_p1_assets`、`verify_sword_wave_assets`、`verify_variants`、`verify_wave_weapon` |
 | `review_*.py`（6 支）、`retest_27_variants.py`、`detect_facing.py` | 自動審圖、27 變體複測、朝向偵測：`review_gear_weapon`、`review_hero_8dir_batch`、`review_hero_actions`、`review_hero_nosword`、`review_wolf`、`review_wolf_move` |
 
@@ -20,7 +21,7 @@
 | 天賦與像素 UI | `gen_talent_data.py`、`gen_crystal_layout.py`、`gen_hero_layout.py`、`gen_talent_assets.py`、`gen_pixel_ui.py`、`gen_pixel_font_atlas.py`、`gen_crystal_prototype.py`、`fetch_fonts.py` |
 | 提示詞組裝（讀 `design/spec-card-*.md`） | `gen_hero_prompt_doc.py`、`gen_hero_gear_prompt.py`、`gen_hero_attack_wave_prompt.py` |
 | 特效／戰鬥資料展開（讀 `data/*.json`） | `build_scene_ambient.mjs`、`build_theme_combat.mjs`、`build_skill_progressions.mjs`、`export_pixelfx_skills.mjs` |
-| 森林／角色／裝備素材 | `gen_forest_assets.py`、`forest_art_kit.py`、`forest_ramp_kit.py`、`build_hero_8dir.py`、`build_wolf_pixellab_pack.py`、`build_atlas.gd`、`build_hero_anims.gd`、`build_hero_rig_scene.gd`、`make_cutout_styles.py` |
+| 森林／角色／裝備素材 | `gen_forest_assets.py`、`forest_art_kit.py`、`forest_ramp_kit.py`、`build_hero_8dir.py`、`build_wolf_pixellab_pack.py`、`build_atlas.gd`、`build_hero_anims.gd`、`build_hero_rig_scene.gd`、`make_cutout_styles.py`、`wolf_three_states_gen.py`（狼三態主表，由 `wolf_idle.png` F0 部位重組） |
 | 放大管線與總覽圖 | `upscale_anim.py`、`upscale_pipeline.py`、`upscale_sprite.py`、`make_ambient_contact.py`、`make_forest_pack_contact.py`、`make_forest_pack_overview.py`、`make_skill_contact.py`、`make_theme_contact.py`、`make_tier_contact.py` |
 
 ## 3. Godot 離線建置、截圖與輔助
