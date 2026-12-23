@@ -1,10 +1,12 @@
 extends Node2D
 ## 遊戲總控：狀態機、輸入、戰鬥事件串接與結算流程。
-## 場景搭建委派 main_arena.gd；面板建立／模態互斥委派 main_panels.gd。
+## 場景搭建委派 main_arena.gd；面板建立／模態互斥委派 main_panels.gd；
+## 戰役生命周期（開局重置／通關結算／主題切換／結束）委派 main_campaign.gd。
 ## 欄位仍宣告於此，節點仍掛在本節點下，既有的場景入口與訊號行為不變。
 
 const ARENA_BUILDER := preload("res://scripts/main_arena.gd")
 const PANELS := preload("res://scripts/main_panels.gd")
+const CAMPAIGN := preload("res://scripts/main_campaign.gd")
 
 enum State { PREP, WAVE, END }
 
@@ -46,11 +48,13 @@ var forest_active := false
 
 var _arena := ARENA_BUILDER.new()
 var _panels := PANELS.new()
+var _campaign := CAMPAIGN.new()
 
 
 func _ready() -> void:
+	_campaign.setup(self)
 	Balance.reset_run()
-	run_gold = _start_gold()
+	run_gold = _campaign.start_gold()
 	_arena.build_arena(self)
 	_arena.build_actors(self)
 	_wire()
@@ -263,15 +267,6 @@ func _on_enemy_died(enemy: Enemy) -> void:
 		waves.on_enemy_died()
 
 
-func _start_gold() -> int:
-	var total := int(roundf(Balance.value("start_gold")))
-	if Meta.has_feature("start_gold_1"):
-		total += 30
-	if Meta.has_feature("start_gold_2"):
-		total += 60
-	return total
-
-
 func _gold_multiplier() -> float:
 	var bonus: float = Meta.bonus_pct("gold_drop")
 	if Meta.has_feature("gold_drop_1"):
@@ -430,76 +425,15 @@ func _on_ambush_requested() -> void:
 
 
 func _on_all_cleared() -> void:
-	var finished_name := waves.run_name()
-	var flawless := crystal.hp >= crystal.max_hp - 0.5
-	var parts := Meta.run_gain(waves.total_waves(), true, flawless)
-	var gain := Meta.finish_run(waves.total_waves(), true, flawless)
-	if not waves.next_run():
-		_end_game("%s戰役 · 全數通關" % waves.campaign_display_name(), true, gain)
-		return
-	_run_gain = gain
-	Music.set_battle(false)
-	cam_rig.set_overview(true)
-	summary.show_summary(finished_name, parts, gain)
+	_campaign.on_all_cleared()
 
 
 func _on_summary_continue() -> void:
-	summary.close()
-	_begin_run(_run_gain)
-
-
-func _begin_run(gain: int) -> void:
-	state = State.PREP
-	_paused = false
-	Engine.time_scale = 1.0
-	hud.set_paused(false)
-	first_wave_started = false
-	run_gold = _start_gold()
-	Balance.reset_run()
-	Balance.apply_equipment(hero.loadout)
-	hero.level = 1
-	hero.xp = 0.0
-	hero.xp_need = 100.0
-	hero.alive = true
-	hero.set_world_pos(_arena.hero_start_pos())
-	hero.refresh_stats()
-	hero.reset_actives()
-	hero.hp = hero.max_hp
-	crystal.reset()
-	if battlefield != null:
-		battlefield.reset_destructibles()
-	for tower in towers:
-		tower.reset()
-	for barrack in barracks:
-		barrack.reset()
-	loadout.setup(towers)
-	cards.visible = false
-	event_panel.visible = false
-	_panels.close_side_panels()
-	inventory.reset_reforges()
-	hud.hide_alert()
-	if forest_active:
-		cam_rig.configure(forest_map.config.get("camera", {}), _arena.overview_focus())
-	cam_rig.set_overview(true, true)
-	hud.set_hint("%s 開始（精華 +%d）　·　重新配置箭塔後按空白鍵開波" % [waves.run_name(), gain])
+	_campaign.on_summary_continue()
 
 
 func _on_theme_chosen(theme_id: String) -> void:
-	## 主題選擇：切換 campaign 並重置戰役。波次未開始時才允許切換。
-	if first_wave_started:
-		return
-	if not ThemeCatalog.select_theme(theme_id):
-		return
-	ThemeCombat.set_current(theme_id)
-	if scene_ambient != null:
-		scene_ambient.build(theme_id)
-	var path := ThemeCatalog.campaign_path_for(theme_id)
-	if not waves.reload_campaign(path):
-		hud.set_hint("主題載入失敗：%s" % ThemeCatalog.theme_display_name(theme_id))
-		return
-	Balance.reset_run()
-	hud.set_hint("%s 開始（%s）　·　空白鍵開波　·　Q/E 技能　·　I 背包　·　K 水晶星盤　·　H 英雄星盤" % [
-		ThemeCatalog.theme_display_name(theme_id), waves.campaign_display_name()])
+	_campaign.on_theme_chosen(theme_id)
 
 
 func _on_crystal_broken() -> void:
@@ -512,36 +446,7 @@ func _on_crystal_repaired() -> void:
 
 
 func _on_collapse_failed() -> void:
-	_end_game("水晶崩解 · 失敗", false)
-
-
-func _end_game(title: String, won: bool, gain: int = -1) -> void:
-	state = State.END
-	_paused = false
-	Engine.time_scale = 1.0
-	hud.set_paused(false)
-	Music.set_battle(false)
-	Sfx.play("victory" if won else "defeat", -3.0)
-	hud.hide_alert()
-	if gain < 0:
-		gain = Meta.finish_run(maxi(waves.current_wave, 0), won, false)
-	if won:
-		var stats := [
-			"%s　·　第 %d / %d 波" % [waves.run_name(), waves.total_waves(), waves.total_waves()],
-			"水晶殘存 %d / %d　·　%s" % [int(crystal.hp), int(crystal.max_hp), "未破水晶" if crystal.hp >= crystal.max_hp - 0.5 else "歷經修復"],
-			"英雄 Lv.%d　·　附屬箭塔 %d 座" % [hero.level, towers.size()],
-			"水晶精華 +%d　·　現有 %d" % [gain, Meta.essence],
-		]
-		var rewards := [
-			"冰晶徽記\n全數通關",
-			"精華 +%d\n局外成長" % gain,
-			"新章節\n待解鎖",
-		]
-		cinematic.play_victory(title, stats, rewards)
-	else:
-		hud.show_end(title, "%s　·　水晶精華 +%d　·　按 R 重新開始" % [waves.run_name(), gain])
-	get_tree().call_group("enemies", "set_physics_process", false)
-	hero.set_physics_process(false)
+	_campaign.on_collapse_failed()
 
 
 func _on_story_action(action: String) -> void:
