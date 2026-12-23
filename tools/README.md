@@ -21,7 +21,7 @@
 | 天賦與像素 UI | `gen_talent_data.py`、`gen_crystal_layout.py`、`gen_hero_layout.py`、`gen_talent_assets.py`、`gen_pixel_ui.py`、`gen_pixel_font_atlas.py`、`gen_crystal_prototype.py`、`fetch_fonts.py` |
 | 提示詞組裝（讀 `design/spec-card-*.md`） | `gen_hero_prompt_doc.py`、`gen_hero_gear_prompt.py`、`gen_hero_attack_wave_prompt.py` |
 | 特效／戰鬥資料展開（讀 `data/*.json`） | `build_scene_ambient.mjs`、`build_theme_combat.mjs`、`build_skill_progressions.mjs`、`export_pixelfx_skills.mjs` |
-| 森林／角色／裝備素材 | `gen_forest_assets.py`、`forest_art_kit.py`、`forest_ramp_kit.py`、`build_hero_8dir.py`、`build_wolf_pixellab_pack.py`、`build_atlas.gd`、`build_hero_anims.gd`、`build_hero_rig_scene.gd`、`make_cutout_styles.py`、`wolf_three_states_gen.py`（狼三態主表，由 `wolf_idle.png` F0 部位重組） |
+| 森林／角色／裝備素材 | `gen_forest_assets.py`、`forest_art_kit.py`、`forest_ramp_kit.py`、`build_hero_8dir.py`、`build_wolf_pixellab_pack.py`、`build_atlas.gd`、`build_hero_anims.gd`、`build_hero_rig_scene.gd`、`make_cutout_styles.py`、`wolf_three_states_gen.py`（狼三態主表，由 `wolf_idle.png` F0 部位重組）、`build_wolf_delivery.py`（由主表切片產生 24 張逐幀 PNG 與 `design/wolf_three_states_delivery/QA_wolf.json`，逐像素回核） |
 | 放大管線與總覽圖 | `upscale_anim.py`、`upscale_pipeline.py`、`upscale_sprite.py`、`make_ambient_contact.py`、`make_forest_pack_contact.py`、`make_forest_pack_overview.py`、`make_skill_contact.py`、`make_theme_contact.py`、`make_tier_contact.py` |
 
 ## 3. Godot 離線建置、截圖與輔助
