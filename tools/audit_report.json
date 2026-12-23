@@ -21,7 +21,8 @@
  "scripts_total": 59,
  "dead_scripts": [],
  "data_total": 17,
- "dead_data": [
+ "dead_data": [],
+ "tool_only_data": [
   "data/ambient_units.json",
   "data/theme_units.json"
  ],

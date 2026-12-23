@@ -120,7 +120,16 @@ def main():
     all_scripts = sorted(f for f in files if f.startswith("scripts/") and f.endswith(".gd"))
     all_data = sorted(f for f in files if f.startswith("data/") and f.endswith(".json"))
     dead_scripts = [s for s in all_scripts if ("res://" + s) not in reachable]
-    dead_data = [d for d in all_data if ("res://" + d) not in reachable]
+    runtime_dead_data = [d for d in all_data if ("res://" + d) not in reachable]
+    # 离线工具链（tools/ 下的生成/导出脚本）也会读写 data/，不能只按运行时可达判死
+    tool_corpus = ""
+    if os.path.isdir(p("tools")):
+        for base, dirs, names in os.walk(p("tools")):
+            for n in names:
+                if n.endswith((".py", ".mjs", ".js", ".gd", ".json")):
+                    tool_corpus += read_text(os.path.join(base, n)) + "\n"
+    tool_only_data = [d for d in runtime_dead_data if os.path.basename(d) in tool_corpus]
+    dead_data = [d for d in runtime_dead_data if d not in tool_only_data]
 
     # 资源清单
     real_assets = []
@@ -170,6 +179,7 @@ def main():
         "dead_scripts": dead_scripts,
         "data_total": len(all_data),
         "dead_data": dead_data,
+        "tool_only_data": tool_only_data,
         "assets_total": len(real_assets),
         "unused_assets": unused,
         "unused_bytes": sum(os.path.getsize(p(a)) for a in unused),
@@ -181,6 +191,7 @@ def main():
     print("=== 审计摘要 ===")
     print(f"脚本 {len(all_scripts)}，孤立 {len(dead_scripts)}: {dead_scripts}")
     print(f"数据 {len(all_data)}，孤立 {len(dead_data)}: {dead_data}")
+    print(f"数据仅被 tools/ 离线工具链引用（保留）: {tool_only_data}")
     print(f"素材 {len(real_assets)}，未命中 {len(unused)} ({report['unused_bytes']/1048576:.1f} MB)")
     print("重复组", len(dups))
     print()

@@ -1934,13 +1934,6 @@ func debug_label_rects() -> Array:
 	return _label_rects.duplicate()
 
 
-func debug_screen_of(id: String) -> Vector2:
-	var rec: Dictionary = _by_id.get(id, {})
-	if rec.is_empty():
-		return Vector2.ZERO
-	return _screen(rec["pos"])
-
-
 func debug_visible_rects() -> Array:
 	var out: Array = []
 	var ranks: Dictionary = Meta.talent_ranks.get(tree_id, {})
@@ -1953,8 +1946,3 @@ func debug_visible_rects() -> Array:
 	return out
 
 
-func debug_node_screen_radius(id: String) -> float:
-	var rec: Dictionary = _by_id.get(id, {})
-	if rec.is_empty():
-		return 0.0
-	return _node_draw_size(rec) * 0.5

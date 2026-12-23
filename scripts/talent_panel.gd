@@ -1256,10 +1256,6 @@ func debug_upgrade(id: String) -> void:
 	_do_upgrade(id, false)
 
 
-func debug_buy_affordable(id: String) -> void:
-	_do_upgrade(id, true)
-
-
 func debug_refresh() -> void:
 	_refresh_all()
 
@@ -1271,14 +1267,6 @@ func debug_set_show_all(v: bool) -> void:
 
 func debug_reset_confirm() -> void:
 	_open_reset_modal()
-
-
-func debug_is_modal_open() -> bool:
-	return _modal_open
-
-
-func debug_confirm_reset() -> void:
-	_do_reset()
 
 
 func debug_close_modal() -> void:
@@ -1310,10 +1298,6 @@ func debug_focus_node(id: String, p_zoom: float = 1.0, instant: bool = true) -> 
 	else:
 		_chart._cam_moving = true
 	_refresh_nav()
-
-
-func debug_focus_branch(branch_id: String) -> void:
-	_chart.focus_branch_view(branch_id)
 
 
 func debug_fit(instant: bool = true) -> void:
