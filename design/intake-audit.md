@@ -1,5 +1,8 @@
 # 接手审计报告（Crystal Survivors）
 
+> （2026-12-16）**歷史快照**：本文記錄當時狀態；文中「Kenney／佔位素材」「manifest 空表」「3D 地形」等其中已被後續交付取代的部分不再更新。現況見 [ai-handoff.md](ai-handoff.md) 與 [audit-2026-12-23.md](audit-2026-12-23.md)。
+
+
 审计日期：2026-12-16　｜　审计对象：`D:\超級混亂`（分支 `main`，基线提交 `34c9f32`，ahead origin/main 6，未推送）
 接手状态：**已接手**。本轮完成工程通读 + headless 实测 + 一项阻塞修复；未改动任何被 Git 跟踪的源码。
 

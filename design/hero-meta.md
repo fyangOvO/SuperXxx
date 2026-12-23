@@ -1,6 +1,6 @@
 # 主線英雄局外成長 — 設計文件
 
-> 狀態：主線英雄跨主題規則已定；數值、轉職技能與裝備細節仍待實作驗收。
+> 狀態（2026-12-23 校正）：本文為原始設計稿。現行已接入英雄星盤 58 節點（`data/talents/hero.json`，K/H 由 `talent_panel.gd` 開啟）、`Meta.hero_level`／`hero_xp`、F/G/V 主動技，以及 9 槽／5 品級裝備（`scripts/equipment.gd`）；本文「10 大節點」「四維自由配點」「轉職」仍屬設計構想，與現行星盤資料非一對一，待對齊。
 > 與 [crystal-tree.md](crystal-tree.md) 並行：水晶樹管防禦，英雄線管操作與輸出；主題版本順序見 [theme-roadmap.md](theme-roadmap.md)。
 
 ---

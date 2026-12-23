@@ -1,5 +1,8 @@
 # 美術生成需求書（對外生成用）
 
+> （2026-12-16）本需求書是當時對外生成的規格底稿，非現況；素材落地情況見 art-asset-register.md／assets-inventory.md。
+
+
 - 版本：2026-12-16
 - 用途：交給你（或外包/AI 生圖）**直接據此生成美術**，每一項都給可驗收的硬性規格。
 - 依據：`art-direction.md`（風格）、`art-asset-register.md`（清單）、`pixel-art-tooling.md`（流程）、`theme-roadmap.md`（主題）、路線 B 的 2D 等角規格，以及工程實際檔案盤點。

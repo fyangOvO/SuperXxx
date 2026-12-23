@@ -1,5 +1,7 @@
 # MagicPixel 粒子特效適配評估
 
+> **歷史評估（路線 B 重構前）**：文中「3D mesh / Sprite3D / CPUParticles3D」描述已不適用於現行 2D 等角戰場。已落地的特效清單與接入點見 [skill-vfx-expansion-plan.md](skill-vfx-expansion-plan.md)、`data/vfx/manifest.json` 與 `assets/fx/skills/`。
+
 參考庫：[MagicPixel 粒子特效](https://magicpixel.art/particles)
 
 程序化特效工作台：[AlanUncommon/anormal-vfx-pix](https://github.com/AlanUncommon/anormal-vfx-pix)

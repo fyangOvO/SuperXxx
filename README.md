@@ -1,6 +1,6 @@
 # 水晶倖存者｜可玩 Demo
 
-Godot 4.7 / GDScript 的俯視角守塔 × 生存肉鴿 demo。玩家在水晶周圍走位作戰，附屬箭塔自動防守；每波後取得升級與裝備，戰役精華可用於局外成長。
+Godot 4.7 / GDScript 的 2D 等角（斜角 2.5D）守塔 × 生存肉鴿 demo。玩家在水晶周圍走位作戰，附屬箭塔自動防守；每波後取得升級與裝備，戰役精華可用於局外成長。
 
 ## 開始遊玩
 
@@ -42,7 +42,7 @@ Godot 4.7 / GDScript 的俯視角守塔 × 生存肉鴿 demo。玩家在水晶�
 
 - 啟動封面／主選單：`scenes/cover.tscn`、`scripts/cover_screen.gd`
 - 主場景：`scenes/main.tscn`
-- 遊戲流程：`scripts/main.gd`
+- 遊戲流程：`scripts/main.gd`（狀態機／戰鬥事件）＋ `main_arena.gd`（場景搭建）、`main_panels.gd`（面板協調）、`main_campaign.gd`（戰役流轉）、`main_input.gd`（按鍵映射）
 - 主題像素 UI：`assets/ui/manifest.json`、`scripts/ui_theme.gd`（autoload `UiTheme`）、`design/ui-spec.md`
 - 像素轉場：`scripts/ui_transition.gd`（autoload `UiTrans`，溶塊／擦拭／淡入淡出）
 - 劇情對話：`scripts/story_dialogue.gd`、`data/ui/dialogue.json`
@@ -72,6 +72,7 @@ Godot 4.7 / GDScript 的俯視角守塔 × 生存肉鴿 demo。玩家在水晶�
 - 主線英雄 8 向像素樣板 Pilot：`pixel_chars/hero_swordswoman_hq_iso8/PILOT.md`
 - AI 接手文件：`design/ai-handoff.md`
 - 美術素材總表與骨架規格：`design/art-asset-register.md`
+- 素材四類清單（運行時／來源／備用／可重建、動態路徑與授權缺口）：`design/assets-inventory.md`
 - 像素美術生成工具與交付流程：`design/pixel-art-tooling.md`
 - 主題版本與共用玩法架構：`design/theme-roadmap.md`
 

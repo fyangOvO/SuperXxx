@@ -10,6 +10,7 @@
 | [dev-plan.md](dev-plan.md) | 開發計劃：里程碑 M1–M10、驗收標準、風險 |
 | [ai-handoff.md](ai-handoff.md) | AI 交接：決策記錄、接手順序（2026-12-23 已按本機重寫） |
 | [audit-2026-12-23.md](audit-2026-12-23.md) | 2026-12-23 工程體檢與整改計劃 |
+| [assets-inventory.md](assets-inventory.md) | 素材四類清單（運行時／來源／備用／可重建）、動態路徑與授權缺口 |
 | [theme-roadmap.md](theme-roadmap.md) | 主題版本 1.0–8.0 與共用玩法架構 |
 
 ## 2. 系統設計（對應 `scripts/` 與 `data/`）
@@ -32,7 +33,7 @@
 | [art-direction.md](art-direction.md) | 統一美術方向：色票、光源、等角鏡頭、8 向 |
 | [art-style-handpainted-spec.md](art-style-handpainted-spec.md) | 高精度手繪像素上位規範 |
 | [art-gen-spec-v2-hires.md](art-gen-spec-v2-hires.md) | 生成决策 D1–D14 與精度門檻 |
-| [art-asset-register.md](art-asset-register.md) | 素材總表、授權與驗收狀態 |
+| [art-asset-register.md](art-asset-register.md) | 素材總表、授權與驗收狀態（分類與缺口盤點見 assets-inventory.md） |
 | [pixel-art-tooling.md](pixel-art-tooling.md) | 工具鏈與交付流程 |
 | [art-prompt-guardrails.md](art-prompt-guardrails.md)、[art-gen-defect-ledger.md](art-gen-defect-ledger.md) | 提示詞護欄、缺陷帳本 |
 
@@ -55,6 +56,6 @@
 
 ## 維護規則
 
-1. 權威狀態只看兩處：`audit-2026-12-23.md`（工程體檢）與各文件頂部的更新日期；正文中的「目前／待做」若與代碼衝突，以代碼與 headless 驗證為準。
+1. 權威狀態看三處：`ai-handoff.md`（現況交接）、`audit-2026-12-23.md`（工程體檢與進度）、`assets-inventory.md`（素材分類），以及各文件頂部的更新日期；正文中的「目前／待做」若與代碼衝突，以代碼與 headless 驗證為準。
 2. 新增文件先歸類再落盤；歷史驗收記錄不改寫，改由新文件覆蓋結論。
 3. 任何刪除/歸檔都先寫進 `_archive/.../MANIFEST.md`，保持可回溯。

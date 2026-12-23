@@ -1,5 +1,8 @@
 # 實機驗收報告（Crystal Survivors）
 
+> （2026-12-16）**歷史快照**：本文記錄當時狀態；文中「Kenney／佔位素材」「manifest 空表」「3D 地形」等其中已被後續交付取代的部分不再更新。現況見 [ai-handoff.md](ai-handoff.md) 與 [audit-2026-12-23.md](audit-2026-12-23.md)。
+
+
 驗收日期：2026-12-16　｜　對應：`design/dev-plan.md` Demo 驗收清單 + `design/intake-audit.md` Q1/Q2
 執行引擎：Godot 4.7.2.stable（本機 WinGet）　｜　解析度：1600×900
 執行方式：headless 邏輯探針（`tools/acceptance_probe.tscn`）+ 離屏截圖探針（`tools/screenshot_probe.tscn`）

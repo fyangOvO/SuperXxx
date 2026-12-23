@@ -7,13 +7,15 @@
 > - 局外成長：雙天賦星盤為現行系統，資料 `data/talents/crystal.json`（175 節點）、`hero.json`（58 節點），K 開水晶星盤、H 開英雄星盤。舊 `crystal_panel.gd` + `crystal_tree.gd`（145 節點）仍在 `main.gd` 實例化但本地無開啟入口；**分支相容保留，不刪**（另一 worktree 的 `Meta` 仍依賴 `CrystalTree`）。
 > - 驗收基線：`godot --headless --path . --quit` 可載入；桌面視覺/完整戰役仍**未驗收**。
 
-## Demo 交付狀態（2026-12-16）
+## Demo 交付狀態（2026-12-16 歷史快照）
+
+> 以下保留當時交付說明；現況以文首「狀態校正」與 `ai-handoff.md`／`audit-2026-12-23.md` 為準。
 
 目前工作區已具備可玩的 Godot 4.7 demo：F5 先進入封面／主選單，再進水晶守衛戰；包含 WASD 移動、滑鼠近戰/元素攻擊、自動箭塔、敵人波次、升級選卡、事件、裝備與局外成長介面。啟動方式：在專案根目錄執行 `godot --path .`，或用 Godot 4.7 開啟 `project.godot` 後按 F6/F5。完整操作見專案根目錄 [README.md](../README.md) 與遊戲內 HUD；K 開啟水晶天賦星盤。建議先完成第 1 局前 3 波，體驗戰鬥、升級和裝備回饋。
 
-2026-12-16：森林 4 局 × 12 波已從 `WaveManager` 常數移到 `data/themes/modern_forest/campaign.json`，`ThemeCatalog` 從 `data/themes/index.json` 提供預設主題和戰役路徑。目前目錄仍只開放森林（`theme_select_panel.gd` 已存在，單一主題時不彈）；水晶/兵營外觀與主題技能/裝備池尚未接入。這次結構變更尚未跑 Godot 實機驗收。
+2026-12-16：森林 4 局 × 12 波已從 `WaveManager` 常數移到 `data/themes/modern_forest/campaign.json`，`ThemeCatalog` 從 `data/themes/index.json` 提供預設主題和戰役路徑。目前目錄仍只開放森林（`theme_select_panel.gd` 已存在，單一主題時不彈）；水晶/兵營外觀已接入（`assets/crystal`、`assets/barracks`），主題技能/裝備池尚未接入。這次結構變更尚未跑 Godot 實機驗收。
 
-本版美術方向採**高精度像素畫 + 等角斜角 2.5D + 角色 8 向**。使用者提供的暗色地圖只借用構圖與冷暗奇幻氣氛，正式素材改用同一像素簇、像素密度、色票和光源規則。`HeroRig` 目前只有 S/N/E 錨點，需補 NE/SE 後才能接完整 8 向人形素材。
+本版美術方向採**高精度像素畫 + 等角斜角 2.5D + 角色 8 向**。使用者提供的暗色地圖只借用構圖與冷暗奇幻氣氛，正式素材改用同一像素簇、像素密度、色票和光源規則。`HeroRig` 分件骨架目前只有 S/N/E 錨點；英雄主體已改用 8 向整圖精靈表（`hero_<action>_<DIR>.png`）與 gear overlay，骨架分件僅作缺表回落。
 
 統一風格與像素輸出見 [art-direction.md](art-direction.md)；素材狀態見 [art-asset-register.md](art-asset-register.md)。人形單位沿用 `HeroRig` 骨架與分件錨點，非人形生物用物種骨架，但沿用相同動畫狀態命名與像素規格。
 
@@ -60,8 +62,9 @@ Headless smoke check：`godot --headless --path . --quit-after 3` 已啟動並�
 | 塔 | 4 座附屬箭塔環繞水晶、元素/強化模組、癱瘓自動修復 |
 | 水晶 | HP、碎裂、站圈修復、崩解倒數 |
 | 波次 | 森林資料檔 4 局 × 12 波，逐局解鎖敵人、第 2 局首領突襲、第 4 局終局；尚無其他主題 |
-| 音效 | 14 個音效 + 2 首背景音樂，CC0 |
-| 字體 | Noto Sans TC（HUD） |
+| 音效 | 14 個音效 + 4 首背景音樂（2 首已接線、2 首備用），音樂 CC0 |
+| 字體 | 分層字體：首選 Fusion/Ark Pixel（OFL；未入庫時降級）→ Noto Sans TC（HUD）／Noto Serif TC（標題） |
+| 專案結構 | `main.gd` 拆出 `main_arena.gd`／`main_panels.gd`／`main_campaign.gd`／`main_input.gd` 四個協作類，欄位與訊號介面不變 |
 | 局外骨架 | `Meta` 精華/天賦點/通關統計存檔；雙天賦星盤 `data/talents/crystal.json`（175 節點）、`hero.json`（58 節點），資料層 `TalentTree`；`CrystalTree`（145 節點）僅服務本地無入口的舊面板，保留相容 |
 
 主題策略：主線英雄和塔/兵營/升級/裝備規則共用；主題版本只新增對應資料、素材與經過驗收的新玩法機制。第一版只保證主線英雄可玩，限定英雄留到所屬主題成熟後開發。
@@ -73,7 +76,7 @@ Headless smoke check：`godot --headless --path . --quit-after 3` 已啟動並�
 - 開局前配置：4-5 座塔各選 1 元素 + 1 強化；局內鎖定。
 - 塔被打爆 → 癱瘓 30 秒（局外可縮短），不消失。
 - 雙貨幣：精華（局外）、金幣（局內）。
-- 局外兩棵樹：水晶樹 130 節點、英雄 10 節點 + 裝備。
+- 局外兩棵樹：水晶星盤 175 節點、英雄星盤 58 節點 + 裝備（資料 `data/talents/*.json`）。
 
 ---
 
@@ -195,9 +198,9 @@ Headless smoke check：`godot --headless --path . --quit-after 3` 已啟動並�
 | 風險 | 說明 | 對策 |
 |---|---|---|
 | 第一局從零開始太硬 | 沒有任何塔，只有英雄打 12 波 | 前 2 波減量，或開局送 1 座無模組塔（需平衡驗證） |
-| 21 組元素反應 × 24 種敵人 | 組合爆炸，平衡困難 | 先做倍率表，反應分批上線 |
+| 元素反應 × 多種敵人 | 組合爆炸，平衡困難 | 先做倍率表，反應分批上線 |
 | 塔全部自動化 | 玩家操作只剩英雄，可能太單薄 | 靠主動技能、模組配置與光環取捨補深度 |
-| 130 節點 UI | 資訊量大，易迷路 | 分頁 + 主幹縮放，先做最小可用版 |
+| 175／58 節點雙星盤 UI | 資訊量大，易迷路 | 分域縮放、聚焦與分頁已做；新節點須維持可讀 |
 
 ## 五、開發慣例
 

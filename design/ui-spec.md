@@ -2,7 +2,7 @@
 
 ## 1. 現況與設計取捨
 
-- 專案原本只有美術素材與**程式繪製的扁平 StyleBoxFlat HUD**（`hud.gd`、`card_panel.gd` 等 9 支腳本各自 `_style()`），沒有九宮格貼圖、沒有封面/主選單、沒有對話與轉場。
+- 改造前（歷史背景）專案只有美術素材與**程式繪製的扁平 StyleBoxFlat HUD**（`hud.gd`、`card_panel.gd` 等 9 支腳本各自 `_style()`），沒有九宮格貼圖、沒有封面/主選單、沒有對話與轉場；本輪已補齊。
 - 本輪**不直接引入外部 UI 插件或素材包**：目前環境無法連外網核對 GitHub  repos 的實際授權與 Godot 版本，而用户已明確要求「其餘項目的素材、字型和程式授權需逐項核對後再商用」。因此改用**本專案原創繪製的像素 UI 素材 + 自寫 GDScript 系統**，等價達成用戶列出的畫面與互動，且無第三方授權風險。
 - 生成工具：`tools/gen_pixel_ui.py`（可重跑，固定種子，純整數像素、alpha 二值、無抗鋸齒）；素材與九宮格邊距清冊：`assets/ui/manifest.json`。
 
@@ -80,5 +80,5 @@
 ## 7. 接入與相容性
 
 - 新增 autoload `UiTheme`（`scripts/ui_theme.gd`），只提供樣式與主題，不碰任何戰鬥數值、平衡參數或既有存檔格式。
-- 既有 9 支 UI 腳本的 `_style()`／`_theme()` 改为委派 `UiTheme`，按鈕統一套用四態 StyleBoxTexture；原有 signal／method 簽名完全保留。
-- `project.godot` 的 `run/main_scene` 維持 `res://scenes/main.tscn`（Demo 可直接 F5 玩），封面场景 `scenes/cover.tscn` 可單獨執行或由設定返回；開局序幕為可選、不阻塞既有快捷鍵。
+- 既有 UI 腳本改為委派 `UiTheme`；6 個面板的 `_style()`／`_theme()`／`_label()` 薄封裝已於 2026-12-23 移除並直連 `UiTheme`（`hud.gd` 仍保留 `_label()` 薄封裝）。按鈕統一套用四態 StyleBoxTexture；原有 signal／method 簽名完全保留。
+- `project.godot` 的 `run/main_scene` 為 `res://scenes/cover.tscn`（F5 先進封面／主選單，點「開始」後由 `cover_screen.gd` 切至 `res://scenes/main.tscn`）；`scenes/main.tscn` 亦可單獨執行；開局序幕為可選、不阻塞既有快捷鍵。

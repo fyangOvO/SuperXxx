@@ -71,6 +71,7 @@
 ## 素材來源與授權登記（集中）
 
 > 單一真源：所有正式素材的來源/授權在此登記；各驗收欄只寫「授權見本節」。
+> 四類清單、動態路徑與 8 項授權缺口見 [assets-inventory.md](assets-inventory.md)（2026-12-23）；缺口關閉後請在本節逐包補行。
 > 狀態口徑：`已登記` = 權利人已聲明授權範圍；`憑證待補` = 尚無書面/截圖證據。**三個英雄包目前只有用戶文字聲明、無憑證檔**——對外發布前建議先留存該聲明截圖或補委託/生成紀錄，降低舉證風險。
 
 | 素材組 | 檔案/目錄 | 來源 | 授權類型 | 憑證 | 商用/改作/再分發 | 狀態 |
@@ -224,7 +225,7 @@
 | 來源 | **本專案原創**，工具 `tools/gen_pixel_ui.py`（固定種子、可重跑）；無外部素材／字型／程式碼引入，無第三方授權風險 |
 | 內容 | `assets/ui/` 22 張 PNG：九宮格面板／內嵌槽／卡片框／對話框／四態按鈕／血條外框＋5 色填充／分割線／6 個選單圖示／水晶徽記／封面背景；清冊 `assets/ui/manifest.json`（margin 與烘焙倍率） |
 | 風格 | 承接 `design/art-direction.md` 深藍灰／冷青綠／舊金；按用戶回饋對照 `design/vfx-export/skills_contact.png` 改為碎裂像素簇、斷續角花、散落晶塵，**無大直線**。亮色裝飾只落在九宮格角塊，邊緣中段與中心為暗噪點；Godot 端 `AXIS_STRETCH_MODE_STRETCH`，拉開不生金線 |
-| 主線接入 | `scripts/ui_theme.gd`（UiTheme autoload）統一 Theme；`hud.gd` 等 9 支既有 UI 腳本改為委派同一主題，signal／API 不變、戰鬥數值零改動；`project.godot` 啟動場景改為 `scenes/cover.tscn` |
+| 主線接入 | `scripts/ui_theme.gd`（UiTheme autoload）統一 Theme；`hud.gd` 等既有 UI 腳本改為委派同一主題（6 個面板的 `_style()`／`_theme()`／`_label()` 薄封裝已於 2026-12-23 移除），signal／API 不變、戰鬥數值零改動；`project.godot` 啟動場景改為 `scenes/cover.tscn` |
 | 新系統 | `scripts/cover_screen.gd`（封面＋主選單）、`scripts/cover_info_panel.gd`（英雄／裝備／水晶樹／設定）、`scripts/story_dialogue.gd` + `data/ui/dialogue.json`（逐字對話／選項分支）、`scripts/ui_transition.gd`（UiTrans，碎塊溶解／像素擦拭／淡入淡出）、`scripts/ui_cinematic.gd`（AnimationPlayer 章節開場／Boss 登場／通關戰績＋獎勵卡） |
 | 驗證 | `tools/ui_probe.tscn/.gd` **31/31 PASS**（22 貼圖載入、九宮格 margin、四態按鈕、5 色血條、封面選單 6 鍵、4 個子面板、對話分支信號、演出與主場景冒煙）；Godot 4.7.2 headless 匯入 0 剖析錯誤、主場景 180 幀 0 SCRIPT ERROR；離屏截圖 `design/ui-export/shot_*.png`（封面／對話／水晶樹／主 HUD／章節開場／Boss 登場／通關） |
 | 狀態 | **已生成、已接入、引擎驗證通過**；`design/ui-spec.md` 為規格與參考專案授權備註 |

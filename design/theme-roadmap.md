@@ -22,12 +22,14 @@
 
 所有主題也遵守同一套**高精度像素美術語言**：共用等角斜角、角色 8 向讀圖、像素密度、像素簇/輪廓處理、光源和 UI 格式。主題只替換材料紋理、裝飾、色票輔助色、水晶/兵營造型、限定英雄/怪物/技能/裝備；不因主題混入平滑插畫、向量圖或不同像素比例。驗收規範見 [art-direction.md](art-direction.md)。
 
-### 程式落地進度（2026-12-16）
+### 程式落地進度（2026-12-16 快照；2026-12-23 校正見下）
 
 - 已將森林戰役從 `scripts/wave_manager.gd` 移到 `data/themes/modern_forest/campaign.json`；WaveManager 解析穩定敵人 ID、波次、幕名、血量倍率和首領突襲設定。
 - 已新增 `ThemeCatalog` 和 `data/themes/index.json`；主場景會從預設主題目錄取得戰役路徑，目錄只列出目前可玩的森林。
 - `main.gd` 透過 WaveManager 讀取首領種類、名稱、血量倍率與戰役名稱，不再直接讀取森林常數。
 - 主題選擇 UI、素材清單、水晶/兵營場景、技能/裝備池仍未資料化；擴充主題時先新增目錄項目與主題資料，再接主題選擇介面。
+
+> **2026-12-23 校正**：`theme_select_panel.gd` 已接入（單主題時不彈）、`assets/crystal`／`assets/barracks` 外觀已接入、`ThemeCombat`／`SceneAmbient` 資料驅動框架已完成（`theme-combat-framework.md`）。目前仍**只有森林一個可玩主題**，各主題專屬技能／裝備池尚未資料化；本節其餘 12-16 敘述保留作歷史紀錄。
 
 ### 共用系統（一次做好）
 
