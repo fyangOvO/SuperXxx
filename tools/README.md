@@ -40,7 +40,7 @@
 | `ui_probe` | 封面／面板／HUD（39 PASS） |
 | `theme_select_probe` | 主題選擇與開局分流 |
 | `forest_smoke_probe`（場景 `forest_smoke.tscn`） | 森林地圖與煙霧流程（62/62 PASS） |
-| 專項探針 | `ambient_probe`、`terrain_probe`、`barracks_probe`、`hero_probe`、`hero_actions_probe`、`hero_8dir_actions_probe`、`gear_overlay_probe`、`gear_rest_probe`、`gear_variants_probe`、`wolf_probe`、`wolf_actions_probe`、`wolf_showcase`、`skill_runtime_probe`、`skill_cast_probe`、`skill_fx_probe`、`skill_tier_probe`、`tower_arrow_probe`、`sword_wave_probe`、`theme_combat_probe`、`forest_enemy_sheet_probe` |
+| 專項探針 | `ambient_probe`、`terrain_probe`、`barracks_probe`、`hero_probe`、`hero_actions_probe`、`hero_8dir_actions_probe`、`gear_overlay_probe`、`gear_rest_probe`、`gear_variants_probe`、`wolf_probe`（27 PASS）、`wolf_actions_probe`（28 PASS）、`wolf_showcase`（8 PASS，2D 等角）、`skill_runtime_probe`、`skill_cast_probe`、`skill_fx_probe`、`skill_tier_probe`、`tower_arrow_probe`、`sword_wave_probe`、`theme_combat_probe`、`forest_enemy_sheet_probe`（188/188） |
 
 ## 5. 階段歷史探針與一次性截圖（P0–P3 / W1）
 

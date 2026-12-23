@@ -1,6 +1,6 @@
 # 森林狼 attack / hurt / death 三態缺口方案（另案）
 
-> **执行进度（2026-12-23 16:05，分支 `cleanup/2026-12`）**：**3 张主表已按本文规格补齐并入库** `assets/sprites/wolf_{attack,hurt,death}.png`（各 6144×768 / 8 帧 / 24 帧，Godot 已生成 `.import`）；按 A0 接入将 `WOLF_ATTACK_TIME`/`WOLF_HURT_TIME` 调为 `8.0/12.0`（0.667s），未触碰战斗数值。因方案 §5 提及的 `build/forest_enemies/` 不在本机，生成路线改为本地重建等价程序化画师 `tools/wolf_three_states_gen.py`：从 `wolf_idle.png` F0 分解部位、沿用 26 色锁色板与眼睛/颈圈/毛流做姿态重组（零新色、原生 1:1 像素格、二值 alpha）。独立验收 `tools/verify_wolf_three_states.py` → `design/wolf_three_states_audit.json`：**24/24 帧 L1 全过、total_errs=0**（攻击/受击严格质心 ≤26px、宽高 ≤12%；死亡侧倒质心 24.3px ≤26，宽高变化按 §3「一次性动作放宽」记信息性警告）。回归探针全过。2026-12-23 16:12 补齐 §2 配套 **24 张逐帧 PNG**（`design/wolf_three_states_delivery/frames/wolf_{attack,hurt,death}_f0..f7.png`，24/24 与主表切片逐像素一致）与 **`QA_wolf.json`**（与森林敌人包 `QA_<kind>.json` 同构，wolf 专属 L1 门，3 态 `all_pass=true`、0 错误；生成器 `tools/build_wolf_delivery.py`）。2026-12-23 16:20 补齐 §2 的 `manifest.json`（3 笔，逐栏实测精确）与 `SELF_REPORT_wolf.md`（seed／26 色锁色板／每部位处理／工具名／完整提示词）。2026-12-23 16:25 补齐 §2 的三张对照图（实为 5 张 PNG）：`wolf_{attack,hurt,death}_contact.png`（4×2，1536×768）、`wolf_three_states_overview.png`（idle 基线 vs 三态，4×8）、`game_scale_wolf_three_states.png`（169px 游戏尺度 4×8 + 4× 放大重点帧），由 `tools/make_wolf_contact_sheets.py` 从入库主表最近邻生成，24/24 contact 格逐像素复算精确、目视确认同一只狼。**仍未做**：§8 第 4 条的两个旧探针 `tools/wolf_probe.gd`、`tools/wolf_actions_probe.gd` 修复。
+> **执行进度（2026-12-23 16:05，分支 `cleanup/2026-12`）**：**3 张主表已按本文规格补齐并入库** `assets/sprites/wolf_{attack,hurt,death}.png`（各 6144×768 / 8 帧 / 24 帧，Godot 已生成 `.import`）；按 A0 接入将 `WOLF_ATTACK_TIME`/`WOLF_HURT_TIME` 调为 `8.0/12.0`（0.667s），未触碰战斗数值。因方案 §5 提及的 `build/forest_enemies/` 不在本机，生成路线改为本地重建等价程序化画师 `tools/wolf_three_states_gen.py`：从 `wolf_idle.png` F0 分解部位、沿用 26 色锁色板与眼睛/颈圈/毛流做姿态重组（零新色、原生 1:1 像素格、二值 alpha）。独立验收 `tools/verify_wolf_three_states.py` → `design/wolf_three_states_audit.json`：**24/24 帧 L1 全过、total_errs=0**（攻击/受击严格质心 ≤26px、宽高 ≤12%；死亡侧倒质心 24.3px ≤26，宽高变化按 §3「一次性动作放宽」记信息性警告）。回归探针全过。2026-12-23 16:12 补齐 §2 配套 **24 张逐帧 PNG**（`design/wolf_three_states_delivery/frames/wolf_{attack,hurt,death}_f0..f7.png`，24/24 与主表切片逐像素一致）与 **`QA_wolf.json`**（与森林敌人包 `QA_<kind>.json` 同构，wolf 专属 L1 门，3 态 `all_pass=true`、0 错误；生成器 `tools/build_wolf_delivery.py`）。2026-12-23 16:20 补齐 §2 的 `manifest.json`（3 笔，逐栏实测精确）与 `SELF_REPORT_wolf.md`（seed／26 色锁色板／每部位处理／工具名／完整提示词）。2026-12-23 16:25 补齐 §2 的三张对照图（实为 5 张 PNG）：`wolf_{attack,hurt,death}_contact.png`（4×2，1536×768）、`wolf_three_states_overview.png`（idle 基线 vs 三态，4×8）、`game_scale_wolf_three_states.png`（169px 游戏尺度 4×8 + 4× 放大重点帧），由 `tools/make_wolf_contact_sheets.py` 从入库主表最近邻生成，24/24 contact 格逐像素复算精确、目视确认同一只狼。2026-12-23 16:32 修复 §8 第 4 条：`tools/wolf_probe.gd`（27 PASS）、`tools/wolf_actions_probe.gd`（28 PASS）、`tools/wolf_showcase.gd`/`.tscn`（8 PASS，同步改写为 Node2D）全部脱离 3D 遗留 `Vector3`/`Sprite3D`，覆盖五态切换、8 帧 hframes、基线偏移与死亡后 `queue_free`；回归 `forest_enemy_sheet_probe` 188/188、`acceptance_probe` 30 PASS/2 SKIP、`p3_full_probe` 11/11。§8 1–4 条全部完成，验收汇总见 `design/wolf-three-states-acceptance.md`。
 
 - 編號：規格卡 #WOLF-003（承接 #WOLF-001 idle、#WOLF-002 move）
 - 日期：2026-12-23
@@ -39,7 +39,7 @@
 - FPS：`WOLF_IDLE_FPS=5`、`WOLF_WALK_FPS=8`、`WOLF_ATTACK_FPS=12`、`WOLF_HURT_FPS=12`、`WOLF_DEATH_FPS=10` —— **與 `SHEET_FPS` 逐項完全一致**。
 - 觸發點已接好：`_wolf_trigger_attack()`（近戰命中）、`take_damage()` 中 `has_hurt`（`amount ≥ 1.0` 才觸發）、`hp <= 0` 時 `_begin_wolf_death()`（停碰撞、離 `enemies` 組、`0.8+0.15s` 後 `queue_free`）。
 - 其餘 8 kind 已走統一 `SHEET_INFO` + `_animate_sheet()`（`tools/forest_enemy_sheet_probe.gd` 188/188 PASS）。
-- 舊探針 `tools/wolf_probe.gd`、`tools/wolf_actions_probe.gd` 因 2D 重構遺留 `Vector3→Vector2` 解析錯誤而無法載入，本方案列為配套修復項。
+- 舊探針 `tools/wolf_probe.gd`、`tools/wolf_actions_probe.gd`、`tools/wolf_showcase.gd` 已於 2026-12-23 改寫為 2D 等角接口（27 / 28 / 8 PASS），解析器錯誤已清除；測試期間移出 `enemies` 組以隔離主場景箭塔／守衛自動選敵。
 
 ---
 
@@ -212,7 +212,7 @@ wolf death, 8 key poses, collapsing onto its side with legs sliding out, head dr
 1. **獨立復測**（自寫腳本，不引用生成方 QA）：3 表 / 24 幀按第三節 wolf 專屬門逐幀重算；24 張逐幀 PNG 與表切片逐像素一致；manifest 3 筆逐欄精確；色值 ⊆ 26 色並集（零新色）；基線漂移 ≤2px；幀間最小差異 ≥5%。
 2. **目視**：`wolf_attack/hurt/death` 與 `wolf_idle F0` 並排 + 169px 遊戲尺度對照，確認同一隻狼（剪影、頸圈、眼、毛流、朝向），無蜂巢／低模切面／變色。
 3. **入庫**：3 PNG 覆寫 `assets/sprites/`，sha1 3/3 一致，Godot 無頭重導入生成 `.import`，0 編譯錯誤。
-4. **引擎驗證**：修復 `tools/wolf_probe.gd`、`tools/wolf_actions_probe.gd` 的 `Vector3→Vector2` 遺留解析錯誤，擴展檢查 idle/walk/attack/hurt/death 五態切換、8 幀 hframes、基線偏移、死亡後 `queue_free`；回歸 `forest_enemy_sheet_probe` 188/188、`acceptance_probe`、`p3_full_probe`。
+4. **引擎驗證（已完成）**：修復 `tools/wolf_probe.gd`、`tools/wolf_actions_probe.gd`、`tools/wolf_showcase.gd` 的 `Vector3→Vector2` 遺留解析錯誤，檢查 idle/walk/attack/hurt/death 五態切換、8 幀 hframes、基線偏移、死亡後 `queue_free`；回歸 `forest_enemy_sheet_probe` 188/188、`acceptance_probe` 30 PASS/2 SKIP、`p3_full_probe` 11/11。
 5. **記錄**：更新 `design/art-asset-register.md` 的 wolf 條目、新增 `design/wolf-three-states-acceptance.md`、追加當日工作日志。
 
 ---
