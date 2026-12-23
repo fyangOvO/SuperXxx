@@ -1,9 +1,10 @@
 extends Node2D
-## 遊戲總控：場景搭建、狀態機、附屬箭塔、波次串接與鏡頭模式。
-## 路線 B：2D 等角 TileMapLayer 地形 + y-sort 單位層，戰鬥邏輯與數值完全不變。
+## 遊戲總控：狀態機、輸入、戰鬥事件串接與結算流程。
+## 場景搭建委派 main_arena.gd；面板建立／模態互斥委派 main_panels.gd。
+## 欄位仍宣告於此，節點仍掛在本節點下，既有的場景入口與訊號行為不變。
 
-const ARENA_HALF := 24.0
-const TOWER_RING_RADIUS := 6.5
+const ARENA_BUILDER := preload("res://scripts/main_arena.gd")
+const PANELS := preload("res://scripts/main_panels.gd")
 
 enum State { PREP, WAVE, END }
 
@@ -43,45 +44,22 @@ var forest_map: ForestMap = null
 var battlefield: ForestBattlefield = null
 var forest_active := false
 
+var _arena := ARENA_BUILDER.new()
+var _panels := PANELS.new()
+
 
 func _ready() -> void:
 	Balance.reset_run()
 	run_gold = _start_gold()
-	_build_arena()
-	_build_actors()
+	_arena.build_arena(self)
+	_arena.build_actors(self)
 	_wire()
 	skill_runtime = SkillRuntime.new()
 	skill_runtime.name = "SkillRuntime"
 	add_child(skill_runtime)
 	hero.skill_runtime = skill_runtime
 	_refresh_hud()
-	inventory = InventoryPanel.new()
-	add_child(inventory)
-	inventory.setup(hero)
-	cards = CardPanel.new()
-	add_child(cards)
-	cards.picked.connect(_on_card_picked)
-	event_panel = EventPanel.new()
-	add_child(event_panel)
-	event_panel.chosen.connect(_on_event_chosen)
-	tree_panel = CrystalPanel.new()
-	add_child(tree_panel)
-	tree_panel.setup(hero)
-	talent_panel = TalentPanel.new()
-	add_child(talent_panel)
-	summary = RunSummaryPanel.new()
-	add_child(summary)
-	summary.continue_requested.connect(_on_summary_continue)
-	theme_select = ThemeSelectPanel.new()
-	add_child(theme_select)
-	theme_select.theme_chosen.connect(_on_theme_chosen)
-	cinematic = UiCinematic.new()
-	add_child(cinematic)
-	cinematic.continue_requested.connect(_return_to_cover)
-	cinematic.restart_requested.connect(func() -> void: get_tree().reload_current_scene())
-	story = StoryDialogue.new()
-	add_child(story)
-	story.action_selected.connect(_on_story_action)
+	_panels.build(self)
 	inventory.reset_reforges()
 	if Meta.has_feature("second_weapon"):
 		hero.bag.append(Equipment.roll("weapon", Meta.grade_cap(), _rng, Meta.affix_scale()))
@@ -96,13 +74,13 @@ func _process(delta: float) -> void:
 	if skill_runtime != null and not _paused:
 		skill_runtime.tick(delta)
 	if state == State.PREP:
-		_sync_barracks()
+		_arena.sync_barracks()
 	_refresh_hud()
 	if loadout != null:
 		loadout.visible = state == State.PREP and not first_wave_started
 	## 模態互斥：側邊面板、卡片、事件、劇情或章節演出開啟時鎖住英雄走位與攻擊
 	if hero != null:
-		hero.input_locked = _modal_lock_active()
+		hero.input_locked = _panels.modal_lock_active()
 	if crystal.is_broken and hero.alive:
 		if hero.world_pos.distance_to(crystal.world_pos) < Crystal.REPAIR_RADIUS:
 			crystal.repair_tick(delta)
@@ -113,50 +91,6 @@ func _process(delta: float) -> void:
 			)
 		else:
 			hud.show_alert("水晶碎裂", "站進金色圓圈修復　·　剩餘 %.1f 秒" % crystal.collapse_left, true)
-
-
-func _modal_lock_active() -> bool:
-	if _paused:
-		return true
-	if inventory != null and inventory.is_open():
-		return true
-	if tree_panel != null and tree_panel.is_open():
-		return true
-	if talent_panel != null and talent_panel.visible:
-		return true
-	if cards != null and cards.visible:
-		return true
-	if event_panel != null and event_panel.visible:
-		return true
-	if summary != null and summary.is_showing():
-		return true
-	if story != null and story.is_showing():
-		return true
-	if cinematic != null and cinematic.is_victory_showing():
-		return true
-	if theme_select != null and theme_select.is_showing():
-		return true
-	return false
-
-
-func _is_side_panel_open() -> bool:
-	return (inventory != null and inventory.is_open()) \
-		or (tree_panel != null and tree_panel.is_open()) \
-		or (talent_panel != null and talent_panel.visible)
-
-
-## Esc：先收起最上層可關閉面板，沒有面板才切換暫停。
-func _close_top_modal() -> bool:
-	if inventory != null and inventory.is_open():
-		inventory.close()
-		return true
-	if tree_panel != null and tree_panel.is_open():
-		tree_panel.close()
-		return true
-	if talent_panel != null and talent_panel.visible:
-		talent_panel.close()
-		return true
-	return false
 
 
 func _refresh_hud() -> void:
@@ -178,236 +112,6 @@ func _refresh_hud() -> void:
 	hud.set_troops(troop_count, troop_capacity)
 	if skill_runtime != null:
 		hud.set_skills(skill_runtime.hud_text(hero) + hero.actives_text())
-
-
-# --- 場景搭建 -------------------------------------------------------------
-
-func _build_arena() -> void:
-	## 分層：地面（森林分區 TileMapLayer 或舊平面層）/ 單位層（y-sort）/ 特效層。
-	var cfg := ForestMap.load_config()
-	forest_active = ThemeCatalog.selected_theme_id == "modern_forest" and not cfg.is_empty()
-	if forest_active:
-		_build_forest_arena(cfg)
-	else:
-		_build_flat_arena()
-
-	actor_layer = Node2D.new()
-	actor_layer.name = "ActorLayer"
-	actor_layer.y_sort_enabled = true
-	add_child(actor_layer)
-
-	fx_layer = Node2D.new()
-	fx_layer.name = "FxLayer"
-	fx_layer.y_sort_enabled = true
-	fx_layer.z_index = 50
-	add_child(fx_layer)
-
-	if forest_active:
-		battlefield = ForestBattlefield.new()
-		battlefield.name = "ForestBattlefield"
-		add_child(battlefield)
-		battlefield.build(forest_map, actor_layer)
-		battlefield.building_destroyed.connect(_on_building_destroyed)
-	else:
-		_build_flat_decor()
-
-
-func _build_forest_arena(cfg: Dictionary) -> void:
-	## 固定 seed 可重現；可用 `-- --forest-seed=123` 覆寫做多 seed 測試。
-	var seed_override := _cmdline_seed()
-	forest_map = ForestMap.new(seed_override, cfg)
-	ForestTerrain.set_map(forest_map)
-	print("[MAIN] forest map seed=%d radius=%d validation=%s" % [
-		forest_map.seed_value, forest_map.radius, str(forest_map.validation)])
-
-
-func _build_flat_arena() -> void:
-	ForestTerrain.clear()
-	forest_map = null
-	battlefield = null
-	ground_layer = TileMapLayer.new()
-	ground_layer.name = "GroundLayer"
-	ground_layer.tile_set = IsoTerrain.build_tile_set()
-	ground_layer.z_index = -10
-	add_child(ground_layer)
-	IsoTerrain.fill_arena(ground_layer, int(ARENA_HALF))
-
-
-func _build_flat_decor() -> void:
-	## 舊平面場地的焦點層與氛圍層（僅非森林主題）
-	var focus := Node2D.new()
-	focus.name = "FocusLayer"
-	focus.z_index = -5
-	add_child(focus)
-	IsoTerrain.build_focus(focus)
-	var decor := IsoTerrain.scatter_decor(focus, int(ARENA_HALF))
-	scene_ambient = SceneAmbient.new()
-	scene_ambient.name = "SceneAmbient"
-	add_child(scene_ambient)
-	var amb_count := scene_ambient.build(ThemeCombat.current_theme_id)
-	print("[MAIN] flat arena built: tiles=%d decor=%d ambient=%d" % [ground_layer.get_used_cells().size() if ground_layer != null else 0, decor, amb_count])
-
-
-func _cmdline_seed() -> int:
-	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--forest-seed="):
-			return int(arg.get_slice("=", 1))
-	return -1
-
-
-func _overview_focus() -> Vector2:
-	## 建造總覽聚焦水晶與防線中段，不縮到看完整座森林。
-	var center := Iso.view_pos(crystal.world_pos if crystal != null else Vector2.ZERO)
-	if forest_active and forest_map != null:
-		var mid := Vector2.ZERO.lerp(forest_map.start_pos, 0.45)
-		return center.lerp(Iso.view_pos(mid), 0.6)
-	return center
-
-
-func _forest_screen_bounds() -> Rect2:
-	var r := float(forest_map.radius)
-	var max_h := 0
-	for h in forest_map.height:
-		if int(h) > max_h:
-			max_h = int(h)
-	var x_max := r * 2.0 * Iso.HALF_W + 160.0
-	var y_top := -(r * 2.0 * Iso.HALF_H) - float(max_h) * forest_map.elevation_px - 260.0
-	var y_bottom := (r * 2.0 * Iso.HALF_H) + 120.0
-	return Rect2(Vector2(-x_max, y_top), Vector2(x_max * 2.0, y_bottom - y_top))
-
-
-func _place_static_units() -> void:
-	## 靜態單位（水晶/塔/兵營）進 y-sort 層，腳底原點對齊 world 投影。
-	var crystal_node := Crystal.new()
-	actor_layer.add_child(crystal_node)
-	var crystal_pos := Vector2.ZERO
-	if forest_active and forest_map != null:
-		crystal_pos = forest_map.world_of(forest_map.crystal_cell.x, forest_map.crystal_cell.y)
-	crystal_node.set_world_pos(crystal_pos)
-	crystal = crystal_node
-
-
-func _build_actors() -> void:
-	_place_static_units()
-
-	hero = Hero.new()
-	actor_layer.add_child(hero)
-	hero.set_world_pos(_hero_start_pos())
-	hero.arena_half = ARENA_HALF
-
-	cam_rig = CameraRig.new()
-	add_child(cam_rig)
-	cam_rig.target = hero
-	if forest_active and forest_map != null:
-		cam_rig.configure(forest_map.config.get("camera", {}), _overview_focus())
-		var bounds := _forest_screen_bounds()
-		cam_rig.set_world_bounds(bounds.position, bounds.end)
-	cam_rig.set_overview(true, true)
-	hero.camera = cam_rig.camera
-
-	hud = Hud.new()
-	add_child(hud)
-
-	ThemeCombat.set_current(ThemeCatalog.selected_theme_id)
-	waves = WaveManager.new()
-	if forest_active and forest_map != null:
-		waves.arena_half = float(forest_map.radius)
-		for p in forest_map.spawn_points:
-			waves.spawn_points.append(p)
-	else:
-		waves.arena_half = ARENA_HALF
-	waves.campaign_path = ThemeCatalog.selected_campaign_path()
-	add_child(waves)
-
-	_spawn_towers()
-
-
-func _hero_start_pos() -> Vector2:
-	if forest_active and forest_map != null:
-		return forest_map.start_pos
-	return Vector2(0, 6)
-
-
-func _tower_slot_positions(count: int) -> Array[Vector2]:
-	var slots: Array[Vector2] = []
-	if forest_active and forest_map != null and not forest_map.tower_slots.is_empty():
-		var ring: Array = forest_map.tower_slots
-		for i in count:
-			slots.append(ring[i % ring.size()])
-		return slots
-	for i in count:
-		var angle := TAU * float(i) / float(count)
-		slots.append(Vector2(cos(angle), sin(angle)) * TOWER_RING_RADIUS)
-	return slots
-
-
-func _barracks_slot_positions(count: int) -> Array[Vector2]:
-	var slots: Array[Vector2] = []
-	if forest_active and forest_map != null and not forest_map.barracks_slots.is_empty():
-		var ring: Array = forest_map.barracks_slots
-		for i in count:
-			slots.append(ring[i % ring.size()])
-		return slots
-	for i in count:
-		var angle := TAU * float(i) / float(maxi(count, 1)) - PI * 0.5
-		slots.append(Vector2(cos(angle), sin(angle)) * 9.5)
-	return slots
-
-
-func _spawn_towers() -> void:
-	var count := maxi(int(Balance.value("tower_limit")), 1)
-	var slots := _tower_slot_positions(count)
-	for i in count:
-		var tower := ArrowTower.new()
-		actor_layer.add_child(tower)
-		tower.set_world_pos(slots[i])
-		tower.destroyed.connect(_on_tower_destroyed)
-		tower.revived.connect(_on_tower_revived)
-		towers.append(tower)
-
-	loadout = LoadoutPanel.new()
-	add_child(loadout)
-	loadout.setup(towers)
-
-
-func _sync_barracks() -> void:
-	var desired := 0
-	if Meta.has_feature("barrack_1"):
-		desired = 1
-	if Meta.has_feature("barrack_2"):
-		desired = 2
-	var capacity := 1
-	if Meta.has_feature("barrack_troops_1"):
-		capacity = 2
-	if Meta.has_feature("barrack_troops_2"):
-		capacity = 3
-	## 增量：兵力擴編 +1/級、補員加速 -0.4s/級
-	capacity += int(roundf(Meta.bonus_flat("barrack_troops")))
-	var respawn := 8.0
-	if Meta.has_feature("barrack_respawn_1"):
-		respawn = 5.0
-	if Meta.has_feature("barrack_respawn_2"):
-		respawn = 3.0
-	respawn = maxf(1.0, respawn + Meta.bonus_flat("barrack_respawn"))
-	for barrack in barracks:
-		barrack.configure(
-			capacity, respawn,
-			Meta.has_feature("unit_sword"), Meta.has_feature("unit_sword_mastery"),
-			Meta.has_feature("barrack_hp_1"), Meta.has_feature("barrack_hp_2")
-		)
-	var barracks_slots := _barracks_slot_positions(maxi(desired, 1))
-	while barracks.size() < desired:
-		var index := barracks.size()
-		var barrack := Barracks.new()
-		barrack.set_index(index)
-		barrack.configure(
-			capacity, respawn,
-			Meta.has_feature("unit_sword"), Meta.has_feature("unit_sword_mastery"),
-			Meta.has_feature("barrack_hp_1"), Meta.has_feature("barrack_hp_2")
-		)
-		barrack.set_world_pos(barracks_slots[index % barracks_slots.size()])
-		actor_layer.add_child(barrack)
-		barracks.append(barrack)
 
 
 func _wire() -> void:
@@ -440,7 +144,7 @@ func _input(event: InputEvent) -> void:
 		return
 	## Esc：先關最上層可關閉面板；沒有面板才切換暫停
 	if key == KEY_ESCAPE and state != State.END:
-		if _close_top_modal():
+		if _panels.close_top_modal():
 			return
 		_paused = not _paused
 		Engine.time_scale = 0.0 if _paused else 1.0
@@ -455,7 +159,7 @@ func _input(event: InputEvent) -> void:
 	if theme_select != null and theme_select.is_showing():
 		return
 	## 模態面板開啟時，只允許切換／關閉面板的按鍵
-	var side_open := _is_side_panel_open()
+	var side_open := _panels.is_side_panel_open()
 	if side_open and key != KEY_I and key != KEY_K and key != KEY_H:
 		return
 	match key:
@@ -468,20 +172,11 @@ func _input(event: InputEvent) -> void:
 			if skill_runtime != null and not side_open:
 				skill_runtime.cast("R", hero)
 		KEY_I:
-			_close_other_side_panels("inventory")
-			inventory.toggle()
+			_panels.toggle_side_panel("inventory")
 		KEY_K:
-			_close_other_side_panels("crystal")
-			if talent_panel.visible and talent_panel.current_tree == "crystal":
-				talent_panel.close()
-			else:
-				talent_panel.open("crystal")
+			_panels.toggle_side_panel("crystal")
 		KEY_H:
-			_close_other_side_panels("hero")
-			if talent_panel.visible and talent_panel.current_tree == "hero":
-				talent_panel.close()
-			else:
-				talent_panel.open("hero")
+			_panels.toggle_side_panel("hero")
 		KEY_Q, KEY_E:
 			if skill_runtime != null:
 				skill_runtime.cast("Q" if key == KEY_Q else "E", hero)
@@ -498,15 +193,6 @@ func _input(event: InputEvent) -> void:
 			hero.element = Elements.LIST[index]
 			hud.set_element(hero.element)
 			hud.set_hint("元素切換：%s（%s）" % [hero.element, Elements.STATUS.get(hero.element, "")])
-
-
-## 側邊面板互斥：開啟背包或星盤其一時先收起其餘（避免疊圖與焦點爭奪）；
-## 星盤內的「水晶／英雄」兩棵樹由 K/H 直接切換（見 _input）。
-func _close_other_side_panels(_keep: String) -> void:
-	if inventory != null:
-		inventory.close()
-	if tree_panel != null:
-		tree_panel.close()
 
 
 ## 英雄星盤主動技能（F 衝鋒 / G 戰吼 / V 旋風斬）：未解鎖或冷卻中給提示
@@ -729,7 +415,7 @@ func _drop_equipment() -> void:
 	if forest_active and forest_map != null:
 		spot = ForestTerrain.find_free_near(spot, 2.0, _rng)
 	else:
-		var limit := ARENA_HALF - 1.5
+		var limit := ARENA_BUILDER.ARENA_HALF - 1.5
 		spot = Vector2(clampf(spot.x, -limit, limit), clampf(spot.y, -limit, limit))
 	pickup.set_world_pos(spot)
 	pickup.setup(item)
@@ -775,7 +461,7 @@ func _begin_run(gain: int) -> void:
 	hero.xp = 0.0
 	hero.xp_need = 100.0
 	hero.alive = true
-	hero.set_world_pos(_hero_start_pos())
+	hero.set_world_pos(_arena.hero_start_pos())
 	hero.refresh_stats()
 	hero.reset_actives()
 	hero.hp = hero.max_hp
@@ -789,13 +475,11 @@ func _begin_run(gain: int) -> void:
 	loadout.setup(towers)
 	cards.visible = false
 	event_panel.visible = false
-	inventory.close()
-	tree_panel.close()
-	talent_panel.close()
+	_panels.close_side_panels()
 	inventory.reset_reforges()
 	hud.hide_alert()
 	if forest_active:
-		cam_rig.configure(forest_map.config.get("camera", {}), _overview_focus())
+		cam_rig.configure(forest_map.config.get("camera", {}), _arena.overview_focus())
 	cam_rig.set_overview(true, true)
 	hud.set_hint("%s 開始（精華 +%d）　·　重新配置箭塔後按空白鍵開波" % [waves.run_name(), gain])
 

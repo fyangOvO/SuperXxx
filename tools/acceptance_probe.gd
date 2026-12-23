@@ -129,10 +129,13 @@ func run() -> void:
 
 	_press_key(KEY_K)
 	await get_tree().process_frame
-	var tree_panel = _main.get("tree_panel")
-	_check("清單4-K開水晶樹", _panel_visible(tree_panel), "tree_panel._panel.visible=%s" % str(_panel_visible(tree_panel)))
+	## 現行 K 開的是雙天賦星盤的水晶樹（talent_panel），舊樹面板保留相容但無入口。
+	var talent_panel = _main.get("talent_panel")
+	_check("清單4-K開水晶星盤", talent_panel != null and talent_panel.visible and talent_panel.current_tree == "crystal",
+		"talent_panel.visible=%s current_tree=%s" % [str(talent_panel != null and talent_panel.visible), str(talent_panel.current_tree if talent_panel != null else "n/a")])
 	_press_key(KEY_K)
 	await get_tree().process_frame
+	_check("清單4-K關水晶星盤", talent_panel != null and not talent_panel.visible, "talent_panel.visible=%s" % str(talent_panel != null and talent_panel.visible))
 
 	_press_key(KEY_ESCAPE)
 	await get_tree().process_frame
