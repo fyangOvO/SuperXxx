@@ -141,6 +141,11 @@ func shot_line(element: String) -> String:
 	return str(SHOT_LINE.get(element, ""))
 
 
+## 普通彈道（滑鼠右鍵）分級參數；無分級線時回傳空字典，由 Hero._wave() 回退舊表。
+func shot_info(element: String) -> Dictionary:
+	return tier_info(shot_line(element))
+
+
 ## 主題英雄綁定：lines = [近戰, 彈道, 大招]；目前僅女劍士實作，其他主題回退預設。
 func hero_line(slot_index: int) -> String:
 	var lines: Array = ThemeCombat.hero_lines(ThemeCombat.current_theme_id)

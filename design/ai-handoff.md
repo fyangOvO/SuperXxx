@@ -54,4 +54,4 @@
 3. 驗證 K 面板、波次、結算、裝備與兵營解鎖。
 4. 檢查匯出包動態素材路徑、授權與缺圖回退。
 
-> 現況：曾以 Godot 4.7.2 headless 啟動與主場景數幀驗證可載入；完整桌面遊玩、效能與逐項授權審核尚未執行。未跑項目不得寫成通過。
+> 現況（2026-12-23）：桌面 12 態視覺驗收（24 PASS / 0 FAIL，`design/desktop-acceptance/01..12.png`）、輸入邏輯入口（14 PASS / 0 FAIL / 2 SKIP）與完整 4 局 48 波長跑（10 PASS / 0 FAIL，含 44 次選卡、13–16 次事件、3 次局間結算、通關演出與 Meta 存檔）已完成，見 [desktop-campaign-acceptance.md](desktop-campaign-acceptance.md)。剩餘邊界：真人硬體 WASD／滑鼠手感、真人操作下的平衡性與 Godot profiler 效能量測、逐項授權審核。未跑項目不得寫成通過。

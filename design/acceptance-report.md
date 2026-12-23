@@ -1,6 +1,7 @@
 # 實機驗收報告（Crystal Survivors）
 
 > （2026-12-16）**歷史快照**：本文記錄當時狀態；文中「Kenney／佔位素材」「manifest 空表」「3D 地形」等其中已被後續交付取代的部分不再更新。現況見 [ai-handoff.md](ai-handoff.md) 與 [audit-2026-12-23.md](audit-2026-12-23.md)。
+> **2026-12-23 補跑**：本文 S6 的兩項未閉合（清單 2 WASD/滑鼠、完整 48 波結算）已由 [desktop-campaign-acceptance.md](desktop-campaign-acceptance.md) 補上離屏桌面視覺 12 態、輸入入口與 4 局 48 波長跑；真人硬體手感仍保留給使用者桌面確認。
 
 
 驗收日期：2026-12-16　｜　對應：`design/dev-plan.md` Demo 驗收清單 + `design/intake-audit.md` Q1/Q2

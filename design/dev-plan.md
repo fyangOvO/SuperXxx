@@ -5,7 +5,7 @@
 > - 引擎：Godot 4.7.2，渲染 `gl_compatibility`（`project.godot` 的 `features` 仍寫 Forward Plus，屬待清理的不一致項）。
 > - 場景：**路線 B 2D 等角**（`TileMapLayer` + y-sort）。
 > - 局外成長：雙天賦星盤為現行系統，資料 `data/talents/crystal.json`（175 節點）、`hero.json`（58 節點），K 開水晶星盤、H 開英雄星盤。舊 `crystal_panel.gd` + `crystal_tree.gd`（145 節點）仍在 `main.gd` 實例化但本地無開啟入口；**分支相容保留，不刪**（另一 worktree 的 `Meta` 仍依賴 `CrystalTree`）。
-> - 驗收基線：`godot --headless --path . --quit` 可載入；桌面視覺/完整戰役仍**未驗收**。
+> - 驗收基線：`godot --headless --path . --quit` 可載入；桌面視覺（12 態 1600×900 實機截圖）與完整 4 局 × 12 波戰役已於 2026-12-23 驗收通過，見 [desktop-campaign-acceptance.md](desktop-campaign-acceptance.md)。真人鍵鼠手感仍待使用者桌面確認。
 
 ## Demo 交付狀態（2026-12-16 歷史快照）
 
@@ -21,11 +21,13 @@
 
 ### Demo 驗收清單
 
-- [ ] 開啟後進入場景，HUD 與角色可見，沒有腳本解析錯誤。
-- [ ] WASD 移動、滑鼠攻擊；水晶周圍箭塔自動攻擊敵人。
-- [ ] 空白鍵開始波次；擊殺經驗升級並可選卡；波次結束能繼續。
-- [ ] I/K 介面可開關，Esc 暫停/恢復；死亡、修復、結算流程可理解。
-- [ ] 確認存檔與重新啟動後的局外進度。
+> 2026-12-23 更新：清單 1/3/4/5 與清單 2 的自動化邏輯項已閉合；清單 2 的真人鍵鼠手感與完整 48 波結算見 [desktop-campaign-acceptance.md](desktop-campaign-acceptance.md)。
+
+- [x] 開啟後進入場景，HUD 與角色可見，沒有腳本解析錯誤。
+- [ ] WASD 移動、滑鼠攻擊；水晶周圍箭塔自動攻擊敵人。（8 向映射、SE 整圖貼圖、左鍵近戰命中、右鍵元素彈發射與 4 塔自動攻擊已自動化通過；**真人硬體按鍵手感待桌面確認**）
+- [x] 空白鍵開始波次；擊殺經驗升級並可選卡；波次結束能繼續。（4 局 × 12 波共 48 波、44 次選卡、13–16 次事件全數走通）
+- [x] I/K 介面可開關，Esc 暫停/恢復；死亡、修復、結算流程可理解。（含 H 英雄星盤、F1 說明、3 次局間結算、失敗與通關演出）
+- [x] 確認存檔與重新啟動後的局外進度。（`Meta` 精華 132 → 174 並寫入 `user://meta.cfg`）
 
 Headless smoke check：`godot --headless --path . --quit-after 3` 已啟動並載入專案，沒有腳本解析錯誤；Godot 嘗試寫入預設 `user://logs` 時遭環境權限拒絕，退出時另報短時間退出的資源清理訊息。因此只確認 headless 載入，不代表視覺、操作或完整戰役已驗收。桌面編輯器首次掃描也提示無法寫入使用者設定，需在一般桌面環境確認。
 

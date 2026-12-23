@@ -42,6 +42,14 @@
 | `forest_smoke_probe`（場景 `forest_smoke.tscn`） | 森林地圖與煙霧流程（62/62 PASS） |
 | 專項探針 | `ambient_probe`、`terrain_probe`、`barracks_probe`、`hero_probe`（52 PASS，已 2D 化）、`hero_actions_probe`（fails=0，已 2D 化）、`hero_8dir_actions_probe`（fails=0，已 2D 化）、`gear_overlay_probe`、`gear_rest_probe`、`gear_variants_probe`、`wolf_probe`（27 PASS）、`wolf_actions_probe`（28 PASS）、`wolf_showcase`（8 PASS，2D 等角）、`skill_runtime_probe`、`skill_cast_probe`、`skill_fx_probe`、`skill_tier_probe`、`tower_arrow_probe`、`sword_wave_probe`、`theme_combat_probe`、`forest_enemy_sheet_probe`（188/188） |
 
+### 桌面視覺與完整戰局（2026-12-23 新增，詳見 [desktop-campaign-acceptance.md](../design/desktop-campaign-acceptance.md)）
+
+| 探針（`*.gd` + 同名 `*.tscn`） | 執行方式 | 覆蓋範圍 |
+|---|---|---|
+| `desktop_visual_probe` | 非 headless `--position -3000,-3000` | 封面＋主場景 12 態真實渲染截圖（24 PASS / 0 FAIL），輸出 `design/desktop-acceptance/01..12.png` |
+| `desktop_input_probe` | 非 headless `--position -3000,-3000` | WASD 8 向映射、SE 整圖貼圖、左鍵近戰命中、右鍵元素彈與 `shot_info` 契約（14 PASS / 0 FAIL / 2 SKIP 真人硬體手感） |
+| `full_campaign_probe` | `--headless` | 森林 4 局 × 12 波全流程（10 PASS / 0 FAIL；48 波、44 選卡、13–16 事件、3 次局間結算、通關演出、Meta 存檔） |
+
 ## 5. 階段歷史探針與一次性截圖（P0–P3 / W1）
 
 保留供歷史驗收復現，不納入現行回歸鏈：
@@ -65,6 +73,9 @@
 python tools/audit_project.py --json tools/audit_report.json
 python tools/verify_talent_data.py
 "<Godot 4.7>" --headless --path . res://tools/acceptance_probe.tscn --quit-after 600
+"<Godot 4.7>" --position -3000,-3000 --path . res://tools/desktop_visual_probe.tscn --quit-after 1800
+"<Godot 4.7>" --position -3000,-3000 --path . res://tools/desktop_input_probe.tscn --quit-after 600
+"<Godot 4.7>" --headless --path . res://tools/full_campaign_probe.tscn --quit-after 45000
 ```
 
 1. 新增工具先按上方 1–6 組歸位並補本表；不移動既有檔案，避免破壞生成器硬編碼路徑與歷史驗收復現。
