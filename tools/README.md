@@ -1,0 +1,70 @@
+# 工具鏈索引（`tools/`）
+
+最後整理：2026-12-23。本檔是 `tools/` 的唯一入口；**本輪只做分組索引，不移動檔案**——多支生成器硬編碼 `design/`、`assets/`、`data/` 路徑，且 `tools/` 是工程保留的離線工具鏈。`design/` 的文件地圖見 [design/README.md](../design/README.md)，兩者分開維護。
+
+> 命名約定：`*.gd` 與同名 `*.tscn` 構成一個 Godot 場景工具；`*.gd.uid` 是 Godot 自動生成的 UID 伴随檔，不逐條列舉。
+
+## 1. 工程審計與資料校驗（離線 Python）
+
+| 檔案 | 用途 |
+|---|---|
+| `audit_project.py`、`audit_report.json` | 全工程引用可達性、孤立腳本／資料／素材、重複檔、工具鏈專用資料（`tool_only_data`）；`python tools/audit_project.py --json tools/audit_report.json` |
+| `verify_talent_data.py`、`talent_verify_report.json`、`validate_talents.py` | 雙星盤節點 ID／前置／效果鍵／grants 驗證（145 / 175 / 58） |
+| `verify_*.py`（14 支） | 美術批次與素材驗收：`verify_barracks_assets`、`verify_forest_pack`、`verify_forest_pack_independent`、`verify_forest_sample`、`verify_gear_batch`、`verify_gear_batch_rest`、`verify_gear_head_walk_S`、`verify_map_assets`、`verify_neck_fix`、`verify_p0_assets`、`verify_p1_assets`、`verify_sword_wave_assets`、`verify_variants`、`verify_wave_weapon` |
+| `review_*.py`（6 支）、`retest_27_variants.py`、`detect_facing.py` | 自動審圖、27 變體複測、朝向偵測：`review_gear_weapon`、`review_hero_8dir_batch`、`review_hero_actions`、`review_hero_nosword`、`review_wolf`、`review_wolf_move` |
+
+## 2. 資料與素材產生器（可重跑）
+
+| 類別 | 檔案 |
+|---|---|
+| 天賦與像素 UI | `gen_talent_data.py`、`gen_crystal_layout.py`、`gen_hero_layout.py`、`gen_talent_assets.py`、`gen_pixel_ui.py`、`gen_pixel_font_atlas.py`、`gen_crystal_prototype.py`、`fetch_fonts.py` |
+| 提示詞組裝（讀 `design/spec-card-*.md`） | `gen_hero_prompt_doc.py`、`gen_hero_gear_prompt.py`、`gen_hero_attack_wave_prompt.py` |
+| 特效／戰鬥資料展開（讀 `data/*.json`） | `build_scene_ambient.mjs`、`build_theme_combat.mjs`、`build_skill_progressions.mjs`、`export_pixelfx_skills.mjs` |
+| 森林／角色／裝備素材 | `gen_forest_assets.py`、`forest_art_kit.py`、`forest_ramp_kit.py`、`build_hero_8dir.py`、`build_wolf_pixellab_pack.py`、`build_atlas.gd`、`build_hero_anims.gd`、`build_hero_rig_scene.gd`、`make_cutout_styles.py` |
+| 放大管線與總覽圖 | `upscale_anim.py`、`upscale_pipeline.py`、`upscale_sprite.py`、`make_ambient_contact.py`、`make_forest_pack_contact.py`、`make_forest_pack_overview.py`、`make_skill_contact.py`、`make_theme_contact.py`、`make_tier_contact.py` |
+
+## 3. Godot 離線建置、截圖與輔助
+
+- 建置／綁骨／框架：`rig_converter.gd/.tscn`、`make_guide.gd`、`make_guide_ne.gd`、`key_parts.gd`、`slice_body.gd`、`check_parts.gd`、`test_equipment.gd`、`godot_offscreen.py`
+- 截圖與取樣：`screenshot_probe.gd/.tscn`、`ui_capture.gd/.tscn`、`forest_capture.gd/.tscn`、`forest_gen_probe.gd/.tscn`、`iso2d_hero.gd/.tscn`、`iso2d_screenshot.gd/.tscn`、`dir8_shot.gd/.tscn`、`dir8_probe.gd/.tscn`
+- 量測與放大驗證：`measure_frames.gd`、`measure_idle.gd`、`measure_ne.gd`、`scale_probe.gd/.tscn`、`upscale_probe.gd/.tscn`、`upscale_probe8.gd/.tscn`、`anim_probe.gd/.tscn`、`skill_runtime_dummy_enemy.gd`
+
+## 4. 現行回歸探針（headless，常用）
+
+| 探針（`*.gd` + 同名 `*.tscn`） | 覆蓋範圍 |
+|---|---|
+| `acceptance_probe` | 主玩法驗收：天賦面板、面板開關、戰役流程（30 PASS / 2 SKIP） |
+| `talent_probe` | 雙星盤資料、升級與存量一致性（88 PASS） |
+| `meta_cache_probe` | `Meta` 效果快取、v0/v1/v2 存檔遷移、壞檔隔離回退（27 PASS） |
+| `ui_probe` | 封面／面板／HUD（39 PASS） |
+| `theme_select_probe` | 主題選擇與開局分流 |
+| `forest_smoke_probe`（場景 `forest_smoke.tscn`） | 森林地圖與煙霧流程（62/62 PASS） |
+| 專項探針 | `ambient_probe`、`terrain_probe`、`barracks_probe`、`hero_probe`、`hero_actions_probe`、`hero_8dir_actions_probe`、`gear_overlay_probe`、`gear_rest_probe`、`gear_variants_probe`、`wolf_probe`、`wolf_actions_probe`、`wolf_showcase`、`skill_runtime_probe`、`skill_cast_probe`、`skill_fx_probe`、`skill_tier_probe`、`tower_arrow_probe`、`sword_wave_probe`、`theme_combat_probe`、`forest_enemy_sheet_probe` |
+
+## 5. 階段歷史探針與一次性截圖（P0–P3 / W1）
+
+保留供歷史驗收復現，不納入現行回歸鏈：
+
+- `p0_*`：`p0_api_probe`、`p0_assets_probe`、`p0_iso_probe`、`p0_screenshot`
+- `p1_*`：`p1_proto`、`p1_screenshot`、`p1_vfx_probe`
+- `p2_proto`、`p3_*`：`p3_api_probe`、`p3_full_probe`、`p3_rig_proto`
+- `w1_*`：`w1_overlay_probe`、`w1_shot_probe`、`talent_shot_probe`
+
+## 6. 離線產物與隨附依賴
+
+- `route_b_baseline.tar.gz`、`route_b_baseline/` — 路線 B 基線快照
+- `pixelfx/` — Pixelfx 特效庫（MIT；含 `LICENSE`、`NOTICE.md`、`src/`、`skills/`）
+- `audit_report.json`、`talent_verify_report.json` — 最近一次審計／校驗結果
+- `_enum_probe.gd.uid`、`_ui_api_probe.gd.uid` — 歷史遺留孤兒 UID，無對應腳本，保留不刪
+- `__pycache__/` — Python 快取，不手動維護
+
+## 7. 常用命令與維護規則
+
+```bash
+python tools/audit_project.py --json tools/audit_report.json
+python tools/verify_talent_data.py
+"<Godot 4.7>" --headless --path . res://tools/acceptance_probe.tscn --quit-after 600
+```
+
+1. 新增工具先按上方 1–6 組歸位並補本表；不移動既有檔案，避免破壞生成器硬編碼路徑與歷史驗收復現。
+2. 現行回歸鏈以 §4 為準；結果與工程現況以 [design/ai-handoff.md](../design/ai-handoff.md)、[design/audit-2026-12-23.md](../design/audit-2026-12-23.md) 為準。

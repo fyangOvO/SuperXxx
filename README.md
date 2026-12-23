@@ -40,6 +40,8 @@ Godot 4.7 / GDScript 的 2D 等角（斜角 2.5D）守塔 × 生存肉鴿 demo�
 
 ## 專案入口
 
+> 目錄索引分開維護：**工具鏈**見 [`tools/README.md`](tools/README.md)（審計／校驗／產生器／回歸探針），**設計與規劃文件**見 [`design/README.md`](design/README.md)（主線／系統設計／美術規範／驗收與提示詞）。兩者只做分組索引，不移動檔案。
+
 - 啟動封面／主選單：`scenes/cover.tscn`、`scripts/cover_screen.gd`
 - 主場景：`scenes/main.tscn`
 - 遊戲流程：`scripts/main.gd`（狀態機／戰鬥事件）＋ `main_arena.gd`（場景搭建）、`main_panels.gd`（面板協調）、`main_campaign.gd`（戰役流轉）、`main_input.gd`（按鍵映射）

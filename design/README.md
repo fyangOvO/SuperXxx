@@ -1,6 +1,6 @@
 # 設計與規劃文件地圖
 
-最後整理：2026-12-23。本檔是 `design/` 的唯一入口；新文件請按下方分類歸位，歷史記錄不要改名（會被其他文件引用）。
+最後整理：2026-12-23。本檔是 `design/` 的唯一入口；**只做分組索引，不移動檔案**（多支生成器硬編碼 `design/` 路徑，歷史記錄亦被其他文件引用）。`tools/` 的工具鏈索引獨立維護於 [tools/README.md](../tools/README.md)，兩者分開。新文件請按下方分類歸位，歷史記錄不要改名。
 
 ## 1. 必讀主線（改代碼前先看）
 
@@ -44,18 +44,26 @@
 - 敵人：`forest-enemies-pack-*.md`、`forest-enemies-sample-gate.md`、`spec-card-forest-enemies.md`
 - 素材：`p0-core-assets-acceptance.md`、`p1-elemental-vfx-acceptance.md`、`map-terrain-acceptance.md`
 
-## 5. 提示詞與審稿記錄（可壓縮歸檔）
+## 5. 提示詞與審稿記錄（索引分組，不移動）
 
-- `prompts-*.md`（含 5.4 MB 的 `prompts-gear-head-body-...md`）、`spec-card-*.md`、`art-review-*.md`
-- 建議後續移入 `design/archive/`；移動前需先更新引用它們的 README 與其他文件
+- `prompts-*.md`（11 份，含 `prompts-gear-head-body-neck-hand-leg-shin-foot-cape-weapon-nosword.md`）、`spec-card-*.md`（6 份）、`art-review-*.md`（10 份）
+- `gen_hero_prompt_doc.py`、`gen_hero_gear_prompt.py`、`gen_hero_attack_wave_prompt.py` 直接讀寫 `spec-card-*.md`，因此僅按前綴索引歸組，不實體遷移
 
 ## 6. 原型與臨時產物
 
-- `progress-tracker.html`、`crystal-tree-ui-prototype.html`：可視化進度/原型，非權威來源
+- `progress-tracker.html`、`crystal-tree-ui-prototype.html`：可視化進度/原型，非權威來源；說明見 `crystal-tree-ui-prototype.md`
 - 各類 `*.png`、`*.json`（`*_verify.json`、`*_audit.json`）：驗收附圖與機讀結果
+
+## 7. 專項規劃與歷史快照
+
+| 類別 | 檔案 |
+|---|---|
+| 專項規劃／決策 | `wolf-three-states-plan.md`（狼三態缺口方案）、`hero-gear-overlay-plan.md`、`hero-8dir-art-spec.md`、`hero-sheet-animation-decision.md`、`enemy-id-audit.md`、`art-upscale-pipeline-verify.md`、`route-b-plan.md` |
+| 歷史快照（頂部已加橫幅，只讀證據） | `art-generation-brief.md`、`art-precision-rework-brief.md`、`art-upgrade-plan.md`、`external-assets-usability-v1.md`、`intake-audit.md`、`map-art-research.md` |
+| 其他驗收／評審 | `art-pilot-review.md`、`scale-up-prototype-report.md`、`sword_wave-acceptance.md` |
 
 ## 維護規則
 
 1. 權威狀態看三處：`ai-handoff.md`（現況交接）、`audit-2026-12-23.md`（工程體檢與進度）、`assets-inventory.md`（素材分類），以及各文件頂部的更新日期；正文中的「目前／待做」若與代碼衝突，以代碼與 headless 驗證為準。
 2. 新增文件先歸類再落盤；歷史驗收記錄不改寫，改由新文件覆蓋結論。
-3. 任何刪除/歸檔都先寫進 `_archive/.../MANIFEST.md`，保持可回溯。
+3. 本輪僅做分組索引，**不移動 `design/` 與 `tools/` 檔案**；任何刪除/歸檔都先寫進 `_archive/.../MANIFEST.md`，保持可回溯。
