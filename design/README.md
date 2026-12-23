@@ -14,7 +14,7 @@
 | [export-exclude-preview.md](export-exclude-preview.md) | 匯出預設排除清單（A–G 逐檔列示、體積與實測結果；倉庫不刪檔） |
 | [wolf-three-states-plan.md](wolf-three-states-plan.md) | 狼 attack/hurt/death 三態方案 #WOLF-003（§8 1–4 已完成） |
 | [wolf-three-states-acceptance.md](wolf-three-states-acceptance.md) | 狼三態驗收報告（獨立復測、交付件、目視對照、引擎五態與回歸結果） |
-| [desktop-campaign-acceptance.md](desktop-campaign-acceptance.md) | 桌面視覺 12 態與完整 4 局 48 波實機驗收（含 13 張 1600×900 截圖與 `shot_info` 修復）；截圖見 `desktop-acceptance/` |
+| [desktop-campaign-acceptance.md](desktop-campaign-acceptance.md) | 桌面視覺 12 態與完整 4 局 48 波實機驗收（12 張 1600×900 截圖與 `shot_info` 修復）；截圖見 `desktop-acceptance/` |
 | [theme-roadmap.md](theme-roadmap.md) | 主題版本 1.0–8.0 與共用玩法架構 |
 
 ## 2. 系統設計（對應 `scripts/` 與 `data/`）

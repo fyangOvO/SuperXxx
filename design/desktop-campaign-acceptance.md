@@ -11,7 +11,7 @@
 | 桌面視覺 | 非 headless `--position -3000,-3000`（視窗移出螢幕，真實 Windows DisplayServer 渲染），跑完即 `quit()` |
 | 完整戰局 | `--headless` 長跑 48 波（無渲染後緩衝，純流程與存檔閉環） |
 | 合規 | 不開 CDP／除錯埠、不推 localhost 預覽、不抓桌面、無殘留行程；僅在遊戲內 `get_viewport().get_texture()` 取圖 |
-| 截圖目錄 | `design/desktop-acceptance/`（13 張 1600×900 PNG；已由 `export_presets.cfg` 的 `design/*` 排除，不入發佈包） |
+| 截圖目錄 | `design/desktop-acceptance/`（12 張 1600×900 PNG；已由 `export_presets.cfg` 的 `design/*` 排除，不入發佈包） |
 
 ## 2. 桌面視覺驗收：`tools/desktop_visual_probe.gd/.tscn`
 
