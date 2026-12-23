@@ -40,7 +40,7 @@
 | `ui_probe` | 封面／面板／HUD（39 PASS） |
 | `theme_select_probe` | 主題選擇與開局分流 |
 | `forest_smoke_probe`（場景 `forest_smoke.tscn`） | 森林地圖與煙霧流程（64/64 PASS，含開局英雄居中與 1.15/1.65 縮放斷言） |
-| 專項探針 | `aim_probe`（76 PASS，滑鼠反投影／劍氣方向回環）、`ambient_probe`、`terrain_probe`、`barracks_probe`、`hero_probe`（52 PASS，已 2D 化）、`hero_actions_probe`（fails=0，已 2D 化）、`hero_8dir_actions_probe`（fails=0，已 2D 化）、`gear_overlay_probe`、`gear_rest_probe`、`gear_variants_probe`、`wolf_probe`（27 PASS）、`wolf_actions_probe`（28 PASS）、`wolf_showcase`（8 PASS，2D 等角）、`skill_runtime_probe`、`skill_cast_probe`、`skill_fx_probe`、`skill_tier_probe`、`tower_arrow_probe`、`sword_wave_probe`、`theme_combat_probe`、`forest_enemy_sheet_probe`（188/188） |
+| 專項探針 | `pace_probe`（27 PASS，英雄／全怪種移速、初始攻速、等級攻速曲線與近戰／元素彈冷卻，詳見 [pace-tuning-acceptance.md](../design/pace-tuning-acceptance.md)）、`aim_probe`（76 PASS，滑鼠反投影／劍氣方向回環）、`ambient_probe`、`terrain_probe`、`barracks_probe`、`hero_probe`（52 PASS，已 2D 化）、`hero_actions_probe`（fails=0，已 2D 化）、`hero_8dir_actions_probe`（fails=0，已 2D 化）、`gear_overlay_probe`、`gear_rest_probe`、`gear_variants_probe`、`wolf_probe`（27 PASS）、`wolf_actions_probe`（28 PASS）、`wolf_showcase`（8 PASS，2D 等角）、`skill_runtime_probe`、`skill_cast_probe`、`skill_fx_probe`、`skill_tier_probe`、`tower_arrow_probe`、`sword_wave_probe`、`theme_combat_probe`、`forest_enemy_sheet_probe`（188/188） |
 
 ### 桌面視覺與完整戰局（2026-12-23 新增，詳見 [desktop-campaign-acceptance.md](../design/desktop-campaign-acceptance.md)）
 

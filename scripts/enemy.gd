@@ -21,6 +21,8 @@ const WEB_SLOW_TIME := 3.0
 const REACTION_BASE := 45.0
 const REACTION_LOCK := 1.5
 const CHARGE_SPEED := 2.6
+## 全怪種移速統一縮放（保留狼/蜂群/野豬等相對快慢；衝鋒速度亦隨之下降）
+const SPEED_SCALE := 0.68
 const WOLF_IDLE_FPS := 5.0
 const WOLF_WALK_FPS := 8.0
 const WOLF_ATTACK_FPS := 12.0
@@ -185,7 +187,7 @@ func setup(enemy_kind: int, hp_mult: float) -> void:
 
 func _stats(hp_value: float, move_speed: float, hit_damage: float, reach: float, interval: float, xp: float) -> void:
 	max_hp = hp_value
-	speed = move_speed
+	speed = move_speed * SPEED_SCALE
 	damage = hit_damage
 	attack_range = reach
 	attack_interval = interval

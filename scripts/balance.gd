@@ -4,9 +4,9 @@ extends Node
 
 const BASE := {
 	"hero_hp": 160.0,
-	"hero_damage": 16.0,
-	"hero_fire_rate": 4.0,
-	"hero_speed": 9.0,
+	"hero_damage": 22.0,   ## 低頻起手補償：3.2×22=70.4 DPS > 原 4.0×16=64，後期 6.0×22=132
+	"hero_fire_rate": 3.0,
+	"hero_speed": 5.4,
 	"hero_respawn": 6.0,
 	"crystal_hp": 1200.0,
 	"crystal_repair_per_sec": 0.13,
@@ -24,8 +24,15 @@ const BASE := {
 	"start_gold": 0.0,
 }
 
+## 英雄攻速隨等級成長：初始慢、後期快，封頂避免後段過載
+const HERO_FIRE_RATE_MIN := 3.2
+const HERO_FIRE_RATE_PER_LEVEL := 0.30
+const HERO_FIRE_RATE_MAX := 6.0
+
 ## 局內卡片加成，開新局時清空
 var run_bonus := {}
+## 英雄等級（由 Hero.refresh_stats 同步，驅動攻速成長）
+var hero_level := 1
 
 ## 裝備詞條加成：固定值與百分比分開放，最後才在 value() 合併
 var equipment_flat := {}
@@ -49,8 +56,17 @@ func _talent_scale() -> float:
 	return 1.1 if Meta.has_feature("hero_mast_mastery") else 1.0
 
 
+func set_hero_level(level: int) -> void:
+	hero_level = maxi(level, 1)
+
+
+func hero_fire_rate_base() -> float:
+	return clampf(HERO_FIRE_RATE_MIN + HERO_FIRE_RATE_PER_LEVEL * float(hero_level - 1),
+		HERO_FIRE_RATE_MIN, HERO_FIRE_RATE_MAX)
+
+
 func value(key: String) -> float:
-	var base := float(BASE.get(key, 0.0))
+	var base := hero_fire_rate_base() if key == "hero_fire_rate" else float(BASE.get(key, 0.0))
 	var scale := _talent_scale()
 	var flat := Meta.bonus_flat(key) * scale + float(equipment_flat.get(key, 0.0))
 	var pct := Meta.bonus_pct(key) * scale + float(run_bonus.get(key, 0.0)) + float(equipment_pct.get(key, 0.0))
@@ -120,6 +136,7 @@ func preview(slots: Dictionary, keys: Array) -> Dictionary:
 
 
 func reset_run() -> void:
+	hero_level = 1
 	run_bonus.clear()
 	equipment_flat.clear()
 	equipment_pct.clear()

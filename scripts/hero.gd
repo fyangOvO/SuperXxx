@@ -35,7 +35,8 @@ const GEAR_VARIANT_CODES := {
 const MELEE_RANGE := 2.8
 const MELEE_ARC := deg_to_rad(115.0)
 const MELEE_MULTIPLIER := 1.6
-const MELEE_COOLDOWN := 0.34
+## 近戰冷卻 = 1 / fire_rate × 本係數（初始約 0.91s，後期約 0.25s，與元素彈同步快慢）
+const MELEE_CD_RATIO := 1.36
 
 ## 英雄星盤主動技能：衝鋒 / 戰吼 / 旋風斬（由 grants hero_act_* 解鎖）
 const CHARGE_CD := 6.0
@@ -64,9 +65,9 @@ const SKILL_SHOT := {
 }
 
 var max_hp := 160.0
-var speed := 9.0
-var fire_rate := 4.0
-var base_damage := 16.0
+var speed := 5.4
+var fire_rate := 3.0
+var base_damage := 22.0
 var respawn_time := 6.0
 
 var hp := 160.0
@@ -123,6 +124,7 @@ var _gear_cache := {}   ## 裝扮層貼圖快取 key = slot_action_facing
 
 func refresh_stats() -> void:
 	var ratio := hp / maxf(max_hp, 1.0)
+	Balance.set_hero_level(level)
 	max_hp = Balance.value("hero_hp")
 	speed = Balance.value("hero_speed")
 	fire_rate = Balance.value("hero_fire_rate")
@@ -477,7 +479,7 @@ func _update_aim() -> void:
 
 
 func _melee() -> void:
-	_melee_cd = MELEE_COOLDOWN
+	_melee_cd = 1.0 / maxf(fire_rate, 0.1) * MELEE_CD_RATIO
 	if not _play_action("attack"):
 		_rig.play("attack_melee")
 	var dir := _aim
@@ -909,3 +911,4 @@ func add_xp(amount: float) -> void:
 		level += 1
 		xp_need *= 1.25
 		hp = minf(max_hp, hp + 20.0)
+		refresh_stats()
