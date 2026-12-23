@@ -1,12 +1,13 @@
 extends Node2D
 ## 遊戲總控：狀態機、輸入、戰鬥事件串接與結算流程。
 ## 場景搭建委派 main_arena.gd；面板建立／模態互斥委派 main_panels.gd；
-## 戰役生命周期（開局重置／通關結算／主題切換／結束）委派 main_campaign.gd。
+## 戰役生命周期委派 main_campaign.gd；按鍵映射委派 main_input.gd。
 ## 欄位仍宣告於此，節點仍掛在本節點下，既有的場景入口與訊號行為不變。
 
 const ARENA_BUILDER := preload("res://scripts/main_arena.gd")
 const PANELS := preload("res://scripts/main_panels.gd")
 const CAMPAIGN := preload("res://scripts/main_campaign.gd")
+const INPUT_MAP := preload("res://scripts/main_input.gd")
 
 enum State { PREP, WAVE, END }
 
@@ -49,10 +50,12 @@ var forest_active := false
 var _arena := ARENA_BUILDER.new()
 var _panels := PANELS.new()
 var _campaign := CAMPAIGN.new()
+var _input_map := INPUT_MAP.new()
 
 
 func _ready() -> void:
 	_campaign.setup(self)
+	_input_map.setup(self)
 	Balance.reset_run()
 	run_gold = _campaign.start_gold()
 	_arena.build_arena(self)
@@ -132,94 +135,7 @@ func _wire() -> void:
 # --- 輸入 -----------------------------------------------------------------
 
 func _input(event: InputEvent) -> void:
-	if story != null and story.is_showing():
-		return
-	if cinematic != null and cinematic.is_victory_showing():
-		return
-	if UiTrans.is_busy():
-		return
-	if not (event is InputEventKey) or not event.pressed or event.echo:
-		return
-	var key_event := event as InputEventKey
-	var key: int = key_event.keycode
-	## F1：任何時候都能收合／展開操作說明（非模態）
-	if key == KEY_F1:
-		hud.toggle_controls()
-		return
-	## Esc：先關最上層可關閉面板；沒有面板才切換暫停
-	if key == KEY_ESCAPE and state != State.END:
-		if _panels.close_top_modal():
-			return
-		_paused = not _paused
-		Engine.time_scale = 0.0 if _paused else 1.0
-		hud.set_paused(_paused)
-		return
-	if state == State.END:
-		if key == KEY_R:
-			get_tree().reload_current_scene()
-		return
-	if _paused:
-		return
-	if theme_select != null and theme_select.is_showing():
-		return
-	## 模態面板開啟時，只允許切換／關閉面板的按鍵
-	var side_open := _panels.is_side_panel_open()
-	if side_open and key != KEY_I and key != KEY_K and key != KEY_H:
-		return
-	match key:
-		KEY_SPACE:
-			if summary != null and summary.is_showing():
-				_on_summary_continue()
-			elif not side_open:
-				_start_next_wave()
-		KEY_R:
-			if skill_runtime != null and not side_open:
-				skill_runtime.cast("R", hero)
-		KEY_I:
-			_panels.toggle_side_panel("inventory")
-		KEY_K:
-			_panels.toggle_side_panel("crystal")
-		KEY_H:
-			_panels.toggle_side_panel("hero")
-		KEY_Q, KEY_E:
-			if skill_runtime != null:
-				skill_runtime.cast("Q" if key == KEY_Q else "E", hero)
-		KEY_F:
-			_hero_active("charge")
-		KEY_G:
-			_hero_active("warcry")
-		KEY_V:
-			_hero_active("whirl")
-		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7:
-			if cards.visible or event_panel.visible:
-				return
-			var index: int = key - KEY_1
-			hero.element = Elements.LIST[index]
-			hud.set_element(hero.element)
-			hud.set_hint("元素切換：%s（%s）" % [hero.element, Elements.STATUS.get(hero.element, "")])
-
-
-## 英雄星盤主動技能（F 衝鋒 / G 戰吼 / V 旋風斬）：未解鎖或冷卻中給提示
-func _hero_active(which: String) -> void:
-	var ok := false
-	match which:
-		"charge":
-			ok = hero.cast_charge()
-			if not Meta.has_feature("hero_act_charge"):
-				hud.set_hint("衝鋒尚未解鎖　·　於英雄星盤（H）點亮「衝鋒」")
-				return
-		"warcry":
-			ok = hero.cast_warcry()
-			if not Meta.has_feature("hero_act_warcry"):
-				hud.set_hint("戰吼尚未解鎖　·　於英雄星盤（H）點亮「戰吼」")
-				return
-		"whirl":
-			ok = hero.cast_whirl()
-			if not Meta.has_feature("hero_act_whirl"):
-				hud.set_hint("旋風斬尚未解鎖　·　於英雄星盤（H）點亮「旋風斬」")
-				return
-	if ok:
-		Sfx.play("shoot", -5.0, 0.9)
+	_input_map.handle(event)
 
 
 func _start_next_wave() -> void:
