@@ -21,7 +21,13 @@ func run() -> void:
 	get_tree().root.add_child(main)
 	# 等渲染穩定（含材質、字型、CanvasLayer 排版）
 	for _i in 12:
-		await RenderingServer.frame_post_draw
+		await get_tree().process_frame
+	## 收起開局配置面板（只改截圖用實例，不動原始碼）
+	main.set("first_wave_started", true)
+	var loadout = main.get("loadout")
+	if loadout is CanvasItem:
+		(loadout as CanvasItem).visible = false
+	await get_tree().process_frame
 
 	var ok1 := _grab("%s/accept_prep.png" % OUT_DIR)
 	print("[SHOT] prep=%s" % str(ok1))
@@ -30,7 +36,7 @@ func run() -> void:
 	if main.has_method("_start_next_wave"):
 		main.call("_start_next_wave")
 	for _i in 90:
-		await RenderingServer.frame_post_draw
+		await get_tree().process_frame
 	var ok2 := _grab("%s/accept_wave.png" % OUT_DIR)
 	print("[SHOT] wave=%s" % str(ok2))
 

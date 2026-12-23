@@ -21,6 +21,12 @@ func run() -> void:
 	get_tree().root.add_child(main)
 	for _i in 12:
 		await get_tree().process_frame
+	## 收起開局配置面板（只改截圖用實例，不動原始碼）
+	main.set("first_wave_started", true)
+	var loadout = main.get("loadout")
+	if loadout is CanvasItem:
+		(loadout as CanvasItem).visible = false
+	await get_tree().process_frame
 	print("[DIR8SHOT] main scene instantiated")
 
 	# 找英雄，强制斜向 SE 看整图路径是否渲染
@@ -28,10 +34,10 @@ func run() -> void:
 	if hero != null:
 		hero.call("_apply_facing", Vector2(1, 1))
 		print("[DIR8SHOT] hero facing set to SE, layered=%s" % str(hero.get("_layered")))
-		# 关掉开局配置面板（CanvasLayer），并让相机跟随英雄拉近，看清整图角色
-		for node in get_tree().root.find_children("*", "CanvasLayer", true, false):
-			node.visible = false
-		var rig := get_tree().get_first_node_in_group("camera_rig")
+		# 让相机跟随英雄拉近，看清整图角色
+		var rig = get_tree().get_first_node_in_group("camera_rig")
+		if rig == null:
+			rig = main.get("cam_rig")
 		if rig != null and rig.has_method("set_overview"):
 			rig.call("set_overview", false, true)
 	else:
