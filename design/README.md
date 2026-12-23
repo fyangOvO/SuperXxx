@@ -53,7 +53,7 @@
 
 ## 6. 原型與臨時產物
 
-- `wolf_three_states_delivery/`：狼三態同構交付目錄（`frames/wolf_{attack,hurt,death}_f0..f7.png` 24 張逐幀、`QA_wolf.json`；由 `tools/build_wolf_delivery.py` 從入庫主表切片產生並逐像素核對）
+- `wolf_three_states_delivery/`：狼三態同構交付目錄（`frames/wolf_{attack,hurt,death}_f0..f7.png` 24 張逐幀、`QA_wolf.json`、`manifest.json`、`SELF_REPORT_wolf.md`；由 `tools/build_wolf_delivery.py` 從入庫主表切片產生並逐像素核對）
 - `progress-tracker.html`、`crystal-tree-ui-prototype.html`：可視化進度/原型，非權威來源；說明見 `crystal-tree-ui-prototype.md`
 - 各類 `*.png`、`*.json`（`*_verify.json`、`*_audit.json`）：驗收附圖與機讀結果
 

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build wolf three-state frame PNGs and QA_wolf.json (spec #WOLF-003, section 2/8).
+"""Build wolf three-state frame PNGs, QA_wolf.json and manifest.json (spec #WOLF-003, §2/§8).
 
-Slices the ingested 6144x768 sheets into 24 exact 768x768 frame PNGs and writes
-QA_wolf.json in the same shape as the forest-enemies QA_<kind>.json files,
-using the wolf-specific L1 gates from spec section 3.
+Slices the ingested 6144x768 sheets into 24 exact 768x768 frame PNGs, writes
+QA_wolf.json in the same shape as the forest-enemies QA_<kind>.json files using
+the wolf-specific L1 gates from spec section 3, and derives manifest.json (3 entries)
+strictly from the measured sheet data.
 
 Usage: python tools/build_wolf_delivery.py
 """
@@ -25,8 +26,10 @@ SPRITES = ROOT / "assets" / "sprites"
 DELIV = ROOT / "design" / "wolf_three_states_delivery"
 FRAMES = DELIV / "frames"
 QA = DELIV / "QA_wolf.json"
+MANIFEST = DELIV / "manifest.json"
 STATES = ("attack", "hurt", "death")
 FPS = {"attack": 12, "hurt": 12, "death": 10}
+WORLD_SIZE = [round(768 * 0.22, 2)] * 2  # scripts/enemy.gd WOLF_SCALE = 0.22
 
 
 def l1_fails(f: dict) -> list[str]:
@@ -60,7 +63,8 @@ def build_state(state: str) -> dict:
     if im.size != (6144, 768):
         raise ValueError(f"{sheet.name}: size {im.size} != (6144, 768)")
     arr = np.asarray(im)
-    per, bases = [], []
+    per, bases, empty_frames = [], [], []
+    union_cols: set[str] = set()
     match = 0
     for i in range(8):
         fr = arr[:, i * 768:(i + 1) * 768]
@@ -84,6 +88,10 @@ def build_state(state: str) -> dict:
             centroid=m["centroid"],
         ))
         bases.append(m["bbox"][3])
+        if m["opaque"] == 0:
+            empty_frames.append(i)
+        union_cols.update("#%02X%02X%02X" % tuple(int(v) for v in c)
+                          for c in np.unique(fr[fr[:, :, 3] > 0, :3], axis=0))
         fp = FRAMES / f"wolf_{state}_f{i}.png"
         Image.fromarray(fr).save(fp, format="PNG")
         # read-back exact pixel equality with the sheet slice
@@ -127,7 +135,27 @@ def build_state(state: str) -> dict:
     if min_pct < 5.0:
         warns.append(f"death final settled pair diff {min_pct}% (allowed by spec section 5)")
 
-    return dict(
+    cov = [f["coverage_pct"] for f in per]
+    manifest = dict(
+        file=sheet.name,
+        fw=768,
+        fh=768,
+        frames=8,
+        foot_baseline=BASELINE,
+        coverage=[min(cov), max(cov)],
+        coverage_per_frame=cov,
+        colors_used=[f["n_colours"] for f in per],
+        colors_used_union=sorted(union_cols),
+        bbox_px=[f["bbox"] for f in per],
+        empty_frames=empty_frames,
+        fps=FPS[state],
+        loop=False,
+        cols=8,
+        rows=1,
+        sheet_size=[im.width, im.height],
+        world_size=WORLD_SIZE,
+    )
+    qa_entry = dict(
         kind="wolf",
         state=state,
         size=[6144, 768],
@@ -148,12 +176,16 @@ def build_state(state: str) -> dict:
         errors=errs,
         all_pass=not errs and all(f["ok"] for f in per),
     )
+    return qa_entry, manifest
 
 
 def main() -> None:
     FRAMES.mkdir(parents=True, exist_ok=True)
-    qa = {s: build_state(s) for s in STATES}
+    built = {s: build_state(s) for s in STATES}
+    qa = {s: v[0] for s, v in built.items()}
+    man = {s: v[1] for s, v in built.items()}
     QA.write_text(json.dumps(qa, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    MANIFEST.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     total = 0
     for s, r in qa.items():
         total += len(r["errors"])
@@ -163,7 +195,7 @@ def main() -> None:
             print("   ERR", e)
         for w in r["warnings"]:
             print("   WARN", w)
-    print("WROTE", FRAMES, "(24 PNG),", QA, "total_errs=", total)
+    print("WROTE", FRAMES, "(24 PNG),", QA, MANIFEST, "total_errs=", total)
     raise SystemExit(1 if total else 0)
 
 
