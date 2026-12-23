@@ -78,7 +78,7 @@
 - **无随机 seed**：与方案 §5 原画师「每态固定 seed」的字面不同，因画师目录不存在，改走零随机确定性重组，可重现性更强且零新授权依赖。
 - **death 宽高变化 22.30% / 21.02%**：侧倒四肢滑出导致横向展宽，属方案 §3 放宽的一次性动作，已记 `warnings`。
 - **death 末段色数 25**：闭眼后冰蓝眼焦点 `#369CB7` 被覆盖，仍在 18–26 色门内且零新色。
-- **配套图未做**：方案 §2 的 `wolf_{attack,hurt,death}_contact.png`、`wolf_three_states_overview.png`、`game_scale_wolf_three_states.png` 与 §8 第 4 条的两个旧探针修复尚未执行。
+- **目视对照图已补齐**：`wolf_{attack,hurt,death}_contact.png`（4×2 接触表，1536×768）、`wolf_three_states_overview.png`（`wolf_idle` 基线 vs 三态，4×8）、`game_scale_wolf_three_states.png`（169px 游戏尺度 4×8 + 4× 重点帧放大），由 `tools/make_wolf_contact_sheets.py` 从入库主表最近邻生成；24/24 contact 格逐像素复算精确，目视确认剪影、颈圈、眼、毛流与朝向都与 `wolf_idle.png` F0 同源。§8 第 4 条的两个旧探针修复仍未执行。
 
 ## 7. 提示词（按方案 §6 七段式拼装；实际出图为程序化画师，提示词作设计意图存档）
 
