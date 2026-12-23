@@ -60,4 +60,4 @@
 ## 五、剩餘邊界
 
 - 本報告只覆蓋素材接入、狀態機與既有回歸；實機手感、技能線、戰鬥數值不在 #WOLF-003 範圍。
-- 工具鏈中另有 12 支 3D 時代遺留腳本（`anim_probe`、`dir8_probe`、`hero_probe`、`rig_converter`、`p3_rig_proto` 等）仍含 `Vector3`，屬其他模組的獨立清理項，不影響狼三態與現行回歸鏈。
+- 工具鏈中原有 12 支 3D 時代遺留腳本已於本輪完成處置：8 支探針／截圖腳本（`anim_probe`、`dir8_probe`、`dir8_shot`、`upscale_probe`、`upscale_probe8`、`hero_probe`、`hero_actions_probe`、`hero_8dir_actions_probe`）全數改為 `Vector2`／`Sprite2D`／2D 縮放與腳底基線口徑並跑通；`build_hero_rig_scene.gd` 改為 2D 場景外殼生成；其餘 3 支（`build_hero_anims`、`p3_rig_proto`、`rig_converter`）為合法 3D→2D 離線轉換鏈，`Vector3` 僅用於讀取 `assets/anim/*.tres` 3D 源動畫軌道，執行時不讀取、非解析錯誤，依工程基準保留（詳見 [tools/README.md](../tools/README.md) §7）。

@@ -1,6 +1,6 @@
-extends Node3D
-## 英雄 8 向 × 4 動作整圖表全覆蓋探針：
-## 驗證 32 張表存在、各方向 hero.gd 能按 _facing 取到正確表、幀數=8、行走/動作切換不報錯。
+extends Node2D
+## 英雄 8 向 × 4 動作整圖表全覆蓋探針（路線 B 2D）：
+## 驗證 32 張表存在、各方向 hero.gd 能按 _facing 取到正確表、幀數=8、動作切換不報錯。
 
 const DIRS := ["S", "SE", "E", "NE", "N", "NW", "W", "SW"]
 const ACTS := ["idle", "attack", "hurt", "dead"]
@@ -20,24 +20,21 @@ func _ready() -> void:
 	var hero := Hero.new()
 	add_child(hero)
 	hero.set_physics_process(false)
-	var sp: Sprite3D = (hero.get("_rig") as HeroRig).part("body")
+	var sp: Sprite2D = (hero.get("_rig") as HeroRig).part("body")
 
 	# 1) 32 張表全部資源存在且為 4096×576
-	var loaded := {}
 	for d in DIRS:
 		for a in ACTS:
 			var path := "res://assets/sprites/hero_%s_%s.png" % [a, d]
 			check(ResourceLoader.exists(path), "%s exists" % path)
 			if ResourceLoader.exists(path):
 				var tex: Texture2D = load(path) as Texture2D
-				loaded[a + "_" + d] = tex
 				check(tex.get_width() == 4096 and tex.get_height() == 576,
 					"%s size 4096x576 (%dx%d)" % [path, tex.get_width(), tex.get_height()])
 
 	# 2) 每方向 _refresh_parts + idle 取表正確、hframes=8
 	for d in DIRS:
 		hero.set("_facing", d)
-		hero.set("velocity", Vector3.ZERO)
 		hero.set("_action", "")
 		hero.call("_refresh_parts")
 		hero.call("_animate", 0.05)
@@ -61,7 +58,7 @@ func _ready() -> void:
 		hero.set("_action", "")
 		hero.set("hp", 0.0)
 		hero.call("_play_action", "dead")
-		for i in 14:
+		for _i in 14:
 			hero.call("_tick_dead", 0.1)
 		check(hero.get("_action") == "dead", "%s dead action holds" % d)
 		check(sp.frame == 7, "%s dead holds at F7 (%d)" % [d, sp.frame])

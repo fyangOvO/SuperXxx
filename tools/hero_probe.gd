@@ -1,61 +1,65 @@
-extends Node3D
-## 英雄 8 向整圖接入探針：乾淨地面 + 固定相機，擺 8 個 Hero 各朝一向（上排 S/SE/E/NE，下排 N/NW/W/SW），
-## 全部走真實 _refresh_parts / _animate 路徑，檢查貼圖、幀數、腳底基線與朝向切換。
+extends Node2D
+## 英雄 8 向整圖接入探針（路線 B 2D 等角）：8 個 Hero 各朝一向，
+## 全部走真實 _refresh_parts / _animate / _apply_facing 路徑，檢查貼圖、幀數、
+## 2D 縮放與腳底基線、朝向切換與 idle 幀推進。
+## 用法：godot --headless --path <proj> res://tools/hero_probe.tscn --quit-after 2
+## 需截圖時附加 --probe-shot 參數。
 
 const DIRS := ["S", "SE", "E", "NE", "N", "NW", "W", "SW"]
 const VECTORS := {
-	"S": Vector3(0, 0, 1), "SE": Vector3(1, 0, 1), "E": Vector3(1, 0, 0), "NE": Vector3(1, 0, -1),
-	"N": Vector3(0, 0, -1), "NW": Vector3(-1, 0, -1), "W": Vector3(-1, 0, 0), "SW": Vector3(-1, 0, 1),
+	"S": Vector2(0, 1), "SE": Vector2(1, 1), "E": Vector2(1, 0), "NE": Vector2(1, -1),
+	"N": Vector2(0, -1), "NW": Vector2(-1, -1), "W": Vector2(-1, 0), "SW": Vector2(-1, 1),
 }
+## HeroRig._apply_flat_body 的 2D 標定（4096×576 表：高 576 > HIRES_MIN_HEIGHT=512，
+## 故走 hires 口徑：內容高 456、基線 y=518、目標身高 64px）
+const SHEET_HEIGHT := 576.0
+const EXPECTED_SCALE := 64.0 / 456.0
+const EXPECTED_OFFSET_Y := -(518.0 - SHEET_HEIGHT * 0.5) * EXPECTED_SCALE
+
+var _pass := 0
+var _fail := 0
+
+
+func check(ok: bool, label: String) -> void:
+	if ok:
+		_pass += 1
+	else:
+		_fail += 1
+		print("[FAIL] ", label)
 
 
 func _ready() -> void:
-	var ground := MeshInstance3D.new()
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(22, 14)
-	ground.mesh = plane
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.30, 0.44, 0.28)
-	ground.material_override = mat
-	add_child(ground)
+	call_deferred("run")
 
-	# 2.196 參照柱（英雄目標視覺身高）
-	var ref := MeshInstance3D.new()
-	var cyl := CylinderMesh.new()
-	cyl.top_radius = 0.05
-	cyl.bottom_radius = 0.05
-	cyl.height = 2.196
-	ref.mesh = cyl
-	ref.position = Vector3(-4.6, 1.098, -1.2)
-	var ref_mat := StandardMaterial3D.new()
-	ref_mat.albedo_color = Color(0.9, 0.85, 0.3)
-	ref.material_override = ref_mat
-	add_child(ref)
 
-	var light := DirectionalLight3D.new()
-	light.rotation_degrees = Vector3(-50, -30, 0)
-	add_child(light)
-
-	var cam := Camera3D.new()
-	cam.fov = 42.0
-	cam.position = Vector3(0, 4.4, 11.2)
+func _build_stage() -> void:
+	var bg := ColorRect.new()
+	bg.color = Color(0.30, 0.44, 0.28)
+	bg.size = Vector2(2400, 1400)
+	bg.position = Vector2(-1200, -700)
+	add_child(bg)
+	var cam := Camera2D.new()
+	cam.position = Vector2(0, 0)
+	cam.zoom = Vector2(1.6, 1.6)
 	add_child(cam)
-	cam.look_at(Vector3(0, 1.0, 0), Vector3.UP)
-	cam.current = true
+	cam.make_current()
 
-	var heroes: Array = []
+
+func run() -> void:
+	_build_stage()
+	var heroes: Array[Hero] = []
 	for i in DIRS.size():
 		var hero := Hero.new()
 		add_child(hero)
 		var col := i % 4
 		var row := i / 4
-		hero.global_position = Vector3((col - 1.5) * 2.4, 0, -1.5 + row * 3.0)
+		hero.set_world_pos(Vector2((col - 1.5) * 3.0, -2.0 + row * 4.0))
 		hero.set_physics_process(false)
 		hero.set("_facing", DIRS[i])
 		hero.call("_refresh_parts")
-		hero.set("_was_moving", true)
+		hero.set("_was_moving", false)
 		hero.set("_walk_anim", 0.0)
-		for k in 3:
+		for _k in 3:
 			hero.call("_animate", 0.08)
 		heroes.append(hero)
 
@@ -64,64 +68,62 @@ func _ready() -> void:
 
 	for i in DIRS.size():
 		var hero: Hero = heroes[i]
-		var rig: HeroRig = hero.get("_rig")
-		var sp := rig.part("body")
+		var sp: Sprite2D = (hero.get("_rig") as HeroRig).part("body")
+		check(sp != null, "%s body sprite exists" % DIRS[i])
 		if sp == null:
-			print("[HERO] %s body sprite MISSING" % DIRS[i])
 			continue
-		print("[HERO] %s tex=%s hframes=%d frame=%d visible=%s flip=%s px=%.6f offset=(%.1f,%.1f)" % [
+		var ok_tex := sp.texture != null and sp.texture.resource_path.ends_with("hero_idle_%s.png" % DIRS[i])
+		check(ok_tex, "%s idle texture (got %s)" % [DIRS[i], sp.texture.resource_path if sp.texture else "null"])
+		check(sp.hframes == 8 and sp.vframes == 1, "%s hframes=8 (%d)" % [DIRS[i], sp.hframes])
+		check(not sp.flip_h, "%s flip_h=false" % DIRS[i])
+		check(absf(sp.scale.x - EXPECTED_SCALE) < 0.0001 and absf(sp.scale.y - EXPECTED_SCALE) < 0.0001,
+			"%s scale=%.5f" % [DIRS[i], sp.scale.x])
+		check(absf(sp.offset.y - EXPECTED_OFFSET_Y) < 0.05, "%s offset.y=%.2f" % [DIRS[i], sp.offset.y])
+		print("[HERO] %s tex=%s hframes=%d frame=%d visible=%s flip=%s scale=%.5f offset=(%.1f,%.1f)" % [
 			DIRS[i], sp.texture.resource_path, sp.hframes, sp.frame, str(sp.visible),
-			str(sp.flip_h), sp.pixel_size, sp.offset.x, sp.offset.y])
+			str(sp.flip_h), sp.scale.x, sp.offset.x, sp.offset.y])
 
-	var probe: Hero = heroes[0]
-	var feet := cam.unproject_position(probe.global_position)
-	print("[HERO] S ground anchor screen=(%.1f, %.1f)" % [feet.x, feet.y])
-
-	# 8 扇區 facing 判定檢查（用真實 _apply_facing）
+	# 8 扇區 facing 判定：Iso.facing 與 _apply_facing 雙重驗證
 	var sect: Hero = heroes[0]
 	sect.set("_facing", "")
 	var ok := true
 	for d in DIRS:
-		sect.call("_apply_facing", (VECTORS[d] as Vector3).normalized())
+		var v: Vector2 = VECTORS[d].normalized()
+		var by_iso: String = Iso.facing(v)
+		sect.call("_apply_facing", v)
 		var got: String = sect.get("_facing")
-		print("[FACING] vec=%s -> %s" % [str(VECTORS[d]), got])
-		if got != d:
+		print("[FACING] vec=%s -> iso=%s apply=%s" % [str(v), by_iso, got])
+		if got != d or by_iso != d:
 			ok = false
+	check(ok, "8-sector facing all_ok")
 	print("[FACING] all_ok=", ok)
 
-	# idle / walk 切換：動 → 停 → 動
+	# idle 幀推進（headless 只認真實硬體按鍵，walk 物理輸入分支無法注入；
+	# 改由 _refresh_parts 驗證 walk 表、_animate 驗證 idle 表，見 acceptance_probe SKIP 說明）
 	var walker: Hero = heroes[2]
-	walker.set("velocity", Vector3.ZERO)
-	walker.set("_was_moving", true)
-	walker.call("_animate", 0.08)
-	var idle_frame: int = (walker.get("_rig") as HeroRig).part("body").frame
-	walker.set("velocity", Vector3(4, 0, 0))
-	walker.call("_animate", 0.08)
-	var walk_frame: int = (walker.get("_rig") as HeroRig).part("body").frame
-	walker.call("_animate", 0.08)
-	var walk_frame2: int = (walker.get("_rig") as HeroRig).part("body").frame
-	print("[ANIM] stop->frame=%d  move->frame=%d  next->frame=%d" % [idle_frame, walk_frame, walk_frame2])
+	walker.call("_refresh_parts")
+	check((walker.get("_rig") as HeroRig).part("body").texture.resource_path.ends_with("hero_walk_E.png"),
+		"E refresh -> hero_walk_E.png")
+	walker.call("_animate", 0.05)
+	var sp_w: Sprite2D = (walker.get("_rig") as HeroRig).part("body")
+	check(sp_w.texture.resource_path.ends_with("hero_idle_E.png"), "idle switch -> hero_idle_E.png")
+	var f0 := sp_w.frame
+	walker.call("_animate", 0.20)
+	var f1 := sp_w.frame
+	walker.call("_animate", 0.20)
+	var f2 := sp_w.frame
+	check(f2 != f0, "idle frame advanced %d->%d->%d" % [f0, f1, f2])
+	print("[ANIM] idle frames %d->%d->%d (walk input SKIP: headless 無硬體按鍵)" % [f0, f1, f2])
 
-	await get_tree().process_frame
-	await get_tree().process_frame
-	var img := get_viewport().get_texture().get_image()
-	var out_path := ProjectSettings.globalize_path("res://design/reference/hero_8dir_walk/ingecheck_8dir.png")
-	img.save_png(out_path)
-	print("[PROBE] screenshot -> ", out_path)
+	if OS.get_cmdline_args().has("--probe-shot"):
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var img := get_viewport().get_texture().get_image()
+		var out_path := ProjectSettings.globalize_path("res://design/reference/hero_8dir_walk/ingecheck_8dir.png")
+		var err := img.save_png(out_path)
+		print("[PROBE] screenshot -> %s err=%d" % [out_path, err])
+	else:
+		print("[PROBE] screenshot SKIP (add --probe-shot to capture)")
 
-	# offset 方向驗證：只留 S 英雄，分別用 offset=0 與計算值截圖，之後用像素比對上下位移方向
-	for i in range(1, heroes.size()):
-		(heroes[i] as Node3D).visible = false
-	var sp0: Sprite3D = (heroes[0].get("_rig") as HeroRig).part("body")
-	sp0.offset = Vector2.ZERO
-	await get_tree().process_frame
-	await get_tree().process_frame
-	get_viewport().get_texture().get_image().save_png(
-		ProjectSettings.globalize_path("res://design/reference/hero_8dir_walk/_offset0.png"))
-	sp0.offset = Vector2(0.0, 13.2)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	get_viewport().get_texture().get_image().save_png(
-		ProjectSettings.globalize_path("res://design/reference/hero_8dir_walk/_offset_calc.png"))
-	print("[OFFSET] captured offset0 / offset_calc")
-	get_tree().quit()
+	print("[PROBE] PASS=%d FAIL=%d" % [_pass, _fail])
+	get_tree().quit(1 if _fail > 0 else 0)

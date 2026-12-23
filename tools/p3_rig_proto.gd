@@ -2,6 +2,8 @@ extends Node2D
 ## B-rig-1 单动画原型：把 3D hero_walk.tres 机械转换为 Skeleton2D/Bone2D 动画。
 ## 验证三件事：① 轨道转换公式正确 ② 骨骼旋转能驱动真实贴图部件 ③ 视觉姿态自然（不倒退/不扭曲）
 ## 不碰任何被跟踪源码；纯 tools/ 下原型。
+## 註：本檔的 Vector3 僅用於讀取 3D 源動畫 assets/anim/*.tres 的位移軌道，
+## 輸出為 Skeleton2D 的 Vector2 / float 軌道，屬合法 3D→2D 轉換鏈，非遺留解析錯誤。
 
 const PIXELS_PER_UNIT := 1.0 / 0.018   # 3D world → 128px 图坐标系
 const SPRITE_SCALE := 0.5               # P1/P2 口径：128px 原图缩到 64px

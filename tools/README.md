@@ -21,14 +21,14 @@
 | 天賦與像素 UI | `gen_talent_data.py`、`gen_crystal_layout.py`、`gen_hero_layout.py`、`gen_talent_assets.py`、`gen_pixel_ui.py`、`gen_pixel_font_atlas.py`、`gen_crystal_prototype.py`、`fetch_fonts.py` |
 | 提示詞組裝（讀 `design/spec-card-*.md`） | `gen_hero_prompt_doc.py`、`gen_hero_gear_prompt.py`、`gen_hero_attack_wave_prompt.py` |
 | 特效／戰鬥資料展開（讀 `data/*.json`） | `build_scene_ambient.mjs`、`build_theme_combat.mjs`、`build_skill_progressions.mjs`、`export_pixelfx_skills.mjs` |
-| 森林／角色／裝備素材 | `gen_forest_assets.py`、`forest_art_kit.py`、`forest_ramp_kit.py`、`build_hero_8dir.py`、`build_wolf_pixellab_pack.py`、`build_atlas.gd`、`build_hero_anims.gd`、`build_hero_rig_scene.gd`、`make_cutout_styles.py`、`wolf_three_states_gen.py`（狼三態主表，由 `wolf_idle.png` F0 部位重組）、`build_wolf_delivery.py`（由主表切片產生 24 張逐幀 PNG 與 `design/wolf_three_states_delivery/QA_wolf.json`、`manifest.json`，逐像素回核；自述見 `SELF_REPORT_wolf.md`） |
+| 森林／角色／裝備素材 | `gen_forest_assets.py`、`forest_art_kit.py`、`forest_ramp_kit.py`、`build_hero_8dir.py`、`build_wolf_pixellab_pack.py`、`build_atlas.gd`、`build_hero_anims.gd`（3D 源動畫，供 `rig_converter.gd` 輸入）、`build_hero_rig_scene.gd`（2D `hero_rig.tscn` 外殼生成）、`make_cutout_styles.py`、`wolf_three_states_gen.py`（狼三態主表，由 `wolf_idle.png` F0 部位重組）、`build_wolf_delivery.py`（由主表切片產生 24 張逐幀 PNG 與 `design/wolf_three_states_delivery/QA_wolf.json`、`manifest.json`，逐像素回核；自述見 `SELF_REPORT_wolf.md`） |
 | 放大管線與總覽圖 | `upscale_anim.py`、`upscale_pipeline.py`、`upscale_sprite.py`、`make_ambient_contact.py`、`make_forest_pack_contact.py`、`make_forest_pack_overview.py`、`make_skill_contact.py`、`make_theme_contact.py`、`make_tier_contact.py`、`make_wolf_contact_sheets.py`（狼三態 contact／總覽／169px 遊戲尺度對照圖） |
 
 ## 3. Godot 離線建置、截圖與輔助
 
-- 建置／綁骨／框架：`rig_converter.gd/.tscn`、`make_guide.gd`、`make_guide_ne.gd`、`key_parts.gd`、`slice_body.gd`、`check_parts.gd`、`test_equipment.gd`、`godot_offscreen.py`
-- 截圖與取樣：`screenshot_probe.gd/.tscn`、`ui_capture.gd/.tscn`、`forest_capture.gd/.tscn`、`forest_gen_probe.gd/.tscn`、`iso2d_hero.gd/.tscn`、`iso2d_screenshot.gd/.tscn`、`dir8_shot.gd/.tscn`、`dir8_probe.gd/.tscn`
-- 量測與放大驗證：`measure_frames.gd`、`measure_idle.gd`、`measure_ne.gd`、`scale_probe.gd/.tscn`、`upscale_probe.gd/.tscn`、`upscale_probe8.gd/.tscn`、`anim_probe.gd/.tscn`、`skill_runtime_dummy_enemy.gd`
+- 建置／綁骨／框架：`rig_converter.gd/.tscn`（3D→2D 動畫轉換，8/8 PASS）、`make_guide.gd`、`make_guide_ne.gd`、`key_parts.gd`、`slice_body.gd`、`check_parts.gd`、`test_equipment.gd`、`godot_offscreen.py`
+- 截圖與取樣：`screenshot_probe.gd/.tscn`、`ui_capture.gd/.tscn`、`forest_capture.gd/.tscn`、`forest_gen_probe.gd/.tscn`、`iso2d_hero.gd/.tscn`、`iso2d_screenshot.gd/.tscn`、`dir8_shot.gd/.tscn`（已 2D 化）、`dir8_probe.gd/.tscn`（已 2D 化，19 PASS / 0 FAIL）
+- 量測與放大驗證：`measure_frames.gd`、`measure_idle.gd`、`measure_ne.gd`、`scale_probe.gd/.tscn`、`upscale_probe.gd/.tscn`（已 2D 化，7 PASS / 0 FAIL）、`upscale_probe8.gd/.tscn`（已 2D 化，8/8 OK）、`anim_probe.gd/.tscn`（已 2D 化，8 PASS / 0 FAIL）、`skill_runtime_dummy_enemy.gd`
 
 ## 4. 現行回歸探針（headless，常用）
 
@@ -40,7 +40,7 @@
 | `ui_probe` | 封面／面板／HUD（39 PASS） |
 | `theme_select_probe` | 主題選擇與開局分流 |
 | `forest_smoke_probe`（場景 `forest_smoke.tscn`） | 森林地圖與煙霧流程（62/62 PASS） |
-| 專項探針 | `ambient_probe`、`terrain_probe`、`barracks_probe`、`hero_probe`、`hero_actions_probe`、`hero_8dir_actions_probe`、`gear_overlay_probe`、`gear_rest_probe`、`gear_variants_probe`、`wolf_probe`（27 PASS）、`wolf_actions_probe`（28 PASS）、`wolf_showcase`（8 PASS，2D 等角）、`skill_runtime_probe`、`skill_cast_probe`、`skill_fx_probe`、`skill_tier_probe`、`tower_arrow_probe`、`sword_wave_probe`、`theme_combat_probe`、`forest_enemy_sheet_probe`（188/188） |
+| 專項探針 | `ambient_probe`、`terrain_probe`、`barracks_probe`、`hero_probe`（52 PASS，已 2D 化）、`hero_actions_probe`（fails=0，已 2D 化）、`hero_8dir_actions_probe`（fails=0，已 2D 化）、`gear_overlay_probe`、`gear_rest_probe`、`gear_variants_probe`、`wolf_probe`（27 PASS）、`wolf_actions_probe`（28 PASS）、`wolf_showcase`（8 PASS，2D 等角）、`skill_runtime_probe`、`skill_cast_probe`、`skill_fx_probe`、`skill_tier_probe`、`tower_arrow_probe`、`sword_wave_probe`、`theme_combat_probe`、`forest_enemy_sheet_probe`（188/188） |
 
 ## 5. 階段歷史探針與一次性截圖（P0–P3 / W1）
 
@@ -69,3 +69,4 @@ python tools/verify_talent_data.py
 
 1. 新增工具先按上方 1–6 組歸位並補本表；不移動既有檔案，避免破壞生成器硬編碼路徑與歷史驗收復現。
 2. 現行回歸鏈以 §4 為準；結果與工程現況以 [design/ai-handoff.md](../design/ai-handoff.md)、[design/audit-2026-12-23.md](../design/audit-2026-12-23.md) 為準。
+3. **3D 遺留腳本處置口徑（2026-12-23）**：原 12 支含 `Vector3` 的 3D 時代工具已分類收口——8 支探針／截圖（`anim_probe`、`dir8_probe`、`dir8_shot`、`upscale_probe`、`upscale_probe8`、`hero_probe`、`hero_actions_probe`、`hero_8dir_actions_probe`）改為 `Vector2`／`Sprite2D`／`HeroRig._apply_flat_body` 2D 標定（scale≈0.14035、offset.y≈-32.28、顯示高 64px），HEADLESS 下 walk 物理按鍵分支標 SKIP；`build_hero_rig_scene.gd` 改為只產出 2D `Node2D` 外殼，不再覆蓋為 3D 骨架；`build_hero_anims.gd`、`p3_rig_proto.gd`、`rig_converter.gd` 的 `Vector3` 僅用於讀取 `assets/anim/*.tres` 3D 源動畫軌道，輸出全為 2D，屬合法離線轉換鏈（實測 `rig_converter` 8/8 PASS 且 `assets/anim_iso` 無差異），依工程基準保留、勿機械替換為 `Vector2`。

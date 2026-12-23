@@ -5,6 +5,8 @@ extends Node2D
 ##   旋轉 angle2 = -2*atan2(q.z, q.w)（3D y-up 逆時針+ → 2D y-down 順時針+）
 ##   軌道路徑 Skeleton3D:bone → Skeleton2D/<嵌套路徑>:position|rotation
 ## headless 運行，跑完 get_tree().quit()，輸出到 assets/anim_iso/。
+## 註：本檔的 Vector3 僅用於讀取 3D 源動畫的位移關鍵幀，輸出全為 2D Vector2 / float 軌道，
+## 屬合法 3D→2D 轉換鏈（assets/anim/*.tres 為工具鏈源資料，依工程基準保留），非遺留解析錯誤。
 
 const PIXELS_PER_UNIT := 1.0 / 0.018
 const SPRITE_SCALE := 0.5

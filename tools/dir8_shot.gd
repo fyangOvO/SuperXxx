@@ -1,13 +1,13 @@
 extends Node
-## 8 向改动回归截图：正向走分件骨架 + 斜向(SE)走整图，离屏截图确认无渲染报错。
-## 临时需要 assets/sprites/hero_walk_SE.png（验证后删除）。
+## 8 向改动回归截图（路線 B 2D）：主場景實例化後強制斜向 SE，
+## 離屏截圖確認 _apply_facing(Vector2) 與整圖路徑渲染無報錯。
 
 const MAIN_SCENE := "res://scenes/main.tscn"
 const OUT := "C:/Users/11265/AppData/Local/Temp/dir8_regression.png"
 
 
 func _ready() -> void:
-	await run()
+	call_deferred("run")
 
 
 func run() -> void:
@@ -19,13 +19,14 @@ func run() -> void:
 		return
 	var main := packed.instantiate()
 	get_tree().root.add_child(main)
-	for _i in 20:
-		await RenderingServer.frame_post_draw
+	for _i in 12:
+		await get_tree().process_frame
+	print("[DIR8SHOT] main scene instantiated")
 
 	# 找英雄，强制斜向 SE 看整图路径是否渲染
 	var hero = get_tree().get_first_node_in_group("hero")
 	if hero != null:
-		hero.call("_apply_facing", Vector3(1, 0, 1))
+		hero.call("_apply_facing", Vector2(1, 1))
 		print("[DIR8SHOT] hero facing set to SE, layered=%s" % str(hero.get("_layered")))
 		# 关掉开局配置面板（CanvasLayer），并让相机跟随英雄拉近，看清整图角色
 		for node in get_tree().root.find_children("*", "CanvasLayer", true, false):
@@ -35,17 +36,17 @@ func run() -> void:
 			rig.call("set_overview", false, true)
 	else:
 		print("[DIR8SHOT] WARN hero not found")
-	for _i in 15:
-		await RenderingServer.frame_post_draw
+	for _i in 10:
+		await get_tree().process_frame
 
 	var tex := get_viewport().get_texture()
-	if tex != null:
-		var img := tex.get_image()
-		if img != null and not img.is_empty():
-			var err := img.save_png(OUT)
-			print("[DIR8SHOT] saved=%s err=%d size=%dx%d" % [OUT, err, img.get_width(), img.get_height()])
-		else:
-			print("[DIR8SHOT] FAIL empty image")
+	var img := tex.get_image() if tex != null else null
+	if img != null and not img.is_empty():
+		var err := img.save_png(OUT)
+		print("[DIR8SHOT] saved=%s err=%d size=%dx%d" % [OUT, err, img.get_width(), img.get_height()])
+		get_tree().quit(0 if err == OK else 1)
 	else:
-		print("[DIR8SHOT] FAIL null viewport texture")
-	get_tree().quit(0)
+		## headless 無渲染後緩衝，截圖須以 --position -3000,-3000（非 --headless）執行
+		var headless := DisplayServer.get_name() == "headless"
+		print("[DIR8SHOT] %s viewport image (headless=%s)" % ["SKIP" if headless else "FAIL", str(headless)])
+		get_tree().quit(0 if headless else 1)

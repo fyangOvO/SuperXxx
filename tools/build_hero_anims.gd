@@ -1,6 +1,8 @@
 extends SceneTree
-## 一次性工具：產生英雄骨架的 AnimationPlayer 動畫資源（assets/anim/*.tres）。
-## 動作全部由骨骼驅動，不依賴任何逐幀圖；之後在 Godot 的 Animation 面板調曲線即可。
+## 一次性工具：產生 3D 源動畫 assets/anim/*.tres（TYPE_POSITION_3D / TYPE_ROTATION_3D）。
+## 屬離線工具鏈輸入：執行時不讀取，由 tools/rig_converter.gd 轉成 2D assets/anim_iso/*.tres 供 HeroRig 使用。
+## 此處 Vector3 / Quaternion 為 3D Animation 資源的真實資料型別，非 3D→2D 遷移遺留的解析錯誤；
+## 依工程基準保留工具鏈源資料，不改為 Vector2。
 
 const OUT := "res://assets/anim/"
 
