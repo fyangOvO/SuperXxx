@@ -16,7 +16,7 @@
 
 - 入口：`scenes/cover.tscn` 封面／主選單 → `scenes/main.tscn` 主戰鬥。
 - 現行玩法：WASD 移動、Q/E/R 近戰／元素彈／大招、1–7 切元素、元素箭塔、4 局 × 12 波森林戰役、升級選卡、波間事件、裝備、兵營守軍、雙天賦星盤（K 水晶／H 英雄）與局外精華／天賦點存檔。
-- 尚未實作：金幣與商店、水晶主動技能（M7）、其他主題（街道／公司／古代）、存檔版本遷移與壞檔回退。
+- 尚未實作：金幣與商店、水晶主動技能（M7）、其他主題（街道／公司／古代）。
 - 操作與入口以根目錄 [README.md](../README.md) 為準；里程碑與狀態見 [dev-plan.md](dev-plan.md)；最新審計見 [audit-2026-12-23.md](audit-2026-12-23.md)。
 
 ## 使用者已確認的決策
@@ -39,9 +39,9 @@
 
 | 優先度 | 範圍 | 內容 |
 |---|---|---|
-| P0 | 版本基準 | 先做基線提交（目前工作區有大量未提交改動／未跟蹤素材），再開重構分支 |
+| P0 | 版本基準 | 基線提交 `731d52b` 已完成，重構分支 `cleanup/2026-12` |
 | P1 | `main.gd` | 已拆出 `main_arena.gd`（場景搭建）、`main_panels.gd`（面板協調）、`main_campaign.gd`（開局重置／通關結算／主題切換／結束）、`main_input.gd`（按鍵映射與英雄星盤主動技）；欄位仍留在 `main`，`_input` 僅轉發 |
-| P1 | `Meta` / `Balance` / `TalentTree` | 節點 ID、前置、效果鍵與 grants 驗證（`tools/verify_talent_data.py` 已建）；存檔版本遷移與壞檔回退 |
+| P1 | `Meta` / `Balance` / `TalentTree` | 節點 ID、前置、效果鍵與 grants 驗證（`tools/verify_talent_data.py`）；存檔版本 v0/v1→v2 遷移、壞檔隔離回退、效果／機制彙總快取（`tools/meta_cache_probe.tscn`，27 PASS） |
 | P1 | 素材 | 執行時／來源／備用／可重建四類清單；授權審核；確認無引用且可重建才移出發佈包 |
 | P2 | HUD 與天賦面板 | 共用像素主題、焦點狀態與排版元件；布局與購買邏輯分離 |
 | P2 | 效能 | Godot profiler 量測高波次成本後再決定更新降頻／批次／物件池 |

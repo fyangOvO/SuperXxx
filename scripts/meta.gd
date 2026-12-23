@@ -3,6 +3,9 @@ extends Node
 ## 存檔位置 user://meta.cfg，換裝置不會同步；舊存檔的 unlocked 會自動遷移為水晶星盤 rank。
 
 const SAVE_PATH := "user://meta.cfg"
+## 存檔版本：0 = 僅 [meta] unlocked 的舊水晶樹；1 = 雙星盤 ranks（無版本鍵）；2 = 雙星盤 + save_version。
+## 只新增版本鍵，既有 section/key、節點 ID 與加總順序一律不變。
+const SAVE_VERSION := 2
 const ESSENCE_WIN_BONUS := 4
 const ESSENCE_FLAWLESS_BONUS := 2
 const HERO_XP_BASE := 40
@@ -20,6 +23,13 @@ var hero_points := 0
 var hero_level := 1
 var hero_xp := 0
 
+## 已解鎖節點的效果與機制彙總快取：解鎖、讀檔、重設後失效，下次查詢重建。
+## 以 talent_ranks 的確定式簽名做失效判定，因此探針直接改寫 talent_ranks 也不會讀到舊值。
+var _effect_cache := {}
+var _feature_cache := {}
+var _cache_signature := 0
+var _cache_valid := false
+
 
 func _ready() -> void:
 	load_save()
@@ -34,6 +44,35 @@ func _ensure_roots() -> void:
 			ranks[rid] = 1
 			talent_ranks[tree_id] = ranks
 	unlocked["root"] = true
+	invalidate_cache()
+
+
+func invalidate_cache() -> void:
+	_cache_valid = false
+	_cache_signature = 0
+
+
+func _ranks_signature() -> int:
+	## 以等級表內容雜湊判定失效，兼顧 Meta 方法與探針直接改寫 talent_ranks 的情況。
+	return hash(talent_ranks)
+
+
+func _ensure_cache() -> void:
+	var sig := _ranks_signature()
+	if _cache_valid and _cache_signature == sig:
+		return
+	_effect_cache.clear()
+	_feature_cache.clear()
+	## 加總順序與原 _sum_effect / has_feature 完全一致：tree_ids() → nodes() → effect keys。
+	for tree_id in TalentTree.tree_ids():
+		var ranks: Dictionary = talent_ranks.get(tree_id, {})
+		var eff := TalentTree.effect_sum(tree_id, ranks)
+		for key in eff:
+			_effect_cache[key] = float(_effect_cache.get(key, 0.0)) + float(eff[key])
+		for flag in TalentTree.active_grants(tree_id, ranks):
+			_feature_cache[flag] = true
+	_cache_signature = sig
+	_cache_valid = true
 
 
 # --- 既有 API（保持簽名，内部改查雙星盤）-----------------------------------
@@ -51,10 +90,8 @@ func unlock(id: String) -> bool:
 
 
 func has_feature(feature: String) -> bool:
-	for tree_id in TalentTree.tree_ids():
-		if TalentTree.active_grants(tree_id, talent_ranks.get(tree_id, {})).has(feature):
-			return true
-	return false
+	_ensure_cache()
+	return _feature_cache.has(feature)
 
 
 func bonus_flat(key: String) -> float:
@@ -96,6 +133,7 @@ func rank_up(tree_id: String, id: String) -> bool:
 	talent_ranks[tree_id] = ranks
 	if tree_id == "crystal":
 		unlocked[id] = true
+	invalidate_cache()
 	save_now()
 	return true
 
@@ -261,6 +299,7 @@ func finish_run(waves_cleared: int, victory: bool, flawless: bool) -> int:
 
 func save_now() -> void:
 	var cfg := ConfigFile.new()
+	cfg.set_value("meta", "save_version", SAVE_VERSION)
 	cfg.set_value("meta", "essence", essence)
 	cfg.set_value("meta", "wins", wins)
 	cfg.set_value("meta", "best_wave", best_wave)
@@ -272,22 +311,76 @@ func save_now() -> void:
 	cfg.save(SAVE_PATH)
 
 
+func _reset_to_defaults() -> void:
+	essence = 0
+	wins = 0
+	best_wave = 0
+	hero_points = 0
+	hero_level = 1
+	hero_xp = 0
+	unlocked = {"root": true}
+	talent_ranks = {"crystal": {}, "hero": {}}
+	invalidate_cache()
+
+
+func _quarantine_corrupt_save() -> void:
+	## 壞檔不直接覆蓋：先另存 user://meta_corrupt_<時間>.cfg，再用預設進度啟動。
+	if not FileAccess.file_exists(SAVE_PATH):
+		return
+	var src := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if src == null:
+		return
+	var text := src.get_as_text()
+	src.close()
+	var stamp := Time.get_datetime_string_from_system(false, true).replace(":", "-").replace(" ", "_")
+	var backup := "user://meta_corrupt_%s.cfg" % stamp
+	var suffix := 2
+	while FileAccess.file_exists(backup):
+		backup = "user://meta_corrupt_%s_%d.cfg" % [stamp, suffix]
+		suffix += 1
+	var dst := FileAccess.open(backup, FileAccess.WRITE)
+	if dst != null:
+		dst.store_string(text)
+		dst.close()
+	push_warning("Meta: 存檔無法解析，已隔離至 %s，改用預設進度" % backup)
+
+
 func load_save() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SAVE_PATH) != OK:
+		_quarantine_corrupt_save()
+		_reset_to_defaults()
+		_ensure_roots()
 		return
-	essence = int(cfg.get_value("meta", "essence", 0))
-	wins = int(cfg.get_value("meta", "wins", 0))
-	best_wave = int(cfg.get_value("meta", "best_wave", 0))
-	hero_points = int(cfg.get_value("talents", "hero_points", 0))
+	var save_ok := not cfg.get_sections().is_empty()
+	var has_ranks := cfg.has_section_key("talents", "ranks")
+	var saved_ranks: Variant = cfg.get_value("talents", "ranks") if has_ranks else null
+	if has_ranks and not (saved_ranks is Dictionary):
+		save_ok = false
+	elif saved_ranks is Dictionary:
+		for tree_id in (saved_ranks as Dictionary):
+			if not (saved_ranks[tree_id] is Dictionary):
+				save_ok = false
+				break
+	var legacy: Variant = cfg.get_value("meta", "unlocked", ["root"])
+	if not (legacy is Array):
+		save_ok = false
+	if not save_ok:
+		_quarantine_corrupt_save()
+		_reset_to_defaults()
+		_ensure_roots()
+		return
+
+	var version := int(cfg.get_value("meta", "save_version", 0))
+	essence = maxi(0, int(cfg.get_value("meta", "essence", 0)))
+	wins = maxi(0, int(cfg.get_value("meta", "wins", 0)))
+	best_wave = maxi(0, int(cfg.get_value("meta", "best_wave", 0)))
+	hero_points = maxi(0, int(cfg.get_value("talents", "hero_points", 0)))
 	hero_level = maxi(1, int(cfg.get_value("talents", "hero_level", 1)))
-	hero_xp = int(cfg.get_value("talents", "hero_xp", 0))
-	var legacy: Array = cfg.get_value("meta", "unlocked", ["root"])
-	var saved_ranks: Variant = null
-	if cfg.has_section_key("talents", "ranks"):
-		saved_ranks = cfg.get_value("talents", "ranks")
+	hero_xp = maxi(0, int(cfg.get_value("talents", "hero_xp", 0)))
 	talent_ranks = {"crystal": {}, "hero": {}}
 	if saved_ranks is Dictionary:
+		# v1 / v2：雙星盤等級表；v2 另持久化 save_version。
 		for tree_id in (saved_ranks as Dictionary):
 			var src: Dictionary = saved_ranks[tree_id]
 			var dst := {}
@@ -295,18 +388,20 @@ func load_save() -> void:
 				dst[str(id)] = maxi(1, int(src[id]))
 			talent_ranks[str(tree_id)] = dst
 	else:
-		# 舊存檔遷移：unlocked 內每個水晶節點轉為 rank 1
-		for id in legacy:
+		# v0 舊存檔遷移：unlocked 內每個水晶節點轉為 rank 1
+		for id in (legacy as Array):
 			talent_ranks["crystal"][str(id)] = 1
 	# 同步 unlocked 供舊程式讀取
 	unlocked = {"root": true}
 	for id in talent_ranks["crystal"]:
 		unlocked[str(id)] = true
+	invalidate_cache()
+	_ensure_roots()
+	if version < SAVE_VERSION:
+		# 版本升級只補版本鍵，不改既有欄位與節點 ID。
+		save_now()
 
 
 func _sum_effect(field: String) -> float:
-	var total := 0.0
-	for tree_id in TalentTree.tree_ids():
-		var eff := TalentTree.effect_sum(tree_id, talent_ranks.get(tree_id, {}))
-		total += float(eff.get(field, 0.0))
-	return total
+	_ensure_cache()
+	return float(_effect_cache.get(field, 0.0))

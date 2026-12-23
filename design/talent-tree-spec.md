@@ -177,6 +177,7 @@ scripts/talent_panel.gd    # 星盤 UI 層
 
 ```gdscript
 # Meta 存檔（user://meta.cfg，向後相容）
+save_version     # [meta]，現為 2；無此鍵時 v0（僅 unlocked）或 v1（已有 talent_ranks）自動遷移
 essence          # 既有：水晶精華
 wins / best_wave # 既有
 unlocked         # 既有：陣列，載入時遷移為 crystal ranks（每項 rank=1）
@@ -189,7 +190,9 @@ hero_xp          # 新：英雄局外經驗
 - 升級成本：`cost(rank) = cost + cost_step × rank`（rank 從 0 起算）。
 - 既有 `Meta.is_unlocked(id)` / `can_unlock(id)` / `unlock(id)` / `bonus_flat()` / `bonus_pct()` / `has_feature()` **簽名不變**，內部改查 `talent_ranks`，所以 `Balance`、`CrystalPanel`、戰鬥腳本全部相容。
 - 新增 `Meta.rank_of(tree, id)` / `can_rank_up(tree, id)` / `rank_up(tree, id)` / `reset_tree(tree)` / `talent_points(tree)` / `unlock_count(tree)`。
-- 舊存檔沒有 `talent_ranks` 時，自動把 `unlocked` 內每個既有水晶節點轉成 `crystal[id] = 1`，精華餘額不變。
+- 舊存檔沒有 `talent_ranks` 時，自動把 `unlocked` 內每個既有水晶節點轉成 `crystal[id] = 1`，精華餘額不變；僅補寫 `save_version=2`，不改動既有 section/key 與節點 ID。
+- 壞檔（語法或 `ranks` 結構異常）不覆蓋：先隔離到 `user://meta_corrupt_<時間>.cfg`，再以預設進度啟動。
+- `Meta` 快取已解鎖節點的效果與機制彙總，解鎖／讀檔／重設後失效、下次查詢重建；加總順序與節點 ID 不變（`tools/meta_cache_probe.tscn` 驗證）。
 
 ---
 
