@@ -58,6 +58,7 @@ Godot 4.7 / GDScript 的 2D 等角（斜角 2.5D）守塔 × 生存肉鴿 demo�
 - 主題目錄：`data/themes/index.json`、`scripts/theme_catalog.gd`
 - 森林戰役資料：`data/themes/modern_forest/campaign.json`
 - 設計與開發計劃：`design/dev-plan.md`
+- 匯出預設：`export_presets.cfg`（Windows Desktop；排除 A–G 非運行時目錄，逐檔清單與實測見 `design/export-exclude-preview.md`）
 - 雙天賦星盤（英雄／水晶）：`design/talent-tree-spec.md`、`design/talent-star-chart-v2.md`（HD 像素星盤重構）、資料 `data/talents/index.json`、`crystal.json`、`hero.json`、放射佈局 `crystal_layout.json`／`hero_layout.json`、資料層 `scripts/talent_tree.gd`、主題 `scripts/talent_style.gd`、星盤繪製 `scripts/talent_chart.gd`、面板 `scripts/talent_panel.gd`、控件 `talent_rank_ticks.gd`／`talent_progress_bar.gd`／`talent_branch_item.gd`；生成器 `tools/gen_talent_data.py`、`gen_crystal_layout.py`、`gen_hero_layout.py`、`gen_talent_assets.py` → `assets/ui/talent/`（可重跑）
 - 水晶成長：`design/crystal-tree.md`
 - 英雄成長：`design/hero-meta.md`

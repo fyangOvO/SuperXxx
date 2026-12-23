@@ -11,6 +11,7 @@
 | [ai-handoff.md](ai-handoff.md) | AI 交接：決策記錄、接手順序（2026-12-23 已按本機重寫） |
 | [audit-2026-12-23.md](audit-2026-12-23.md) | 2026-12-23 工程體檢與整改計劃 |
 | [assets-inventory.md](assets-inventory.md) | 素材四類清單（運行時／來源／備用／可重建）、動態路徑與授權缺口 |
+| [export-exclude-preview.md](export-exclude-preview.md) | 匯出預設排除清單（A–G 逐檔列示、體積與實測結果；倉庫不刪檔） |
 | [theme-roadmap.md](theme-roadmap.md) | 主題版本 1.0–8.0 與共用玩法架構 |
 
 ## 2. 系統設計（對應 `scripts/` 與 `data/`）
