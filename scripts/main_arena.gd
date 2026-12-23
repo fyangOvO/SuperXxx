@@ -131,7 +131,7 @@ func build_actors(p_host = null) -> void:
 		host.cam_rig.configure(host.forest_map.config.get("camera", {}), overview_focus())
 		var bounds := _forest_screen_bounds()
 		host.cam_rig.set_world_bounds(bounds.position, bounds.end)
-	host.cam_rig.set_overview(true, true)
+	host.cam_rig.set_overview(false, true)
 	host.hero.camera = host.cam_rig.camera
 
 	host.hud = Hud.new()

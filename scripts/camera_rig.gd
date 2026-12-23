@@ -1,10 +1,10 @@
 class_name CameraRig
 extends Node2D
-## 雙模式鏡頭：戰鬥時追隨英雄，建造/預備時拉遠聚焦水晶與防線（不縮到看整張森林）。
+## 雙模式鏡頭：進遊戲即追隨英雄居中放大；overview 供截圖/全景覆核時拉遠聚焦水晶與防線。
 ## 路線 B：Camera2D 直接跟隨 target 的 iso 螢幕座標；震屏用 offset。
 
-const FOLLOW_ZOOM := 1.0
-const OVERVIEW_ZOOM := 0.55
+const FOLLOW_ZOOM := 1.65
+const OVERVIEW_ZOOM := 1.15
 
 var camera: Camera2D
 var target: Node2D

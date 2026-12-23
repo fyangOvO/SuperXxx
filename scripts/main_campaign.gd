@@ -30,7 +30,7 @@ func on_all_cleared() -> void:
 		return
 	host._run_gain = gain
 	Music.set_battle(false)
-	host.cam_rig.set_overview(true)
+	host.cam_rig.set_overview(false)
 	host.summary.show_summary(finished_name, parts, gain)
 
 
@@ -73,7 +73,7 @@ func begin_run(gain: int) -> void:
 	host.hud.hide_alert()
 	if host.forest_active:
 		host.cam_rig.configure(host.forest_map.config.get("camera", {}), host._arena.overview_focus())
-	host.cam_rig.set_overview(true, true)
+	host.cam_rig.set_overview(false, true)
 	host.hud.set_hint("%s 開始（精華 +%d）　·　重新配置箭塔後按空白鍵開波" % [host.waves.run_name(), gain])
 
 

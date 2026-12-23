@@ -248,14 +248,16 @@ func run() -> void:
 		_check(shed.state_name() == "base" and not shed.is_destroyed() and map.blocked[cell_idx] != 0, "reset restores building & blocking")
 
 	print("=== 5. 鏡頭 ===")
-	_check(cam.is_overview and is_equal_approx(cam.overview_zoom, 0.55), "overview zoom", "overview=%.2f" % cam.overview_zoom)
-	_check(is_equal_approx(cam.follow_zoom, 1.0), "follow zoom", "follow=%.2f" % cam.follow_zoom)
+	_check(not cam.is_overview, "starts centered on hero")
+	_check(is_equal_approx(cam.overview_zoom, 1.15), "overview zoom", "overview=%.2f" % cam.overview_zoom)
+	_check(is_equal_approx(cam.follow_zoom, 1.65), "follow zoom", "follow=%.2f" % cam.follow_zoom)
+	_check(cam.camera.get_screen_center_position().distance_to(hero.global_position) < 2.0, "hero centered on start", "cam=%s hero=%s" % [str(cam.camera.get_screen_center_position()), str(hero.global_position)])
 	var focus0 := cam.overview_focus
 	_check(focus0.length() < 600.0, "overview focuses defense line, not full map", "focus=%s map_half_extent=%.0f" % [str(focus0), map.radius * 64.0])
 	main._on_wave_started(0, 0, 12)
 	await _wait_frames(20)
-	_check(not cam.is_overview, "wave start switches to follow")
-	_check(cam.camera.get_screen_center_position().distance_to(hero.global_position) < 260.0, "camera follows hero", "cam=%s hero=%s" % [str(cam.camera.get_screen_center_position()), str(hero.global_position)])
+	_check(not cam.is_overview, "wave start stays in follow")
+	_check(cam.camera.get_screen_center_position().distance_to(hero.global_position) < 20.0, "camera follows hero", "cam=%s hero=%s" % [str(cam.camera.get_screen_center_position()), str(hero.global_position)])
 	cam.set_overview(true, true)
 	_check(cam.camera.get_screen_center_position().distance_to(cam.overview_focus) < 2.0, "overview returns to defense focus")
 

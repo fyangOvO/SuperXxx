@@ -32,10 +32,10 @@ static func to_world(s: Vector2) -> Vector2:
 	return Vector2((a + b) * 0.5, (b - a) * 0.5)
 
 
-## 相機座標系下的滑鼠螢幕點 → world 座標（考慮 camera.position 與 zoom）。
+## 相機座標系下的滑鼠螢幕點 → world 座標（考慮 CameraRig 父節點位移、震屏 offset 與 zoom）。
 static func mouse_to_world(camera: Camera2D, mouse_viewport: Vector2) -> Vector2:
 	var viewport_center := camera.get_viewport_rect().size * 0.5
-	var screen := camera.position + (mouse_viewport - viewport_center) / camera.zoom
+	var screen := camera.global_position + camera.offset + (mouse_viewport - viewport_center) / camera.zoom
 	var w := to_world(screen)
 	if ForestTerrain.map != null:
 		# 疊代修正高度抬升，讓滑鼠瞄準在高地也對得上

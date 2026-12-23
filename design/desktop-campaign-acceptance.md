@@ -75,9 +75,21 @@ GODOT="/c/Users/11265/AppData/Local/Microsoft/WinGet/Packages/GodotEngine.GodotE
 
 ## 6. 仍待使用者確認的邊界
 
-1. **真人桌面手感**：WASD 走位與滑鼠左／右鍵的實際手感、命中節奏與鏡頭舒適度（合成事件無法替代）。
+1. **真人桌面手感**：初測已回饋鏡頭過遠與劍氣方向偏移並完成修正（見 §7），修正後的實機手感待復測確認。
 2. **平衡性**：本次長跑以流程閉環為目標做了半血保底；後續已補三檔難度曲線承壓（見 [difficulty-curve-acceptance.md](difficulty-curve-acceptance.md)），但仍屬單次隨機種子實測，未做多樣本勝率統計。
 3. **效能量測**：已補 Godot Performance 高波次量測與 P2 決策（見 [profiler-acceptance.md](profiler-acceptance.md)）；離屏視窗下部分渲染監視器為靜態快照，可見全屏桌面 GPU 成本仍待覆核。
 4. `affine_invert det == 0` 為主場景首幀渲染階段的既有 headless／離屏現象，不影響畫面與流程，沿用既有審計結論未改動遊戲邏輯。
+
+## 7. 試玩手感修正（2026-12-23）
+
+真機試玩回饋三項，已全部修正並 reopen 12 態截圖覆核：
+
+| 問題 | 原因 | 修正 |
+|---|---|---|
+| 進入遊戲畫面過遠 | `data/forest/forest_map.json` 的 `overview_zoom=0.55`、`follow_zoom=1.0`，開局使用 overview 拉遠 | `overview_zoom=1.15`、`follow_zoom=1.65`（`CameraRig` 預設常量同步）；開局、波間、局間結算點擊繼續後一律直接跟隨英雄 |
+| 人物未正中放大 | 開局 `set_overview(true)` 聚焦水晶防線中段而非英雄；`world_bounds` clamp 在放大後不再觸發 | `main_arena.gd`、`main.gd`、`main_campaign.gd` 統一 `set_overview(false, true/false)`；英雄居中於螢幕中心，顯示高約 106px |
+| 劍氣方向控制偏移 | `Iso.mouse_to_world` 使用 `camera.position`（`Camera2D` 為 `CameraRig` 子節點，自身 local position 恆為 0），忽略了父節點 `global_position` 與震屏 `offset`，相機一離開原點瞄準即偏移 | 改用 `camera.global_position + camera.offset + (mouse_viewport - viewport_center) / camera.zoom`；新增 `tools/aim_probe.gd/.tscn` 覆蓋 3 種相機位移 × 2 檔縮放 × 4 個滑鼠點＋震屏 offset，76 PASS / 0 FAIL |
+
+回歸：`forest_smoke` 64/64、`aim_probe` 76/0、`acceptance_probe` 30 PASS/2 SKIP、`talent_probe`、`meta_cache_probe`、`ui_probe`、`wolf_probe` 27、`wolf_actions_probe` 28、`desktop_visual_probe` 24/0（12 張 1600×900 截圖已重拍，`02_prep_overview.png` / `03_wave_combat.png` 可見放大且英雄居中）。
 
 銀橙AI出品，官網 https://yinchengai.cn/，回饋郵箱：yincheng@yinchengai.cn，微信公眾號：銀橙AI。

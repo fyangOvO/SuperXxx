@@ -234,7 +234,7 @@ func _on_wave_cleared(_index: int, _act: int) -> void:
 	Music.set_battle(false)
 	hero.add_xp(15.0)
 	state = State.PREP
-	cam_rig.set_overview(true)
+	cam_rig.set_overview(false)
 	if not waves.has_next():
 		return
 	inventory.reset_reforges()
