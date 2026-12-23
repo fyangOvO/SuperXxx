@@ -16,7 +16,7 @@ func _ready() -> void:
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_STOP
-	_root.theme = _theme()
+	_root.theme = UiTheme.theme()
 	add_child(_root)
 
 	var dim := ColorRect.new()
@@ -71,7 +71,7 @@ func _card(card: Dictionary) -> Control:
 	var color: Color = Cards.TIER_COLORS[tier]
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(250, 190)
-	panel.add_theme_stylebox_override("panel", _style(color))
+	panel.add_theme_stylebox_override("panel", UiTheme.card())
 
 	var margin := MarginContainer.new()
 	margin.add_theme_constant_override("margin_left", 16)
@@ -110,11 +110,3 @@ func _card(card: Dictionary) -> Control:
 func _pick(card: Dictionary) -> void:
 	visible = false
 	picked.emit(card)
-
-
-func _theme() -> Theme:
-	return UiTheme.theme()
-
-
-func _style(_color: Color = UiTheme.COLOR["gold"]) -> StyleBoxTexture:
-	return UiTheme.card()

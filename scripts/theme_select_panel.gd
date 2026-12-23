@@ -15,7 +15,7 @@ func _ready() -> void:
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.theme = _theme()
+	root.theme = UiTheme.theme()
 	add_child(root)
 
 	var center := CenterContainer.new()
@@ -25,7 +25,7 @@ func _ready() -> void:
 
 	_panel = PanelContainer.new()
 	_panel.visible = false
-	_panel.add_theme_stylebox_override("panel", _style())
+	_panel.add_theme_stylebox_override("panel", UiTheme.panel())
 	center.add_child(_panel)
 
 	_box = VBoxContainer.new()
@@ -45,8 +45,8 @@ func _show(ids: Array[String]) -> void:
 	for child in _box.get_children():
 		child.queue_free()
 	_buttons.clear()
-	_box.add_child(_label("選擇主題", 28, Color("#ffe9a8")))
-	_box.add_child(_label("共 %d 個可玩主題" % ids.size(), 16, Color("#9fb3c8")))
+	_box.add_child(UiTheme.panel_label("選擇主題", 28, Color("#ffe9a8")))
+	_box.add_child(UiTheme.panel_label("共 %d 個可玩主題" % ids.size(), 16, Color("#9fb3c8")))
 
 	for theme_id in ids:
 		var button := UiTheme.make_button(ThemeCatalog.theme_display_name(theme_id), Vector2(360, 52))
@@ -68,20 +68,3 @@ func close() -> void:
 func _on_theme_pressed(theme_id: String) -> void:
 	close()
 	theme_chosen.emit(theme_id)
-
-
-func _theme() -> Theme:
-	return UiTheme.theme()
-
-
-func _style() -> StyleBoxTexture:
-	return UiTheme.panel()
-
-
-func _label(text: String, size: int, color: Color) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_size_override("font_size", size)
-	label.add_theme_color_override("font_color", color)
-	return label

@@ -178,6 +178,22 @@ func theme() -> Theme:
 	return _theme
 
 
+## 面板內標籤：沿用 root.theme 的預設字體，只覆寫字級與顏色（與舊各面板 _label 行為一致）。
+func panel_label(text: String, size: int, color: Color, centered: bool = false) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if centered:
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", size)
+	label.add_theme_color_override("font_color", color)
+	return label
+
+
+func centered_label(text: String, size: int, color: Color) -> Label:
+	return panel_label(text, size, color, true)
+
+
 ## 取得分層字體；檔案不存在時靜默降級，保證沒有 Fusion/Ark 也能執行。
 func font(kind: String = "ui") -> Font:
 	if _fonts.has(kind):

@@ -28,7 +28,7 @@ func _ready() -> void:
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.theme = _theme()
+	_root.theme = UiTheme.theme()
 	add_child(_root)
 
 	var center := CenterContainer.new()
@@ -38,7 +38,7 @@ func _ready() -> void:
 
 	_panel = PanelContainer.new()
 	_panel.visible = false
-	_panel.add_theme_stylebox_override("panel", _style())
+	_panel.add_theme_stylebox_override("panel", UiTheme.panel())
 	center.add_child(_panel)
 
 	var scroll := ScrollContainer.new()
@@ -77,14 +77,14 @@ func refresh() -> void:
 	for child in _box.get_children():
 		child.queue_free()
 
-	_box.add_child(_label("水晶樹　·　精華 %d　·　已解鎖 %d / %d　·　K 關閉" % [
+	_box.add_child(UiTheme.panel_label("水晶樹　·　精華 %d　·　已解鎖 %d / %d　·　K 關閉" % [
 		Meta.essence, _unlocked_count(), CrystalTree.NODES.size(),
 	], 24, Color("#ffe9a8")))
-	_status_label = _label(_status_text(), 16, Color("#9fb3c8"))
+	_status_label = UiTheme.panel_label(_status_text(), 16, Color("#9fb3c8"))
 	_box.add_child(_status_label)
 
 	for trunk in TRUNKS:
-		_box.add_child(_label(String(trunk["title"]), 19, Color("#7fc4ff")))
+		_box.add_child(UiTheme.panel_label(String(trunk["title"]), 19, Color("#7fc4ff")))
 		for node in CrystalTree.NODES:
 			var id := String(node["id"])
 			if id != "root" and _match_prefix(id, trunk["prefixes"] as Array):
@@ -149,20 +149,3 @@ func _on_unlock(id: String) -> void:
 		Balance.apply_equipment(hero.loadout)
 		hero.refresh_stats()
 	refresh()
-
-
-func _theme() -> Theme:
-	return UiTheme.theme()
-
-
-func _style() -> StyleBoxTexture:
-	return UiTheme.panel()
-
-
-func _label(text: String, size: int, color: Color) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_size_override("font_size", size)
-	label.add_theme_color_override("font_color", color)
-	return label

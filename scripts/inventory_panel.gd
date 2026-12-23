@@ -38,7 +38,7 @@ func _ready() -> void:
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.theme = _theme()
+	_root.theme = UiTheme.theme()
 	add_child(_root)
 
 	var center := CenterContainer.new()
@@ -48,13 +48,13 @@ func _ready() -> void:
 
 	_panel = PanelContainer.new()
 	_panel.visible = false
-	_panel.add_theme_stylebox_override("panel", _style(Color(0.04, 0.06, 0.09, 0.94)))
+	_panel.add_theme_stylebox_override("panel", UiTheme.panel())
 	center.add_child(_panel)
 
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 12)
 	_panel.add_child(column)
-	column.add_child(_label("裝備　·　I 關閉", 26, Color("#ffe9a8")))
+	column.add_child(UiTheme.panel_label("裝備　·　I 關閉", 26, Color("#ffe9a8")))
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 26)
@@ -77,7 +77,7 @@ func _ready() -> void:
 	_tip = PanelContainer.new()
 	_tip.visible = false
 	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_tip.add_theme_stylebox_override("panel", _style(Color(0.02, 0.03, 0.05, 0.97)))
+	_tip.add_theme_stylebox_override("panel", UiTheme.panel())
 	_tip_label = RichTextLabel.new()
 	_tip_label.bbcode_enabled = true
 	_tip_label.fit_content = true
@@ -140,9 +140,9 @@ func refresh() -> void:
 
 	for child in _bag_box.get_children():
 		child.queue_free()
-	_bag_box.add_child(_label("背包（%d / 24）　點一下穿上" % hero.bag.size(), 18, Color("#9fb3c8")))
+	_bag_box.add_child(UiTheme.panel_label("背包（%d / 24）　點一下穿上" % hero.bag.size(), 18, Color("#9fb3c8")))
 	if hero.bag.is_empty():
-		_bag_box.add_child(_label("空的　·　清空一波後會掉落裝備", 17, Color("#6f8194")))
+		_bag_box.add_child(UiTheme.panel_label("空的　·　清空一波後會掉落裝備", 17, Color("#6f8194")))
 	else:
 		for item in hero.bag:
 			_bag_box.add_child(_row("", item, true))
@@ -259,20 +259,3 @@ func _row(slot_title: String, item: Dictionary, clickable: bool) -> Control:
 			refresh()
 		)
 	return button
-
-
-func _theme() -> Theme:
-	return UiTheme.theme()
-
-
-func _style(_color: Color = UiTheme.COLOR["night"]) -> StyleBoxTexture:
-	return UiTheme.panel()
-
-
-func _label(text: String, size: int, color: Color) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_font_size_override("font_size", size)
-	label.add_theme_color_override("font_color", color)
-	return label

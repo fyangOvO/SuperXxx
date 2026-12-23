@@ -16,7 +16,7 @@ func _ready() -> void:
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_STOP
-	_root.theme = _theme()
+	_root.theme = UiTheme.theme()
 	add_child(_root)
 
 	var dim := ColorRect.new()
@@ -31,7 +31,7 @@ func _ready() -> void:
 	_root.add_child(center)
 
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", _style())
+	panel.add_theme_stylebox_override("panel", UiTheme.panel())
 	center.add_child(panel)
 
 	var column := VBoxContainer.new()
@@ -78,11 +78,3 @@ func _option_button(option: Dictionary) -> Control:
 		chosen.emit(option)
 	)
 	return button
-
-
-func _theme() -> Theme:
-	return UiTheme.theme()
-
-
-func _style() -> StyleBoxTexture:
-	return UiTheme.panel()
