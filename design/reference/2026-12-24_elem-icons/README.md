@@ -40,11 +40,16 @@
 | 板緣 on 底板 `#17212B` | **7.57** | — |
 | 底板 `#17212B` on 苔綠 | 2.50 | ＜3 → 所以需要板緣（§1.2） |
 
-## 重跑順序（踩坑筆記，2026-12-24）
+## 重跑（順序無關 · S2-07 `92e9267` 後）
 
-`tools/gen_pixel_ui.py`（既有 UI 套件生成器）會**整體重寫** `assets/ui/manifest.json`（只寫它自己的 22 條）＋把 `bar_fill_boss.png`
-還原成舊色 `#7E6098`／`#46345C` → **重跑它會靜默吃掉本批 14 條 manifest 與血條改色**。
-正確順序：`gen_pixel_ui.py` → **`gen_ui_icons.py`**（補回 14 條）→ **`recolor_boss_bar.py`**（改回 `#9A78B8`／`#5B466F`，讀 `_archive/2026-12-25_boss-bar/` 原版，冪等）。
+三支腳本**任意順序、重複跑都冪等**、互不破壞：
+- `tools/gen_pixel_ui.py`：**合併式 manifest**（只刷新自己那 22 條，保留本批 14 條 `icon_elem_*`、鍵序不變）＋ `bar_fill_boss.png` 已帶 v1.1 色板則**跳過寫盤**（判據讀 `recolor_boss_bar.SWAP／KEEP`，單一來源）。
+- `tools/gen_ui_icons.py`：只換自己的 14 條 manifest（本批生成器；輸出 14 張 PNG ＋ 聯繫表 `design/ui-export/icon_elem_contact.png`）。
+- `tools/recolor_boss_bar.py`：冪等（以 `_archive/2026-12-25_boss-bar/` 原版作 before；已改色則不二次改）。
+
+**驗收法**：跑完任意一支或全部 → `git status --short` 不應多出 `assets/ui/`、`design/ui-export/` 的改動（= 逐位元組沒變）。
+
+〔2026-12-24 舊踩坑筆記（S2-07 前，已失效）：`gen_pixel_ui.py` 曾整體重寫 manifest（只寫 22 條）＋把 `bar_fill_boss.png` 還原成舊色 `#7E6098`／`#46345C`，重跑它會靜默吃掉本批 14 條 manifest 與血條改色；當時順序為 `gen_pixel_ui.py` → `gen_ui_icons.py` → `recolor_boss_bar.py`。〕
 
 ## 未完成 / 待他人
 

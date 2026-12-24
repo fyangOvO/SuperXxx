@@ -381,7 +381,7 @@
 **推薦生產路線（v1.1 已採用）**：`tools/gen_ui_icons.py`（**程序化像素生成**，用矩形／線段／弧像素繪製 24×24 網格再 NEAREST 3× 放大）。理由：這 16 枚是純幾何符號，程序化可**逐像素確定、可 diff、可重跑、授權零風險**，且天生滿足 3× 均勻與二值 alpha。備選：PixelLab／ImageGen（須先核條款）。
 **v1.1 落地**：`tools/gen_ui_icons.py`（元素 14 檔，已入庫）＋ `tools/recolor_boss_bar.py`（血條三色替換，已入庫）。
 
-> **⚠ 重跑順序（v1.1 補，重要）**：`tools/gen_pixel_ui.py`（既有 UI 套件生成器）會**整體重寫** `assets/ui/manifest.json`（只寫它自己的 22 條）並把 `bar_fill_boss.png` 還原成舊色 `#7E6098`／`#46345C`。正確順序 ＝ `gen_pixel_ui.py` → **`gen_ui_icons.py`**（補回 14 條 manifest）→ **`recolor_boss_bar.py`**（改回 `#9A78B8`／`#5B466F`，從 `_archive/2026-12-25_boss-bar/` 讀原版、冪等）。後兩支可單獨重跑、不會互相覆蓋。
+> **✅ 重跑順序無關（v1.1 註，2026-12-24 更新 · S2-07 `92e9267` 後）**：三支腳本**任意順序、重複跑皆冪等**、互不破壞 —— `tools/gen_pixel_ui.py` 改為**合併式 manifest**（只刷新它自己的 22 條、保留 `gen_ui_icons.py` 的 14 條 `icon_elem_*`、鍵序不變）＋ `bar_fill_boss.png` 已帶 v1.1 色板時**跳過寫盤**（判據讀 `recolor_boss_bar.SWAP／KEEP`，單一來源）；`gen_ui_icons.py` 只換自己的 14 條；`recolor_boss_bar.py` 冪等（`_archive/2026-12-25_boss-bar/` 原版作 before）。**驗收法**：跑完 `git status --short` 不應多出 `assets/ui/`、`design/ui-export/` 的改動（逐位元組沒變）。<br>〔已作廢的 v1.1 舊注：`gen_pixel_ui.py` 曾整體重寫 manifest（只寫 22 條）並把 `bar_fill_boss.png` 還原成舊色 `#7E6098`／`#46345C`，當時須按 `gen_pixel_ui.py` → `gen_ui_icons.py` → `recolor_boss_bar.py` 順序補跑；後兩支本就可單獨重跑〕
 
 ---
 

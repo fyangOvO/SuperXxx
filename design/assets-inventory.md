@@ -77,7 +77,7 @@
 > 本次**没有重跑任何生成器**（避免无意改写已验收画面）。移出发布包前建议逐个在独立副本重跑并比对哈希；`assets/terrain/*` 因离线后处理脚本未入库，**不算可重建**，仍在 A 类。
 > 　**例外（2026-12-24）**：`assets/terrain/objects/` 的 **15 件 pixel-grove 补充道具属 B 类可重建**（输入 `assets/_source/pixel_grove_iso/` 已入仓，`--verify` 15/15 逐字节一致）；同目录**原 21 件 Doubao 物件仍在 A 类**，不因同目录而改变。
 >
-> **⚠ 重跑顺序（2026-12-24 补）**：`tools/gen_pixel_ui.py` 会**整体重写** `assets/ui/manifest.json`（只含它自己的 22 条），并把 `bar_fill_boss.png` 还原成旧色 `#7E6098`／`#46345C`。正确顺序 ＝ `gen_pixel_ui.py` → **`gen_ui_icons.py`**（补回 14 条 manifest）→ **`recolor_boss_bar.py`**（把 boss 条改回 `#9A78B8`／`#5B466F`，它从 `_archive/2026-12-25_boss-bar/` 读原版、幂等）。
+> **✅ 重跑順序無關（2026-12-24 更新 · S2-07 `92e9267` 後）**：三支腳本**任意順序、重複跑皆冪等**、互不破壞 —— `gen_pixel_ui.py` 改**合併式 manifest**（只刷新自己那 22 條、保留 14 條 `icon_elem_*`、鍵序不變）＋ `bar_fill_boss.png` 已帶 v1.1 色板則**跳過寫盤**（判據讀 `recolor_boss_bar.SWAP/KEEP`，單一來源）；`gen_ui_icons.py` 只換自己的 14 條；`recolor_boss_bar.py` 冪等（從 `_archive/2026-12-25_boss-bar/` 讀原版作「before」）。**驗收法**：跑完看 `git status --short` —— 不應多出 `assets/ui/`、`design/ui-export/` 的改動（逐位元組沒變）。<br>〔已作廢的舊注（S2-07 前）：`gen_pixel_ui.py` 曾整體重寫 manifest 並把 boss 條還原成舊色 `#7E6098`／`#46345C`，當時須按 `gen_pixel_ui.py` → `gen_ui_icons.py` → `recolor_boss_bar.py` 順序補跑〕
 
 ## 3. C 来源素材 `assets/_source/`（980 文件 / 19.39 MB，`.gdignore`）
 
