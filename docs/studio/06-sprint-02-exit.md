@@ -92,12 +92,12 @@
 | 5 | V-11：`tools/probes/README.md` 标题「六条硬规矩」但已有第 7 条 | 极低 | Sprint-3 文件清扫 |
 | 6 | Q-12：`iso_terrain.gd:94 scatter_decor()` 消费 `objects` 全表（无 cls/size 过滤） | 潜伏缺陷（今日仅 `modern_forest` enabled → 零影响） | **Sprint-3 优先卡**（启用任何非森林主题前必须加过滤，挡第二主题） |
 | 7 | `audit_project.py` 对 hero 零规则（`theme-pack-contract.md:210` 的 CI 检查尚未存在） | 守门缺口 | Sprint-3 工程小卡（守 E-1：禁止无 `hero_id` 的新 48 表） |
-| 8 | H1 48 表入库前置包（已解禁，**本波不入库**）：B1 `probe_hero_anim` 的 H1 缺表 6 条须随入库同批改写（H1 有表→走 `hero_h1_*`、warn 0；用尚未有表的 hero_id 如 `h2_corp_data_reaper`/`modern_corp` 保留回落/warn-once/cache 负向验证）；B2 `tools/build_pixellab_hero_a0.py` 加 `--hero-id` + 拒绝写别名的 guard；B3 原始素材尚未生成（等 PixelLab/retrodiffusion 额度）；B4 `art-asset-register.md` H1 登记行 + PixelLab 凭据（与 G-9 同批补）；B5 规格按 art-bible §2.1；B6 `assets-inventory.md`／`theme-hero-asset-plan.md`／`pixellab-daily-log.md` 入账 | 阻塞 H1 入库 | Sprint-3 开卡（art 主责 B2/B4/B6，工程 B1，B3 等素材） |
+| 8 | H1 48 表入库前置包（已解禁，**本波不入库**；QA Q-16 同记）：B1 `probe_hero_anim` 的 H1 缺表 6 条须随入库同批改写（H1 有表→走 `hero_h1_*`、warn 0；用尚未有表的 hero_id 如 `h2_corp_data_reaper`/`modern_corp` 保留回落/warn-once/cache 负向验证）；B2 `tools/build_pixellab_hero_a0.py` 加 `--hero-id` + 拒绝写别名的 guard；B3 原始素材尚未生成（等 PixelLab/retrodiffusion 额度）；B4 `art-asset-register.md` H1 登记行 + PixelLab 凭据（与 G-9 同批补）；B5 规格按 art-bible §2.1；B6 `assets-inventory.md`／`theme-hero-asset-plan.md`／`pixellab-daily-log.md` 入账 | 阻塞 H1 入库 | Sprint-3 开卡（art 主责 B2/B4/B6，工程 B1，B3 等素材） |
 | 9 | 7 条发布红线全开：G-9（H0 凭据）、G-1（森林敌人 40 表等）、G-2（crystal/tower/barracks/mob/fx）、G-7（terrain 原 21 件 Doubao 授权）、G-5（wolf 条款）、G-6（ChatGPT 插画商用条款）、G-10（stacking 仅补登记） | 发布前置，**不阻 Phase 5** | 各归属 Sprint（授权补齐与资产收口） |
 | 10 | 设计侧未闭环验证类：真人键鼠手感、多种子 N≥20 胜率、R4W12 终局首領可击倒性 VERIFY、可见全屏帧率 | 验证缺口 | Sprint-3+ 随功能落地补 |
 | 11 | `tools/fetch_fonts.py` `.otf` 补丁 | 选项①工具、非阻断可拖 | 留待日后启用像素字时再做 |
 | 12 | `tools/scan_font_sizes.py`（`AC-04` 扫描脚本未入库） | 归工程/CI | `S7-10` 开卡时一并（`S7-10` 依赖 `S7-11` 已解 + `S3-05/06/09`） |
-| 13 | `stone_bridge` qa_props 14/15 | 既有书面例外 | 主理人裁定接受（CONCERNS-1 关闭）；两处 README 字面已对齐（`d40c8b7`，见 §3.1） |
+| 13 | `stone_bridge` qa_props 14/15 | 既有书面例外 | 主理人裁定接受（CONCERNS-1 关闭；裁定原文见 `design/art-asset-register.md:325-326`「接受為書面例外（不重生）」）；两处 README 字面已对齐（`d40c8b7`，见 §3.1）；QA Q-15 已关闭 |
 
 ---
 
