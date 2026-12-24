@@ -54,7 +54,7 @@
 
 | 探針／腳本 | 執行方式 | 覆蓋範圍 |
 |---|---|---|
-| `difficulty_curve_probe.gd/.tscn` | `--headless`，`--mode=passive|active|assisted`，可加 `--max-wave=N` | 48 波理論威脅曲線＋三檔真實承壓採樣（水晶／英雄 HP、峰值同屏敵人、波次耗時、强制清場標記）；`--max-wave=18` 用於「前 12 波＋第 2 局第 6 波精英突襲」前期驗收，輸出 `design/early-game-active.json` |
+| `difficulty_curve_probe.gd/.tscn` | `--headless`，`--mode=passive|active|assisted`，可加 `--max-wave=N` | 48 波理論威脅曲線＋三檔真實承壓採樣（水晶／英雄 HP、峰值同屏敵人、波次耗時、强制清場標記）；`--max-wave=18` 用於「前 12 波＋第 2 局第 6 波（R2W06）清場後首領突襲」前期驗收，輸出 `design/early-game-active.json` |
 | `build_difficulty_report.py` | `python` | 校核 `enemy.gd` 數值一致性、合併 `design/difficulty-curve.json`、生成 `design/difficulty-curve.svg` |
 | `profiler_probe.gd/.tscn` | 非 headless `--position -3000,-3000`（可 `--headless` 對照） | `Performance` 監視器＋牆鐘採樣，0/20/60/120 敵人與真實第 4 局第 12 波，產出 `design/profiler-report.json`／`profiler-report-headless.json` |
 | `build_profiler_report.py` | `python` | 產出分位數摘要表與 `design/profiler-curve.svg` |
