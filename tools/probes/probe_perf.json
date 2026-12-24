@@ -1,0 +1,31 @@
+{
+  "display": "headless",
+  "engine": "4.7.2-stable (official)",
+  "format_version": 1,
+  "frames": 600,
+  "max_ms": 10.13,
+  "mean_ms": 6.87,
+  "median_ms": 6.89,
+  "monitors": {
+    "MEMORY_STATIC": 514514261.0,
+    "MEMORY_STATIC_MAX": 514517125.0,
+    "OBJECT_COUNT": 7613.0,
+    "OBJECT_NODE_COUNT": 1225.0,
+    "OBJECT_ORPHAN_NODE_COUNT": 0.0,
+    "OBJECT_RESOURCE_COUNT": 420.0,
+    "PHYSICS_2D_ACTIVE_OBJECTS": 0.0,
+    "PHYSICS_2D_COLLISION_PAIRS": 0.0,
+    "RENDER_BUFFER_MEM_USED": 0.0,
+    "RENDER_TEXTURE_MEM_USED": 0.0,
+    "RENDER_TOTAL_DRAW_CALLS_IN_FRAME": 0.0,
+    "RENDER_TOTAL_OBJECTS_IN_FRAME": 0.0,
+    "RENDER_VIDEO_MEM_USED": 0.0,
+    "TIME_FPS": 145.0,
+    "TIME_PHYSICS_PROCESS": 0.002,
+    "TIME_PROCESS": 0.002
+  },
+  "p90_ms": 7.69,
+  "p99_ms": 8.25,
+  "renderer": "gl_compatibility",
+  "warmup_frames": 120
+}
