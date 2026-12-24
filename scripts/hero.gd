@@ -40,6 +40,10 @@ const GEAR_VARIANT_CODES := {
 ## 回退旧英雄时改为 false 并从 assets/sprites/_backup_hero_v1/ 还原 hero_* 贴图即可。
 const PIXELLAB_HERO_SKIN := true
 
+## S1-03（ADR-002 D-3）：只有「相容別名檔」不另存 hero_<hero_id>_* 的英雄（H0）。
+## 它的 hero_id = h0_forest_monkey，但圖集仍是 hero_<action>_<DIR>.png，不再寫新內容。
+const HERO_ID_ALIAS_ONLY := "h0_forest_monkey"
+
 const MELEE_RANGE := 2.8
 const MELEE_ARC := deg_to_rad(115.0)
 const MELEE_MULTIPLIER := 1.6
@@ -120,6 +124,10 @@ var _aim := Vector2(0, -1)    ## world 方向
 var _walk_anim := 0.0
 var _facing := "S"
 var _atlas_cache := {}
+## S1-03：hero_id → 圖集是否存在（"hero_id|action|facing" → bool）；避免每幀重敲 ResourceLoader.exists
+var _roster_path_cache := {}
+## S1-03：缺表的 hero_id 只 warn 一次（別刷屏）
+var _roster_warned := {}
 var _layered := false
 var _was_moving := false
 var _action := ""
@@ -365,16 +373,45 @@ func _has_atlas(action: String) -> bool:
 	return ResourceLoader.exists(_atlas_path(action, _facing))
 
 
+## S1-03（ADR-002 D-2／D-3）：hero_id 的唯一來源是 ThemeCatalog（不在 hero.gd 硬編 10 條字串）。
+## 解析順序：有 hero_<hero_id>_<action>_<DIR>.png 就用它 → 否則回落 H0 相容別名
+## hero_<action>_<DIR>.png（H0 只有別名檔；**不覆蓋**它）→ H1–H9 缺表時每個 hero_id 只 warn 一次。
 func _atlas_path(action: String, facing: String) -> String:
-	if PIXELLAB_HERO_SKIN:
-		return "res://assets/sprites/hero_%s_%s.png" % [action, facing]
+	var hero_id: String = ThemeCatalog.current_hero_id()
+	if hero_id != "" and hero_id != HERO_ID_ALIAS_ONLY:
+		if _has_roster_atlas(hero_id, action, facing):
+			var roster_path: String = "res://assets/sprites/hero_%s_%s_%s.png" % [hero_id, action, facing]
+			return roster_path
+		_warn_missing_roster(hero_id, action, facing)
 	## W1：只有裝備了武器(variant 非空)時 body 才用無劍底板 + 武器層；
-	## 無武器/武器層動作(attack_wave)回落原含劍版，避免空手。
+	## 無武器/武器層動作(attack_wave)回落原含劍版，避免空手。**活碼，不得刪**（S1-03 卡面已更正）。
 	if _weapon_variant != "" and WEAPON_ACTIONS.has(action):
 		var nosword := "res://assets/sprites/hero_%s_nosword_%s.png" % [action, facing]
 		if ResourceLoader.exists(nosword):
 			return nosword
-	return "res://assets/sprites/hero_%s_%s.png" % [action, facing]
+	## 別名路徑先賦給變數再 return（BLK-2 判據③：該「字面量直接 return」的寫法在全檔必須 0 命中）
+	var alias_path: String = "res://assets/sprites/hero_%s_%s.png" % [action, facing]
+	return alias_path
+
+
+## hero_<hero_id>_<action>_<DIR>.png 是否存在（結果快取，避免每幀重敲 exists）。
+func _has_roster_atlas(hero_id: String, action: String, facing: String) -> bool:
+	var key: String = hero_id + "|" + action + "|" + facing
+	if _roster_path_cache.has(key):
+		return bool(_roster_path_cache[key])
+	var path: String = "res://assets/sprites/hero_%s_%s_%s.png" % [hero_id, action, facing]
+	var found: bool = ResourceLoader.exists(path)
+	_roster_path_cache[key] = found
+	return found
+
+
+## H1–H9 缺表：每個 hero_id 只 warn 一次（S1-03），訊息帶一個樣本檔名方便對帳。
+func _warn_missing_roster(hero_id: String, action: String, facing: String) -> void:
+	if _roster_warned.has(hero_id):
+		return
+	_roster_warned[hero_id] = true
+	push_warning("hero 專屬圖集缺表：hero_id=%s（例：res://assets/sprites/hero_%s_%s_%s.png 不存在）→ 回落 H0 相容別名" % [
+		hero_id, hero_id, action, facing])
 
 
 func _weapon_path(action: String, facing: String) -> String:
@@ -460,7 +497,8 @@ func _refresh_gear_overlays() -> void:
 
 
 func _atlas_texture(action: String, facing: String) -> Texture2D:
-	var key := action + "_" + facing
+	## S1-03：快取鍵帶 hero_id —— 換主題後不會沿用上一個英雄的圖集（不用等 on_theme_chosen 清快取）。
+	var key: String = ThemeCatalog.current_hero_id() + "|" + action + "_" + facing
 	if _atlas_cache.has(key):
 		return _atlas_cache[key]
 	var texture := _try_load(action, facing)

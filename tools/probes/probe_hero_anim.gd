@@ -130,6 +130,38 @@ func _run() -> void:
 		"實得 %.3f s" % (4.0 / float(action_fps.get("dead", 1.0))))
 	probe_sprite.free()
 
+	# --- S1-03（BLK-2 2/3、3/3）：_atlas_path 走 ThemeCatalog 的 hero_id；H1 缺表回落 H0 別名 ---
+	# H0（modern_forest）走別名：上面 48 條已驗。這裡把目錄切到 H1（modern_street，素材尚未入庫）：
+	# 48 條必須全部回落別名（不得靜默覆蓋 hero_*.png），且缺表警告每個 hero_id 只記一次。
+	var tc: Variant = get_root().get_node_or_null("ThemeCatalog")
+	_check("ThemeCatalog autoload 可用，current_hero_id() == h0_forest_monkey（H0）",
+		tc != null and String(tc.call("current_hero_id")) == "h0_forest_monkey",
+		str(tc.call("current_hero_id")) if tc != null else "no ThemeCatalog")
+	if tc != null:
+		var saved_theme: String = String(tc.get("selected_theme_id"))
+		tc.set("selected_theme_id", "modern_street")
+		_check("切到 modern_street 後 current_hero_id() == h1_street_block_patrol",
+			String(tc.call("current_hero_id")) == "h1_street_block_patrol",
+			str(tc.call("current_hero_id")))
+		var h1_bad: Array = []
+		for action in ACTIONS:
+			for facing in FACINGS:
+				var p: String = hero._atlas_path(action, facing)
+				if p != EXPECT_TEMPLATE % [action, facing]:
+					h1_bad.append("%s_%s → %s" % [action, facing, p])
+		_check("H1 缺表時 48 條全回落 H0 相容別名（hero_<action>_<DIR>.png，不覆蓋 H0 檔）",
+			h1_bad.is_empty(), "%d 條不符：%s" % [h1_bad.size(), str(h1_bad.slice(0, 3))])
+		var warned: Dictionary = hero.get("_roster_warned")
+		_check("H1 缺表警告只記一次（_roster_warned 恰一鍵 h1_street_block_patrol）",
+			warned.size() == 1 and warned.has("h1_street_block_patrol"), str(warned.keys()))
+		var roster_cache: Dictionary = hero.get("_roster_path_cache")
+		_check("H1 的 48 個存在性查詢都進了 _roster_path_cache（不重敲 exists）",
+			roster_cache.size() == 48, str(roster_cache.size()))
+		tc.set("selected_theme_id", saved_theme)
+		_check("還原主題後 _atlas_path 仍走 H0 別名（不殘留 H1 狀態）",
+			String(hero._atlas_path("idle", "S")) == EXPECT_TEMPLATE % ["idle", "S"],
+			String(hero._atlas_path("idle", "S")))
+
 	hero.free()
 	print("[HERO] RESULT pass=%d fail=%d" % [_pass, _fail])
 	print("[HERO] %s" % ("PASS" if _fail == 0 else "FAIL"))

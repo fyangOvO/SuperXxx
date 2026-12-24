@@ -30,7 +30,7 @@ godot.cmd --headless --path "D:/超級混亂" -s tools/probes/<probe>.gd ; echo 
 | `probe_hero_roster.gd` | S1-01（BLK-2 1/3） | `[ROSTER] RESULT pass=20 fail=0` | — | — |
 | `probe_forest_seed.gd` | S0-02 | `[SEED] RESULT pass=5 fail=0` | `forest_golden.json`（5 seed × 6 張陣列 SHA-256） | ✅ 有 |
 | `probe_face_snapshot.gd` | S0-07 | `[FACE] RESULT pass=2 fail=0` | `face_snapshot.txt`（64 檔 · 1308 行公開面） | ✅ 有 |
-| `probe_hero_anim.gd` | S0-08（+S0-04 E-9） | `[HERO] RESULT pass=16 fail=0` | —（含 8 向 duplicate 的 INFO 行） | — |
+| `probe_hero_anim.gd` | S0-08（+S0-04 E-9、+S1-03 hero_id 回落） | `[HERO] RESULT pass=22 fail=0` | —（含 8 向 duplicate 的 INFO 行；刻意触发 1 行 W6 警告） | — |
 | `probe_enemy_sheets.gd` | S0-09 | `[SHEETS] RESULT pass=10 fail=0` | —（含 `WOLF_ATTACK_TIME` 漂移 INFO，debt-05） | — |
 | `probe_talent_panel.gd` | S0-10 | `[PANEL] RESULT pass=12 fail=0` | `talent_panel_golden.json`（2 tree × 3 state 的 rect digest） | ✅ 有 |
 | `probe_perf.gd` | S0-11 | `[PERF] RESULT pass=6 fail=0` | `probe_perf.json`（median/mean/p90/p99/max ms、物件數、記憶體） | ✅ 有 |
@@ -72,6 +72,7 @@ godot.cmd --headless --path "D:/超級混亂" -s tools/probes/<probe>.gd ; echo 
 | **W3** | 退出期 `WARNING: N ObjectDB instances were leaked at exit` + `ERROR: N resources still in use at exit` | 引擎退出清理（本專案主要是 `Music` autoload 的 `crystal_cave.mp3` / `creepy_forest.ogg` 串流） | 幾乎每一支都有，常見 **6 leaked / 3 resources**（`probe_boot`、`--quit`、本目錄多數探針）；`probe_modal_gate` 3 resources | 既有基線 |
 | **W4** | `ERROR: N RID allocations of type '…' were leaked at exit` + `ERROR: Pages in use exist at exit in PagedAllocator…` | 引擎退出清理（只在 headless 關停時） | `probe_modal_gate`（`N13RendererDummy…MaterialStorage…` 各 1） | 既有基線 |
 | **W5** | `WARNING: A Thread object is being destroyed without its completion having been realized.` | **掛死探針**的退出期 | 本目錄探針不應出現 | **不豁免**：掛死本身是紅 |
+| **W6** | `WARNING: hero 專屬圖集缺表：hero_id=<id>（例：res://assets/sprites/hero_<id>_<action>_<DIR>.png 不存在）→ 回落 H0 相容別名` | `hero.gd::_warn_missing_roster`（S1-03）——**只由 `probe_hero_anim` 刻意觸發**（把目錄切到 H1 驗回落路徑） | `probe_hero_anim` 每次恰 **1 行**（證明「每個 hero_id 只 warn 一次」，48 次查詢也只 1 行） | 探針誘發、非引擎噪聲；其他探針不應出現 |
 
 **不在白名單 → 出現即 FAIL**：`SCRIPT ERROR`、GDScript 解析／型別錯、`Unable to open file: res://.godot/imported/*.ctex`
 （匯入快取缺件是真錯 → 跑 `godot --headless --path . --import`）、`Drawing is only allowed inside NOTIFICATION_DRAW`、
