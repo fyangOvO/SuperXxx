@@ -12,7 +12,7 @@
 
 ## 0. 一句话结论（**已复跑**）
 
-> ✅ **判定：PASS（附 1 条非阻断 CONCERNS）**　·　**锚点 `HEAD=0b7741d`**　·　2026-12-24 18:41–18:45 串行独占复跑（跑前 `tasklist | grep -i godot` 无输出；全程**未并发**）
+> ✅ **判定：PASS（CONCERNS-1 已由主理人裁定「接受为例外」→ 关闭；未闭合项 0）**　·　**锚点 `HEAD=0b7741d`**　·　2026-12-24 18:41–18:45 串行独占复跑（跑前 `tasklist | grep -i godot` 无输出；全程**未并发**）
 >
 > **14 支探针 222 条断言全过**（`exit 0` + `fail=0`，含 `probe_hud_pointer` 串行 ×3 同值、`probe_talent_panel` 连跑 2 次同值、`probe_perf` 独占）；**回归链** `acceptance_probe 34/0/2`、`forest_smoke 64/0`、`skill_cast q=e=r=true`；`--quit` exit 0 / `SCRIPT ERROR` 0；`audit_project.py` 脚本 64 / 孤立 1（仅既有 `scripts/sprite_stack.gd`）/ 数据 17 孤立 0；`tasklist` 无残留、工作区干净（`forest_seed_coverage.json` 已还原）。
 >
@@ -25,7 +25,7 @@
 >
 > **残余噪声** = **W3／W4（退出期）+ `probe_hero_anim` 的 W6 ×1**（`hero_id=h1_street_block_patrol`，恰 1 行，证明「每 hero_id 只 warn 一次」）；其余 13 支 + 回归链的 W6 计数 **0**。
 >
-> **CONCERNS-1（非阻断，建议 Sprint-3 前清）**：`assets/terrain/objects/stone_bridge.png` `border_clear=false`、`ground_sits=null`（340×206 恰为 bbox、四边无 1px 透明留白）→ `qa_props.py` **14/15**；`design/reference/pixel_grove_props/README.md:51` 已写明「处置待主理人裁定（接受为例外 or 加 1px 留白重生 342×208 并改 anchor 171,101 → 需同步 `forest_battlefield.gd`／`asset_specs.json`）」。**本波未引入、不影响本波四条硬验收**；但若主理人裁「重生」，则会动 `forest_battlefield.gd` 表与 manifest → 须重跑 §3.7 + `probe_hero_*` 无关、`acceptance_probe`/`forest_smoke` 必重跑。
+> **CONCERNS-1（非阻断）→ ✅ 已关闭（主理人 18:5x 裁定「接受为例外，不重生、不动任何数据」）**：`assets/terrain/objects/stone_bridge.png` `border_clear=false`、`ground_sits=null`（340×206 恰为 bbox、四边无 1px 透明留白）→ `qa_props.py` **14/15**；`design/reference/pixel_grove_props/README.md:51` 已写明「处置待主理人裁定（接受为例外 or 加 1px 留白重生 342×208 并改 anchor 171,101 → 需同步 `forest_battlefield.gd`／`asset_specs.json`）」。**本波未引入、不影响本波四条硬验收**；但若主理人裁「重生」，则会动 `forest_battlefield.gd` 表与 manifest → 须重跑 §3.7 + `probe_hero_*` 无关、`acceptance_probe`/`forest_smoke` 必重跑。
 >
 > **另 1 条记账更正**：Sprint-1 文档写「13 支 = 194 条」，但按它自己列的逐支数字相加实为 **196**（35+5+2+16+10+12+6+3+24+29+32+15+7）。本文 §2.1 原写的「194 → 220」是按前者推的；**实测本波 222 条 = 196 + 20（`probe_hero_roster`）+ 6（`probe_hero_anim`）** → 逐支数字与 Sprint-1 **完全一致、无回归**（§6.1）。请主理人把 Sprint-1 的「194」按 196 订正（我未改 `05-sprint-01-qa.md` 的既有数字）。
 
@@ -284,7 +284,7 @@
 | 2.3 | `S7-11`：`grep FusionPixel`/`ArkPixel` 在 `scripts/` **只剩注释**；`FONT_FILES` 不再指不存在的 `.ttf`（或 `font()` 对缺档 `push_warning`） | quality-lead | §3.4 TC-11-01/02 | ✅ |
 | 2.4 | `DEBT-det0`：载 `main.tscn` 的 4 支 + 3 支回归链 **`det == 0` 全为 0**（16 → 0）；README W1 条同步 | quality-lead | §3.5 TC-D01~D04 | ✅ |
 | 2.5 | `probe_hud_pointer`：**串行 3 次全 15/0**，对照组仍是 `_attack_cd > 0` 且轮询有上限 | quality-lead | §3.6 TC-H01~H05 | ✅ |
-| 2.6 | `assets/terrain/manifest.json`：36 条 / 旧 21 一字不动 / 15 条 schema 一致 / `build_props --verify` **15/15**（**纯 python**）；`qa_props` **允许既有 1 例例外**（`stone_bridge`，Sprint-1 art 已报待裁定） | quality-lead | §3.7 | ✅（**判据更正**：我原写「`qa_props` 15/15」是笔误；实测 14/15，唯一 FAIL 为既有例外 → CONCERNS-1） |
+| 2.6 | `assets/terrain/manifest.json`：36 条 / 旧 21 一字不动 / 15 条 schema 一致 / `build_props --verify` **15/15**（**纯 python**）；`qa_props` **允许既有 1 例例外**（`stone_bridge`，Sprint-1 art 已报待裁定） | quality-lead | §3.7 | ✅（**判据更正**：我原写「`qa_props` 15/15」是笔误；实测 14/15 → **主理人 18:5x 裁定「接受为例外」→ 关闭**） |
 
 ### 门控 3 · 双签（QA 独立复跑 PASS ＋ design-strategist 设计评审 PASS）
 
@@ -358,7 +358,7 @@
 
 ### 6.3 最终判定
 
-**✅ PASS（附 1 条非阻断 CONCERNS）　·　锚点 `HEAD=0b7741d`　·　2026-12-24 18:41–18:45 串行独占复跑**
+**✅ PASS（CONCERNS-1 已关闭 → 未闭合项 0）　·　锚点 `HEAD=0b7741d`　·　2026-12-24 18:41–18:45 串行独占复跑**
 
 **一句话依据**：14 支探针 **222 条断言全过**（exit 0 + `fail=0`，含 `probe_hud_pointer` 串行 ×3 逐字同值、`probe_talent_panel` ×2 同值、`probe_perf` 独占 0.1% 偏差）+ 回归链 `acceptance_probe 34/0/2`／`forest_smoke 64/0`／`skill_cast q=e=r=true` + `--quit` exit 0/`SCRIPT ERROR` 0 + `audit` 脚本 64/孤立 1（既有）+ 无残留进程 + 工作区干净；**W1／W2 实测全 0 → 双双退出白名单**；`S2-07` 我亲手连跑两次 **0 diff**、三档 md5 未变；terrain 36 条结构 + `build_props --verify` 15/15 过。
 
@@ -372,8 +372,8 @@
 | ④ `probe_hero_anim` H0 别名回落 PASS 且 **48 条路径 == 拆前同一集合** | ✅ | `probe_hero_anim` **22/0**：`48 條 _atlas_path 結果全為 res://assets/sprites/hero_<action>_<DIR>.png`（log:7）+ `48 條圖集檔案全部存在`（log:8）+ `48 條路徑互不重複（6×8 無摺疊）`（log:9）+ `48 張圖集全為 4096x576`（log:11）；`ls assets/sprites \| grep -c '^hero_h0'` == **0**（H0 无专属档 → 48 条仍全是别名档 → 集合与拆前同一）；`nosword` 活码仍在（`hero.gd:389-391`） |
 
 **未闭合 / 挂账清单**
-- **CONCERNS-1（非阻断）**：`stone_bridge.png` `border_clear=false` / `ground_sits=null` → `qa_props.py` **14/15**。**既有**（Sprint-1 art 批，`design/reference/pixel_grove_props/README.md:51` 已写明「处置待主理人裁定」），**本波未引入、不在本波四条硬验收里**。我 2.6 的原判据写「`qa_props` 15/15」是**我的口径写错**（应写「`build_props --verify` 15/15；`qa_props` 允许既有 1 例例外」）→ 已在 §5 2.6 更正。**建议**：主理人裁「接受为例外」则本条关闭；裁「重生 342×208」则须连带改 `forest_battlefield.gd` 表 + manifest + anchor，并重跑 §3.7 + `acceptance_probe`/`forest_smoke`。
-- **记账更正**：Sprint-1「194 条」应为 **196 条**（逐支相加；见 §0／§2.1）；本波实测 **222** = 196+20+6。**无回归**。
+- **CONCERNS-1 → ✅ 已关闭（主理人 18:5x 裁定「接受为例外，不重生、不动任何数据」）**：`stone_bridge.png` `border_clear=false` / `ground_sits=null` → `qa_props.py` **14/15**。**既有**（Sprint-1 art 批，`design/reference/pixel_grove_props/README.md:51` 已写明「处置待主理人裁定」），**本波未引入、不在本波四条硬验收里**。我 2.6 的原判据写「`qa_props` 15/15」是**我的口径写错**（应写「`build_props --verify` 15/15；`qa_props` 允许既有 1 例例外」）→ 已在 §5 2.6 更正。**建议**：主理人裁「接受为例外」则本条关闭；裁「重生 342×208」则须连带改 `forest_battlefield.gd` 表 + manifest + anchor，并重跑 §3.7 + `acceptance_probe`/`forest_smoke`。
+- **记账更正 → ✅ 主理人已批准（18:5x）**：Sprint-1「194 条」应为 **196 条**（逐支相加；见 §0／§2.1）；本波实测 **222** = 196+20+6。**无回归**。**已落**：`05-sprint-01-qa.md` 加 v1.4 修订行 + §0〔勘误 v1.4〕+ §10.6 行内指针（**只加不改，原文数字保留**）。
 - **R-1／Q-12（不验证，挂账）**：`iso_terrain.gd:94 scatter_decor()` 消费 `objects` 全表 → 将来启非森林主题前必须加过滤（Sprint-3 开卡）。
 - **W1／W2 已退出白名单**：`05-sprint-01-qa.md` §1.2.1 的 W1／W2 条款**自此失效**，以本文 §1.2 为准（我没改 Sprint-1 文档的既有正文，只在此记失效）。
 
@@ -395,8 +395,8 @@
 | **Q-10** | 🟢 低 | `tools/terrain_probe.gd` 头注释「manifest(21物件)」已过时 | 读码 | 本波不跑它；记「Sprint-3 顺手同步」，不阻断 |
 | **Q-11** | 🟢 低 | **新增探针 `.uid` 未 `git add`**（`probe_hero_roster.gd.uid` 等） | Sprint-1 R17 同款 | 复跑后 `git status --short` 看有无 `?? tools/probes/*.uid`，有则记一条给工程 |
 | **Q-12** | 🟢 低 | **terrain `objects` 变 36 条后的下游消费面**：`iso_terrain.gd:94 scatter_decor()` 消费 `objects` **全表**（不看 `cls`/`size`），只被 `main_arena.gd:70` 的**非森林**分支调用 → 今日只有 `modern_forest` enabled，**运行时零影响** | design 评审 §4.1 R-1（他记的帐）；我**不验证**（现状无触达路径） | 记进本文：**将来启用非森林主题前必须给 `scatter_decor()` 加过滤**（Sprint-3+ 的事）；本波不阻断、不算红 |
-| **Q-13** | 🟡 中（**非阻断**） | **`stone_bridge.png` `border_clear=false` / `ground_sits=null`** → `qa_props.py` **14/15** | 复跑实测 + `design/reference/pixel_grove_props/README.md:51`（Sprint-1 已报「处置待主理人裁定」） | **既有、非本波引入**。主理人裁「接受为例外」→ 关闭；裁「重生 342×208 + anchor 171,101」→ 须同步 `forest_battlefield.gd`／`asset_specs.json`／manifest，并**重跑 §3.7 + `acceptance_probe` + `forest_smoke`** |
-| **Q-14** | 🟢 低 | Sprint-1 文档「13 支 194 条」与逐支相加 **196** 差 2 | 我在 §6.1 逐支相加（35+5+2+16+10+12+6+3+24+29+32+15+7） | 记账更正（**不是回归**）；本波实测 **222 = 196+20+6**；请主理人订正 Sprint-1 数字（我未改 `05-sprint-01-qa.md`） |
+| **Q-13** | ✅ 已关闭（原 🟡 中，非阻断） | **`stone_bridge.png` `border_clear=false` / `ground_sits=null`** → `qa_props.py` **14/15** | 复跑实测 + `design/reference/pixel_grove_props/README.md:51`（Sprint-1 已报「处置待主理人裁定」） | **既有、非本波引入**。**主理人 18:5x 裁定：接受为例外、不重生、不动任何数据 → 关闭**；裁「重生 342×208 + anchor 171,101」→ 须同步 `forest_battlefield.gd`／`asset_specs.json`／manifest，并**重跑 §3.7 + `acceptance_probe` + `forest_smoke`** |
+| **Q-14** | ✅ 已批准并落盘（原 🟢 低） | Sprint-1 文档「13 支 194 条」与逐支相加 **196** 差 2 | 我在 §6.1 逐支相加（35+5+2+16+10+12+6+3+24+29+32+15+7） | 记账更正（**不是回归**）；本波实测 **222 = 196+20+6**；**主理人已批准**：`05-sprint-01-qa.md` 加 v1.4 修订行 + §0〔勘误 v1.4〕+ §10.6 行内指针（**只加不改**，既有数字保留）；主理人同步在 `06-sprint-02-exit.md`／`05-sprint-01-exit.md` 记脚注 |
 
 ---
 
@@ -444,9 +444,10 @@ python -c "import json;d=json.load(open('assets/ui/manifest.json'));print(list(d
 | 18:44 | **terrain（纯 python）**：`build_props.py --verify` → **15/15 byte-identical**；`qa_props.py` → **14/15**（唯一 FAIL `stone_bridge` = 既有例外 → CONCERNS-1）；manifest 结构复核：旧 21 逐条 `==`、新 15 恰为计划 15 件、`object_count 36 == len`、entry keyset 一致、顶层除 `object_count` 外 11 键相等 | 结构过；例外已记 Q-13 |
 | 18:45 | **BLK-2 四判据逐条**：① `format_version 2` + `hero_roster` 10 对；② `probe_hero_roster 20/0`；③ `grep -c 'return "res://assets/sprites/hero_%s_%s.png"' scripts/hero.gd` == **0**；④ `probe_hero_anim 22/0`（48 条路径 3 条断言 + 48 张存在）+ `ls assets/sprites \| grep -c '^hero_h0'` == **0** + `nosword` 活码在（`hero.gd:389`） | 四条齐 → **建议关闭 BLK-2** |
 | 18:45 | 回填 §0／§2.1／§5（26 条勾选）／§6.1／§6.2／§6.3／§7（Q-13／Q-14）／§9 → 提交 | **判定 PASS（附 CONCERNS-1）· 锚点 `0b7741d`** |
+| 18:5x | 主理人**裁定**：① CONCERNS-1「**接受为例外**，不重生、不动任何数据 → 关闭」；② Q-14 勘误**批准**；③ Q-12 记入 Sprint-2 EXIT 遗留 + Sprint-3 卡 | 我落两笔：`05-sprint-01-qa.md` 加 **v1.4 修订行 + §0〔勘误 v1.4〕+ §10.6 行内指针**（**只加不改**，既有数字一律保留）；本文 §0／§5 2.6／§6.3／§7 Q-13·Q-14 标「已关闭／已批准」。**未改** `05-sprint-01-plan.md` 等其它 Sprint-1 文档 |
 
 **本轮未做（如实声明）**：未改 `scripts/`、`data/`、`assets/`、既有 `tools/`；未动设计侧文件；未改 `05-sprint-01-qa.md` 的既有数字（只在本文记订正建议）；未跑任何需要非 headless / 截图的检验；**未并发跑过任何 Godot**。
 
 ---
 
-*最后更新：复跑完成（锚点 `HEAD=0b7741d`，判定 PASS 附 1 条非阻断 CONCERNS）。*
+*最后更新：复跑完成（锚点 `HEAD=0b7741d`，判定 PASS），主理人 18:5x 已裁定 CONCERNS-1 = 接受为例外 → 关闭，Q-14 勘误已批准并落盘（`05-sprint-01-qa.md` v1.4 只加不改）。*

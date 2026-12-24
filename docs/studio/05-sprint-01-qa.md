@@ -13,6 +13,7 @@
 - 修订：**v1.1（17:13）** —— 按主理人 17:10 的修正把「绿」的定义改为 5 条并加入**引擎噪声白名单 W1~W4**（§1.2/§1.2.1）；把 `audit_project.py` 的孤立脚本基线由 0 **更正为 1**（§2.3，先前那次测量落在 `998d95f` 误删该文件的窗口里）；补 §10 第一批独立复跑（含 2 条红）。
 - 修订：**v1.2（17:45）** —— 补**第二批**（§10.4，R13/R14 双绿）与**最终全量复跑**（§10.5，13 支 + 回归链 + L0 全绿）；§5 门控 **27 个勾选项全部打好**（5 条门控逐条给结论）；R1/R3/R6/R13/R14/R17/R19 标已解，新增 **R18 = C-1**（唯一遗留 CONCERNS）、**R20**（并发敏感断言）；§1.4 新增**并发禁令**（同一工作区禁止并发跑探针 → 并发假红记 FLAKY）；最终判定由「FAIL（2 红）」→ **CONCERNS（非阻塞，建议放行）**。
 - 修订：**v1.3（17:48）** —— **C-1 已关闭**（`e0d9330` probe_modal_gate 22→**24**，`04fa1ed` README 同步）；我在 **`HEAD=3862b0f`** 串行独占复跑 13 支（**194 条断言全过**）+ 回归链 + `--quit`，**最终判定 CONCERNS → PASS**（§0、§10.6、§10.7；§7 R18 标已关闭）；三条 Sprint-2 记录保留（`DEBT-det0`／`p90/p99` 不当门槛／`probe_hud_pointer` 对照组 FLAKY-SENSITIVE）。
+- 修订：**v1.4（Sprint-2 Wave 1 独立复跑后 · 勘误，只加不改，2026-12-24 18:5x）** —— 本文 §0／§10.6／§10.7 写的「**194 条**」是**记账笔误**：按本文自己列的逐支数字相加实为 **196 条**（35+5+2+16+10+12+6+3+24+29+32+15+7 = **196**）。**本文不改动任何既有数字**（原文保留），只在 §0 加一条〔勘误 v1.4〕说明；主理人已批准（并同步在 `06-sprint-02-exit.md`／`05-sprint-01-exit.md` 记脚注）。交叉引用见 `06-sprint-02-qa.md` §0／§2.1／§7 Q-14。
 - **每条记录都带命令、退出码、关键输出行与时间**；没有亲手跑过的数字不写「实测」。
 
 ---
@@ -24,6 +25,7 @@
 > **判定锚点：`HEAD=3862b0f`**（含 `e0d9330` probe_modal_gate +2 条 = 关 C-1、`04fa1ed` README 22→24、`a5c28dc` pixel-grove 道具）。
 > **最终全量复跑（17:46:50–17:47:43 · 串行 · 跑前 `tasklist | grep -i godot` 无输出）**：**13 支探针全 `exit 0`、`fail=0`**，断言合计 **194 条**（boot 35 / seed 5 / face 2 / hero 16 / sheets 10 / panel 12 / perf 6 / draw 3 / gate **24** / flash 29 / reset 32 / hud_pointer 15 / coverage 7）；`probe_perf` `frames=600 median=6.90ms mean=6.87 p90=7.70 p99=8.30 max=8.73`（golden 6.89，偏 0.1%）；回归链 `acceptance_probe` **PASS=34 FAIL=0 SKIP=2**、`forest_smoke` **64/0**、`skill_cast` **q/e/r=true**；`--quit` 退出 0 / **`SCRIPT ERROR` = 0**；`audit_project.py` **脚本 64 / 孤立 1**（仅既有的 `scripts/sprite_stack.gd`）；`tasklist` **无残留**；`forest_seed_coverage.json` 已还原。
 > **三条锚点的结论一致**：`5d0d627`（17:24，192 条）→ `a5c28dc`（17:42，192 条，逐支同值；`forest_map.json` 改动**未**改黄金 md5）→ `3862b0f`（17:46，**194 条**，多出 C-1 的 2 条）。**没有任何一次出现非并发红。**
+> ⚠️ **〔勘误 v1.4 · 只加不改〕「194 条」应为 196 条** —— 上面「断言合计 **194 条**」与其括号内的逐支数字**对不上**：35(boot)+5(seed)+2(face)+16(hero)+10(sheets)+12(panel)+6(perf)+3(draw)+24(gate)+29(flash)+32(reset)+15(hud_pointer)+7(coverage) = **196**。**结论不变**（13 支全绿、逐支数字不变）；只是加总写错了 2。Sprint-2 Wave 1 我用同口径重算并实测：**196 + 20（`probe_hero_roster`）+ 6（`probe_hero_anim` 16→22）= 222 条**（`06-sprint-02-qa.md` §6.1，锚点 `0b7741d`），**逐支与 Sprint-1 一致 → 无回归**。**本文原文数字一律保留不改**。
 > **门控 5 条**：门控 1 ✅（探针全绿；BLK-1 四判据全满足 → **建议关闭**）／门控 2 ✅（5 支代码 Story 各有探针，同一次复跑内全绿）／门控 3 ✅ **QA = PASS ／ 设计 = PASS（待 design-strategist 终稿入库）** ／门控 4 ✅（`--quit` 0 错、无新增孤立脚本）／门控 5 ⚠️（`tools/probes/` 干净；只差主理人提交 docs 与 7 个 `.uid`）。
 > **第一批 2 条红已全部闭合**：`probe_face_snapshot` 1/1 → **2/0**（`8caabe1` +7/-0；`6a82e63` +3/-0）【R14 ✅】；`acceptance_probe` 28/2 → **34/0/2**（`07230f9` 补「先选卡」+ 4 条新断言）【R13 ✅】。R1（S0-03 无探针）→ `probe_reset_run_state` **32/0** ✅；R3（S0-14 headless 造不出鼠标）→ `probe_hud_pointer` **15/0**（`set_pointer_override` + `parse_input_event` + 对照组）✅；`tools/probes/README.md` 已入库并逐条复核（13/13 期望数字相符）✅。
 > **C-1 已关闭（`e0d9330`，Sprint-1 内）**：`probe_modal_gate` 22 → **24**，新增 `卡片開著時 Esc 仍可暫停（time_scale 1→0），再按一次恢復 0→1（白名單放行，C-1）` 与 `卡片開著時 空格不開波（state 仍 PREP=0、cards 仍 visible，C-1）`；我独占复跑 **24/0**、退出 0、噪声仍 W1 16 + W2 11 + W4 2。→ §7 R18 标「已关闭（Sprint-1 内）」。
@@ -861,6 +863,8 @@ tasklist | grep -i godot || echo "no godot process"
 | 门控 3（双签） | ✅ **QA = PASS（本行）／设计 = PASS（待 design-strategist 终稿入库）**；证据已备：§10.4 的 4 条 AC-UX-04 断言 + §10.5 #12 的 15 条 AC-UX-06 前半 + §10.7 的 Esc/空格 2 条 |
 | 门控 4（无新增 SCRIPT ERROR / 无新增孤立脚本） | ✅ `--quit` 退出 0 / `SCRIPT ERROR` 0 / `det == 0` 0；`audit` 孤立恒为 1（`scripts/sprite_stack.gd`，既有） |
 | 门控 5（工作区干净） | ⚠️ 非我方可签：`docs/studio/*.md` 待主理人提交、7 个旧探针 `.uid` 待 `--import` 后入库；**`tools/probes/` 干净**、`generated_at` 已还原、`scripts/`/`assets/`/`data/` 干净 |
+
+> ⚠️ **〔勘误 v1.4 · 只加不改〕** 上表与 §0／§10.7 的「**194 条**」是**记账笔误**：按其自身逐支数字相加应为 **196 条**（35+5+2+16+10+12+6+3+24+29+32+15+7=196）。**结论与逐支数字均不变**，原文一律保留不改；交叉引用 `06-sprint-02-qa.md` §0／§2.1／§7 Q-14。
 
 **C-1（原「唯一遗留 CONCERNS」）→ ✅ 已关闭（`e0d9330`，Sprint-1 内）**：`probe_modal_gate` 22 → **24**（Esc 复合断言 + 空格不開波），我独占复跑 `[GATE] RESULT pass=24 fail=0`、退出 0，噪声仍 W1 16 + W2 11 + W4 2（无 W3 这一次）。详见 §10.7。**Sprint-1 内 CONCERNS 清零。**
 **留给 Sprint-2 的 3 条（都不阻断，不在 Sprint-1 修）**：① `DEBT-det0`（W1 的 16 条 `det == 0` 每次载主场景刷屏，且会掩盖真错）；② `probe_perf` 的 `p90/p99` 不可当门槛（要独占跑，§10.5 注）；③ `probe_hud_pointer` 的**对照组断言** `FLAKY-SENSITIVE`（并发时偶发 14/1，串行 3 次全 15/0；建议改轮询等物理帧，§7 R20）。
