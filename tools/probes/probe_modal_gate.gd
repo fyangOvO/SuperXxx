@@ -93,6 +93,28 @@ func _run() -> void:
 	_check("白名單 KEY_1 在卡片開著時不切元素（該分支自行 return，交給卡片自己處理）",
 		String(_main.hero.element) == elem_before, "element=%s" % String(_main.hero.element))
 
+	# ---- 3b. AC-UX-04 白名單尾兩鍵：Esc／空格（關 C-1／QA R18）----
+	# 白名單 6 鍵裡 1/2/3/4 與 I/K 已在上兩段打過；剩「Esc 仍可暫停」與「空格不開波」沒人守——
+	# 讀碼是顯式放行（main_input.gd:43-47 的 `and key != KEY_ESCAPE`），但誰改了那個 if 都會靜默封死。
+	# Esc：卡片開著時按一次 → time_scale == 0（暫停）；再按一次 → 恢復 1.0（不把暫停帶進後續斷言）。
+	_send_key(KEY_ESCAPE)
+	await process_frame
+	var ts_paused: float = Engine.time_scale
+	_send_key(KEY_ESCAPE)
+	await process_frame
+	var ts_resumed: float = Engine.time_scale
+	_check("卡片開著時 Esc 仍可暫停（time_scale 1→0），再按一次恢復 0→1（白名單放行，C-1）",
+		is_zero_approx(ts_paused) and is_equal_approx(ts_resumed, 1.0),
+		"time_scale: %f → %f（cards.visible=%s）" % [ts_paused, ts_resumed, str(_main.cards.visible)])
+	# 空格：卡片開著時按 → 不得開波（state 仍 PREP）、卡片不得被收起
+	var space_state_before: int = int(_main.state)
+	_send_key(KEY_SPACE)
+	await process_frame
+	await process_frame
+	_check("卡片開著時 空格不開波（state 仍 PREP=0、cards 仍 visible，C-1）",
+		int(_main.state) == space_state_before and int(_main.state) == 0 and bool(_main.cards.visible),
+		"state: %d → %d, cards.visible=%s" % [space_state_before, int(_main.state), str(_main.cards.visible)])
+
 	# ---- 4. 卡片關掉後鎖解除 ----
 	_main.cards.visible = false
 	await process_frame
