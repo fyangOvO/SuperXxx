@@ -134,26 +134,35 @@ godot --headless --path . -s tools/probes/probe_face_snapshot.gd
 
 ---
 
-## 5. 素材生成器重跑順序（**別顛倒**）
+## 5. 素材生成器重跑顺序（S2-07 之后**顺序不再互相破坏**）
 
-`tools/gen_pixel_ui.py` 重跑時會**整體重寫** `assets/ui/manifest.json`（只寫它自己那 22 條），
-並把 `assets/ui/bar_fill_boss.png` 還原成舊色（`#7E6098`/`#46345C`）——誰單獨重跑它，
-**14 條元素圖標 manifest 條目與 Boss 血條改色會靜默丟失**。正確順序（後兩支冪等）：
+三支生成器各自幂等、manifest 都是**合并式**，谁先谁后都不再丢条目：
+
+- `tools/gen_pixel_ui.py`：只刷新自己那 22 条 `textures` 记录，其余 14 条 `icon_elem_*`
+  原样保留、键序不变；`assets/ui/bar_fill_boss.png` 若已是改色后色板
+  （`#9A78B8`/`#5B466F`/`#E89E7C`，判据取自 `recolor_boss_bar.py` 的 `SWAP`/`KEEP`）
+  则跳过写盘、只补 manifest 条目。
+- `tools/gen_ui_icons.py`：同样合并式（`update_manifest()`），只写 14 条 `icon_elem_*`。
+- `tools/recolor_boss_bar.py`：以 `_archive/2026-12-25_boss-bar/` 为 before 源，重复跑结果一致。
+
+推荐固定顺序（颠倒也安全）：
 
 ```bash
-python tools/gen_pixel_ui.py      # 1) 會覆寫 manifest + 還原 boss 血條舊色
-python tools/gen_ui_icons.py      # 2) 補回 7+7 元素圖標與其 manifest 條目
-python tools/recolor_boss_bar.py  # 3) 重新改色 boss 血條（#9A78B8 / #5B466F / #E89E7C）
+python tools/gen_pixel_ui.py      # 1) 22 张 + 合并 manifest；boss 血条已是新色则只跳过不覆盖
+python tools/gen_ui_icons.py      # 2) 14 张 icon_elem_* + 合并 manifest
+python tools/recolor_boss_bar.py  # 3) boss 血条改色（#9A78B8 / #5B466F / #E89E7C，幂等）
 ```
 
-新增／改動 `assets/**` 之後要跑一次匯入，否則執行期 `load()` 找不到 `.ctex`（見 §2.1 的 ctex 條目）：
+判据：连跑两次 `gen_pixel_ui.py` 后 `git diff -- assets/ui` 为空（manifest 仍 36 条、键序不变、
+boss 血条 md5 不变）。`design/ui-export/ui_kit_contact.png`、`icon_elem_contact.png` 是两支
+生成器的总览图，PNG 变了就会重画——boss 血条改色后那张总览图曾停在旧紫（`#7E6098`），
+S2-07 已一并刷新入库。
+
+新增／改动 `assets/**` 之后要跑一次匯入，否則執行期 `load()` 找不到 `.ctex`（見 §2.1 的 ctex 條目）：
 
 ```bash
 godot --headless --path . --import
 ```
-
-> 待辦（Sprint-2）：把 `gen_pixel_ui.py` 的 manifest 寫入改成**合併式**或加上「覆蓋額外條目」守衛，
-> 讓重跑順序不再需要人記。
 
 ---
 

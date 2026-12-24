@@ -8,18 +8,40 @@ Design target (2026-12-23 revision):
   * 血条：实体深色槽＋清晰边框＋可无缝平铺的分段填充，取代旧版锯齿虚线。
 
 9-slice margins are recorded in assets/ui/manifest.json (already baked at scale).
+
+Re-run order (tools/probes/README.md §5) — before editing anything read
+design/assets-inventory.md:80 and docs/studio/04-asset-spec.md:384:
+  1) python tools/gen_pixel_ui.py        # this script: 22 PNG + manifest merge
+  2) python tools/gen_ui_icons.py        # 14 icon_elem_* PNG (+ manifest merge)
+  3) python tools/recolor_boss_bar.py    # bar_fill_boss.png palette swap (idempotent)
+  4) godot --headless --path . --import  # refresh .import / uid cache
+
+Manifest contract: this script MERGES assets/ui/manifest.json — it only refreshes the
+entries it owns (22 keys) and keeps every other key (the 14 icon_elem_* from
+tools/gen_ui_icons.py) untouched, in the original key order. Running it twice in a row
+must leave both manifest.json and every PNG byte-identical (git diff empty).
+bar_fill_boss.png is owned by tools/recolor_boss_bar.py once recolored: when the file on
+disk already carries the v1.1 palette (recolor_boss_bar.SWAP / KEEP) this script skips
+the write and only refreshes the manifest entry.
 """
 from __future__ import annotations
 
 import json
 import math
 import random
+import sys
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
+TOOLS = Path(__file__).resolve().parent
+if str(TOOLS) not in sys.path:
+    sys.path.insert(0, str(TOOLS))
+# 单一来源：boss 血条改色的旧/新色板（recolor_boss_bar.py 只在 main() 里才动文件）
+from recolor_boss_bar import KEEP as BOSS_BAR_KEEP, SWAP as BOSS_BAR_SWAP  # noqa: E402
+
 OUT = ROOT / "assets" / "ui"
 EXPORT = ROOT / "design" / "ui-export"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -145,18 +167,24 @@ def corner_bracket(a: np.ndarray, cx: int, cy: int, sx: int, sy: int,
         px(a, cx + sx * (reach - 3), cy + sy * (reach - 4), "ice")
 
 
+def manifest_entry(size: tuple[int, int] | list[int], margin: tuple[int, int, int, int] | None,
+                   scale: int, note: str) -> dict:
+    """One manifest texture record (key order: size, baked_scale, margin, note)."""
+    entry = {"size": list(size), "baked_scale": scale}
+    if margin:
+        entry["margin"] = [m * scale for m in margin]
+    if note:
+        entry["note"] = note
+    return entry
+
+
 def save(a: np.ndarray, name: str, margin: tuple[int, int, int, int] | None = None,
          scale: int = 2, note: str = "") -> None:
     im = Image.fromarray(a, mode="RGBA")
     if scale > 1:
         im = im.resize((im.width * scale, im.height * scale), Image.Resampling.NEAREST)
     im.save(OUT / name, optimize=True)
-    entry = {"size": list(im.size), "baked_scale": scale}
-    if margin:
-        entry["margin"] = [m * scale for m in margin]
-    if note:
-        entry["note"] = note
-    MANIFEST["textures"][name] = entry
+    MANIFEST["textures"][name] = manifest_entry(im.size, margin, scale, note)
 
 
 # 1) Main panel -------------------------------------------------------------
@@ -224,9 +252,37 @@ def make_bar_frame() -> None:
     save(a, "bar_frame.png", (6, 4, 6, 4), 2, "高精度血條外框：實心深槽＋舊金端帽")
 
 
-def make_bar_fill(name: str, dark: str, mid: str, light: str, seed: int) -> None:
-    """Seamless tileable segmented bar fill — crisp highlight, no ragged noise."""
+def boss_bar_already_recolored() -> bool:
+    """True when OUT/bar_fill_boss.png already carries tools/recolor_boss_bar.py's palette.
+
+    Old / new colours both come from recolor_boss_bar.SWAP (+ KEEP for the kept top
+    highlight), so that script stays the single source of truth for this asset.
+    """
+    p = OUT / "bar_fill_boss.png"
+    if not p.exists():
+        return False
+    arr = np.asarray(Image.open(p).convert("RGBA"))
+    opaque = arr[..., 3] == 255
+    if not opaque.any():
+        return False
+    cols = {tuple(int(c) for c in pixel[:3]) for pixel in arr[opaque][:, :3]}
+    old_cols = set(BOSS_BAR_SWAP.keys())
+    new_cols = set(BOSS_BAR_SWAP.values()) | {tuple(BOSS_BAR_KEEP)}
+    return not (cols & old_cols) and cols <= new_cols
+
+
+def make_bar_fill(name: str, dark: str, mid: str, light: str, seed: int,
+                  keep_on_disk: bool = False) -> None:
+    """Seamless tileable segmented bar fill — crisp highlight, no ragged noise.
+
+    keep_on_disk=True: the PNG on disk is the recolored asset owned by
+    tools/recolor_boss_bar.py — do not regenerate it, only refresh the manifest record.
+    """
     w, h = 32, 8
+    if keep_on_disk:
+        MANIFEST["textures"][f"bar_fill_{name}.png"] = manifest_entry(
+            (w * 2, h * 2), (4, 2, 4, 2), 2, f"高精度無縫分段填充 {name}")
+        return
     a, _ = new(w, h)
     rect(a, 0, 1, w, h - 2, col(mid))
     rect(a, 0, 1, w, 1, col(light))       # top specular line
@@ -475,6 +531,40 @@ def make_contact() -> None:
     cov.resize((cov.width // 2, cov.height // 2), Image.Resampling.NEAREST).save(EXPORT / "cover_bg_preview.png")
 
 
+def write_manifest() -> int:
+    """Merge MANIFEST into assets/ui/manifest.json (never drop another tool's entries).
+
+    Only the keys this script generated are refreshed; everything else (the 14
+    icon_elem_* entries written by tools/gen_ui_icons.py) is kept as-is and the
+    original key order is preserved (known keys keep their slot, new keys append).
+    """
+    mp = OUT / "manifest.json"
+    existing: dict = {}
+    if mp.exists():
+        try:
+            existing = json.loads(mp.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print("warning: assets/ui/manifest.json unreadable (%s) — rewriting from scratch" % exc)
+            existing = {}
+        if not isinstance(existing, dict):
+            print("warning: assets/ui/manifest.json is not an object — rewriting from scratch")
+            existing = {}
+    merged: dict = dict(existing)                      # 保持顶层键序
+    merged["format_version"] = MANIFEST["format_version"]
+    merged["style"] = MANIFEST["style"]
+    merged["palette"] = MANIFEST["palette"]
+    textures: dict = {}
+    if isinstance(existing.get("textures"), dict):
+        for name, rec in existing["textures"].items():
+            textures[name] = MANIFEST["textures"].get(name, rec)
+    for name, rec in MANIFEST["textures"].items():
+        if name not in textures:
+            textures[name] = rec
+    merged["textures"] = textures
+    mp.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
+    return len(textures)
+
+
 def main() -> None:
     make_panel()
     make_panel_inset()
@@ -484,16 +574,20 @@ def main() -> None:
     make_bar_fill("crystal", "cyan_dk", "cyan", "ice", 411)
     make_bar_fill("hp", "danger_dk", "danger", "danger_hi", 412)
     make_bar_fill("xp", "gold_dk", "gold", "gold_hi", 413)
-    make_bar_fill("boss", "violet_dk", "violet", "danger_hi", 414)
+    keep_boss = boss_bar_already_recolored()
+    make_bar_fill("boss", "violet_dk", "violet", "danger_hi", 414, keep_on_disk=keep_boss)
     make_bar_fill("shield", "cyan_dk", "cyan_hi", "ice_hi", 415)
     make_card_frame()
     make_dialogue()
     make_divider()
     icon_play(); icon_hero(); icon_equip(); icon_tree(); icon_settings(); emblem_crystal()
     make_cover_bg()
-    (OUT / "manifest.json").write_text(json.dumps(MANIFEST, ensure_ascii=False, indent=2), encoding="utf-8")
+    total = write_manifest()
     make_contact()
-    print("High-precision pixel UI kit generated: %d textures" % len(MANIFEST["textures"]))
+    print("High-precision pixel UI kit generated: %d textures (+%d preserved) -> manifest %d entries"
+          % (len(MANIFEST["textures"]), total - len(MANIFEST["textures"]), total))
+    if keep_boss:
+        print("bar_fill_boss.png kept on disk (already recolored by tools/recolor_boss_bar.py)")
 
 
 if __name__ == "__main__":
