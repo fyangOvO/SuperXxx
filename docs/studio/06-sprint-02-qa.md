@@ -25,7 +25,7 @@
 >
 > **残余噪声** = **W3／W4（退出期）+ `probe_hero_anim` 的 W6 ×1**（`hero_id=h1_street_block_patrol`，恰 1 行，证明「每 hero_id 只 warn 一次」）；其余 13 支 + 回归链的 W6 计数 **0**。
 >
-> **CONCERNS-1（非阻断）→ ✅ 已关闭（主理人 18:5x 裁定「接受为例外，不重生、不动任何数据」）**：`assets/terrain/objects/stone_bridge.png` `border_clear=false`、`ground_sits=null`（340×206 恰为 bbox、四边无 1px 透明留白）→ `qa_props.py` **14/15**；`design/reference/pixel_grove_props/README.md:51` 已写明「处置待主理人裁定（接受为例外 or 加 1px 留白重生 342×208 并改 anchor 171,101 → 需同步 `forest_battlefield.gd`／`asset_specs.json`）」。**本波未引入、不影响本波四条硬验收**；但若主理人裁「重生」，则会动 `forest_battlefield.gd` 表与 manifest → 须重跑 §3.7 + `probe_hero_*` 无关、`acceptance_probe`/`forest_smoke` 必重跑。
+> **CONCERNS-1（非阻断）→ ✅ 已关闭（主理人 18:5x 裁定「接受为例外，不重生、不动任何数据」）**：`assets/terrain/objects/stone_bridge.png` `border_clear=false`、`ground_sits=null`（340×206 恰为 bbox、四边无 1px 透明留白）→ `qa_props.py` **14/15**；`design/reference/pixel_grove_props/README.md:51` 已写明「处置待主理人裁定（接受为例外 or 加 1px 留白重生 342×208 并改 anchor 171,101 → 需同步 `forest_battlefield.gd`／`asset_specs.json`）」。**本波未引入、不影响本波四条硬验收**。**裁定出处（引这条，别引旧 README）**：`design/art-asset-register.md:325-326`「主理人裁定（2026-12-24）= ① 接受為書面例外（不重生）…改 342×208 需連動 `forest_battlefield.gd`／`asset_specs.json`／anchor，收益為零」。**不走「重生」分支** → §3.7 + `acceptance_probe` + `forest_smoke` 无需为本条重跑。（`design/reference/pixel_grove_props/README.md:51`／`tools/pixel_grove_props/README.md:70` 仍写着「處置待主理人裁定」= **裁定前的旧话**，art-director 已申请 2 行微修 → 见 §7 **Q-15**，**放行前别引那两句当现状**。）
 >
 > **另 1 条记账更正**：Sprint-1 文档写「13 支 = 194 条」，但按它自己列的逐支数字相加实为 **196**（35+5+2+16+10+12+6+3+24+29+32+15+7）。本文 §2.1 原写的「194 → 220」是按前者推的；**实测本波 222 条 = 196 + 20（`probe_hero_roster`）+ 6（`probe_hero_anim`）** → 逐支数字与 Sprint-1 **完全一致、无回归**（§6.1）。请主理人把 Sprint-1 的「194」按 196 订正（我未改 `05-sprint-01-qa.md` 的既有数字）。
 
@@ -284,7 +284,7 @@
 | 2.3 | `S7-11`：`grep FusionPixel`/`ArkPixel` 在 `scripts/` **只剩注释**；`FONT_FILES` 不再指不存在的 `.ttf`（或 `font()` 对缺档 `push_warning`） | quality-lead | §3.4 TC-11-01/02 | ✅ |
 | 2.4 | `DEBT-det0`：载 `main.tscn` 的 4 支 + 3 支回归链 **`det == 0` 全为 0**（16 → 0）；README W1 条同步 | quality-lead | §3.5 TC-D01~D04 | ✅ |
 | 2.5 | `probe_hud_pointer`：**串行 3 次全 15/0**，对照组仍是 `_attack_cd > 0` 且轮询有上限 | quality-lead | §3.6 TC-H01~H05 | ✅ |
-| 2.6 | `assets/terrain/manifest.json`：36 条 / 旧 21 一字不动 / 15 条 schema 一致 / `build_props --verify` **15/15**（**纯 python**）；`qa_props` **允许既有 1 例例外**（`stone_bridge`，Sprint-1 art 已报待裁定） | quality-lead | §3.7 | ✅（**判据更正**：我原写「`qa_props` 15/15」是笔误；实测 14/15 → **主理人 18:5x 裁定「接受为例外」→ 关闭**） |
+| 2.6 | `assets/terrain/manifest.json`：36 条 / 旧 21 一字不动 / 15 条 schema 一致 / `build_props --verify` **15/15**（**纯 python**）；`qa_props` **允许既有 1 例例外**（`stone_bridge`，Sprint-1 art 已报待裁定） | quality-lead | §3.7 | ✅（**判据更正**：我原写「`qa_props` 15/15」是笔误；实测 14/15 → **主理人 18:5x 裁定「接受为例外」→ 关闭**（裁定原文 `design/art-asset-register.md:325`）） |
 
 ### 门控 3 · 双签（QA 独立复跑 PASS ＋ design-strategist 设计评审 PASS）
 
@@ -372,7 +372,7 @@
 | ④ `probe_hero_anim` H0 别名回落 PASS 且 **48 条路径 == 拆前同一集合** | ✅ | `probe_hero_anim` **22/0**：`48 條 _atlas_path 結果全為 res://assets/sprites/hero_<action>_<DIR>.png`（log:7）+ `48 條圖集檔案全部存在`（log:8）+ `48 條路徑互不重複（6×8 無摺疊）`（log:9）+ `48 張圖集全為 4096x576`（log:11）；`ls assets/sprites \| grep -c '^hero_h0'` == **0**（H0 无专属档 → 48 条仍全是别名档 → 集合与拆前同一）；`nosword` 活码仍在（`hero.gd:389-391`） |
 
 **未闭合 / 挂账清单**
-- **CONCERNS-1 → ✅ 已关闭（主理人 18:5x 裁定「接受为例外，不重生、不动任何数据」）**：`stone_bridge.png` `border_clear=false` / `ground_sits=null` → `qa_props.py` **14/15**。**既有**（Sprint-1 art 批，`design/reference/pixel_grove_props/README.md:51` 已写明「处置待主理人裁定」），**本波未引入、不在本波四条硬验收里**。我 2.6 的原判据写「`qa_props` 15/15」是**我的口径写错**（应写「`build_props --verify` 15/15；`qa_props` 允许既有 1 例例外」）→ 已在 §5 2.6 更正。**建议**：主理人裁「接受为例外」则本条关闭；裁「重生 342×208」则须连带改 `forest_battlefield.gd` 表 + manifest + anchor，并重跑 §3.7 + `acceptance_probe`/`forest_smoke`。
+- **CONCERNS-1 → ✅ 已关闭（主理人 18:5x 裁定「接受为例外，不重生、不动任何数据」；裁定原文 `design/art-asset-register.md:325-326`）**：`stone_bridge.png` `border_clear=false` / `ground_sits=null` → `qa_props.py` **14/15**。**既有**（Sprint-1 art 批，`design/reference/pixel_grove_props/README.md:51` 已写明「处置待主理人裁定」），**本波未引入、不在本波四条硬验收里**。我 2.6 的原判据写「`qa_props` 15/15」是**我的口径写错**（应写「`build_props --verify` 15/15；`qa_props` 允许既有 1 例例外」）→ 已在 §5 2.6 更正。**建议**：主理人裁「接受为例外」则本条关闭；裁「重生 342×208」则须连带改 `forest_battlefield.gd` 表 + manifest + anchor，并重跑 §3.7 + `acceptance_probe`/`forest_smoke`。
 - **记账更正 → ✅ 主理人已批准（18:5x）**：Sprint-1「194 条」应为 **196 条**（逐支相加；见 §0／§2.1）；本波实测 **222** = 196+20+6。**无回归**。**已落**：`05-sprint-01-qa.md` 加 v1.4 修订行 + §0〔勘误 v1.4〕+ §10.6 行内指针（**只加不改，原文数字保留**）。
 - **R-1／Q-12（不验证，挂账）**：`iso_terrain.gd:94 scatter_decor()` 消费 `objects` 全表 → 将来启非森林主题前必须加过滤（Sprint-3 开卡）。
 - **W1／W2 已退出白名单**：`05-sprint-01-qa.md` §1.2.1 的 W1／W2 条款**自此失效**，以本文 §1.2 为准（我没改 Sprint-1 文档的既有正文，只在此记失效）。
@@ -395,8 +395,11 @@
 | **Q-10** | 🟢 低 | `tools/terrain_probe.gd` 头注释「manifest(21物件)」已过时 | 读码 | 本波不跑它；记「Sprint-3 顺手同步」，不阻断 |
 | **Q-11** | 🟢 低 | **新增探针 `.uid` 未 `git add`**（`probe_hero_roster.gd.uid` 等） | Sprint-1 R17 同款 | 复跑后 `git status --short` 看有无 `?? tools/probes/*.uid`，有则记一条给工程 |
 | **Q-12** | 🟢 低 | **terrain `objects` 变 36 条后的下游消费面**：`iso_terrain.gd:94 scatter_decor()` 消费 `objects` **全表**（不看 `cls`/`size`），只被 `main_arena.gd:70` 的**非森林**分支调用 → 今日只有 `modern_forest` enabled，**运行时零影响** | design 评审 §4.1 R-1（他记的帐）；我**不验证**（现状无触达路径） | 记进本文：**将来启用非森林主题前必须给 `scatter_decor()` 加过滤**（Sprint-3+ 的事）；本波不阻断、不算红 |
-| **Q-13** | ✅ 已关闭（原 🟡 中，非阻断） | **`stone_bridge.png` `border_clear=false` / `ground_sits=null`** → `qa_props.py` **14/15** | 复跑实测 + `design/reference/pixel_grove_props/README.md:51`（Sprint-1 已报「处置待主理人裁定」） | **既有、非本波引入**。**主理人 18:5x 裁定：接受为例外、不重生、不动任何数据 → 关闭**；裁「重生 342×208 + anchor 171,101」→ 须同步 `forest_battlefield.gd`／`asset_specs.json`／manifest，并**重跑 §3.7 + `acceptance_probe` + `forest_smoke`** |
+| **Q-13** | ✅ 已关闭（原 🟡 中，非阻断） | **`stone_bridge.png` `border_clear=false` / `ground_sits=null`** → `qa_props.py` **14/15** | 复跑实测 + `design/art-asset-register.md:325-326`（**裁定原文**：接受為書面例外、不重生）；`design/reference/pixel_grove_props/README.md:51` 是**裁定前**的旧话（见 Q-15） | **既有、非本波引入**。**主理人 18:5x 裁定：接受为例外、不重生、不动任何数据 → 关闭**；裁「重生 342×208 + anchor 171,101」→ 须同步 `forest_battlefield.gd`／`asset_specs.json`／manifest，并**重跑 §3.7 + `acceptance_probe` + `forest_smoke`** |
 | **Q-14** | ✅ 已批准并落盘（原 🟢 低） | Sprint-1 文档「13 支 194 条」与逐支相加 **196** 差 2 | 我在 §6.1 逐支相加（35+5+2+16+10+12+6+3+24+29+32+15+7） | 记账更正（**不是回归**）；本波实测 **222 = 196+20+6**；**主理人已批准**：`05-sprint-01-qa.md` 加 v1.4 修订行 + §0〔勘误 v1.4〕+ §10.6 行内指针（**只加不改**，既有数字保留）；主理人同步在 `06-sprint-02-exit.md`／`05-sprint-01-exit.md` 记脚注 |
+
+| **Q-15** | 🟢 低（**放行前最好清**，非阻断） | 两处 README 仍写「**處置待主理人裁定**」= 裁定前旧话：`design/reference/pixel_grove_props/README.md:51`、`tools/pixel_grove_props/README.md:70`（截至 `feea7e8` 实测仍是旧文） | 我用 `sed` 逐行读原文（art-director 18:5x 告知并已向主理人申请 2 行微修） | 现状已改记在 `design/art-asset-register.md:325`（「主理人裁定 ① 接受為書面例外」）→ **引裁定就引这一条**；这两句旧话会让后来人以为还没裁。art 的 2 行微修落地即可关闭；**不影响本波判定** |
+| **Q-16** | 🟢 低（**Sprint-3 H1 前置预警**，本波不做） | H1 48 表「解禁但本波不入库」→ H1 原画一入 `assets/sprites/` 会**触发 3 个硬前置**：① `tools/probes/probe_hero_anim.gd:152`（「48 條全回落 H0 別名」）与 `:155`（「`_roster_warned` 恰一键 `h1_street_block_patrol`」）**会转红**——H1 有表后 `_atlas_path` 回 `hero_h1_street_block_patrol_*`、`_roster_warned` 为空；② `tools/build_pixellab_hero_a0.py:157` 仍**硬写** `hero_{action}_{facing}.png` → 会覆盖 H0 别名档（须改成写 `hero_{hero_id}_*`）；③ H1 的 8 向原画尚未生成 | art-director 18:5x 只读核对 + 我读码复核了 `:152`/`:155`/`:157` 三行原文 | **本波不验证**。Sprint-3 开 H1 卡时：探针要改**双分支**（H1 有表 → 走 `hero_h1_street_block_patrol_*`；**负向用 `h2_corp_data_reaper` 验别名回落**），构建脚本先改命名来源。**别等 H1 到货才发现探针变红** |
 
 ---
 
@@ -445,6 +448,7 @@ python -c "import json;d=json.load(open('assets/ui/manifest.json'));print(list(d
 | 18:45 | **BLK-2 四判据逐条**：① `format_version 2` + `hero_roster` 10 对；② `probe_hero_roster 20/0`；③ `grep -c 'return "res://assets/sprites/hero_%s_%s.png"' scripts/hero.gd` == **0**；④ `probe_hero_anim 22/0`（48 条路径 3 条断言 + 48 张存在）+ `ls assets/sprites \| grep -c '^hero_h0'` == **0** + `nosword` 活码在（`hero.gd:389`） | 四条齐 → **建议关闭 BLK-2** |
 | 18:45 | 回填 §0／§2.1／§5（26 条勾选）／§6.1／§6.2／§6.3／§7（Q-13／Q-14）／§9 → 提交 | **判定 PASS（附 CONCERNS-1）· 锚点 `0b7741d`** |
 | 18:5x | 主理人**裁定**：① CONCERNS-1「**接受为例外**，不重生、不动任何数据 → 关闭」；② Q-14 勘误**批准**；③ Q-12 记入 Sprint-2 EXIT 遗留 + Sprint-3 卡 | 我落两笔：`05-sprint-01-qa.md` 加 **v1.4 修订行 + §0〔勘误 v1.4〕+ §10.6 行内指针**（**只加不改**，既有数字一律保留）；本文 §0／§5 2.6／§6.3／§7 Q-13·Q-14 标「已关闭／已批准」。**未改** `05-sprint-01-plan.md` 等其它 Sprint-1 文档 |
+| 18:6x | art-director 告知：**CONCERNS-1 不会走「重生」分支**（裁定原文 `design/art-asset-register.md:325-326`）；两处 README（`design/reference/pixel_grove_props/README.md:51`／`tools/pixel_grove_props/README.md:70`）仍写「處置待主理人裁定」= 裁定前旧话（他已申请 2 行微修）；Q-12 与 `assets/terrain/README.md` §4.2 注意条第 1 条已对齐；H1 48 表解禁但有 **3 个硬前置**（探针 `:152`/`:155` 会转红、`build_pixellab_hero_a0.py:157` 硬写别名会覆盖 H0、H1 8 向原画未生成） | 我只读核：`sed` 读两处 README 原文（确认仍是旧话）、读 `art-asset-register.md:325-326`（裁定在册）、读 `probe_hero_anim.gd:152/155` 与 `build_pixellab_hero_a0.py:157` 原文 → CONCERNS-1/Q-13 的**出处改引 `art-asset-register.md:325-326`**；新增 **Q-15**（两处旧话待 art 微修）／**Q-16**（H1 三前置，Sprint-3 预警，本波不验） |
 
 **本轮未做（如实声明）**：未改 `scripts/`、`data/`、`assets/`、既有 `tools/`；未动设计侧文件；未改 `05-sprint-01-qa.md` 的既有数字（只在本文记订正建议）；未跑任何需要非 headless / 截图的检验；**未并发跑过任何 Godot**。
 
