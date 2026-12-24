@@ -1,7 +1,7 @@
 # 美术圣经 v2（Art Bible v2）｜水晶倖存者 · Crystal Survivors
 
-- 版本：**v2.2（定稿）**（2026-12-24 · 用户已对 §7.3 的 D-1 ~ D-5 **全部拍板「采纳推荐整包」**；v2.2 仅作 R-1／R-3 两处旧句的行内改正，见修订记录）
-- 修订记录：v2.0 = STAGE1-ART（Task #2）；**v2.1 = STAGE1-ART-FIX（Task #5）**——D-1 眼睛门槛 / D-2 整批回退 / D-3 Boss 血条改色 / D-4 Standard / D-5 旧文档横幅，全部从「待拍板」改为「**已裁定·定稿**」；授权缺口与发布红线定为最终执行口径；新增 §8 Stage 1 美术门控复核。**v2.2 = SPRINT1-ART-DOCS（2026-12-24 · Task #17 · 主理人授权 R-1／R-3）**——只做两处旧句的行内改正、并把两处同源表述一并对齐（无新增内容、无其他裁定改动）：① **R-1** `dead` 的 `hframes=4` 错口径 → 「**截可播帧数到 4、`hframes` 留 8**」（§8.5(2)、§8.8 E-9）；② **R-3** 撤销「walk SW 派生帧」说法并写入实测否证（§1.4.1 注、§1.5、§8.5 表 `walk` 行、§8.5(3)(4)）。逐处清单见 §8.5(4) 注。
+- 版本：**v2.3（定稿）**（2026-12-24 · 用户已对 §7.3 的 D-1 ~ D-5 **全部拍板「采纳推荐整包」**；v2.3 仅按主理人授权在 §5 **G-8** 补半句实测并引一句裁定，见修订记录）
+- 修订记录：v2.0 = STAGE1-ART（Task #2）；**v2.1 = STAGE1-ART-FIX（Task #5）**——D-1 眼睛门槛 / D-2 整批回退 / D-3 Boss 血条改色 / D-4 Standard / D-5 旧文档横幅，全部从「待拍板」改为「**已裁定·定稿**」；授权缺口与发布红线定为最终执行口径；新增 §8 Stage 1 美术门控复核。**v2.2 = SPRINT1-ART-DOCS（2026-12-24 · Task #17 · 主理人授权 R-1／R-3）**——只做两处旧句的行内改正、并把两处同源表述一并对齐（无新增内容、无其他裁定改动）：① **R-1** `dead` 的 `hframes=4` 错口径 → 「**截可播帧数到 4、`hframes` 留 8**」（§8.5(2)、§8.8 E-9）；② **R-3** 撤销「walk SW 派生帧」说法并写入实测否证（§1.4.1 注、§1.5、§8.5 表 `walk` 行、§8.5(3)(4)）。逐处清单见 §8.5(4) 注。**v2.3 = SPRINT1-ART-DOCS-FIX（2026-12-24 · 主理人授权「G-8 半句」）**——只动 §5 **G-8** 两列（§5.1 现状 ＋ §5.2 关闭标准）：写入实测（两个像素档不在库、`tools/fetch_fonts.py:22-23` 落盘 `.otf` 与 `ui_theme.gd:10-11` 读 `.ttf` **对不上 → 入库也接不上**；现况 `hud`／`ui` 静默回落 Noto）＋「`pixel_label.gd` 位图图集不受影响、仍渲染」（与 `03-accessibility-spec.md` §4 I-05 现况注同口径）＋主理人**裁定 ②**（不启用像素 UI 文字、把降级写明；代码交 Sprint-2 `S7-11`，Sprint-1 冻结）。无其他改动。
 - 作者：林绘澄（Lin Wayson）· 美术与视觉表现指导（art-director）
 - 阶段：STAGE1-ART（Task #2）+ STAGE1-ART-FIX（Task #5）· 回补 Phase 1 美术圣经 + Phase 3 可访问性前置 + Phase 4 资产规格前置
 - 项目技术口径（已核实）：Godot 4.7.2 / Windows Desktop / Steam / `gl_compatibility` / 视口 1600×900 `canvas_items` / `default_texture_filter=0`（nearest）/ 导出 `s3tc=true`
@@ -571,7 +571,7 @@ design/heroes/<theme_id>/<slug>/
 | **G-5** | 森林狼 `wolf_idle/walk` | Pixellab 付费产出，**条款原文待存** | 中 | 红线 |
 | **G-6** | 高张力插画（`assets/ui/*.jpg`、cutout） | ChatGPT Images 生成，**商用条款待核** | 高（若进包） | 红线（或移出包） |
 | **G-7** | `assets/terrain`（Doubao `seedream_5.0_flash` + `build/obj3.py`） | 来源仅记于 README，未进授权表；**后处理脚本不在仓库** | 中高 | 红线 |
-| **G-8** | 字体 | Noto OFL 已随附；README 首选 Fusion Pixel / Ark Pixel **未入库**（静默降级 Noto） | 低 | 条件红线（README 与实际不一致） |
+| **G-8** | 字体 | Noto OFL 已随附；README 首选 Fusion Pixel / Ark Pixel **未入库**（静默降级 Noto）。**〔v2.3 補實測 2026-12-24〕** `assets/fonts/` 只有 `NotoSansTC-Variable.ttf`／`NotoSerifTC-Variable.ttf`（`git ls-files` = 2 ttf + 2 `.import` + 2 OFL），两个像素档**不在库** → `UiTheme.font()`（`ui_theme.gd:201-203`）`FileAccess.file_exists()` 为 false 时**静默**回落 `FONT_FALLBACK`（无 `push_warning`），**`hud`／`ui` 两层现况全走 Noto**；且 `tools/fetch_fonts.py:22-23` 落盘名是 **`.otf`**、`ui_theme.gd:10-11` 读 **`.ttf`** → **就算下载也接不上**。**仍在渲染像素字的是 `pixel_label.gd` 的位图图集**（`pixel_font_atlas`／`pixel_title_atlas`，已入库、24px 标题 1304 字，封面／章节／通关在用）——**该路径不依赖字体档、不受影响、仍守整数倍**。主理人已**裁定 ②**（不启用像素 UI 文字、把降级写明白），代码改动交 Sprint-2 `S7-11`；Sprint-1 冻结不动。同口径见 `03-accessibility-spec.md` §4 `I-05` 现况注 | 低 | 条件红线（README 与实际字体不一致） |
 | **G-9**（新） | **H0 A0 赤瞳戰猴 48 表**（当前唯一在役英雄） | v2.0 时 `art-asset-register.md` **无登记行**；**v2.1 已补「独立登记行」占位**（见 §8.3 横幅清单），状态 `已登記（憑證待補）`——来源/ID/授权类型已写实，**凭证（PixelLab 条款原文）仍待存** | **最高**（第一个被玩家看到的东西） | **红线**（登记行已补，凭证待补） |
 | **G-10**（新） | sprite-stacking 替换后的 `tower_body/disabled/top_4dir`、`tree_a/b/c`、`chest`（7 件） | v2.0 时现役文件来源已变（本地烘焙衍生）、**未登记、无备份、未验收** | **用户已裁定 D-2 = A 整批回退** → 本条**随回退自动关闭**（回退落地后只需在登记表写一行「2026-12-24 sprite-stacking 批次已回退，现役为原自绘版」） | 红线（**回退完成后解除**；当前 Task #3 未落地前仍计为红线） |
 | **G-11**（新） | H0 造型锚点（`design/reference/hero_concepts/08_shadow_monkey_king.jpg`）与 v1 女剑士立绘三件（`hero_portrait_story.jpg` / `hero_promo.jpg` / `*_cutout_pixel.png`） | 参考图为用户提供、**来源与授权未说明**；三件 v1 立绘为 ChatGPT Images 产物且造型已退役 | 中（参考图**不发布**，仅内部；立绘若进包则触发 G-6） | 条件红线（参考图永不进包；立绘替换前不得称为「主角」） |
@@ -586,7 +586,7 @@ design/heroes/<theme_id>/<slug>/
 | G-5 | wolf 行状态从「已登记（条款原文待存档）」改为「已登记（凭证齐）」 | Pixellab 条款原文（PDF/截图）+ 生成 ID `a63d4bb6-…` |
 | G-6 | 条款逐条核对，结论写入登记表；**确认前不进商用包** | ChatGPT Images 使用条款截图 + 核对记录 |
 | G-7 | terrain 补行并附提示词/生成记录；`build/obj3.py` 缺失须写入登记表备注 | Doubao 提示词原文 + 生成记录 |
-| G-8 | 二选一：入库 Fusion/Ark 并附 OFL 文本；或 README 改为「目前仅 Noto」 | OFL 文本文件 或 README 修改记录 |
+| G-8 | ~~二选一~~ **主理人已裁定 ②（2026-12-24）**：不启用像素 UI 文字、口径改为「目前仅 Noto」——Sprint-2 `S7-11` 把 `ui_theme.gd:10-11` 改指已入库的 Noto（或留空表＋`push_warning` 让缺档可见）并在注释写明理由（像素上游为 `.otf`、启用会与 `I-05`「像素字只 12/24/36」冲突）；`fetch_fonts.py` 若留作未来选项，落盘改用 zip 内真实扩展名（`.otf`）＋末尾印「同步 `FONT_FILES`」。**① 改 `.otf` 启用像素字不做**（会改全 UI 度量、推翻 S7-10 预算与黄金档；日后要做另开卡） | OFL 文本文件 或 README 修改记录 ＋ `S7-11` 决策记录 |
 | G-9 | `art-asset-register.md` 补 H0 独立行（**v2.1 已补占位**）：来源 = PixelLab MCP（`create_character` v3 + `animate_character` pixminimax），ID `91079600-206e-472a-a4ce-df09cc9e82c2` / `af1bd400-51e1-4004-9378-357001618b96`，成本 10 次，额度前后见 metadata.json。**剩余动作：把凭证栏改成文件名并把状态改为「已登記（憑證齊）」** | PixelLab 服务条款原文截图（含「免费额度产出可否商用」条款）存 `design/reference/asset_licenses/hero_h0_pixellab_terms.<ext>` |
 | G-10 | **D-2 已裁定回退**：`assets/` 7 件恢复自 `backup_2d/`，`backup_2d/` → `_archive/2026-12-24_sprite_stacking/`；登记表加一行「2026-12-24 stacking 批次已回退」；改前/改后实机图各 1 张留档 | 改前/改后对比图 + `_archive/2026-12-24_sprite_stacking/MANIFEST.md` |
 | G-11 | ① H0 参考图在登记表标为「仅内部造型参考，不发布、不裁切、不描图」；② 补一张**自有的 H0 `concept.png`**（ImageGen 2K，造型锚点以该参考图转译，不照抄）；③ 三件 v1 立绘替换为 H0 立绘（§1.8），旧图归档 | 参考图来源声明；H0 concept 的生成记录与提示词；替换前后对照 |

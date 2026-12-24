@@ -13,11 +13,11 @@
 | 項 | 數字 |
 |---|---|
 | Epic | **8**（EPIC-0 ~ EPIC-7） |
-| Story | **70**（EPIC-0 14／EPIC-1 7／EPIC-2 6／EPIC-3 9／EPIC-4 13／EPIC-5 7／EPIC-6 5／EPIC-7 9）—— 比 v1 多 3 支：`S0-14`（U-1 指標守衛）、`S5-07`（商店可發現性）、`S7-09`（Boss 血條），來自 `04-ux-spec.md` §8.5 |
+| Story | **72**（EPIC-0 14／EPIC-1 7／EPIC-2 **7**／EPIC-3 9／EPIC-4 13／EPIC-5 7／EPIC-6 5／EPIC-7 **11**）—— 比 v1 多 5 支：`S0-14`（U-1 指標守衛）、`S5-07`（商店可發現性）、`S7-09`（Boss 血條），來自 `04-ux-spec.md` §8.5；**`S7-10`（I-06 字號清理）／`S7-11`（字體檔對齊．決策）／`S2-07`（`gen_pixel_ui.py` 合併式 manifest）為 2026-12-24 夜追加的三張 Sprint-2 卡**（設計口提出，主理人批准，見 §3／§8 的卡內註） |
 | 已完成（本輪 Phase 4 預製作） | **2**（`S0-01` `probe_boot`、`S0-02` `probe_forest_seed` ＋ `forest_golden.json`） |
 | Sprint-1 候選 | **12**（全部屬 EPIC-0，零 BLK 依賴；v1.1 新增 `S0-14`） |
 | Phase 5 開工前必關 BLK | **4**（BLK-1／BLK-2／BLK-3／BLK-4；其中 BLK-4 已關） |
-| 類型分布（含複合標記） | 含代碼 53（其中純代碼 46）／含探針 15（純探針 11）／含數據 5／含工具 4／含美術 1 |
+| 類型分布（含複合標記） | 含代碼 55（其中純代碼 48）／含探針 15（純探針 11）／含數據 5／含工具 5／含美術 1 |
 
 > **一句話**：EPIC-0（治理地基）可以立刻開；EPIC-1／2 可並行；EPIC-3 的步 1–4 在 Sprint-1 之後就可以動；**EPIC-4／EPIC-5 已解鎖**（BLK-3 已關，見 §10）；EPIC-6 在 EPIC-3 之後；EPIC-7 由 `Access` 起頭。
 
@@ -35,7 +35,7 @@
 | `S0-03` | 把「新局重置」抽成 `main_campaign._reset_run_state()`（`Balance.reset_run`／`apply_equipment`／`run_gold`／M7 `cd_left`／M9 `run_boost` 全走它） | 代碼 | `S0-01` | `git diff` 只有 `main_campaign.gd`；`probe_boot` 仍 PASS | `begin_run()` 與 `on_theme_chosen()` 只呼叫它，新增局內狀態只需改一處（I-15） |
 | `S0-04` | **E-9**：`ACTION_PLAY_FRAMES := {"dead": 4}` ＋ `_advance_action()` 截幀（**不動 `hframes`**） | 代碼 | `S0-08` | `probe_hero_anim`：`hframes==8`、`_play_frames("dead")==4`、死亡 0.4 s±1 幀 | 死亡動畫不再播重複的後 4 幀（消除「站起再倒」） |
 | `S0-05` | **E-10**：`Fx.flash_node()` ＋ `Fx.flash_scale` ＋ 3 個呼叫點收斂 ＋ `HeroRig.flash()` 薄轉發 ＋ **`Fx.flash_node()` 內建 0.33 s 最小間隔**（≤3 次／秒）＋ **`hero.gd:650` 呼叫端守衛** `if _action != "hurt"`（`hurt` 圖集自帶 +78%~+83% 提亮，防二次提亮；美術重烘後可拆） | 代碼 | `S0-08` | `probe_hero_anim`；`flash_scale=0` 時 `modulate` 恆白且不建 tween；`hurt` 期間 `flash_node` 呼叫數 = 0 | 全 repo 只有 3 個 `flash_node` 呼叫、0 個新 `create_tween` 閃光（I-32）；同一幀只有一個提亮來源 |
-| `S0-06` | **債-09 第二半 ＋ R-UX-3**：① `modal_lock_active()` 判定範圍擴為「**任何覆蓋層**」（強制模態 ＋ 商店 ＋ 側邊面板，ux-spec U-2）；② `main_input.gd` 加 6 行 **L4 前置守衛**（白名單 `1`–`4`／空格／`=`／`Esc`，照抄 ux-spec §1.5，U-3）；③ `skill_runtime.cast()` 與 `crystal_active.cast()` 吃同一道 gate | 代碼 | — | 探針：卡片／事件／summary／商店 開啟時 `cast()` 回 `false`，`Q/E/R` 與 `C` 按了無反應 | 任何覆蓋層開啟時戰鬥輸入全封（I-30；ux-spec R-UX-3／U-2／U-3） |
+| `S0-06` | **債-09 第二半 ＋ R-UX-3**：① `modal_lock_active()` 判定範圍擴為「**任何覆蓋層**」（強制模態 ＋ 商店 ＋ 側邊面板，ux-spec U-2）；② `main_input.gd` 加 6 行 **L4 前置守衛**（白名單 6 鍵：`1`–`4`／空格／`Esc`；1.0 誤植的 `=` 已於 v1.1 移除，D-03；照抄 ux-spec §1.5，U-3）；③ `skill_runtime.cast()` 吃 gate；`crystal_active.cast()`（S4-02，尚不存在）**留具名鉤子**共用同一道 gate（Sprint-1 不引用未存在的符號，D-01） | 代碼 | — | 探針 `probe_modal_gate`：卡片／事件／summary／商店 開啟時 `cast()` 回 `false`，`Q/E/R` 按了無反應（`C` 的實打歸 `S4-11`，Sprint-1 僅驗 `modal_lock_layer()` 預接 `shop_panel`） | 任何覆蓋層開啟時戰鬥輸入全封（I-30；ux-spec R-UX-3／U-2／U-3） |
 | `S0-07` | 公開面快照 `face_snapshot.txt`（`class_name`／公開 method／signal／`@export`） | 探針 | `S0-01` | `tools/probes/face_snapshot.txt` | 拆檔前先有 diff 基準（I-22 可驗） |
 | `S0-08` | `probe_hero_anim.gd`：48 表路徑集合 ＋ `frames==8` ＋ `_atlas_path` 解析結果 | 探針 | `S0-01` | `tools/probes/probe_hero_anim.gd` | 48 條路徑與拆前集合逐項相同（I-21） |
 | `S0-09` | `probe_enemy_sheets.gd`：9 個 `KIND_NAMES` × 各 state 的 sheet 路徑與 `frames` | 探針 | `S0-01` | `tools/probes/probe_enemy_sheets.gd` | `MISSING_SHEETS` 為空；wolf 5／4 幀與實測一致 |
@@ -77,6 +77,7 @@
 | `S2-04` | `opaque_pixels > 0` 空圖斷言（P0 事故教訓：`tower_top_4dir.png` 曾 0 opaque） | 工具 | `S2-01` | 同一支腳本的 `empty_images` 段 | 交付的空 PNG 在 CI 就被擋（I-20） |
 | `S2-05` | L3 回歸探針 `probe_asset_manifest.gd`：啟動一幀後斷言三張缺失表為空、48 表 `frames==8` | 探針 | `S2-02` | `tools/probes/probe_asset_manifest.gd` | 缺檔在回歸期就紅（不是等到玩家看見色塊） |
 | `S2-06` | `export_presets.cfg:11` `exclude_filter` 十項斷言（I-19） | 探針/工具 | `S2-01` | 腳本內 `EXCLUDE_REQUIRED` 清單比對 | 導出時這 10 條規則一條都不能少 |
+| `S2-07` | **`tools/gen_pixel_ui.py` 改合併式寫入 ＋ 覆蓋守衛**（2026-12-24 夜追加，0.25d）：`gen_pixel_ui.py:494` 用 `json.dumps(MANIFEST)`**整體重寫** `assets/ui/manifest.json`（只寫它自己的 22 條）→ 任何人重跑它，`icon_elem_*` 14 條 manifest ＋ `bar_fill_boss.png` 的 `#9A78B8`／`#5B466F` 改色會**靜默消失**（boss 條被還原成 `#7E6098`／`#46345C`）。三件事：① manifest 改「**先讀現有 → 只更新/追加自己的 22 條鍵 → 其餘條目原樣保留**」（`gen_ui_icons.py:338 update_manifest()` 已是這個形狀，照抄即可）；② `bar_fill_boss.png` 不再無條件還原：偵測到現場已是新色就**跳過**，或直接從 `recolor_boss_bar.py` 取新色常量當單一來源；③ 腳本 docstring 首段加「重跑前先讀 `design/assets-inventory.md:80` 與 `docs/studio/04-asset-spec.md:384` 的重跑順序注」 | 工具 | —（Sprint-2 任一波可開） | 連續跑兩次 `python tools/gen_pixel_ui.py` → `git diff assets/ui/manifest.json`**為空**（**36 條**不變、鍵序不變）＋ `bar_fill_boss.png` md5 不變；再跑 `gen_ui_icons.py`／`recolor_boss_bar.py` 皆冪等（0 改動）；`audit_project.py` 不新增孤立 | 重跑順序從「三支有依賴」變成**順序無關**：`icon_elem_*` 與 boss 改色不再會被靜默還原（四處同源的重跑順序注——`design/assets-inventory.md` §2、`docs/studio/04-asset-spec.md` §5.3、`design/reference/2026-12-24_elem-icons/README.md`、`_archive/2026-12-25_boss-bar/MANIFEST.md`——可刪或改寫為「順序無關」；`design/` 的改動由 art-director 做，**本卡落地前這些注仍有效，不得按「順序無關」重跑**） |
 
 ---
 
@@ -153,7 +154,7 @@
 
 ## 8. EPIC-7 · 可訪問性實現（`03-accessibility-spec.md`）
 
-**前置**：`Access`（`S7-01`）是所有其他 Story 的底座；`S7-06` 與 `S4-10` 共用 `main_input.gd` 改點。
+**前置**：`Access`（`S7-01`）是所有其他 Story 的底座；`S7-06` 與 `S4-10` 共用 `main_input.gd` 改點。**兩張不依賴 `S7-01` 的例外**：**`S7-10`（字號清理）**——字號是常量不是開關，機械替換即可，前置是 `S7-11` ＋ `S3-05`／`S3-06`／`S3-09`（見本節末尾註 ③／④）；**`S7-11`（字體檔對齊．決策）**——它要先有結論，`S7-10` 才能定案，前置為 `—`（Sprint-2 任一波，但**必須先於 `S7-10`**）。
 
 | ID | Story | 類型 | 前置 | 驗收證據 | DoD 一句話 |
 |---|---|---|---|---|---|
@@ -166,6 +167,26 @@
 | `S7-07` | 色盲 LUT 3 套 | 代碼+美術 | `S7-01` | 探針：3 套 LUT 可切 | 顏色不是唯一情報通道 |
 | `S7-08` | 設定頁 UI（`cover_info_panel` 子頁） | 代碼 | `S7-01`~`S7-07` | 探針：12 項設定可讀寫 | 設定頁從「只有一顆靜音鈕」變成 12 項 |
 | `S7-09` | **HUD Boss 血條**（ux-spec §4.4／U-6）：`hud.set_boss(name, hp, max_hp, visible)` ＋ `_refresh_hud()` 從 `enemies` 群組找 `Enemy.BOSS` 傳值 | 代碼 | — | 探針：無 Boss 時 `visible=false`；Boss 出場後數值同步 | Boss 血量以**數值**呈現（`1234 / 2000` ＋ 百分比），不只靠一條色條（可訪問性 S4） |
+| `S7-10` | **I-06 字號下限清理（S11／`AC-04`）**（2026-12-24 夜追加，0.3d；由設計口發現「`AC-UX-08` 無卡承接」而來，見 `05-sprint-01-qa.md` §1.6）：按 `03-accessibility-spec.md` §4 `I-06` 表的 **26 處**（19 Label ＋ 7 canvas 繪字，共 7 檔）逐一機械替換成 **16** —— 其中含 HUD 4 處（`hud.gd:75` `_crystal_sub` 14、`:94` `_troop_label` 15、`:97` `_gold_label` 15、`:101` `_controls_btn` 14），另 `story_dialogue.gd:112`、`cover_screen.gd:224/249`、`pickup.gd:32`、`talent_panel.gd:219/339/237/247/256/268/271/369/391/473/477`、`talent_chart.gd:1028/1584/1607/1681/1915`、`talent_branch_item.gd:125/147`。**不動 `ui_theme.gd` 的 92 處既有字號**（C-5 路線 A 寫死）、不改 `font()` 的 kind／色票／`default_font_size`；`hud.gd:101` 鈕高 34 → **40**（`I-06` 已定，上限 40）；`talent_panel.gd:219/339` 兩處純裝飾英文字樣（9px／10px）**可選擇直接刪除**（`I-06` 允許二選一）；並補一支掃描腳本 `tools/scan_font_sizes.py`（**工程／CI**；`03-accessibility-spec.md` v1.2 的 `AC-04` 已加註「腳本尚未入庫，待補」，補齊前只能人工複核） | 代碼 | **`S7-11`（決策）**＋ **`S3-05`／`S3-06`／`S3-09`**（先拆完再改字號，見本節末尾註 ③、④） | `python tools/scan_font_sizes.py`：`make_label/panel_label/centered_label/make_button/draw_string` 的第 2／尺寸參數 **0 筆 <16**（改前 26 筆，基準值寫在 `AC-04`）；`probe_talent_panel` 黃金檔**重錄**（字號變了 → `label_digest` 與 rect 必變，提交訊息須寫明「重錄原因＝字號，非佈局漂移」）；`probe_boot` 仍 `pass=35 fail=0` | 全部 UI 文字 ≥16px（**S11**），且**只動字號這一檔、不夾帶任何佈局／色票／文案改動**（I-26） |
+
+| `S7-11` | **字體檔對齊（主理人已裁定 ②：不啟用像素 UI 文字、把降級寫明白；2026-12-24 夜追加，0.25d）**。**事實**：`ui_theme.gd:10-11` 的 `FONT_FILES` 指 `FusionPixel-12px-proportional.ttf`／`ArkPixel-12px-proportional.ttf`，但 `assets/fonts/` **只有兩檔 Noto**，而 `tools/fetch_fonts.py:22-23` 落盤的是 **`.otf`** → 兩頭對不上，`UiTheme.font()` 全程靜默走 `FONT_FALLBACK`（NotoSansTC）；`pixel_label.gd` 的位圖圖集**不受影響**。**決策已由主理人於 2026-12-24 裁定 ＝ ②「不啟用像素 UI 文字、把降級寫明白」；下面三選一表保留備查（本卡不再有待決項）**：**① 啟用像素字**（改抓 `.otf` 或找 `.ttf` 發行版 ＋ 改 `FONT_FILES`）→ `fs_pixel()` 生效，但 HUD 現有 14/15/16 違反 `03-accessibility-spec.md` §4 `I-05`（像素字只 12/24/36）→ **`S7-10` 的 4 處 HUD 目標值須重議**（改 24 或讓 HUD 走 `body` 非像素層），且全部 UI 的像素字渲染會變 → 須重錄 `probe_talent_panel` 黃金檔與 `probe_face_snapshot`；**② 明確放棄像素 UI 文字**（＝**本卡採用**：`FONT_FILES` 改指 Noto 或 `font()` 對缺檔 `push_warning` ＋ 註釋「像素字留 P3 再議」；`fetch_fonts.py` docstring「UiTheme 會自動偵測並優先使用」是假的，可一併更正〔**非阻斷、可拖**〕）→ `I-05` v1.2 現況注 ＋ G-8 v2.3 已記「目前僅 Noto」，`S7-10` 按 Noto 度量**照走**；**③ 分層**：`ui` 走像素字、HUD（`hud`）強制走 `body`（Noto）→ 只有 `ui` 類控件受影響，`S7-10` 對 HUD 的 4 處仍按 Noto。**主理人已裁定 ②（2026-12-24）**——「不啟用像素 UI 文字、把降級寫明白」；上面三行選項表**保留備查**（①／③ 不做，日後要做另開卡評估）。**② 的修法（本卡真正要做的）**：**工程側** —— `ui_theme.gd:10-11` 的 `FONT_FILES` **不要再指不存在的 `.ttf`**：改為指向已入庫的 `NotoSansTC-Variable.ttf`，**或**保留表但在 `font()` 對缺檔 `push_warning` 讓缺檔可見（二者取一，由工程定）；註釋寫「像素 UI 文字暫不啟用（上游產物為 `.otf`、啟用會與 `I-05`『像素字只 12/24/36』衝突，見 `S7-11` 決策記錄）」。**美術側（art-director）** —— `fetch_fonts.py` 的補丁（落盤用 zip 內真實擴展名 `.otf` ＋ 結尾印「同步 `FONT_FILES`」）**屬選項 ① 的工具、不是 ② 的行改動 → 非阻斷、可拖**（若保留作未來選項才做）。**修 `.otf` 是因為上游 12px 產物本身就是 OTF、那是選項 ① 的做法，不是本卡的固定修法。** 同口徑三處：`03-accessibility-spec.md` §4 `I-05`（**v1.2**）現況注（「`UiTheme.font()` 的像素層（`hud`／`ui`）實際全走 Noto 回落；像素字目前只在 `PixelLabel` 的位圖圖集路徑（`assets/ui/pixel_font_atlas.*`／`pixel_title_atlas.*`）存在」，並原句寫明「`S7-10` 的 4 處 HUD 字號（14/15→16，按 Noto 度量）須按 12px 像素字重議（改 24 或改走 `body` 非像素層）」）、`02-art-bible-v2.md` **v2.3** §5.1 G-8 現況欄 ＋ §5.2 G-8 關閉標準（已改為「已裁定 ②」）。**Sprint-1 期間代碼凍結，不在 EXIT 前修**（本卡在 Sprint-2 一次做） | 代碼（決策＋小修） | —（Sprint-2 任一波；**先於 `S7-10`**） | 決策已由主理人**裁定 ②**（寫進本卡決策記錄即可，可另記 `01a-design-decisions.md` 新編號）；驗收：`grep -n "FusionPixel" scripts/` 與 `grep -n "ArkPixel" scripts/` 都只剩註釋（`FONT_FILES` 不再指不存在的 `.ttf`，或改由 `font()` 對缺檔 `push_warning`）、`probe_boot` 仍 35/0、`probe_face_snapshot` 2/0；`S7-10` 的 4 處 HUD 字號按 Noto 預算照走。**美術側 `fetch_fonts.py` 補丁＝非阻斷、可拖**（選項 ① 的工具） | 像素字**啟用與否有明文裁定**，不再是「寫著像素字、跑著 Noto」的靜默不一致（`I-05`／G-8 與實際渲染一致） |
+
+**`S7-10` 的擠寬預算與四條約束（設計口實算，2026-12-24；量測法：`godot --headless -s <臨時腳本>` 跑 `Font.get_string_size(text, LEFT, -1, size)`，臨時腳本不入庫）**
+
+| 處 | 最長字串 | 現在 | 16px | Δ | 結論 |
+|---|---|---:|---:|---:|---|
+| `hud.gd:75` `_crystal_sub` | 核心防線　·　守住水晶 | 14px → 154.0 | 16px → **176.0** | +22 | 所在 `left` VBox 寬由 `_crystal_bar`（320）決定 → **對頂列佈局 0 影響**；上限 ≤320（餘 144） |
+| 同上（另一態） | 站進金色圓圈修復 | 14px → 112.0 | 16px → **128.0** | +16 | ≤320 ✓ |
+| `hud.gd:94` `_troop_label` | 守軍 12 / 12 | 15px → 78.0 | 16px → **83.0** | +5 | 右對齊隨容器，無預算 |
+| `hud.gd:97` `_gold_label` | 金幣 1234 ／ 金幣 123456 | 15px → 65.0 ／ 81.0 | 16px → **69.0 ／ 86.0** | +4／+5 | **≤96**（UX-09 的固定寬）→ 3 位到 6 位都不溢出；96 固定寬與 `+N` 回饋屬 **UX-09（仍未拆卡）**，本卡不做 |
+| `hud.gd:101` `_controls_btn` | 操作說明 [F1] ／ 收合操作 [F1] | 14px → 82.0 | 16px → **94.0** | +12 | 鈕寬 **168 不動**（餘 74）；行高 @16＝24；鈕高 34 → **40（上限 40）** |
+| 行高 | — | 22（@14）／23（@15） | **24（@16）** | +1~+2 | 頂列只長 2px；HUD 全 overlay（`mouse_filter=IGNORE`），不壓戰鬥區 |
+| 頂列總寬 | — | 1600 − 24×2 ＝ **1552** 可用 | — | — | `left` 320 ＋ separation 24 ＋ `right` ≤1208 → **不擠壓**；本卡不改任何容器尺寸或錨點 |
+
+- ① **字體前提（量測時發現的現況，會改變「16」這個值）**：`ui_theme.gd:10-11` 的 `FONT_FILES` 指向 `FusionPixel-12px-proportional.ttf`／`ArkPixel-12px-proportional.ttf`，但 `assets/fonts/` **只有兩檔 Noto**（`git ls-files assets/fonts` 確認）；而 `tools/fetch_fonts.py:22-23` 抓回來的檔名是 **`.otf`** → 即使抓了也對不上 `ui_theme.gd` 的 `.ttf`，**全 repo 永遠走 `FONT_FALLBACK`（NotoSansTC）**。上表預算與目標值 16 都按 NotoSansTC 算；**若日後把字體檔對齊**，HUD 的 14/15/16 會全部落入像素字渲染，而 `03-accessibility-spec.md` §4 `I-05` 寫死「像素字**只允許整數倍**（12/24/36）」→ 14/15/16 全越界，`S7-10` 的 4 處號值需重議（那時更可能是 24，或讓 HUD 統一走 `body` 非像素檔）。→ 已另開卡 **`S7-11`（決策三選一：啟用像素字／放棄像素 UI 文字／分層）**；**`S7-10` 依賴它的結論**：選 ①／③ 時本卡 4 處 HUD 目標值（**16**）須重議（改 24 或讓 HUD 改走 `body` 非像素層）；選 ②（主理人傾向）則照本表預算照走。
+- ② **不要為了早做而切兩段**：可只做非星盤的 8 處（`hud` 4 ＋ `story_dialogue` 1 ＋ `cover_screen` 2 ＋ `pickup` 1），星盤 18 處等 `S3-*` 之後；但這樣 `AC-04` 的「0 筆 <16」會被切成兩次半驗收，**建議不分段**（設計口不建議）。
+- ③ **排序硬約束**：本卡改 `talent_panel.gd`／`talent_chart.gd`／`talent_branch_item.gd` 的字號 → 會移動 `probe_talent_panel` 的 rect 黃金檔。必須排在 `S3-05`／`S3-06`／`S3-09` **之後**，否則「拆檔漂移」與「字號改動」混在同一份 diff，黃金檔失去守門意義。→ **Sprint-2 落點**：若 Sprint-2 只做到 EPIC-3 步 1–4（`S3-01`~`S3-04`，如 `05-sprint-01-plan.md` §7 第 2 項），`S7-10` 順延到 **Sprint-3 開工第一批**；若 Sprint-2 把 `S3-05`／`S3-06`／`S3-09` 一併拉進來，則緊跟其後。**`S2-07` 無依賴，Sprint-2 任一波可插（建議第 6 位）。**
+- ④ **依賴 `S7-11` 的決策**：本卡的 4 處 HUD 目標值（**16**）以「像素字不啟用」為前提。**`S7-11` 未關前不要開 `S7-10`**；若 `S7-11` 選 ①（啟用像素字）或 ③（分層），先改本節的表再排工——選 ① 時 4 處要從 16 改 **24**（12 的整數倍）或改走 `body`（Noto 非像素層）；選 ②（主理人傾向：放棄像素 UI 文字）則本表照走。
 
 ---
 

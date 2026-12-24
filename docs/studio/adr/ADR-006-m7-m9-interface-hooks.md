@@ -308,7 +308,7 @@ func flash_node(node: CanvasItem, duration := 0.16) -> void:
 |---:|---|---|---|
 | **U-1** | `hero.gd:237` 用全域 `Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)`，不看事件是否被 UI 吃掉 → **點 HUD 按鈕會順帶揮一刀** | 採她的「改法②」：`if hud.is_pointer_over_ui(): return`（**不採 `_unhandled_input` 重寫**——那會牽動 hero 按住連續攻擊的語義，風險大於收益）。立 **I-33** | **`S0-14`（前置）→ `S4-11`** |
 | **U-2** | 模態守衛擴充：商店開啟時只放行 `panel_shop`／`Esc`／`I`/`K`/`H`；`modal_lock_active()` 判定範圍須含可選覆蓋層 | 改寫 I-30：`modal_lock_active()` ＝「**任何覆蓋層皆真**」（強制模態 ＋ 商店 ＋ 側邊面板），`crystal_active`（`C`）列入封鎖名單 | `S0-06`（擴大範圍）、`S5-03` |
-| **U-3** | R-UX-3：`main_input.gd:40` 之後 6 行 L4 前置守衛（白名單 `1`–`4`／空格／`=`／`Esc`） | 債-09 的**第二半**（第一半是 `skill_runtime.cast()` 吃 gate）。**照抄 ux-spec §1.5 的 6 行，不自創** | `S0-06` |
+| **U-3** | R-UX-3：`main_input.gd:40` 之後 6 行 L4 前置守衛（白名單 6 鍵：`1`–`4`／空格／`Esc`；1.0 誤植的 `=` 已於 v1.1 移除，D-03） | 債-09 的**第二半**（第一半是 `skill_runtime.cast()` 吃 gate）。**照抄 ux-spec §1.5 的 6 行，不自創** | `S0-06` |
 | **U-4** | `_start_next_wave()` 的 4 個 gate 補 `shop_panel.visible` | 併入 `S5-03`（否則商店開著按空格會偷開波） | `S5-03` |
 | **U-5** | `close_top_modal()` 最前補 `shop_panel.close()`（商店是 L3 最上層） | 併入 `S5-03`；對應原則「關模態只有一個入口」（`main_panels.gd:71-81`） | `S5-03` |
 | **U-6** | `hud.set_boss(name, hp, max_hp, visible)` ＋ `_refresh_hud()` 傳值 | 不在 M7／M9 範圍 → 立 **`S7-09`**（EPIC-7） | `S7-09` |

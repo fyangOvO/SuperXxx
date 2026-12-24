@@ -289,7 +289,7 @@ Fx.flash_node(self)        # 單條 tween、作用在 CanvasItem 根、modulate 
 |---:|---|---|---|
 | **U-1** | `hero.gd:237-239` 用全域 `Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)`，**不看事件是否被 UI 吃掉** → 點 HUD 按鈕同一幀仍揮一刀 | **新缺陷，收進不變量 I-33**；改法採「`if hud.is_pointer_over_ui(): return`」而非 `_unhandled_input` 重寫（按住連續攻擊的語義會被牽動） | **`S0-14`**（前置）→ `S4-11`／`S5-03` |
 | **U-2** | `modal_lock_active()` 判定範圍須含可選覆蓋層（商店／側邊面板），`C` 鍵同列封鎖 | I-30 改寫 | `S0-06`、`S5-03` |
-| **U-3** | R-UX-3 的 6 行 L4 前置守衛（白名單 `1`–`4`／空格／`=`／`Esc`） | 債-09 第二半 | `S0-06` |
+| **U-3** | R-UX-3 的 6 行 L4 前置守衛（白名單 6 鍵：`1`–`4`／空格／`Esc`；1.0 誤植的 `=` 已於 v1.1 移除，見 `04-ux-spec.md` §1.5 更正注、D-03） | 債-09 第二半 | `S0-06` |
 | **U-4** | `_start_next_wave()` 4 個 gate 補 `shop_panel.visible` | 否則是「商店開著按空格偷開波」 | `S5-03` |
 | **U-5** | `close_top_modal()` 最前補 `shop_panel.close()` | 「關模態只有一個入口」 | `S5-03` |
 | **U-6** | `hud.set_boss(name, hp, max_hp, visible)` ＋ `_refresh_hud()` | 不在 M7／M9 範圍 | **`S7-09`**（新增） |

@@ -12,7 +12,7 @@
 
 **出口条件**：`S0-01`~`S0-13` 全绿 + `S0-14` 落地 → **BLK-1 关闭**（Phase 5 的第一把钥匙）。所有 Story 均零 BLK 依赖。
 
-## 2. Sprint-1 范围（12 支，按顺序；已完成 2 支）
+## 2. Sprint-1 范围（12 支，按顺序；**12/12 已完成**）
 
 | 顺序 | Story | 类型 | 估时 | 状态 |
 |---:|---|---|---:|---|
@@ -23,14 +23,18 @@
 | 3 | `S0-09` `probe_enemy_sheets` | 探针 | 0.5 | ✅ `21bca2a` |
 | 4 | `S0-10` `probe_talent_panel` | 探针 | 0.5 | ✅ `73cd0b7` |
 | 5 | `S0-11` `probe_perf` | 探针 | 0.5 | ✅ `56c75a9` |
-| 6 | `S0-12` `probe_draw`（G-1） | 探针 | 0.5 | ✅ `998d95f` |
+| 6 | `S0-12` `probe_draw`（G-1） | 探针 | 0.5 | ✅ `998d95f`（此提交误删 `scripts/sprite_stack.gd`，已由 `fc27ebc` 恢复，D-07） |
 | 7 | `S0-13` 50 seed 覆盖度（G-11） | 探针 | 0.25 | ✅ `b86452e` |
 | 8 | `S0-06` 模态 gate 补锁（债-09 第二半 + R-UX-3） | 代码 | 0.25 | ✅ `194e60b` |
 | 9 | `S0-04` E-9（dead 截可播帧数，**不改 hframes**） | 代码 | 0.25 | ✅ `f54a7d2` |
-| 10 | `S0-05` E-10（`Fx.flash_node()` / `Fx.flash_scale`） | 代码 | 0.5 | ⏳ 工作区已改完，probe_flash 26/1 修正中 |
-| 11 | `S0-03` `main_campaign._reset_run_state()` 抽取 | 代码 | 0.5 | ⬜ |
-| 12 | `S0-14` HUD 指标守衛（`hud.is_pointer_over_ui()`，U-1） | 代码 | 0.25 | ⬜ |
+| 10 | `S0-05` E-10（`Fx.flash_node()` / `Fx.flash_scale`） | 代码 | 0.5 | ✅ `8caabe1`（probe_flash 29/0；face_snapshot +7/−0） |
+| 11 | `S0-03` `main_campaign._reset_run_state()` 抽取 | 代码 | 0.5 | ✅ `51af9c1`（probe_reset_run_state 32/0） |
+| 12 | `S0-14` HUD 指标守衛（`hud.is_pointer_over_ui()`，U-1） | 代码 | 0.25 | ✅ `6a82e63`（probe_hud_pointer 15/0；face_snapshot +3/−0） |
 | | **合计** | | **≈ 5.0 人日** | 留 buffer 到 1 周 |
+
+> **口径（12 支 Story ↔ 13 支探针）**：`probe_flash`／`probe_reset_run_state`／`probe_hud_pointer` 分别是 `S0-05`／`S0-03`／`S0-14` 随 Story 一起交付的探针（各含于该 Story 的提交里）；`probe_boot`／`probe_forest_seed` 是 Phase 4 既有 2 支；S0-06 由 `probe_modal_gate` 守门（`e0d9330` 后 24 条断言）。合计 **13 支 · 194 条断言**。
+>
+> **本期追加（Sprint-1 内，独立提交）**：`07230f9` `acceptance_probe` 适应 L4 白名单（先选卡再开面板 + 卡片开启时 I/K 无效断言，30/0/2 → 34/0/2）；`5d0d627` `tools/probes/README.md`（13 支速查表、绿的定义、噪声白名单、素材重跑顺序）；`ac32ea9` 美术 P0 批次（14 档元素图标 + Boss 血条改色）；`a5c28dc` pixel-grove 补充道具 15 件（边界外批次，已另行登记，不属 12 支）；`de55e47`／`fcddb30`／`31ae6ab` QA 文档；`120f8e8` 设计/美术/架构文档定稿；`fc27ebc` 恢复 `scripts/sprite_stack.gd`（D-07）。
 
 **Sprint-1 明确不做**：任何 EPIC-3 拆分；任何 M7 结账（Sprint-2 起）；`hero_roster`（Sprint-2 首卡，BLK-2）；任何 `assets/` 像素替换（美术侧并行 P0 卡见 §5）。
 

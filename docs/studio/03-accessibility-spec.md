@@ -1,6 +1,6 @@
 # 可訪問性規格（Accessibility Spec）
 
-- **版本**：v1.1（2026-12-24 · Phase 4 預製作定稿：寫入用戶對 C-1／C-2／C-5 的裁定、補 `crystal_active`(C)／`panel_shop`(B) 並校正 action 總數 34（與 `04-ux-spec` 同口徑）、補 13 條局部鍵豁免、對接工程 `Fx.flash_node()` 單一入口與 `ADR-006`）
+- **版本**：v1.2（2026-12-24 · **僅 3 處行內訂正、無政策變更**：① §6 I-06 收尾的驗收編號 `AC-05` → **`AC-04`**（與 §7 驗收表一致；原文自相矛盾）；② §7 AC-04 列補「腳本 `tools/scan_font_sizes.py` **尚未入庫**，`[CI]` 為目標態」；③ §4 I-05 像素字列補**現況注**（像素 TTF 不在庫、`fetch_fonts.py` 落盤 `.otf` 與 `ui_theme.gd` 讀 `.ttf` 對不上 → 目前全程 Noto 回落，`fs_pixel()` 規則暫無對象）。）<br>v1.1：2026-12-24 · Phase 4 預製作定稿：寫入用戶對 C-1／C-2／C-5 的裁定、補 `crystal_active`(C)／`panel_shop`(B) 並校正 action 總數 34（與 `04-ux-spec` 同口徑）、補 13 條局部鍵豁免、對接工程 `Fx.flash_node()` 單一入口與 `ADR-006`
 - **作者**：林繪澄（Lin Wayson）· 美術與視覺表現指導（art-director）
 - **任務**：STAGE3-ACCESS（Task #9）· Phase 3 · P1
 - **產出**：本文件為**唯一新建檔**；不改任何既有文件、腳本、資料或素材。
@@ -344,7 +344,7 @@ chapter_narration=0             ; ★
 | `ui_theme.gd:284 make_button` | 硬寫 `24` | `Access.fs(24)` |
 | `ui_theme.gd:220 default_font_size = 19` | Theme 預設 | `Access.fs(19)`（影響未顯式覆寫的 Label，如 `card_panel.gd:41/91`、`event_panel.gd:44/51`） |
 | 顯式覆寫處 | `hud.gd:101/202/209`、`talent_panel.gd:369/391`、`cover_info_panel.gd:108/159`、`cover_screen.gd:249/264`、`story_dialogue.gd:201`、`pickup.gd:32`、`inventory_panel.gd:87/182/245`、`card_panel.gd:41/91/99`、`event_panel.gd:44/51/73`、`talent_panel.gd:219/237/…`（共 92 個字號值） | 一律改為 `Access.fs(n)`（機械替換） |
-| 像素字（12px 設計）| `ui_theme.gd:9-14`：`hud`=FusionPixel-12px、`ui`=ArkPixel-12px | **規則寫死**：`fs_pixel(n)` → 只落 **12 / 24 / 36**（`12 * clamp(round(n*scale/12), 1, 3)`）；即 100% 檔 9–17→12、18–29→24、≥30→36。像素字**只允許整數倍**（§6.5） |
+| 像素字（12px 設計）| `ui_theme.gd:9-14`：`hud`=FusionPixel-12px、`ui`=ArkPixel-12px | **規則寫死**：`fs_pixel(n)` → 只落 **12 / 24 / 36**（`12 * clamp(round(n*scale/12), 1, 3)`）；即 100% 檔 9–17→12、18–29→24、≥30→36。像素字**只允許整數倍**（§6.5）<br>**⚠ 現況注（2026-12-24 實測 · 本規則目前無對象）**：`assets/fonts/` 只有 `NotoSansTC-Variable.ttf`／`NotoSerifTC-Variable.ttf`（`git ls-files assets/fonts` = 2 ttf + 2 `.import` + 2 OFL，**兩個像素 TTF 不在庫**）→ `UiTheme.font()` `:202` 的 `FileAccess.file_exists()` 為 false，全程靜默回落 `FONT_FALLBACK`（NotoSansTC，`:203`）。且 `tools/fetch_fonts.py:22-23` 的落盤名是 **`.otf`**，與 `ui_theme.gd:10-11` 的 **`.ttf`** 對不上 → **就算下載也接不上**。影響：`hud`／`ui` 兩層目前全部以 Noto 渲染（`pixel_label.gd` 走 `pixel_font_atlas`／`pixel_title_atlas` 位圖圖集，**不受影響**、仍守整數倍）。**處置待定**（「字體檔修不修」由主理人／工程定案）：修 → `ui_theme.gd:10-11` 改 `.otf`，`fs_pixel()` 生效，且 S7-10 的 4 處 HUD 字號（14/15→16，按 Noto 度量）須按 12px 像素字重議（改 24 或改走 `body` 非像素層）；不修 → 本行降為未來項，`I-06` 的 ≥16px 只對 Noto 生效（現狀即是） |
 | 125%／150% 檔處理 | — | **路線 A（用戶已拍板 2026-12-24，C-5）**：縮放只放大「非像素字」（Noto 系列：`body`／`title`）；**像素字（FusionPixel-12px／ArkPixel-12px）只允許整數倍 100%／200%**——125%／150% 檔像素字**停在 1×（不跟跑）**，由 Noto 正文承擔放大；`fs_pixel(n)` 於 200% 檔才進 2×（12→24、24→48 夾 36）。<br>**路線 B（像素完美但動 ~92 處）**：把所有小字號收斂到 12/24/36 三級 → **列 P2**。 |
 | 重繪 | 標籤在建立時定死 | `Access.changed("text_scale")` → `hud.apply_text_scale()`（新增，重跑 `add_theme_font_size_override`）；面板（揹包/星盤/事件/卡牌）**下次開啟重建**即生效；`cover_info_panel` 在 `show_page()` 內重建（`cover_info_panel.gd:62-76`） |
 | `PixelLabel` | `pixel_label.gd:25 pixel_scale @export_range(1,8,1)` | 已天然是整數倍縮放；縮放時 `pixel_scale = clamp(base_scale * int(scale), 1, 8)`（封面標題 `:219`、電影 banner `:108/251`） |
@@ -372,7 +372,7 @@ chapter_narration=0             ; ★
 | `talent_chart.gd` | 1915 | 15（浮動提示） | → 16 |
 | `talent_branch_item.gd` | 125（tagline 12）、147（13） | 12、13 | → 16 |
 
-**合計 26 處**；改完後以 §7 AC-05 的字號掃描腳本複驗（0 筆 <16）。
+**合計 26 處**；改完後以 §7 AC-04 的字號掃描腳本複驗（0 筆 <16）。
 
 ### I-07　HUD 底板（A-05 / S8）
 
@@ -652,7 +652,7 @@ chapter_narration=0             ; ★
 | **AC-01** | S1 | 全部指定前景/背景配對的對比 | `tools/check_a11y_palette.py` 讀 `scripts/ui_theme.gd:17-36`、`talent_style.gd:8-37`、`elements.gd:9-18` 的 hex，按 WCAG 2.2 公式算 | 正文清單（`text/muted/gold_hi/ice` 等）全部 ≥4.5；圖形色 ≥3 | [CI] |
 | **AC-02** | S1 | 掃出「<4.5 的正文色」 | 同上腳本，輸入「文字位點 → 前景色 + 背景色」表（本文 §2.3 列出 3 筆 + 元素色當字色 1 筆） | 0 筆未修前允許列白名單；修後必須 0 | [CI] |
 | **AC-03** | S9 | 受擊/死亡路徑不含純紅全屏閃 | `grep -n "ColorRect" scripts/*.gd` 逐一核 + 人讀；再以 probe 觸發 `hero.take_damage()` 後抽 3 幀 `get_viewport().get_texture().get_image()` | 無 fullscreen `ColorRect` 在受擊路徑；3 幀平均亮度不呈紅移 | [半] |
-| **AC-04** | S11 | 字號掃描 | AST 級掃描 `make_label/panel_label/centered_label/make_label/make_button/draw_string` 的第 2/尺寸參數 | **0 筆 <16**（改前為 26 筆，基準值寫在此） | [CI] |
+| **AC-04** | S11 | 字號掃描 | AST 級掃描 `make_label/panel_label/centered_label/make_label/make_button/draw_string` 的第 2/尺寸參數 | **0 筆 <16**（改前為 26 筆，基準值寫在此）<br>**腳本尚未入庫**：`tools/scan_font_sizes.py` 待補（純 Python 即可，不需 Godot；`[CI]` 目前是目標態，補齊前只能人工複核） | [CI] |
 | **AC-05** | S7 | `fs()`／`fs_pixel()` 純函式單測 | probe 直接呼叫 `Access.fs(16)` 等 | `fs(16)`@100/125/150 = 16/20/24；`fs_pixel(n)` 恆 ∈{12,24,36} | [CI] |
 | **AC-06** | S3 | 8 元素在三種模拟下的 ΔE | 附錄 A 腳本 | 原役最小值 = 5.4/9.0/3.9（記錄用）；**LUT 開啟後 7 元素最小 ≥20** | [CI] |
 | **AC-07** | S3 | LUT 三檔各 8 元素截圖 | `tools/ui_capture.gd`（既有）或新 probe 切 4 個模式截 `hud` 元素列 | 每檔 8 張，ΔE 表落 `tools/a11y_report.json` | [半] |

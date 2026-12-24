@@ -12,20 +12,23 @@
 - **最终全量独立复跑锚点（§10.5）**：**17:24–17:27（CST）**，`HEAD=5d0d627`（13 支探针 + 回归链 + L0 一次跑完，**全绿**）；`a5c28dc`（pixel-grove 道具 15 件，动了 `forest_map.json`）在其后入库 → **17:42–17:45 在 `a5c28dc` 上复跑确认 13/13 再次全绿、逐支同值**（§10.5.1）。
 - 修订：**v1.1（17:13）** —— 按主理人 17:10 的修正把「绿」的定义改为 5 条并加入**引擎噪声白名单 W1~W4**（§1.2/§1.2.1）；把 `audit_project.py` 的孤立脚本基线由 0 **更正为 1**（§2.3，先前那次测量落在 `998d95f` 误删该文件的窗口里）；补 §10 第一批独立复跑（含 2 条红）。
 - 修订：**v1.2（17:45）** —— 补**第二批**（§10.4，R13/R14 双绿）与**最终全量复跑**（§10.5，13 支 + 回归链 + L0 全绿）；§5 门控 **27 个勾选项全部打好**（5 条门控逐条给结论）；R1/R3/R6/R13/R14/R17/R19 标已解，新增 **R18 = C-1**（唯一遗留 CONCERNS）、**R20**（并发敏感断言）；§1.4 新增**并发禁令**（同一工作区禁止并发跑探针 → 并发假红记 FLAKY）；最终判定由「FAIL（2 红）」→ **CONCERNS（非阻塞，建议放行）**。
+- 修订：**v1.3（17:48）** —— **C-1 已关闭**（`e0d9330` probe_modal_gate 22→**24**，`04fa1ed` README 同步）；我在 **`HEAD=3862b0f`** 串行独占复跑 13 支（**194 条断言全过**）+ 回归链 + `--quit`，**最终判定 CONCERNS → PASS**（§0、§10.6、§10.7；§7 R18 标已关闭）；三条 Sprint-2 记录保留（`DEBT-det0`／`p90/p99` 不当门槛／`probe_hud_pointer` 对照组 FLAKY-SENSITIVE）。
 - **每条记录都带命令、退出码、关键输出行与时间**；没有亲手跑过的数字不写「实测」。
 
 ---
 
 ## 0. 一句话结论（给主理人）
 
-> ## ✅ **最终判定：CONCERNS（非阻塞，建议放行）** —— 红项 0。签字仍归主理人/用户。
+> ## ✅ **最终判定：PASS（C-1 已关闭）** —— 红项 0、CONCERNS 0。签字仍归主理人/用户。
 >
-> **最终全量复跑（17:24–17:27 · `HEAD=5d0d627` · 串行）**：**13 支探针全 `exit 0`、`fail=0`**，断言合计 **192 条**（boot 35 / seed 5 / face 2 / hero 16 / sheets 10 / panel 12 / perf 6 / draw 3 / gate 22 / flash 29 / reset 32 / hud_pointer 15 / coverage 7）；回归链 `acceptance_probe` **PASS=34 FAIL=0 SKIP=2**、`forest_smoke` **64/0**、`skill_cast` **q/e/r=true**；`--quit` 退出 0 且 **`SCRIPT ERROR` = 0**；`audit_project.py` **脚本 64 / 孤立 1**（仅既有的 `scripts/sprite_stack.gd`）；**`tasklist | grep -i godot` 无残留**。
-> **门控 5 条**：门控 1 ✅（探针全绿，BLK-1 四判据全满足 → **建议关闭**）／门控 2 ✅（5 支代码 Story 各有探针且**同一次复跑**内全绿）／门控 3 ⚠️（QA 侧 = 本行 CONCERNS；设计侧待 design-strategist 终版复签）／门控 4 ✅（`--quit` 0 错、无新增孤立脚本）／门控 5 ⚠️（`tools/probes/` 干净；`scripts/forest_battlefield.gd` 等**不属 Sprint-1 的旧改动**仍在工作区 → 由主理人裁）。
-> **第一批 2 条红已全部闭合**：`probe_face_snapshot` 1/1 → **2/0**（`8caabe1` 重录 +7/-0；`6a82e63` 再 +3/-0）【R14 ✅】；`acceptance_probe` 28/2 → **34/0/2**（`07230f9` 补「先选卡」+ 4 条新断言）【R13 ✅】。原 R1（S0-03 无探针）→ `probe_reset_run_state` **32/0** ✅；原 R3（S0-14 无法在 headless 造鼠标）→ `probe_hud_pointer` **15/0**（`set_pointer_override` + `parse_input_event` + 对照组）✅；`tools/probes/README.md` 已入库并逐条复核（13/13 期望数字相符）✅。
-> **唯一遗留 = C-1**：`AC-UX-04` 的 6 键里只逐键打了 `1`；「卡片开着时 `Esc` 仍可暂停 / 空格不開波」**无自动化断言**（§7 R18）。不阻断——`main_input.gd` 是**显式放行**（`key != KEY_ESCAPE`）不是漏网，只是下次谁改这条 `if` 会静默吃掉 → 建议 Sprint-2 补 1 条（约 15 分钟）。
-> **并发干扰（如实记，已记 FLAKY 不是 FAIL）**：主理人与我的批次撞车那次，`probe_forest_seed_coverage` exit 1（**无 FAIL 行**）、`probe_hud_pointer` 14/1（对照组 `_attack_cd` 仍 `0.0`）；**串行单独重跑**后 3×15/0、7/0，我这边 15/0 —— 已写进 §1.4 禁令（**跑前 `tasklist | grep -i godot` 必须无输出、串行不并发**）与 §7 R20（Sprint-2 建议对照组改轮询等物理帧）。
-> **Sprint-2 技术债 2 条**：`DEBT-det0`（W1 `det == 0` ×16 每次载主场景刷屏且会掩盖真错）＋「`probe_perf` 的 p90/p99 不可当门槛，要独占跑」。
+> **判定锚点：`HEAD=3862b0f`**（含 `e0d9330` probe_modal_gate +2 条 = 关 C-1、`04fa1ed` README 22→24、`a5c28dc` pixel-grove 道具）。
+> **最终全量复跑（17:46:50–17:47:43 · 串行 · 跑前 `tasklist | grep -i godot` 无输出）**：**13 支探针全 `exit 0`、`fail=0`**，断言合计 **194 条**（boot 35 / seed 5 / face 2 / hero 16 / sheets 10 / panel 12 / perf 6 / draw 3 / gate **24** / flash 29 / reset 32 / hud_pointer 15 / coverage 7）；`probe_perf` `frames=600 median=6.90ms mean=6.87 p90=7.70 p99=8.30 max=8.73`（golden 6.89，偏 0.1%）；回归链 `acceptance_probe` **PASS=34 FAIL=0 SKIP=2**、`forest_smoke` **64/0**、`skill_cast` **q/e/r=true**；`--quit` 退出 0 / **`SCRIPT ERROR` = 0**；`audit_project.py` **脚本 64 / 孤立 1**（仅既有的 `scripts/sprite_stack.gd`）；`tasklist` **无残留**；`forest_seed_coverage.json` 已还原。
+> **三条锚点的结论一致**：`5d0d627`（17:24，192 条）→ `a5c28dc`（17:42，192 条，逐支同值；`forest_map.json` 改动**未**改黄金 md5）→ `3862b0f`（17:46，**194 条**，多出 C-1 的 2 条）。**没有任何一次出现非并发红。**
+> **门控 5 条**：门控 1 ✅（探针全绿；BLK-1 四判据全满足 → **建议关闭**）／门控 2 ✅（5 支代码 Story 各有探针，同一次复跑内全绿）／门控 3 ✅ **QA = PASS ／ 设计 = PASS（待 design-strategist 终稿入库）** ／门控 4 ✅（`--quit` 0 错、无新增孤立脚本）／门控 5 ⚠️（`tools/probes/` 干净；只差主理人提交 docs 与 7 个 `.uid`）。
+> **第一批 2 条红已全部闭合**：`probe_face_snapshot` 1/1 → **2/0**（`8caabe1` +7/-0；`6a82e63` +3/-0）【R14 ✅】；`acceptance_probe` 28/2 → **34/0/2**（`07230f9` 补「先选卡」+ 4 条新断言）【R13 ✅】。R1（S0-03 无探针）→ `probe_reset_run_state` **32/0** ✅；R3（S0-14 headless 造不出鼠标）→ `probe_hud_pointer` **15/0**（`set_pointer_override` + `parse_input_event` + 对照组）✅；`tools/probes/README.md` 已入库并逐条复核（13/13 期望数字相符）✅。
+> **C-1 已关闭（`e0d9330`，Sprint-1 内）**：`probe_modal_gate` 22 → **24**，新增 `卡片開著時 Esc 仍可暫停（time_scale 1→0），再按一次恢復 0→1（白名單放行，C-1）` 与 `卡片開著時 空格不開波（state 仍 PREP=0、cards 仍 visible，C-1）`；我独占复跑 **24/0**、退出 0、噪声仍 W1 16 + W2 11 + W4 2。→ §7 R18 标「已关闭（Sprint-1 内）」。
+> **并发干扰（如实记，已记 FLAKY 不是 FAIL）**：主理人与我的批次撞车那次，`probe_forest_seed_coverage` exit 1（**无 FAIL 行**）、`probe_hud_pointer` 14/1（对照组 `_attack_cd` 仍 `0.0`）；**串行单独重跑**后 3×15/0、7/0 —— 已写进 §1.4 禁令（**跑前 `tasklist | grep -i godot` 必须无输出、串行不并发**）与 §7 R20。
+> **留给 Sprint-2 的 3 条（都不阻断）**：① `DEBT-det0`（W1 `det == 0` ×16 每次载主场景刷屏且会掩盖真错）；② `probe_perf` 的 `p90/p99` 不可当门槛（要独占跑）；③ `probe_hud_pointer` 的对照组断言 `FLAKY-SENSITIVE`（建议改轮询等物理帧）。
 > 另：`tools/` 里 4 支旧探针会挂死或带既有 FAIL（§2.6），不能直接进 CI；`tools/README.md` §4 的自报漏了它们的"不健康"。
 
 ---
@@ -231,7 +234,7 @@
 | S0-10 | `probe_talent_panel.gd` | 0 | `[PANEL PASS] hero/selected 逐欄相等` / `[PANEL] RESULT pass=12 fail=0` | 🟢 |
 | S0-11 | `probe_perf.gd` | 0 | `[PERF PASS] 中位數偏離黃金值 < 50%（golden=6.89ms now=6.90ms，偏離 0.1%）` / `[PERF] RESULT pass=6 fail=0` | 🟢（10s） |
 | S0-12 | `probe_draw.gd` | 0 | `[DRAW] VERDICT DRAW_CALLED · HELPER_OK · _draw calls=2 · helper calls=2` / `[DRAW] RESULT pass=3 fail=0` | 🟢 → **G-1 定论：方案 A 成立** |
-| S0-06 | `probe_modal_gate.gd`（在制品/已提交） | 0 | `[GATE PASS] shop_panel 欄位尚未存在時，modal_lock_layer() 不會誤報 shop（向前兼容）` / `[GATE] RESULT pass=22 fail=0` / `[GATE] PASS` | 🟢（22 项） |
+| S0-06 | `probe_modal_gate.gd` | 0 | `[GATE PASS] shop_panel 欄位尚未存在時，modal_lock_layer() 不會誤報 shop（向前兼容）` / `[GATE] RESULT pass=24 fail=0` / `[GATE] PASS` | 🟢（**24** 项：原 22 + `e0d9330` 的 Esc/空格 2 条） |
 | S0-13 | `probe_forest_seed_coverage.gd` | **未跑** | — | 会重写 `tools/probes/forest_seed_coverage.json`（含 `generated_at`）→ 留给收尾复跑 |
 
 > 早期信号 = 全部 🟢，且 `probe_boot` 在代码落地后仍 35/0。**但这不算通过**——§6 的正式"工程自报 / QA 独立复跑 / 差异"三列在 Sprint-1 收尾时逐条补全（要含：重录类探针的第二次 run、`probe_forest_seed_coverage`、`probe_hud_pointer`、`probe_reset_run_state`（若新建））。
@@ -352,7 +355,7 @@
 ### 3.8 `S0-06` 模態 gate 补锁（代码；债-09 第二半 + R-UX-3）
 
 **前置**：主场景 `res://scenes/main.tscn` 可 headless 实例化；`main_panels.modal_lock_layer()` / `modal_lock_active()` 为唯一判定点；`main.gd` 注入 `skill_runtime.modal_gate`；`crystal_active.gd` **不存在**（D-01：本期不验）。R-UX-3 白名单最终 **6 键**：`1`/`2`/`3`/`4`/`空格`/`Esc`（**不含 `=`**，D-03）。
-**证据路径**：`tools/probes/probe_modal_gate.gd`（工程在制品，早期抽跑 22/0）；回归 `probe_boot`、`acceptance_probe`、`forest_smoke`。
+**证据路径**：`tools/probes/probe_modal_gate.gd`（`194e60b` 22 条 → `e0d9330` **24 条**，含 Esc/空格）；回归 `probe_boot`、`acceptance_probe`、`forest_smoke`。
 
 | ID | 步骤 | 期望（数值化） | 边界 / 反例 | 严重度 |
 |---|---|---|---|---|
@@ -367,6 +370,8 @@
 | TC-06-09 | 侧边面板也封 | 背包开（`inventory.is_open()`）/ 星盘开（`talent_panel.visible`）时 `cast("Q")==false`；且 `I/K/H` 仍可切面板（不把自己锁死） | 侧边面板漏封 → `cast` 能偷按出技能 | Critical |
 | TC-06-10 | `_on_wave_cleared` / `_on_card_picked` 一字未改 | `git diff <S0-06 commit>^ <commit> -- scripts/main.gd`：这两个函数的行改动 == 0（GDD R-1 硬要求） | 顺手改了排程 → R-UX-1 冲突 | Critical |
 | TC-06-11 | 回归 | `probe_boot` 35/0；`acceptance_probe` **须先按 §7 R13 更新**（当前 28/2，见 §10）；`forest_smoke` `64/0`；`audit_project.py` 孤立 ≤1 且只允许 `sprite_stack.gd` | — | Critical |
+
+> **S0-06 的用例覆盖状态（17:48 终值）**：TC-06-01/02/03/07/08/09 全由 `probe_modal_gate` 覆盖（24 条，`pass=24 fail=0`）；TC-06-04 里**逐键实打**的是 `1`（卡片开着不切元素）、`I`/`K`（不开面板，`acceptance_probe` 4 条）、**`Esc`（卡片开着仍可暂停、再按恢复）**、**空格（卡片开着不開波、卡片不被收起）** —— 后两条正是 `e0d9330` 为关 C-1 加的；`Q/E/R/F/G/V` 由 TC-06-03 的 `cast()` 闸 + 22 条里的 `卡片開著時 Q/E/R/F/G/V 全封` 覆盖。TC-06-05（`=`）已在 `194e60b` 落地（`main_input.gd` 已无 `KEY_EQUAL`），`probe_modal_gate` 无 `=` 专条但白名单里已不存在该键 → **读码结论**；TC-06-11 的 `acceptance_probe` 已更新为 **34/0/2**（`07230f9`）。
 
 ### 3.9 `S0-04` E-9（dead 截可播帧数，**不动 `hframes`**）
 
@@ -417,7 +422,7 @@
 | TC-03-06 | `on_theme_chosen` 语义 | `first_wave_started==false` 时调 `_campaign.on_theme_chosen(<可用 theme>)` → `_reset_run_state()` 被执行 1 次（可用计数/或先置脏 state 后验 `run_gold==start_gold()`）；`first_wave_started==true` 时 → 早退，**脏状态不被重置**（`run_gold` 保持 999） | **边界**：`on_theme_chosen` 是否应重置 `run_gold`？D-02 只列"既有重置项"。若工程刻意不重置 → 以"`run_gold` 不被 `_reset_run_state` 以外的码改动"为通过，并记 **CONCERNS** 请工程在提交信息写明取舍 | Major |
 | TC-03-07 | D-02 预留注释 | 函数尾部两行具名注释存在：`# M7 cd_left → S4-02`、`# M9 run_boost → S5-04`（grep 命中） | 没留 → Sprint-2 又要改签名/找位置 | Minor |
 | TC-03-08 | 不夹带（I-26） | `git show --stat <commit>` 只有 `scripts/main_campaign.gd`（若探针新增/`main.gd` 一行 hook 属必要，须在提交信息说明） | 顺手改了数值/别的脚本 → 违反 I-26 | Major |
-| TC-03-09 | 回归 | `probe_boot` 35/0；`acceptance_probe` `30/0/2`（`清單3-回到PREP`、`清單4-水晶碎裂/修復`）；`probe_modal_gate` 22/0 | — | Critical |
+| TC-03-09 | 回归 | `probe_boot` 35/0；`acceptance_probe` `34/0/2`（`清單3-回到PREP`、`清單4-水晶碎裂/修復`）；`probe_modal_gate` 24/0 | — | Critical |
 
 ### 3.12 `S0-14` HUD 指標守衛（`hud.is_pointer_over_ui()`，U-1）
 
@@ -450,7 +455,7 @@
 | 3 | 开机自检 | `… -s tools/probes/probe_boot.gd` | 退出 0；`RESULT pass=35 fail=0` |
 | 4 | 本 Story 专属探针 | 见 §3 对应证据路径 | 退出 0；`fail=0`；含 `RESULT` 行 |
 | 5 | 英雄动画回归 | `… -s tools/probes/probe_hero_anim.gd` | 退出 0；`pass=16 fail=0` |
-| 6 | 模态门回归（S0-06 起） | `… -s tools/probes/probe_modal_gate.gd` | 退出 0；`pass=22 fail=0` |
+| 6 | 模态门回归（S0-06 起） | `… -s tools/probes/probe_modal_gate.gd` | 退出 0；`pass=24 fail=0`（`e0d9330` 起；之前是 22） |
 | 7 | 主玩法回归 | `… res://tools/acceptance_probe.tscn` | 退出 0；`PASS=34 FAIL=0 SKIP=2`（**新基线**，`07230f9` 起；S0-06 之前是 30/0/2） |
 | 8 | 森林回归 | `… res://tools/forest_smoke.tscn` | 退出 0；`checks=64 fails=0 ALL PASS` |
 | 9 | 静态审计 | `python tools/audit_project.py` | 退出 0；`孤立 ≤ 1` 且只允许 `scripts/sprite_stack.gd` |
@@ -502,21 +507,21 @@
 
 | # | 可勾选条目 | 验证人 | 证据路径 | 状态 |
 |---|---|---|---|---|
-| 2.1 | `S0-06` 有探针（`probe_modal_gate`）且退出 0、`fail=0` | quality-lead | `tools/probes/probe_modal_gate.gd` | ✅ 17:08 复跑 `pass=22 fail=0`、退出 0（`194e60b` 已入库）；stderr 16 条 `det == 0` + 11 条 `Bone2D` 属 W1/W2 |
+| 2.1 | `S0-06` 有探针（`probe_modal_gate`）且退出 0、`fail=0` | quality-lead | `tools/probes/probe_modal_gate.gd` | ✅ 17:08 首跑 `pass=22 fail=0`、退出 0（`194e60b`）→ **17:46 终跑 `pass=24 fail=0`**（`e0d9330` 加 Esc/空格 2 条，关 C-1）；stderr 16 条 `det == 0` + 11 条 `Bone2D` + 2 条 RID 属 W1/W2/W4 |
 | 2.2 | `S0-04` 由 `probe_hero_anim` 守门（`_play_frames("dead")==4`、`hframes==8`、0.4s）且绿 | quality-lead | `probe_hero_anim.gd` | ✅ 17:08 复跑 `pass=16 fail=0`（含 `死亡總時長 = 4 幀 / 10 fps = 0.4 s（±1 幀）`、`_play_frames("idle") == 8`） |
 | 2.3 | `S0-05` 有探针守门：`flash_scale=0` 恒白不建 tween、`hurt` 期间 0 呼叫 | quality-lead | `tools/probes/probe_flash.gd`（**`8caabe1` 已入库**） | ✅ 17:19 复跑 **`RESULT pass=29 fail=0`**、退出 0（29 项覆盖 §3.10 TC-05：0.33s 节流/每节点独立/`_flash_tween` meta/hurt 守衛/3 呼叫端+1 薄转发） |
 | 2.4 | `S0-03` 有探针守门（原「当前无指定」，R1） | quality-lead | `tools/probes/probe_reset_run_state.gd`（**`51af9c1` 已入库，225 行 / 32 条**） | ✅ 17:25 复跑 **`[RESET] RESULT pass=32 fail=0`**、退出 0（§10.5）：2 条只呼 `_reset_run_state()` + 全档只有 1 处 `host.state = host.State.PREP` + `reset_run` 先于 `apply_equipment` + 7 条弄脏后 `begin_run` 归零 + 4 条 `on_theme_chosen` 归零 + M7/M9 钩子是**注释**且代码不含 `crystal_active`/`run_boost` |
 | 2.5 | `S0-14` 有探针（`probe_hud_pointer`）且绿，且含「注入钩子」 | quality-lead | `tools/probes/probe_hud_pointer.gd`（**`6a82e63` 已入库，134 行 / 15 条**） | ✅ 17:26 复跑 **`[HUD-PTR] RESULT pass=15 fail=0`**、退出 0；**注入钩子已落地**：`hud.set_pointer_override(pos, enabled)`（headless 驱动指针）+ `parse_input_event` 真送鼠标左键；**含对照组**（`指標在 HUD 上按左鍵 → 不進近戰分支（_attack_cd 仍 0）` / `對照組：指標離開 HUD 後按左鍵 → 近戰打出去（_attack_cd > 0）`）→ R3 解除 |
-| 2.6 | 上述 5 支探针在**同一次收尾复跑**中全 `exit 0 + fail=0`（不只是各跑一次记个数字） | quality-lead | §6 复跑表、§10.5 | ✅ **17:24–17:27 同一次收尾复跑（`HEAD=5d0d627`）**：`probe_modal_gate 22/0`、`probe_hero_anim 16/0`、`probe_flash 29/0`、`probe_reset_run_state 32/0`、`probe_hud_pointer 15/0`，全部退出 0 |
+| 2.6 | 上述 5 支探针在**同一次收尾复跑**中全 `exit 0 + fail=0`（不只是各跑一次记个数字） | quality-lead | §6 复跑表、§10.5 | ✅ **17:46:50–17:47:43 同一次串行复跑（`HEAD=3862b0f`）**：`probe_modal_gate 24/0`、`probe_hero_anim 16/0`、`probe_flash 29/0`、`probe_reset_run_state 32/0`、`probe_hud_pointer 15/0`，全部退出 0 |
 
 ### 门控 3 · 双签（QA 独立复跑 PASS + 设计评审 PASS）
 
 | # | 可勾选条目 | 验证人 | 证据路径 | 状态 |
 |---|---|---|---|---|
-| 3.1 | quality-lead 独立复跑结论 = PASS（或 CONCERNS 经用户书面豁免） | quality-lead | 本文 §6、§7、§10 | ⚠️ **最终判定 = CONCERNS（非阻塞，可放行）**：第一批 2 红（R13 `acceptance_probe` 28/2、R14 `probe_face_snapshot` 1/1）**均已修并复跑转绿**；`HEAD=5d0d627` 全量 13 支探针 + 3 支回归链 + `--quit` + `audit` **全绿**（§10.5）。**唯一遗留 CONCERNS = C-1**：`AC-UX-04` 的「卡片开着时 `Esc` 仍可暂停 / 空格不開波」两条**无自动化断言**（`probe_modal_gate` 22 条只逐键打了 `1`；`acceptance_probe` 的 `清單4-Esc暫停` 是在卡片**已收起**后按的）→ 建议 Sprint-2 补 1 条 |
-| 3.2 | design-strategist 设计评审最终判定 = PASS（原「PASS（有條件）」，Sprint-1 收尾已出 PASS 最终版） | design-strategist | `05-sprint-01-design-review.md` §1/§6（主理人 17:4x：**PASS 最终版已写、待他提交**） | ⚠️ 文档已出 PASS 最终版、**待提交入库**；设计侧签字由他给（不是我签）——我的证据包已备齐：§10.4 的 4 条 AC-UX-04 断言 + §10.5 #12 的 AC-UX-06 前半 15 条 |
+| 3.1 | quality-lead 独立复跑结论 = PASS（或 CONCERNS 经用户书面豁免） | quality-lead | 本文 §6、§7、§10 | ✅ **最终判定 = PASS（`HEAD=3862b0f`，C-1 已关闭）**：第一批 2 红（R13 28/2、R14 1/1）均已修并复跑转绿；**13 支探针 194 条断言全过** + `acceptance_probe 34/0/2` + `forest_smoke 64/0` + `skill_cast q=e=r=true` + `--quit` 0 错 + `audit` 孤立 1 + 无残留（§10.6/§10.7）；`probe_modal_gate` 22 → **24/0**（Esc/空格两条，`e0d9330`）关掉原 C-1 |
+| 3.2 | design-strategist 设计评审最终判定 = PASS | design-strategist | `05-sprint-01-design-review.md` **v2.1** §1「PASS（最终）」/§6.3 | ✅ **PASS（无留白）**（他 17:4x 回：§6.3 `AC-UX-04` = PASS、§6.1 非阻断留白 = 0、§6.2/§6.6 的 `probe_modal_gate` 22→24；与我 §10.6 同一口径）；文档 v2.1 **待主理人提交入库** |
 | 3.3 | D-01/D-02/D-03 三条口径修正是否已进 `05-sprint-01-plan.md` / `04-epics-stories.md` | 主理人 | 对应文件 | ⚠️ D-01/D-02 已被代码吸收（`probe_modal_gate` 断 `modal_lock_layer()`、`probe_reset_run_state` 断 `run_bonus` 清空、`main_input.gd` 已删 `KEY_EQUAL`）；**文档侧三处 7 键残留**（`03-architecture-review.md:292`、`adr/ADR-006:311`）已由 design-strategist 报主理人，不阻断 |
-| 3.4 | `AC-UX-04`（S0-06）／`AC-UX-06` 前半（S0-14）两条抽查通过记录 | design-strategist 复签 | 设计评审 §6 | ⚠️ **证据已齐、待 design-strategist 复签**：`AC-UX-04` → `acceptance_probe` 4 条新断言（`清單4-L4卡片開著I無效`/`清單4-L4卡片開著K無效`/`清單4-L4層名為cards`/`清單4-按1選卡收起面板`）＋ `probe_modal_gate` 22 条；`AC-UX-06` 前半 → `probe_hud_pointer` 15 条（含对照组 `_attack_cd > 0`） |
+| 3.4 | `AC-UX-04`（S0-06）／`AC-UX-06` 前半（S0-14）两条抽查通过记录 | design-strategist 复签 | 设计评审 §6 | ✅ **已复签**：`AC-UX-04` = PASS（无留白，含 `e0d9330` 的 Esc/空格 2 条）；`AC-UX-06` 前半 = 过他签（`probe_hud_pointer` 15 条含对照组 `_attack_cd > 0`）。我的证据包：§10.4 的 4 条 + §10.5 #12 的 15 条 + §10.7 的 2 条 |
 
 ### 门控 4 · 无新增 SCRIPT ERROR / 无新增孤立脚本
 
@@ -567,7 +572,7 @@
 | `audit_project.py` | 孤立 0（我 16:52 记，已作废） | **`脚本 64，孤立 1: ['scripts/sprite_stack.gd']`**；`未命中 1154 / 65.4 MB`（17:12） | ⚠️ **基线更正**（16:52 那次落在误删窗口里）；真实基线 1 |
 | `--quit` | 未见书面数 | 退出 0；`SCRIPT ERROR` 0；尾 2 行噪声 | — |
 
-### 6.2 Sprint-1 探针（第一批 17:08–17:12 `HEAD=ac32ea9` + S0-05 在制品 → 第二批 17:19–17:20 `fcddb30` → **最终 17:24–17:27 `HEAD=5d0d627`**）
+### 6.2 Sprint-1 探针（第一批 17:08–17:12 `HEAD=ac32ea9` + S0-05 在制品 → 第二批 17:19–17:20 `fcddb30` → 最终 17:46 `HEAD=3862b0f`：**194 条断言全过**）
 
 | Story | 工程自报 | 早期抽跑（16:52–16:58，参考） | **正式 QA 复跑（17:08–17:12）** | 差异 / 判定 |
 |---|---|---|---|---|
@@ -578,7 +583,7 @@
 | S0-11 | `56c75a9`「median 6.89ms」 | `now=6.90ms` | ✅ `pass=6 fail=0`；`frames=600 median=6.88ms mean=6.87 p90=7.62 p99=7.92 max=8.42`，偏離 0.1% | 一致（±0.01ms 属噪声） |
 | S0-12 | `998d95f` | `VERDICT DRAW_CALLED · HELPER_OK`（calls=2） | ✅ `pass=3 fail=0`；`VERDICT DRAW_CALLED · HELPER_OK · _draw calls=2 · helper calls=2` | 一致 |
 | S0-13 | `b86452e` | 未跑 | ✅ `pass=7 fail=0`；`50 seeds → unique=50 fallback=0 invalid=0`（跑后已还原 json，只变 `generated_at`） | 一致 |
-| S0-06 | `194e60b` | `probe_modal_gate 22/0` | ✅ `pass=22 fail=0`、退出 0（`194e60b`） | 一致；**但把 `acceptance_probe` 打成 28/2（R13）** |
+| S0-06 | `194e60b` | `probe_modal_gate 22/0` | ✅ `pass=22 fail=0`、退出 0（`194e60b`）→ **17:46 终跑 `pass=24 fail=0`**（`e0d9330` 加 Esc/空格 2 条，关 C-1） | 一致；**但把 `acceptance_probe` 打成 28/2（R13，已修）** |
 | S0-04 | `f54a7d2` | 16/0 | ✅ `probe_hero_anim 16/0`（含 `_play_frames("idle")==8`、死亡 0.4s ±1 帧、`_play_frames("dead")==4`） | 一致 |
 | S0-05 | `8caabe1`（主理人转述在制品时 26/1，已修） | — | ✅ **17:19 复跑 `probe_flash` `RESULT pass=29 fail=0`、退出 0**（`HEAD=fcddb30`）；`probe_face_snapshot` 同步转绿 2/0 | 一致；29 项覆盖 TC-05 绝大部分 |
 | S0-03 | `51af9c1`（自报 `probe_reset_run_state 32/0`、`probe_boot 35/0`、`acceptance_probe 34/0/2`） | — | ✅ **17:25 复跑 `[RESET] RESULT pass=32 fail=0`、退出 0**（`HEAD=5d0d627`） | 一致；**R1 解除**（原「无指定探针」） |
@@ -598,11 +603,11 @@
 
 1. ✅ `git rev-parse --short HEAD` → `5d0d627`；`git status --short tools/ scripts/` → 只有 ` M scripts/forest_battlefield.gd`（**不属 Sprint-1 的旧改动，我没动**）+ `tools/*.gd.uid` 未跟踪（`aim/desktop_input/desktop_visual/difficulty_curve/full_campaign/pace/profiler` 7 个，属既有旧探针，`-s` 跑过就生成）；
 2. ✅ §3 的 13 支探针全部再跑（`probe_forest_seed` 比对不写、`probe_talent_panel` 连跑 2 次、`probe_forest_seed_coverage` 跑 1 次后 `git checkout --` 还原）；
-3. ✅ 5 支代码 Story 的探针：`probe_modal_gate 22/0`／`probe_hero_anim 16/0`／`probe_flash 29/0`／`probe_reset_run_state 32/0`／`probe_hud_pointer 15/0`；
+3. ✅ 5 支代码 Story 的探针：`probe_modal_gate 24/0`（`e0d9330` 后）／`probe_hero_anim 16/0`／`probe_flash 29/0`／`probe_reset_run_state 32/0`／`probe_hud_pointer 15/0`；
 4. ✅ §4.1 通用烟雾的**可 headless 部分**全跑（步骤 2/3/4/5/6/7/8/9）；步骤 1「提交面检查」逐提交核过 `git show --stat`（`51af9c1`/`6a82e63`/`8caabe1`/`07230f9` 均无 `scripts/sprite_stack.gd` 这类无关文件）；步骤 10 残留 ✅（见 6）；
 5. ✅ `python tools/audit_project.py` → `脚本 64，孤立 1: ['scripts/sprite_stack.gd']`；`--quit` → 退出 0 / `SCRIPT ERROR` 0 / `det == 0` 0；
 6. ✅ `tasklist | grep -i godot` → 17:27 复查**无输出**（17:25 曾见 1 个 `Godot_v4.7.2-stable_win64` PID 12472，非本批次——我的每次调用都收到了退出码；17:27 已消失）；
-7. ✅ §5 勾选 + §6.2 复跑列已填；**我给自己的结论 = CONCERNS（非阻塞，可放行）**，唯一遗留 = C-1（§10.5）。
+7. ✅ §5 勾选 + §6.2 复跑列已填；**我给自己的结论 = PASS**（v1.2 时为 CONCERNS，唯一遗留 C-1 已于 `e0d9330` 关闭、`HEAD=3862b0f` 复跑 `probe_modal_gate` **24/0**，见 §10.6/§10.7）。
 
 ---
 
@@ -627,7 +632,7 @@
 | **R15** | 🟡 中 | **`det == 0` ×16/次（`affine_invert`）** 已在白名单 W1，但它**掩盖真错**且每次载入主场景刷 16 条 `ERROR` | `probe_modal_gate`/`acceptance_probe`/`forest_smoke`/`skill_cast_probe` 各 16 条（17:08–17:11 实测） | 记 `DEBT-det0`，**Sprint-2 技术债候选**（不在 Sprint-1 修）；修完把 W1 从白名单删掉 |
 | **R16** | 🟡 中 | `sprite_stack.gd` 是**既有孤立脚本**（`2105c15` 上就无引用），我先前记的「孤立 0」是误删窗口里的假值 | 17:12 `audit_project.py`：`孤立 1: ['scripts/sprite_stack.gd']` | 门控 4 判据写死为「孤立 ≤1 且只允许 `sprite_stack.gd`」；要不要给它找个引用由主理人/工程定（不在 Sprint-1） |
 | **R17** | ✅ **已解（`51af9c1`/`6a82e63`/`5d0d627` 均已入库）** | 原状：`tools/probes/*.gd.uid` 10 个未跟踪（我 `-s` 实跑触发 Godot 生成） | `git ls-files tools/probes/ \| grep -c '\.uid$'` → **10**（`boot`/`draw`/`enemy_sheets`/`face_snapshot`/`forest_seed`/`forest_seed_coverage`/`hero_anim`/`modal_gate`/`perf`/`talent_panel`）；`tools/probes/` 工作区已干净 | 剩下 3 支新探针（`probe_flash`/`probe_hud_pointer`/`probe_reset_run_state`）**没有 `.uid`**、`tools/probes/` 也一样干净 → 低风险，下次被 `-s` 跑出来再入库即可 |
-| **R18 = C-1** | 🟡 中（**最终唯一遗留 CONCERNS**） | **`AC-UX-04` 白名单 6 键里只逐键打了 1 个**：卡片开着时 `Esc 仍可暂停`、`空格不開波` 两条**无自动化断言**。`probe_modal_gate` 22 条里键位只有 `1`/`I`/`K`；`acceptance_probe` 的 `清單4-Esc暫停`（`time_scale=0.000000`）是在卡片**已收起**之后按的 | `probe_modal_gate` 22 条 PASS 清单（§10.5）；`acceptance_probe` 断言序列 `清單4-按1選卡收起面板` → … → `清單4-Esc暫停` | **不阻断**：`main_input.gd` 的白名单是**显式放行**（`and key != KEY_ESCAPE`）而不是黑名单漏网，读码风险低；但**下次谁再改这条 `if`** 就可能把 `Esc`/空格一起封掉而无红。建议 Sprint-2 补 1 条（`probe_modal_gate` 加上「卡片开着按 `Esc` → `time_scale==0`」「卡片开着按空格 → `state` 仍 `PREP`」）——约 15 分钟 |
+| **R18 = C-1** | ✅ **已关闭（Sprint-1 内，`e0d9330`；17:46 复跑 `probe_modal_gate` `RESULT pass=24 fail=0`）** —— 原 🟡 中「最终唯一遗留 CONCERNS」 | 原状：`AC-UX-04` 白名单 6 键里只逐键打了 1 个 —— 卡片开着时 `Esc 仍可暂停`、`空格不開波` **无自动化断言**。`probe_modal_gate` 22 条里键位只有 `1`/`I`/`K`；`acceptance_probe` 的 `清單4-Esc暫停`（`time_scale=0.000000`）是在卡片**已收起**之后按的 | 修后新增 2 条（原文）：`[GATE PASS] 卡片開著時 Esc 仍可暫停（time_scale 1→0），再按一次恢復 0→1（白名單放行，C-1）`、`[GATE PASS] 卡片開著時 空格不開波（state 仍 PREP=0、cards 仍 visible，C-1）`；`04fa1ed` 同步 README 22→24；设计侧 `05-sprint-01-design-review.md` v2.1 §6.3 = **PASS（无留白）**、§6.1 非阻断留白 = **0** | **Sprint-1 内 CONCERNS 清零**。修法评审：Esc 做成复合断言并**按两次**把 `time_scale` 恢复 `1.0`（不污染后续断行），空格那条同时断 `state==0` 与 `cards.visible`（能抓「空格被当选择卡键把面板收掉」）→ 质量好，无需返工 |
 | **R19** | ✅ **已解（`5d0d627` `tools/probes/README.md` 167 行入库）** | 原状：门控 1.12「探针跑法与绿的判定要写进 `tools/probes/README.md`」是缺口 | 入库内容核对：§1 一页速查表（13 支探针 × Story × **期望 RESULT 尾行** × 黄金档 × 有无 `--write`）、§2.1「什么不算红」（W1/W2/W3/W4）、§3 五条坑（`class_name` 静态依赖 / `get_meta` 会喷 ERROR / 扫源码要先剥注释 / 会改状态的探针要自己归零）、§4 黄金档与 `--write` 表（含 `forest_seed_coverage.json` **跑完 `git checkout --` 还原**）、§5 素材生成器重跑顺序（`gen_pixel_ui` → `gen_ui_icons` → `recolor_boss_bar`，颠倒会静默丢 14 条图标 manifest + Boss 血条改色）、§6 同一回归链上的 4 支 | 我提的 4 条建议全部被吸收（W1~W4 白名单、`generated_at` 还原、`audit` 孤立 ≤1 判据、`acceptance_probe` 新基线 34/0/2）；**我复核了 README 里的每个期望数字与 17:24–17:27 实跑逐一相符**（13/13） |
 | **R20** | 🟡 中（**并发/负载敏感，非代码错 **） | `probe_hud_pointer` 的**对照组**断言对时序/负载敏感：`對照組：指標離開 HUD 後按左鍵 → 近戰打出去（_attack_cd > 0）`。**并发跑**（主理人与我的批次撞车）时实测出 **14/1**，唯一失败就是这条（`_attack_cd` 仍 `0.0`）；**串行单独跑连 3 次全 15/0** | 主理人 17:2x 并发那次 `14/1`（`— 0.0`）；随后串行 3×15/0；我在 17:26 串行跑亦 15/0（`parsed: _attack_cd > 0`） | 已记 **FLAKY（not FAIL）**，串行单证已销项（§1.4 并发规则）。**Sprint-2 建议**：对照组改成**轮询等待物理帧**（等 `_attack_cd > 0` 或超时 N 帧）而不是固定帧后取样；或把它标 `FLAKY-SENSITIVE` 只在串行时跑。**不要**因此把它从门控里删掉——它是防伪绿的那一条 |
 
@@ -706,6 +711,8 @@ tasklist | grep -i godot || echo "no godot process"
 | **17:24–17:27** | **最终全量独立复跑**（`HEAD=5d0d627`）：13 支探针 + `acceptance_probe` + `forest_smoke` + `skill_cast_probe` + `--quit` + `audit_project.py` + `tasklist` → **全绿** | **见 §10.5（最终判定 CONCERNS，1 条非阻塞遗留 C-1）** |
 | 17:26 | `python tools/audit_project.py`：`脚本 64，孤立 1`、`数据 17，孤立 0`、`素材 1844，未命中 1169 (65.4 MB)`、`重复组 48` | `audit_report.json` 未变（不带 `--json`） |
 | 17:27 | `tasklist \| grep -i godot` → 无输出（17:25 曾见 PID 12472 一个 `Godot_v4.7.2-stable_win64`，非本批次，两分钟后消失） | 无残留 |
+| 17:42–17:45 | **`a5c28dc` 上复跑确认**（它动了 `forest_map.json`）：13/13 全绿、逐支同值；`probe_forest_seed` 仍 5/0（黄金 md5 未变） | §10.5.1 |
+| 17:47 | `e0d9330`（probe_modal_gate +2，关 C-1）/`04fa1ed`（README 22→24）入库；**17:46:50–17:47:43 在 `HEAD=3862b0f` 独占串行全量复跑**：13/13 绿、**194 条**（gate **24**）+ `acceptance_probe 34/0/2` + `forest_smoke 64/0` + `skill_cast q/e/r=true` + `--quit` 0 错 + `audit` 孤立 1 + `tasklist` 无残留 | §10.6/§10.7，**判定 → PASS** |
 
 **本轮未做（如实声明）**：
 - 未跑 16 支"美术/角色/技能/节奏专项"逻辑探针（§2.4 末行 + `aim`/`desktop_*`/`difficulty_curve`/`full_campaign`/`pace`/`profiler`，与 Sprint-1 五支代码 Story 无交集）；
@@ -787,6 +794,8 @@ tasklist | grep -i godot || echo "no godot process"
 
 ### 10.5 **最终全量独立复跑**（17:24–17:27 · `HEAD=5d0d627`）
 
+> ⚠ 本节是 **v1.2 的锚点**（`probe_modal_gate` 还是 22 条、断言 192）。**v1.3 的最终锚点是 `HEAD=3862b0f`、194 条**（`e0d9330` 关 C-1）→ 见 **§10.7**；两次数值除 `probe_modal_gate` 22→24 外**逐支相同**。
+
 > 锚点：`5d0d627`（`docs(probes): 探针跑法与绿的判定 + 素材重跑顺序`）← `51af9c1`（S0-03）← `6a82e63`（S0-14）← `fcddb30` ← `07230f9` ← `8caabe1`。
 > 工作区：`tools/`、`scripts/` 下**只有 ` M scripts/forest_battlefield.gd`**（**不属 Sprint-1 的旧改动，我没动**）+ 7 个旧探针的 `.uid` 未跟踪；`tools/probes/` **干净**。
 > 环境：全部 `--headless`，`godot.cmd`，同一 shell 会话内一次跑完。
@@ -838,32 +847,30 @@ tasklist | grep -i godot || echo "no godot process"
 
 ### 10.6 最终判定
 
-**判定：CONCERNS（非阻塞，建议放行）** —— 不再有红项。
+**判定：PASS（C-1 已关闭，最终）** —— 红项 0、CONCERNS 0。**锚点：`HEAD=3862b0f`**（`e0d9330` C-1 补丁 + `04fa1ed` README 22→24 + `a5c28dc`）。下文表格的 2 处 ⚠️ 是「非我方可签项」，不是质量缺陷。
 
 | 维度 | 结论 |
 |---|---|
-| 门控 1（探针全绿 → BLK-1 关闭） | ✅ 13 支探针全 `exit 0 + fail=0`，24 条断言类别逐 Story 有守门（§5 门控 1 全绿） |
-| 门控 2（五个代码 Story 各有探针守门且绿） | ✅ 5/5：`probe_modal_gate`(S0-06)、`probe_hero_anim`(S0-04)、`probe_flash`(S0-05)、`probe_reset_run_state`(S0-03)、`probe_hud_pointer`(S0-14)，且**同一次复跑**内全绿 |
-| 门控 3（双签） | QA 侧 = **CONCERNS（本行）**；设计侧 = 待 design-strategist 把「有條件 PASS」更新为终版（证据已备：§10.4 的 4 条 + §10.5 #12） |
-| 门控 4（无新增 SCRIPT ERROR / 无新增孤立脚本） | ✅ `--quit` 0 错；孤立恒为 1（`scripts/sprite_stack.gd`，既有） |
-| 门控 5（工作区干净） | ⚠️ `tools/`、`scripts/` 下只剩**不属 Sprint-1 的旧改动**（`scripts/forest_battlefield.gd`）与 7 个旧探针 `.uid`；`tools/probes/` 干净、`generated_at` 已还原；**是否要把那些旧改动并进 Sprint-1 由主理人裁** |
+| 门控 1（探针全绿 → BLK-1 关闭） | ✅ 13 支探针全 `exit 0 + fail=0`（**194 条**，`probe_modal_gate` 24）；BLK-1 四判据全满足 → 建议主理人签字关闭 |
+| 门控 2（五个代码 Story 各有探针守门且绿） | ✅ 5/5：`probe_modal_gate`(S0-06，24/0)、`probe_hero_anim`(S0-04，16/0)、`probe_flash`(S0-05，29/0)、`probe_reset_run_state`(S0-03，32/0)、`probe_hud_pointer`(S0-14，15/0)，**同一次串行复跑**内全绿 |
+| 门控 3（双签） | ✅ **QA = PASS（本行）／设计 = PASS（待 design-strategist 终稿入库）**；证据已备：§10.4 的 4 条 AC-UX-04 断言 + §10.5 #12 的 15 条 AC-UX-06 前半 + §10.7 的 Esc/空格 2 条 |
+| 门控 4（无新增 SCRIPT ERROR / 无新增孤立脚本） | ✅ `--quit` 退出 0 / `SCRIPT ERROR` 0 / `det == 0` 0；`audit` 孤立恒为 1（`scripts/sprite_stack.gd`，既有） |
+| 门控 5（工作区干净） | ⚠️ 非我方可签：`docs/studio/*.md` 待主理人提交、7 个旧探针 `.uid` 待 `--import` 后入库；**`tools/probes/` 干净**、`generated_at` 已还原、`scripts/`/`assets/`/`data/` 干净 |
 
-**唯一遗留 CONCERNS = C-1（`AC-UX-04` 的 `Esc`／空格无自动化断言）**：详见 §7 R18。不阻断放行，建议 Sprint-2 补 1 条（约 15 分钟）。
-**另记 2 条 Sprint-2 技术债（不在 Sprint-1 修）**：`DEBT-det0`（W1 的 16 条 `det == 0` 每次载主场景刷屏，且会掩盖真错）、`p90/p99 不可当门槛`（§10.5 注）。
+**C-1（原「唯一遗留 CONCERNS」）→ ✅ 已关闭（`e0d9330`，Sprint-1 内）**：`probe_modal_gate` 22 → **24**（Esc 复合断言 + 空格不開波），我独占复跑 `[GATE] RESULT pass=24 fail=0`、退出 0，噪声仍 W1 16 + W2 11 + W4 2（无 W3 这一次）。详见 §10.7。**Sprint-1 内 CONCERNS 清零。**
+**留给 Sprint-2 的 3 条（都不阻断，不在 Sprint-1 修）**：① `DEBT-det0`（W1 的 16 条 `det == 0` 每次载主场景刷屏，且会掩盖真错）；② `probe_perf` 的 `p90/p99` 不可当门槛（要独占跑，§10.5 注）；③ `probe_hud_pointer` 的**对照组断言** `FLAKY-SENSITIVE`（并发时偶发 14/1，串行 3 次全 15/0；建议改轮询等物理帧，§7 R20）。
 **放行仍须用户签字** —— 我的判定是建议性门控（advisory），最终由主理人/用户决定。
 
 ---
 
-### 10.7 C-1 的现场核验（17:47 · **工作区未提交**的 `probe_modal_gate.gd`）
+### 10.7 C-1 的关闭与复跑（`e0d9330` + `04fa1ed`，17:47 现场核验 → 17:48 入库后复跑）
 
-17:47 我看到 engineering-lead 正在工作区补 C-1（`git diff tools/probes/probe_modal_gate.gd`：**新增 2 条断言**，源码注释写 `關 C-1／QA R18`）：
+- 17:47 我先在**工作区未提交**的 `probe_modal_gate.gd` 上试跑：`[GATE] RESULT pass=24 fail=0`、退出 0（22 → 24）。
+- 随后 `e0d9330 test(modal-gate)` 入库、`04fa1ed docs(probes)` 把 README §1 表的 `probe_modal_gate` 22 → 24。
+- **17:46:50–17:47:43 我在 `HEAD=3862b0f` 独占串行全量复跑**：13/13 绿、断言 **194 条**（gate 24），回归链 `acceptance_probe 34/0/2` / `forest_smoke 64/0` / `skill_cast q=e=r=true`、`--quit` 0 错、`audit` 孤立 1、`tasklist` 无残留。
+- 两条新断言（原文）：
+  - `[GATE PASS] 卡片開著時 Esc 仍可暫停（time_scale 1→0），再按一次恢復 0→1（白名單放行，C-1）`
+  - `[GATE PASS] 卡片開著時 空格不開波（state 仍 PREP=0、cards 仍 visible，C-1）`
 
-- `[GATE PASS] 卡片開著時 Esc 仍可暫停（time_scale 1→0），再按一次恢復 0→1（白名單放行，C-1）`
-- `[GATE PASS] 卡片開著時 空格不開波（state 仍 PREP=0、cards 仍 visible，C-1）`
-
-我对**工作区版本**串行试跑：`[GATE] RESULT pass=24 fail=0`、退出 0（**22 → 24 条**）。
-
-**我的评审**：修法对 —— ① `Esc` 按**两次**并在跑完恢复 `time_scale = 1.0`，不会把"暂停"带进后续断言（这正是我 §3.8 TC-06-04 写的边界）；② 空格那条同时断 `state == 0` 与 `cards.visible`，能抓"空格被当成选卡键把面板收掉"这个更隐蔽的错法。
-
-**⚠ 该补丁此刻未提交** → 本文 §10.6 的判定仍按**已入库**的 22 条锚点（`HEAD=a5c28dc`）写 **CONCERNS**。
-**一旦它入库且我复跑 `24/0`，C-1 关闭 → 我的最终判定可从 CONCERNS 升级为 PASS**（届时只剩：Sprint-2 技术债 2 条 + 门控 3.2 设计签字 + 门控 5 主理人提交文档/`.uid` —— 都不是我方可签项）。
+**我的评审（为什么这两条写得好）**：① `Esc` 做成**复合断言**并**按两次**把 `time_scale` 恢复 `1.0`，不会把"暂停"带进后续断言（正是 §3.8 TC-06-04 写的边界条件）；② 空格那条同时断 `state == 0` 与 `cards.visible`，能抓「空格被当成选卡键把面板收掉」这个更隐蔽的错法；③ 断言带 `cards.visible=%s` 的现场值，红了能直接读出来。
+**判定影响**：C-1 关闭 → §10.6 判定 **CONCERNS → PASS**；§7 R18 标「已关闭（Sprint-1 内）」。
