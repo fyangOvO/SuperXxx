@@ -3,8 +3,8 @@
 - 文件編號：`STAGE3-ARCH` / `docs/studio/03-architecture-review.md`
 - 評審日期：2026-12-24　·　評審人：程基岩（engineering-lead）　·　**自評**（無第二人，故所有「通過」皆為自我審查，非獨立複核）
 - 被評對象：`docs/studio/03-architecture.md`（13 章）＋ `docs/studio/adr/ADR-001` ~ `ADR-006`（6 份）
-- 評審基線：`git 81d7e75`（`docs/studio` 三份 GDD、`02-art-bible-v2.md` v2.1 已落盤；工作區乾淨，本輪 8 份技術文件為未提交新檔；**art-director 的 `03-accessibility-spec.md` 於本輪同期落盤並已納入對讀**，見 X-9／§10）
-- 版本：v1.2（v1.1 依 `03-accessibility-spec.md` 的 C-3／C-4 做 2 處自我更正；**v1.2 落用戶三項裁定：BLK-4 = `C` 鍵 ＋ HUD 水晶技能按鈕、G-6／C-3／C-4 = 採納 `Access` autoload ＋ `user://ui.cfg[access]`（C-19 生效）、C-5 = 路線 A（見 §9）**）
+- 評審基線：`git 81d7e75` → Phase 4 預製作期間 `c0b9b6c`／`98f35d0`／`615ca72` 三條提交後，本輪再納入 **`04-ux-spec.md`（design-strategist，737 行）** 與 `04-asset-spec.md`（art-director）對讀；`03-accessibility-spec.md` 亦已落盤（見 X-9／§10）
+- 版本：**v1.3**（v1.2 落用戶三項裁定：BLK-4／`Access`／路線 A；**v1.3 納入 `04-ux-spec.md`（737 行）與 `04-asset-spec.md` 對讀 → BLK-3 關閉、新增 I-33、ADR-006 修正 A-5、Story 由 67 → 70 支（見 §9.3）**）
 - 引擎：Godot **4.7.2.stable.official**（`godot --headless` 實測）
 - 評審方法：逐條把 ADR 的「決策 → 驗收」對回原始碼行號；凡無法在碼內找到證據的，記入「知識缺口」而**不補敘事**；凡兩份 ADR 互相依賴的，做一張交叉表強制對齊（§4）。
 
@@ -142,7 +142,7 @@
 | **C-17** | **渲染基線不可動**：`config/features` 與 `rendering_method` 同義（`gl_compatibility`）；`default_texture_filter=0`；新節點顯式 `TEXTURE_FILTER_NEAREST`；`.import` 不壓縮不 mipmap、不開 `stretch/mode="viewport"` | 改回 `Forward Plus`；或為省記憶開 VRAM 壓縮 | ADR-001 I-1~I-5 |
 | **C-18** | **拆分紀律**：一次只拆一檔、一提交；**同一提交不得混行為改動**（唯一例外：`enemy_anim` 的 E-4 修正，須在 message 明寫）；拆完單函式 ≤ 120 行、單檔 ≤ 700 行；熱路徑額外呼叫層 ≤ 1 | 「順手改了變數名」、「順便把常數調了」 | ADR-005 I-24／I-25／I-26 |
 
-### 4.2 不變量索引（I-1 ~ I-32，一頁查表）
+### 4.2 不變量索引（I-1 ~ I-33，一頁查表）
 
 | 範圍 | 主題 | 出處 | 一句話 |
 |---|---|---|---|
@@ -151,7 +151,7 @@
 | I-11 ~ I-15 | 存檔與重置 | ADR-003 | key 只增不改；不寫 `unlocked`；`rank_up()` 唯一扣款入口；壞檔先另存；`begin_run()` 是唯一重置點 |
 | I-16 ~ I-20 | 素材管線 | ADR-004 | 動態路徑必進 manifest；幀數不得寫死；警告每 path 一次；`exclude_filter` 必含 10 項；不得有空圖 |
 | I-21 ~ I-26 | 拆分 | ADR-005 | 零行為變更（森林 hash 逐位元相等）；公開面只增不改；不新增 autoload；行數上限；熱路徑 ≤ 1 層；一提交一檔 |
-| I-27 ~ I-32 | M7／M9／觀感 | ADR-006 | 施放原子判定；M7 不寫存檔；金幣三處寫入；同波單模態；只截可播幀數不動 hframes；閃光唯一入口 |
+| I-27 ~ I-33 | M7／M9／觀感／輸入 | ADR-006 | 施放原子判定；M7 不寫存檔；金幣三處寫入；同波單模態（＋**任何覆蓋層皆計入 `modal_lock_active()`**）；只截可播幀數不動 hframes；閃光唯一入口；**I-33 指標落在 UI 上時近戰判定必須不成立（ux-spec U-1）** |
 
 ### 4.3 三條最常被踩的反面樣例
 
@@ -216,7 +216,7 @@ Fx.flash_node(self)        # 單條 tween、作用在 CanvasItem 根、modulate 
 |---:|---|---|---|---|
 | **BLK-1** | **零自動化探針** | 6 份 ADR 的 41 條驗收**今天一條都跑不了**；`tools/` 只有 `audit_project.py`（靜態可達性）。所有「驗收通過」目前只能是「人工讀碼確認」 | engineering-lead | 6 支探針（ADR-005 步 0）＋ `forest_golden.json` 入庫，`--headless` 退出碼 0 |
 | **BLK-2** | **`hero_roster` 缺失（全專案 0 命中）** | 阻塞 **H1 48 表入库**（art-bible §8.8 E-1 明標 P0 阻斷）；`_atlas_path` 硬編回傳（`hero.gd:351`）→ H1 來了一定覆蓋 H0 | engineering-lead（程式）＋ art-director（表） | ADR-002 S-1 落地：`ThemeCatalog.hero_roster()` 可用、`hero.gd` 走 `hero_id`、H0 別名回落探針通過 |
-| **BLK-3** | ~~GDD 模態口徑矛盾~~ | **🟡 實質已收斂（2026-12-24 晚）**：`crystal-active-skills.md` 新增 **§4.4 R-1／R-2**（工作區已落盤、`design-strategist` 尚未 commit）——**R-1**：強制模態最多 1 個／波（卡片恆開，55% 事件命中即 `return`）；**商店＝PREP 可選覆蓋層**（`B`／HUD 按鈕，不排隊、不強制、不與事件互斥）；**預選＝非模態輕量控件**。**R-2**：撤回「點水晶」，改 `C` 鍵 ＋ HUD 可點擊技能按鈕 | **design-strategist**（提交 ＋ `04-ux-spec.md` §3／§4／§5 落盤） | 關閉判據：GDD §4.4 進 commit、`04-ux-spec.md` 落盤。**注意：R-1 的結論比本文件先前假設的「事件與商店互斥」更寬鬆（商店不排隊）——工程側反而更省：`_on_wave_cleared`／`_on_card_picked` 一字不改**（ADR-006 修正 A-4 已改寫 D-4／I-30） |
+| ~~BLK-3~~ | ~~GDD 模態口徑矛盾~~ | **✅ 已關閉（2026-12-24 晚）**：`crystal-active-skills.md` §4.4 **R-1／R-2** ＋ `04-ux-spec.md`（737 行）§3.1／§4／§5.3／§8.5 雙雙落盤，並由 engineering-lead 統一 commit（設計口產出、依派工硬約束由工程提交）——**R-1**：強制模態最多 1 個／波（卡片恆開，55% 事件命中即 `return`）；**商店＝PREP 可選覆蓋層**（`panel_shop`／HUD 按鈕，不排隊、不強制、不與事件互斥）；**預選＝非模態輕量控件**。**R-2**：撤回「點水晶」，改 `C` 鍵 ＋ HUD 可點擊技能按鈕 | design-strategist（內容）／engineering-lead（提交） | **關閉判據已全部達成**。R-1 比本文件先前假設的「事件與商店互斥」更寬鬆 → 工程更省：`_on_wave_cleared`／`_on_card_picked` 一字不改（ADR-006 修正 A-4）。殘留 1 格：`03-accessibility-spec.md` §4 I-09 的 action 計數已由 art-director 更新為 **34**（原「20」是 v1.0 粗數），不阻斷 |
 | ~~BLK-4~~ | ~~「點水晶」手勢未定~~ | **已關閉（2026-12-24 用戶裁定）**：`C` 鍵 ＋ HUD 水晶技能按鈕 | — | 關閉判據已達成（裁定落進 ADR-006 §2 D-3／§9.1）；殘留一格：`03-accessibility-spec.md` §4 I-09 補 action `crystal_active`（不阻斷 M7 開發，只在該規格遷 InputMap 時一起做） |
 
 **放行判定**：
@@ -275,13 +275,31 @@ Fx.flash_node(self)        # 單條 tween、作用在 CanvasItem 根、modulate 
 | **C-5**（`03-accessibility-spec.md` 附錄 C） | 像素字完美 vs 工作量（92 處字號收斂） | **路線 A**：縮放只放大非像素字（Noto），像素字標籤在 125%／150% 檔**跳到最近的 12 倍數**（16→24、24→36），不追求等比例；路線 B（92 處收斂到 12/24/36）列 P2 不做 | 對工程的影響：`Access.fs()`／`fs_pixel()` 的實作按「兩套字各自縮放、像素字跳級」寫；`ui_theme.gd` 的 92 處字號**本輪不動**（路線 A 不改動既有字號）。此條屬 EPIC-7 的實作前提，不改任何既有 ADR |
 | **A-3**（待 art-director 點頭，非用戶裁定） | `idle` 重複半幅要不要修 | **未裁定，工程不動**（現況 idle 週期 1.33 s；截 4 幀會變 0.67 s ＝ 2 倍速，是體感改動） | 記債 `debt-idle-cycle`；EPIC-0 的 E-9 Story **只截 dead，不碰 idle** |
 
-### 9.2 未裁定（1 項，不阻斷 Phase 4 開工）
+### 9.2 未裁定（**0 項**：原 1 項已結案）
 
 | # | 待裁定 | 現況 | 影響 |
 |---:|---|---|---|
-| ~~BLK-3~~ | GDD 模態口徑矛盾（`crystal-active-skills.md` §四） | **🟡 已實質收斂**（GDD §4.4 R-1／R-2 已落盤，待 commit ＋ `04-ux-spec.md`）；口徑為「強制模態最多 1 個／波；商店＝可選覆蓋層；預選＝非模態」 | **已解鎖 EPIC-4／EPIC-5**：ADR-006 D-4／I-30 已按 R-1 改寫（修正 A-4）——`_on_wave_cleared`／`_on_card_picked` 完全不動，商店改由 `B` 鍵／HUD 按鈕開。不阻斷 Sprint-1 |
+| ~~BLK-3~~ | ~~GDD 模態口徑矛盾~~ | **✅ 已結案**：GDD §4.4 R-1／R-2 ＋ `04-ux-spec.md` §3／§4／§5.3 落盤並提交 | **EPIC-4／EPIC-5 已解鎖**；ADR-006 D-4／I-30 按 R-1 改寫（修正 A-4）——`_on_wave_cleared`／`_on_card_picked` 完全不動，商店改由 `panel_shop`（`B`）／HUD 按鈕開 |
 
-**另：Phase 3 的 8 份文件在本輪（Phase 4 預製作）以顯式路徑提交**（不含 art-director 的 `03-accessibility-spec.md` —— 她仍在改，不代她提交）。**沒有執行任何 `scripts/`／`data/`／`project.godot`／`export_presets.cfg` 的改動**。
+### 9.3 04-ux-spec §8.5 的 9 條工程邊界（U-1~U-9）→ 收進哪支 Story（2026-12-24 晚）
+
+`design-strategist` 在 `04-ux-spec.md` §8.5 交了 9 條「轉交工程的實現邊界」，逐條給「檔案:行 ＋ 改法」。**我採納全部 9 條，不另做 GDD↔ADR 對照表**（她那節已是可執行清單，多一張對照表只會多一份要維護的鏡像）。歸屬：
+
+| # | 內容 | 影響 | Story |
+|---:|---|---|---|
+| **U-1** | `hero.gd:237-239` 用全域 `Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)`，**不看事件是否被 UI 吃掉** → 點 HUD 按鈕同一幀仍揮一刀 | **新缺陷，收進不變量 I-33**；改法採「`if hud.is_pointer_over_ui(): return`」而非 `_unhandled_input` 重寫（按住連續攻擊的語義會被牽動） | **`S0-14`**（前置）→ `S4-11`／`S5-03` |
+| **U-2** | `modal_lock_active()` 判定範圍須含可選覆蓋層（商店／側邊面板），`C` 鍵同列封鎖 | I-30 改寫 | `S0-06`、`S5-03` |
+| **U-3** | R-UX-3 的 6 行 L4 前置守衛（白名單 `1`–`4`／空格／`=`／`Esc`） | 債-09 第二半 | `S0-06` |
+| **U-4** | `_start_next_wave()` 4 個 gate 補 `shop_panel.visible` | 否則是「商店開著按空格偷開波」 | `S5-03` |
+| **U-5** | `close_top_modal()` 最前補 `shop_panel.close()` | 「關模態只有一個入口」 | `S5-03` |
+| **U-6** | `hud.set_boss(name, hp, max_hp, visible)` ＋ `_refresh_hud()` | 不在 M7／M9 範圍 | **`S7-09`**（新增） |
+| **U-7** | `main._try_cast_active()` 單一入口（action 與按鈕同入口） | 與 D-3 本意一致，採她的命名 | `S4-11` |
+| **U-8** | `Access.bind_label()`／`reset_access()`／`changed(key)` | 屬 `Access` | `S7-01` |
+| **U-9** | `hud.is_pointer_over_ui()`、`hud.set_prep_mode(is_prep)` | 前者是 U-1 的必要條件 | `S0-14`、`S5-07` |
+
+**兩條口徑改動（已落進 ADR-006 修正 A-5）**：① action 名採她的裁定 **`panel_shop`**（不是我先前提的 `open_shop`）→ `InputMap` 總數 **34 條**（既有 32 ＋ 2），另 13 條面板局部鍵明文不重映射；② 她採納我方提案的「商店呼吸高亮」並加 4 條約束（只亮一次／A-01 閃光關改靜態／非模態不擋空格／`run_gold < 最低價` 改灰階）→ 新增 `S5-07`（成本＝一個 `Tween` ＋ `hud.set_prep_mode()`）。
+
+**另：Phase 3 的 8 份文件在 Phase 4 預製作以顯式路徑提交**（`c0b9b6c`；不含 art-director 的 `03-accessibility-spec.md` —— 她仍在改，不代她提交）。**沒有執行任何 `scripts/`／`data/`／`project.godot`／`export_presets.cfg` 的改動**。
 
 ---
 
@@ -302,8 +320,8 @@ Fx.flash_node(self)        # 單條 tween、作用在 CanvasItem 根、modulate 
 |---|---|
 | 判定 | **CONCERNS（有條件通過）** |
 | 通過的 | 03-architecture 13 章；ADR-001／003／004（無條件）；ADR-002／005／006（有條件） |
-| 條件 | 原 4 條阻斷現況：**BLK-4 已關**（`C` 鍵 ＋ HUD 按鈕）；**BLK-3 實質已收斂**（GDD §4.4 R-1／R-2，待 commit）；**BLK-1 已開始解**（`probe_boot`、`probe_forest_seed` 跑通，4／6 待做）；**BLK-2（`hero_roster`）仍待關** |
-| 已落裁定 | A-2/BLK-4（`C` 鍵＋HUD 按鈕）、G-6/C-3/C-4（`Access` ＋ `ui.cfg[access]`，C-19 生效）、C-5（路線 A）—— 見 §9.1 |
-| 下一次評審 | `EPIC-0` 完成後（探針跑綠）→ 重評 ADR-005 的 G-1、ADR-006 的 G-2/G-3 |
+| 條件 | 4 條阻斷現況：**BLK-4 已關**、**BLK-3 已關**（GDD §4.4 ＋ `04-ux-spec.md` 落盤並提交）；**BLK-1 已開始解**（`probe_boot`、`probe_forest_seed` 跑通，4／6 待做，Sprint-1 收尾）；**BLK-2（`hero_roster`）仍待關**（需 art-director 確認 `hero_id` 表） |
+| 已落裁定 | A-2/BLK-4（`C` 鍵＋HUD 按鈕）、G-6/C-3/C-4（`Access` ＋ `ui.cfg[access]`，C-19 生效）、C-5（路線 A）—— 見 §9.1；BLK-3 結案（§9.2）；`04-ux-spec` 的 U-1~U-9 歸屬見 §9.3 |
+| 下一次評審 | `EPIC-0` 完成後（探針跑綠）→ 重評 ADR-005 的 G-1、ADR-006 的 G-2/G-3；並複核 `S0-14`（I-33）的落地 |
 | 簽署 | 程基岩（engineering-lead）· 2026-12-24 |
 | 免責 | **自評，非獨立複核**。凡「通過」都是我把 ADR 對回原始碼行號得出的判斷，不是第二人驗算。真正的外部驗證是 Phase 4 的探針與 `tools/verify_asset_manifest.py` |

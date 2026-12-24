@@ -35,7 +35,7 @@
 
 ## 2. 決策
 
-**D-1 以 `ThemePack` 的 `hero_roster` 作為唯一身分入口**：`hero_id = ThemePack.hero_roster.get(theme_id, "")`；單鍵、單值、禁止陣列（契約 §3.2）。
+**D-1 以 `ThemePack` 的 `hero_roster` 作為唯一身分入口**：`hero_id = hero_roster.get(theme_id, "")`；單鍵、單值、禁止陣列（契約 §3.2）。⚠ 措辭校正：**`ThemePack` 是契約裡的名字，專案裡沒有這個 `class_name`**（`grep -rn "class_name ThemePack" scripts/` = 0 命中）——程式的落點是 **autoload `ThemeCatalog`**（`scripts/theme_catalog.gd`，`extends Node`，無 `class_name`）。本 ADR 之後凡寫「`ThemePack.hero_roster`」皆指契約欄位，程式一律走 `ThemeCatalog` 的 API（見 D-11）。
 **D-2 `Hero` 取得 `hero_id` 的唯一來源是 `ThemeCatalog`**：新增 `ThemeCatalog.current_hero_id()`（回傳 `hero_roster.get(selected_theme_id, "")`），`Hero` 不自行讀 JSON；`main_campaign.on_theme_chosen()`（`main_campaign.gd:81-95`）在 `ThemeCatalog.select_theme()` 成功後立即讓 `Hero` 重算 `_atlas_path` 並清空 `_atlas_cache`。
 **D-3 檔案路徑模板凍結**（與契約 §3.1 逐字一致）：
 ```
@@ -52,6 +52,27 @@ hero_id 為空或該檔不存在：res://assets/sprites/hero_<action>_<DIR>.png 
 2. **再遷資料**：`data/themes_combat.json` 與 `data/scene_ambient.json` 的 `themes[]` 由 7 條改為 10 條（`format_version` 由 1 → 2），逐字沿用 `unit_<theme_id>_<slot>`／`amb_<theme_id>_<slot>` 命名規則；**舊 7 條的 `slot_specs`／`enabled` 狀態不得改語義**，只增 ID。
 **D-9 `ThemeCombat.grant_fx_id()` 補齊 5 技能全集**（與 `gdd/crystal-active-skills.md` §3.1 對齊）：`skill_guard*`、`skill_frenzy*` 映射到 `unit_<current_theme>_crystal_active`；**未知 grant 仍回 `""`**（維持「未註冊回空字串、呼叫端保留舊行為」的既有契約，`theme_combat.gd:173-174`）。
 **D-10 八項門檻 G1–G8 先以「宣告式檢查表」落地，不阻擋既有流程**：新增 `ThemeCatalog.validate_theme(theme_id) -> Dictionary`，逐項檢查並回傳 `{g1..g8: bool, first_failing: String}`；`select_theme()` 在 `enabled=true` 但 `validate` 有 false 時仍允許切換（現況寬鬆），但**記錄 `push_warning`**；Phase 4 再切為硬拒絕。
+
+**D-11 介面與鍵名（回 art-director 2026-12-24 的三個條件）**
+
+她要求三件事才開 H1 48 表的生成卡：欄位名、值域、以及「內建表放哪／JSON 與程式表誰為準」。逐條回答：
+
+| 她的條件 | 本 ADR 的決定 |
+|---|---|
+| ① 欄位名必須叫 **`hero_roster`** | **接受**。`data/themes/index.json` 的鍵名逐字 `hero_roster`；型別 `Dictionary`；**單鍵** `{theme_id: hero_id}`（禁陣列、禁多英雄）。她的 `grep -rn "hero_roster" scripts/ data/` 門控查法可直接用 |
+| ② 值域逐字取 `theme-pack-contract.md` §3.1 十行，且**十行一次內建齊** | **接受**。`ThemeCatalog.DEFAULT_HERO_ROSTER`（`const`）逐字放十行：`modern_forest→h0_forest_monkey`／`modern_street→h1_street_block_patrol`／`modern_corp→h2_corp_data_reaper`／`ancient→h3_ancient_halberdier`／`xuanhuan→h4_xuanhuan_sect_disciple`／`magic→h5_magic_arcane_magus`／`tech→h6_tech_mech_tech`／`demon→h7_demon_abyss_warlock`／`divine→h8_divine_celestial_paladin`／`chaos→h9_chaos_rift_chimera`。H1–H9 的檔案還不存在時走 D-3 的 fallback（回 `hero_<action>_<DIR>.png`）→ **不會壞**，B-5 的「H1 不得進 `assets/sprites/`」前提由此解除 |
+| ③ 內建表放在哪／`index.json` 升 `format_version=2` 後誰為準 | **兩者都在，優先序明確**：<br>**解析順序**＝`index.json` 的 `hero_roster`（需 `format_version >= 2` 且該鍵存在）→ `ThemeCatalog.DEFAULT_HERO_ROSTER`。<br>**兩者都有且逐鍵不一致** → `push_error`（D-7 尾段），**以 JSON 為準**（資料優先於程式，方便美術不改程式就換人）。<br>**沒有任何 `ThemePack` 物件／類**：契約的「ThemePack」在實作上就是 `index.json` ＋ `data/themes/<id>/campaign.json`。 |
+
+**API（三個方法，全在 `ThemeCatalog`，`S1-01` 實作）**：
+
+```gdscript
+const DEFAULT_HERO_ROSTER := { "modern_forest": "h0_forest_monkey", ... }  # 10 鍵，逐字同 GDD §3.1
+func hero_roster() -> Dictionary          # 合併後的有效表（JSON 優先）——斷言用，正常路徑不用它
+func hero_id_for(theme_id: String) -> String   # 查不到 → ""（呼叫端走 fallback，不 crash）
+func current_hero_id() -> String          # = hero_id_for(selected_theme_id)  ← Hero 的唯一入口（D-2）
+```
+
+**給她的檔名確認**：`hero_h1_street_block_patrol_<action>_<DIR>.png`（action ∈ `idle/walk/attack/attack_wave/hurt/dead`，DIR ∈ 8 向，4096×576，8 幀，基線 y=518）→ **與 D-3 的模板逐字相符，可以開生成卡**。
 
 ---
 

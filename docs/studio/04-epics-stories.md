@@ -13,13 +13,13 @@
 | 項 | 數字 |
 |---|---|
 | Epic | **8**（EPIC-0 ~ EPIC-7） |
-| Story | **67**（EPIC-0 13／EPIC-1 7／EPIC-2 6／EPIC-3 9／EPIC-4 13／EPIC-5 6／EPIC-6 5／EPIC-7 8） |
+| Story | **70**（EPIC-0 14／EPIC-1 7／EPIC-2 6／EPIC-3 9／EPIC-4 13／EPIC-5 7／EPIC-6 5／EPIC-7 9）—— 比 v1 多 3 支：`S0-14`（U-1 指標守衛）、`S5-07`（商店可發現性）、`S7-09`（Boss 血條），來自 `04-ux-spec.md` §8.5 |
 | 已完成（本輪 Phase 4 預製作） | **2**（`S0-01` `probe_boot`、`S0-02` `probe_forest_seed` ＋ `forest_golden.json`） |
-| Sprint-1 候選 | **11**（全部屬 EPIC-0，零 BLK 依賴） |
+| Sprint-1 候選 | **12**（全部屬 EPIC-0，零 BLK 依賴；v1.1 新增 `S0-14`） |
 | Phase 5 開工前必關 BLK | **4**（BLK-1／BLK-2／BLK-3／BLK-4；其中 BLK-4 已關） |
-| 類型分布（含複合標記） | 含代碼 50（其中純代碼 43）／含探針 15（純探針 11）／含數據 5／含工具 4／含美術 1 |
+| 類型分布（含複合標記） | 含代碼 53（其中純代碼 46）／含探針 15（純探針 11）／含數據 5／含工具 4／含美術 1 |
 
-> **一句話**：EPIC-0（治理地基）可以立刻開；EPIC-1／2 可並行；EPIC-3 的步 1–4 在 Sprint-1 之後就可以動；EPIC-4 要等 BLK-3；EPIC-5 全等 BLK-3；EPIC-6 在 EPIC-3 之後；EPIC-7 由 `Access` 起頭。
+> **一句話**：EPIC-0（治理地基）可以立刻開；EPIC-1／2 可並行；EPIC-3 的步 1–4 在 Sprint-1 之後就可以動；**EPIC-4／EPIC-5 已解鎖**（BLK-3 已關，見 §10）；EPIC-6 在 EPIC-3 之後；EPIC-7 由 `Access` 起頭。
 
 ---
 
@@ -34,8 +34,8 @@
 | `S0-02` | `probe_forest_seed.gd` ＋ `forest_golden.json`（5 seed × 6 陣列 SHA-256 ＋ aggregate ＋ args 摘要） | 探針 | — | `tools/probes/probe_forest_seed.gd`、`tools/probes/forest_golden.json` | **✅ 已完成**：首跑 WRITE、再跑 `pass=5 fail=0`（同 hash） |
 | `S0-03` | 把「新局重置」抽成 `main_campaign._reset_run_state()`（`Balance.reset_run`／`apply_equipment`／`run_gold`／M7 `cd_left`／M9 `run_boost` 全走它） | 代碼 | `S0-01` | `git diff` 只有 `main_campaign.gd`；`probe_boot` 仍 PASS | `begin_run()` 與 `on_theme_chosen()` 只呼叫它，新增局內狀態只需改一處（I-15） |
 | `S0-04` | **E-9**：`ACTION_PLAY_FRAMES := {"dead": 4}` ＋ `_advance_action()` 截幀（**不動 `hframes`**） | 代碼 | `S0-08` | `probe_hero_anim`：`hframes==8`、`_play_frames("dead")==4`、死亡 0.4 s±1 幀 | 死亡動畫不再播重複的後 4 幀（消除「站起再倒」） |
-| `S0-05` | **E-10**：`Fx.flash_node()` ＋ `Fx.flash_scale` ＋ 3 個呼叫點收斂 ＋ `HeroRig.flash()` 薄轉發 | 代碼 | `S0-08` | `probe_hero_anim`；`flash_scale=0` 時 `modulate` 恆白且不建 tween | 全 repo 只有 3 個 `flash_node` 呼叫、0 個新 `create_tween` 閃光（I-32） |
-| `S0-06` | **債-09**：`main_panels.modal_lock_active()` 補蓋 `skill_runtime.cast()`（Q/E/R） | 代碼 | — | 探針：卡片／事件／summary 開啟時 `cast()` 回 `false` | 任何模態開啟時技能鍵不生效（I-30） |
+| `S0-05` | **E-10**：`Fx.flash_node()` ＋ `Fx.flash_scale` ＋ 3 個呼叫點收斂 ＋ `HeroRig.flash()` 薄轉發 ＋ **`Fx.flash_node()` 內建 0.33 s 最小間隔**（≤3 次／秒）＋ **`hero.gd:650` 呼叫端守衛** `if _action != "hurt"`（`hurt` 圖集自帶 +78%~+83% 提亮，防二次提亮；美術重烘後可拆） | 代碼 | `S0-08` | `probe_hero_anim`；`flash_scale=0` 時 `modulate` 恆白且不建 tween；`hurt` 期間 `flash_node` 呼叫數 = 0 | 全 repo 只有 3 個 `flash_node` 呼叫、0 個新 `create_tween` 閃光（I-32）；同一幀只有一個提亮來源 |
+| `S0-06` | **債-09 第二半 ＋ R-UX-3**：① `modal_lock_active()` 判定範圍擴為「**任何覆蓋層**」（強制模態 ＋ 商店 ＋ 側邊面板，ux-spec U-2）；② `main_input.gd` 加 6 行 **L4 前置守衛**（白名單 `1`–`4`／空格／`=`／`Esc`，照抄 ux-spec §1.5，U-3）；③ `skill_runtime.cast()` 與 `crystal_active.cast()` 吃同一道 gate | 代碼 | — | 探針：卡片／事件／summary／商店 開啟時 `cast()` 回 `false`，`Q/E/R` 與 `C` 按了無反應 | 任何覆蓋層開啟時戰鬥輸入全封（I-30；ux-spec R-UX-3／U-2／U-3） |
 | `S0-07` | 公開面快照 `face_snapshot.txt`（`class_name`／公開 method／signal／`@export`） | 探針 | `S0-01` | `tools/probes/face_snapshot.txt` | 拆檔前先有 diff 基準（I-22 可驗） |
 | `S0-08` | `probe_hero_anim.gd`：48 表路徑集合 ＋ `frames==8` ＋ `_atlas_path` 解析結果 | 探針 | `S0-01` | `tools/probes/probe_hero_anim.gd` | 48 條路徑與拆前集合逐項相同（I-21） |
 | `S0-09` | `probe_enemy_sheets.gd`：9 個 `KIND_NAMES` × 各 state 的 sheet 路徑與 `frames` | 探針 | `S0-01` | `tools/probes/probe_enemy_sheets.gd` | `MISSING_SHEETS` 為空；wolf 5／4 幀與實測一致 |
@@ -43,12 +43,15 @@
 | `S0-11` | `probe_perf.gd`：600 幀中位數 ＋ `Performance.get_monitor()` 快照 | 探針 | `S0-01` | `tools/probes/probe_perf.json` | 拆檔前後中位數差 < 5%（I-25） |
 | `S0-12` | **`probe_draw.gd`（G-1 先驗）**：headless 下 `Control._draw()` 是否被呼叫；helper 能否在 `_draw()` 期間呼叫 `host.draw_*` | 探針 | `S0-01` | 探針自報 `DRAW_CALLED` / `SKIP`（**不許偽綠**） | 判定 ADR-005 D-2 走方案 A 還是退路方案 B |
 | `S0-13` | 森林 golden 覆蓋度：50 seed 的 hash 分佈（替 `S0-02` 的 5 seed 補代表） | 探針 | `S0-02` | `tools/probes/forest_seed_coverage.json` | 確認 5 seed 的 hash 不出現「全同」的分支收斂（G-11） |
+| `S0-14` | **HUD 指標守衛（ux-spec U-1／U-9 前半）**：`hud.is_pointer_over_ui() -> bool`（查 HUD／面板的 `Control` 命中）＋ `hero.gd:237-239` 的近戰判定在指標落在 UI 上時 `return` | 代碼 | — | 探針 `probe_hud_pointer`：`is_pointer_over_ui() == true` 時不進近戰分支；`probe_boot` 仍 `pass=35` | 點 HUD 按鈕不再順帶揮一刀（I-33）；**`S4-11`／`S5-03` 的硬前置** |
 
 ---
 
 ## 2. EPIC-1 · 主題與英雄身分契約（ADR-002）
 
 **前置**：`S1-01` 是 **BLK-2** 的關閉者（不落地就不准進 H1 48 表）。`grep -rn "hero_roster"` 目前 0 命中。
+
+> **本輪新發現（art-director `04-asset-spec` §3.5，我已用 md5 復算確認）**：`hero_attack_<DIR>.png` 與 `hero_attack_wave_<DIR>.png` 的 **8 個方向逐位元組完全相同**（S 兩張的 8 幀 md5 都是 `[ecd26958, 066e23d6, b9c89feb, efa09dc8, b4bf32b6, efa09dc8, 066e23d6, ecd26958]`）→ 所謂「48 表」實際只有 **40 張唯一圖**，普攻與波攻共用同一套動畫；另 `attack` 是**回文 5 幀**（f0=f7、f1=f6、f2=f5，第 1 與第 8 幀＝idle 幀）。**處置待主理人拍板（art 的 R-2）**：(a) 併回 1 套（省 8 檔，`_atlas_texture()` 對 `attack_wave` 回退讀 `attack`，**成本 0.25 人日**）／(b) 重製 `attack_wave`。**在拍板前 `S0-08` 的 48 條路徑斷言照舊（48 條「邏輯路徑」不變），但探針要另出一行 `duplicate_sheets: 8`**，免得下一個人以為是 bug。
 
 | ID | Story | 類型 | 前置 | 驗收證據 | DoD 一句話 |
 |---|---|---|---|---|---|
@@ -98,7 +101,7 @@
 
 ## 5. EPIC-4 · M7 水晶主動技（ADR-006 S-3 ~ S-6）
 
-**前置**：`S0-06`（模態鎖）、`S0-03`（`_reset_run_state`）。**BLK-4 已關**（`C` 鍵 ＋ HUD 按鈕）；**BLK-3 已收斂**（GDD §4.4 R-1／R-2：強制模態最多 1 個／波、商店為可選覆蓋層、預選為非模態輕量控件、撤回點水晶）——只等 `design-strategist` commit 與 `04-ux-spec.md` 落盤。
+**前置**：`S0-06`（模態鎖）、`S0-03`（`_reset_run_state`）、`S0-14`（U-1 指標守衛，HUD 按鈕的硬前置）。**BLK-4 已關**（`C` 鍵 ＋ HUD 按鈕）；**BLK-3 已關**（GDD §4.4 R-1／R-2 與 `04-ux-spec.md` 均已落盤並提交）。
 
 | ID | Story | 類型 | 前置 | 驗收證據 | DoD 一句話 |
 |---|---|---|---|---|---|
@@ -112,7 +115,7 @@
 | `S4-08` | 結算 `skill_frenzy`（`fire_rate × 1.5` 受 `HERO_FIRE_RATE_MAX=3.0` 約束、吸血 15%、精通 +30% 傷害） | 代碼 | `S4-04` | 探針：上限被 clamp | 英雄死亡時狂熱立即中止（GDD E-4） |
 | `S4-09` | `theme_combat.gd::grant_fx_id()` 補 `skill_guard*`／`skill_frenzy*` 4 個映射；特效缺失不影響結算 | 代碼 | `S1-06` | `probe_crystal_active`：10 個 grant 全回非空 id | GDD E-5：結算照常、特效缺失不讓技能失效 |
 | `S4-10` | `C` 鍵 ＋ `crystal_active` InputMap action（與 `03-accessibility-spec.md` I-09 同批） | 代碼 | `S4-03` | 探針：`C` 按下 → `cast` 被呼叫一次 | 鍵位可重映射（S10 不漏格） |
-| `S4-11` | **HUD 水晶技能按鈕**（徽章 `badge_act.png` ＋ 技能名文字 ＋ 冷卻環；禁用態需理由文字；**按鈕是 `Control`，吃掉滑鼠事件不落到戰場** —— GDD R-2） | 代碼 | `S4-03` | 探針：`disabled` 與文字；headless 建控件不崩；點按鈕不會觸發 `attack_melee` | 三重編碼、不只靠顏色、不與左右鍵攻擊衝突（ADR-006 D-3／GDD R-2） |
+| `S4-11` | **HUD 水晶技能按鈕**（徽章 `badge_act.png` ＋ 技能名文字 ＋ 冷卻環；四種禁用原因各有文字；`mouse_filter = STOP`，位置尺寸照 ux-spec §4.3）＋ **`main._try_cast_active()` 單一入口**（`crystal_active` action 與按鈕 `pressed` 都指它，ux-spec U-7）＋ 標籤走 `Access.bind_label("crystal_active")`（U-8） | 代碼 | `S4-03`、**`S0-14`** | 探針：`disabled` 與文字；headless 建控件不崩；**`is_pointer_over_ui()==true` 時不觸發 `attack_melee`（U-1 生效）** | 三重編碼、不只靠顏色、不與左右鍵攻擊衝突（ADR-006 D-3／I-33／ux-spec §4.3） |
 | `S4-12` | 波間預選控件（`selected`／`plans`；`skill_slot_2/3/extra` 重釋義為方案數，上限 4）——**GDD R-1 定為「輕量控件（非模態）」，可跳過** | 代碼 | `S4-11` | 探針：方案數 1→4；跳過時沿用上次武裝 | 非模態、不進強制隊列、不與商店互斥（GDD R-1） |
 | `S4-13` | 冷卻顯示與提示文案（就緒／冷卻 Ns／互斥中／先關閉面板） | 代碼 | `S4-11` | `probe_talent_panel` 風格快照 | 4 種拒絕原因都有文字，不只灰階 |
 
@@ -120,16 +123,17 @@
 
 ## 6. EPIC-5 · M9 商店與經濟（ADR-006 S-7 ~ S-8）
 
-**前置**：~~BLK-3~~ **已收斂**（GDD R-1：商店＝PREP 可選覆蓋層，`B` 鍵／HUD 按鈕，不排隊、不與事件互斥）→ EPIC-5 **解鎖**。`S5-01` 可獨立開；`S5-03` 需 `S5-02`。
+**前置**：~~BLK-3~~ **已關**（GDD R-1 ＋ ux-spec §4.6／§5.3：商店＝PREP 可選覆蓋層，`panel_shop`（`B`）／HUD 按鈕，不排隊、不與事件互斥）→ EPIC-5 **解鎖**。`S5-01` 可獨立開；`S5-03` 需 `S5-02` ＋ `S0-06` ＋ `S0-14`。
 
 | ID | Story | 類型 | 前置 | 驗收證據 | DoD 一句話 |
 |---|---|---|---|---|---|
 | `S5-01` | `shop_logic.gd`（純邏輯）：白名單 6 類、`price_final`、折扣取 max、`4(+1)` 位、保底 2 位、每波次數上限、種子 RNG | 代碼 | — | `probe_shop_logic`（20 seed 復算，V-7~V-9） | 不需 UI 就能複算 GDD B2／B3 |
 | `S5-02` | `shop_panel.gd`（UI，形狀照 `event_panel`） | 代碼 | `S5-01` | 探針：`show_shop` → `is_showing()` | UI 不持有 `run_gold`（只讀 `host.run_gold`） |
-| `S5-03` | **商店入口**：`B` 鍵（可重映射 `open_shop`）＋ HUD 商店按鈕 → 只在 `state == PREP` 且 `not modal_lock_active()` 時 `shop_panel.open()`；`Esc`／繼續關閉（**`_on_wave_cleared`／`_on_card_picked` 一字不改** —— GDD R-1） | 代碼 | `S5-02` | 探針：`[BATTLE]` 按 `B` 無反應；商店開著時英雄不能走位／攻擊、技能 `cast()` 回 `false`（I-30） | 商店是「可選覆蓋層」而非排隊模態，且開啟期間計入 `modal_lock_active()` |
+| `S5-03` | **商店入口 ＋ 3 個 gate 補鎖**：`panel_shop`（預設 `B`，**命名照 ux-spec §3.1 裁定，不取 `open_shop`**）＋ HUD「商店 [B]」按鈕 → 只在 `state == PREP` 且 `not modal_lock_active()` 時 `shop_panel.open()`；`Esc`／再按 `panel_shop`／離開鈕關閉。**併入**：`_start_next_wave()` 4 個 gate 加 `not shop_panel.visible`（U-4）；`close_top_modal()` 最前補 `shop_panel.close()`（U-5）；商店開啟時只放行 `panel_shop`／`Esc`／`I`/`K`/`H`（U-2）。**`_on_wave_cleared`／`_on_card_picked` 一字不改**（GDD R-1） | 代碼 | `S5-02`、`S0-06`、`S0-14` | 探針：`[BATTLE]` 按 `B` 無反應；商店開著按空格不開波、`I`/`K`/`H` 先關商店再開；技能 `cast()` 回 `false`（I-30） | 商店是「可選覆蓋層」而非排隊模態，開啟期間一律計入 `modal_lock_active()`（ux-spec §5.3） |
 | `S5-04` | `tower.run_boost` ＋ `apply_run_boost()` ＋ `reset()` 清空 | 代碼 | `S0-03` | 探針：`begin_run()` 後全塔 `run_boost == {}` | 塔增幅不跨局、不寫 `Meta`（I-29） |
 | `S5-05` | `shop_mercenary`（需 `Meta.has_feature("mercenary")`；援軍 1 波） | 代碼 | `S5-01` | 探針：無 feature 時不入池 | 商品池依 feature 正確篩選 |
 | `S5-06` | 日誌事件 `shop_offer`／`shop_buy`／`shop_skip` ＋ `run_gold` 三處寫入斷言 | 代碼+探針 | `S5-03` | `grep -n "run_gold" scripts/` 寫入行 = 3（V-8） | 金幣封閉：只有開局／產金／扣款（C-15） |
+| `S5-07` | **商店可發現性兜底**（ux-spec §4.7／R-UX-1）：`hud.set_prep_mode()`（U-9 後半）＋「商店 [B]」鈕**首次**進入 PREP 呼吸高亮 1.5 s（`cyan_hi` alpha 0.45↔1.0，≤1 次/秒）；**A-01 閃光關 → 不建 `Tween`**，改靜態 2 px `cyan_hi` 框、金幣提示 5 s→8 s；`run_gold < 最低價` → 灰階 `steel` 框 ＋ 文案「金幣還不夠」；**非模態、不搶焦點、不擋空格開波** | 代碼 | `S5-03`（A-01 接線待 `S7-01`） | 探針：`flash=false` 時 0 個新 `Tween`；`run_gold=20` 時框色＝`steel`；只亮 1 次 | 只加一個 `Tween`，不改任何邏輯與模態（ux-spec §4.7 四條約束） |
 
 ---
 
@@ -158,9 +162,10 @@
 | `S7-03` | 震動滑桿（接 `_shake()` 與 camera rig） | 代碼 | `S7-01` | 探針：`Access.shake_scale` 影響位移量 | 震動可關／可調（S6） |
 | `S7-04` | 特效強度 3 檔 | 代碼 | `S7-01` | 探針：3 檔對應的 `Fx` 倍率 | 特效強度不是寫死常量 |
 | `S7-05` | 文本縮放（**路線 A**：`Access.fs()`／`fs_pixel()`；像素字跳 12 倍數，不追求等比例） | 代碼 | `S7-01` | 探針：`fs_pixel(16)` 在 125% 檔回 24 | 125%／150% 檔字不破版（C-5 裁定路線 A） |
-| `S7-06` | InputMap 遷移：20＋1 個 action（含 `crystal_active`）＋ 7 個改點 | 代碼 | `S4-10` | 探針：`InputMap.get_actions()` 覆蓋清單 | 全部動作可重映射（S10） |
+| `S7-06` | InputMap 遷移：**34 條 action**（既有 32 ＋ `crystal_active`（`C`）＋ `panel_shop`（`B`）；ux-spec §3.1 更正了舊計數「20 個」）＋ 7 個改點；**13 條面板局部鍵（ux-spec §3.5）明列不重映射** | 代碼 | `S4-10`、`S5-03` | 探針：`InputMap.get_actions()` 覆蓋 34 條清單 | 全部玩家動作可重映射（S10）；面板局部鍵的「不改」也是明文裁定 |
 | `S7-07` | 色盲 LUT 3 套 | 代碼+美術 | `S7-01` | 探針：3 套 LUT 可切 | 顏色不是唯一情報通道 |
 | `S7-08` | 設定頁 UI（`cover_info_panel` 子頁） | 代碼 | `S7-01`~`S7-07` | 探針：12 項設定可讀寫 | 設定頁從「只有一顆靜音鈕」變成 12 項 |
+| `S7-09` | **HUD Boss 血條**（ux-spec §4.4／U-6）：`hud.set_boss(name, hp, max_hp, visible)` ＋ `_refresh_hud()` 從 `enemies` 群組找 `Enemy.BOSS` 傳值 | 代碼 | — | 探針：無 Boss 時 `visible=false`；Boss 出場後數值同步 | Boss 血量以**數值**呈現（`1234 / 2000` ＋ 百分比），不只靠一條色條（可訪問性 S4） |
 
 ---
 
@@ -177,13 +182,14 @@
 | 5 | `S0-11` `probe_perf` | 探針 | I-25 熱路徑預算的基線 | 0.5 |
 | 6 | `S0-12` `probe_draw`（**G-1**） | 探針 | 它可能改寫 ADR-005 D-2 的實作方案 → 越早知道越好 | 0.5 |
 | 7 | `S0-13` 50 seed 覆蓋度 | 探針 | `S3-08` 的硬門要有足夠代表 | 0.25 |
-| 8 | `S0-06` 模態 gate 補鎖（債-09） | 代碼 | 12 行改動，M7／M9 的地基 | 0.25 |
+| 8 | `S0-06` 模態 gate 補鎖（債-09 第二半 ＋ R-UX-3） | 代碼 | 12 行守衛 ＋ `modal_lock_active()` 範圍擴到「任何覆蓋層」，M7／M9 的地基 | 0.25 |
 | 9 | `S0-04` **E-9** | 代碼 | 3 行改動、可見缺陷 | 0.25 |
 | 10 | `S0-05` **E-10** | 代碼 | 20 行改動、同時為 `S7-02` 預留 choke point | 0.5 |
 | 11 | `S0-03` `_reset_run_state()` 抽取 | 代碼 | 不抽，第 5 個加局內狀態的人必漏 | 0.5 |
-| | **合計** | | | **≈ 4.75 人日**（留 buffer 到 1 週） |
+| 12 | `S0-14` **HUD 指標守衛（U-1）** | 代碼 | 點 HUD 按鈕會順帶揮一刀的可見缺陷，且是 `S4-11`／`S5-03` 的硬前置 | 0.25 |
+| | **合計** | | | **≈ 5.0 人日**（留 buffer 到 1 週） |
 
-**Sprint-1 明確不做**：任何 EPIC-3 拆分（要等 `S0-08`~`S0-12` 的探針綠）、任何 M7 結算（等 BLK-3）、任何 `hero_roster`（等設計面 `hero_id` 表確認）。
+**Sprint-1 明確不做**：任何 EPIC-3 拆分（要等 `S0-08`~`S0-12` 的探針綠）、任何 M7 結算（**已解鎖但排 Sprint-2**：`S4-01`~`S4-03` 可先做數據與狀態機）、任何 `hero_roster`（等設計面 `hero_id` 表確認）。
 **Sprint-1 的出口條件**：`S0-01`~`S0-13` 全綠 → **BLK-1 關閉**（這是 Phase 5 開工的第一把鑰匙）。
 
 ---
@@ -194,7 +200,7 @@
 |---:|---|---|---|---|
 | **BLK-1** | 零自動化探針 → 41 條驗收跑不了 | ① 6 支探針齊（`probe_boot`／`probe_forest_seed`／`probe_hero_anim`／`probe_enemy_sheets`／`probe_talent_panel`／`probe_perf`）＋ `face_snapshot`；② 全部 `godot --headless --path . -s …` **退出碼 0**；③ `forest_golden.json` 已入庫；④ 一支 `tools/probes/README.md` 寫明每支的跑法與「綠」的定義 | engineering-lead | **進行中**：2／6 已跑通（`probe_boot` `pass=35 fail=0`；`probe_forest_seed` `pass=5 fail=0`） |
 | **BLK-2** | `hero_roster` 缺失 → 阻塞 H1 48 表入库 | ① `data/themes/index.json` 有 `hero_roster` 且 `format_version=2`；② `ThemeCatalog.hero_roster()`／`hero_id_for()` 可用；③ `hero.gd::_atlas_path()` **不再有硬編碼回傳**（`grep` 無 `return "res://assets/sprites/hero_%s_%s.png"`）；④ `probe_hero_anim` 對 H0 別名回落 PASS 且 48 條路徑等於拆前集合 | engineering-lead（程式）＋ art-director（`hero_id` 表確認） | ⬜ 待做（`S1-01`＋`S1-03`） |
-| **BLK-3** | GDD 模態口徑矛盾 | ① `crystal-active-skills.md` §4.4 **R-1 已落定**：強制模態最多 1 個／波、商店＝可選覆蓋層、預選＝非模態輕量控件；GDD 自述「與 `economy-shop.md` 同波單模態口徑統一」；② `design-strategist` commit（工作區現為 `M`）；③ `04-ux-spec.md` §3／§4／§5 落盤（Task #11） | **design-strategist** | **🟡 實質已收斂（待 commit）**：GDD §4.4 R-1／R-2 已寫在工作區且與本文件一致；剩「提交 + UX 規格落盤」兩個形式動作 |
+| ~~BLK-3~~ | ~~GDD 模態口徑矛盾~~ | **已關閉（2026-12-24 晚，engineering-lead 統一提交）**：① GDD §4.4 R-1／R-2 已落盤；② `04-ux-spec.md`（737 行）§3.1 `panel_shop` 命名裁定、§5.3 模態互斥矩陣、§8.5 U-1~U-9 工程對接清單已落盤；③ 兩份文件由設計口產出、依派工硬約束由工程統一 commit | design-strategist（內容）／engineering-lead（提交） | **✅ 已關**（殘留 1 格不阻斷：`03-accessibility-spec.md` §4 I-09 標題的「20 個」待 art-director 改為 **34**） |
 | ~~BLK-4~~ | ~~「點水晶」手勢~~ | **已關閉（2026-12-24 用戶裁定）**：`C` 鍵 ＋ HUD 水晶技能按鈕（同一 `crystal_active` 入口，`cast_from_click()` 保留但不綁滑鼠；`crystal_hit.gd` 不建） | 已落 ADR-006 §2 D-3／評審 §9.1 | **✅ 已關**（殘留 1 格：`03-accessibility-spec.md` §4 I-09 補 action `crystal_active`，不阻斷開發） |
 
 ### 10.1 另 1 個「非 BLK 但會擋特定 Story」的技術前置
@@ -216,7 +222,7 @@
 | EPIC-6（舊星盤退役） | EPIC-3 的 `talent_panel` 拆分 | 在 1948 行的 `talent_chart.gd` 與 1327 行的 `talent_panel.gd` 裡搬引用容易誤傷 |
 | `S7-02` ~ `S7-08` | `S7-01`（`Access` 落地） | 所有可訪問性開關的讀寫都掛在 `Access` |
 | `S2-03`（`duplicate_halves`） | `S0-04`（E-9 的表） | 那條檢查是「表 ↔ 素材」的對帳，兩邊都得先存在 |
-| `idle` 重複半幅的修正（`debt-idle-cycle`） | **art-director 點頭** | 截 4 幀會讓 idle 變 2 倍速，是體感改動不是缺陷修復 |
+| ~~`idle` 截幀（`debt-idle-cycle`）~~ **已關閉為「非問題」** | — | 實測（art-director 提出、**我逐幀 md5 復算確認**）：`hero_idle_*` 的 **8 幀全部相同**（S=`ecd26958`×8、SE=`3e690e86`×8）＝**靜幀** → 沒有週期可截，截幀是無效操作。真解＝美術重製 4 幀循環（`04-asset-spec` A-10／P2，1.0 人日；輸出 2048×576 時 `_frame_count()` 自動得 4，工程零改動）。**現在不要開任何 idle 相關 Story** |
 
 ---
 

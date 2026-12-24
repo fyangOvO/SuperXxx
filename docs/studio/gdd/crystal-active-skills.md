@@ -87,7 +87,7 @@ CD_eff = CD_base × clamp( 1.0 + ΣCD_reduce , 0.50 , 1.00 )        [單位：�
 | 技能 | 公式（標單位） |
 |---|---|
 | 震盪波 | `dmg = 300 × (1 + Balance.total_pct("element_damage"))` [傷害點]；作用半徑 `R = 8.0 m`（精通 `12.0 m`）；精通擊退 `knockback(1.6, crystal.world_pos)` [world 單位]，沿用 `crystal.gd::SHATTER_KNOCKBACK` 同量級 |
-| 冰封領域 | 非首領敵 `stun = 1.5 s`（精通 `2.5 s`）；**首領（`Enemy.BOSS=8`）免疫定身，改為減速 50% 且持續時間減半**，避免無腦定住首領；精通受傷 `+20%` 以 `Balance.run_bonus` 的臨時 `damage_taken` 或等效狀態实现， Skills 結束即清除 |
+| 冰封領域 | 非首領敵 `stun = 1.5 s`（精通 `2.5 s`）；**首領（`Enemy.BOSS=8`）免疫定身，改為減速 50% 且持續時間減半**，避免無腦定住首領；精通受傷 `+20%` 以 `Balance.run_bonus` 的臨時 `damage_taken` 或等效狀態實現， Skills 結束即清除 |
 | 晶壁 | `crystal.shield += 400` [護盾點]，上限 `min(crystal.shield, crystal.max_hp × 0.5)`；`D = 5.0 s` 到期移除剩餘護盾；精通反彈 `dmg × 0.20` 回歸來源敵人 |
 | 召喚守衛 | 生成 `N = 2`（精通 `3`）名臨時守衛，位置取 `forest_map` 的兵營位／水晶外圈可用格；生命／攻擊 = 劍士基礎 × `1.0`（精通 `1.25`）；`D = 15.0 s` 到期消失，**不計入兵營容量、不消耗補員**，且與既有 `guard_soldier.gd` 共用 AI |
 | 英雄狂熱 | `hero_fire_rate × 1.50` 但受 `Balance.HERO_FIRE_RATE_MAX = 3.0` 硬上限約束；吸血 `15%`（按造成傷害）；精通追加 `hero_damage × 1.30`；`D = 8.0 s`（精通 `12.0 s`） |
@@ -98,7 +98,8 @@ CD_eff = CD_base × clamp( 1.0 + ΣCD_reduce , 0.50 , 1.00 )        [單位：�
 - `data/talents/crystal.json` 既有的 `skill_slot_1`（grant `skill_slot_2`）、`skill_slot_2`（grant `skill_slot_3`）、`econ_skill_slot`（grant `skill_slot_extra`）**重釋義為「波間預選方案數」**，不作為 5 技能的解鎖門檻：
   `方案數 = 1 + (1 若 skill_slot_2) + (1 若 skill_slot_3) + (1 若 skill_slot_extra)`，上限 4。
 - 每個方案 = 「5 選 1 裝填的 `skill_id` + 其冷卻狀態」，**方案間共享同一份冷卻字典**（不能靠切方案規避冷卻）；切換方案僅在波間，戰中只武裝 1 個方案到單一快捷鍵。
-- 快捷鍵建議 **`C`**（現行按鍵表未佔用），並支援「點水晶」雙觸發（舊 M7 語義的低成本保留）；最終鍵位由 `ux-accessibility.md` 的重映射表確認。
+- 觸發手勢（依 §4.4 R-2）：**`C` 鍵（可重映射）＋ HUD 上一個可點擊的「水晶技能」按鈕**雙觸發，兩者共用同一支 `_try_cast_active()` 入口與冷卻狀態；`cast_from_click()` 保留為**接口不綁滑鼠手勢**（`main_input.handle()` 只吃鍵盤、左右鍵皆綁英雄攻擊，不新增點擊戰場的管線）。不再支援「點水晶」手勢。
+- 鍵位、HUD 按鈕位置／尺寸／冷卻環／禁用態／三重編碼一律由 **`docs/studio/04-ux-spec.md` §3（重映射表）與 §4（HUD 變更）** 定稿；本表只鎖定「`C` 默認鍵 + HUD 按鈕雙觸發」與「不綁滑鼠點戰場」兩條約束。
 
 ### 3.5 常數歸屬
 
@@ -108,17 +109,25 @@ CD_eff = CD_base × clamp( 1.0 + ΣCD_reduce , 0.50 , 1.00 )        [單位：�
 
 ## 四、狀態機與交互流程
 
+> **裁定 R-1／R-2 已落定（§4.4）**，本節表述為唯一口徑；面板優先序的完整狀態機圖以 `docs/studio/04-ux-spec.md` §5 為準，本節只保留與水晶技能相關的分支。
+
 ### 4.1 水晶主動技能狀態機
 
 ```text
-[PREP 波間]
-   ├─ 顯示 5 技能卡（圖標＋名稱＋效果＋冷卻秒數＋三重編碼）
-   ├─ 玩家選 1 項裝填至武裝槽（可切換已解鎖的預選方案）
-   └─ 按空白鍵開波 → [BATTLE]
+[WAVE_CLEARED → PREP 波間]（裁定 R-1：強制模態最多 1 個／波，商店為可選面板）
+   ├─ 1) 升級三選一卡（cards.show_cards，每波固定，強制）
+   │      └─ _on_card_picked：
+   │           ├─ 若 upgrade 卡 → 播技能覺醒 → 直接回 PREP
+   │           └─ 否則 55% 機率 → 2) 事件（event_panel，強制，本波不再開第二個強制模態）
+   ├─ 2') 事件（非必經分支：只有 55% 命中時才走到；選完即回 PREP，絕不接續開第二個模態）
+   ├─ 3) 商店（**玩家主動開啟的可選面板**：PREP 狀態按 `B` 或點 HUD「商店」按鈕；
+   │        不排隊、不強制、**不與事件搶模態位**（兩者先後可分、同時不可）；未開即略過，不影響開波）
+   └─ 4) 水晶技能預選（PREP 內的輕量控件，非模態；可跳過，沿用上次武裝）
+          └─ 按空白鍵開波 → [BATTLE]
 
 [BATTLE]
    ├─ 每幀：對所有 5 個 cd_left 做 cd_left = max(0, cd_left - delta)
-   ├─ 輸入 C / 點水晶：
+   ├─ 輸入 `C` 或點 HUD 技能按鈕（撤回「點水晶」手勢，見 §4.4 R-2）：
    │    ├─ 若武裝技能 cd_left > 0 → 播「就緒倒數」提示（不扣任何資源、不開模態）
    │    ├─ 若 gcd_left > 0 或已有持續型效果在場 → 拒絕並提示「互斥鎖」
    │    └─ 否則：
@@ -128,7 +137,7 @@ CD_eff = CD_base × clamp( 1.0 + ΣCD_reduce , 0.50 , 1.00 )        [單位：�
    │         4) 寫日誌 active_skill_cast
    └─ 若為冰封／晶壁／守衛／狂熱：D 到期 → 清除狀態與暫時加成
 
-[WAVE_CLEARED / SUMMARY]
+[RUN_CLEARED / SUMMARY]
    ├─ 冷卻繼續倒數（跨波保留）
    └─ 若進入下一局 begin_run() → 全部 cd_left = 0、active_effect = null
 ```
@@ -143,10 +152,24 @@ CD_eff = CD_base × clamp( 1.0 + ΣCD_reduce , 0.50 , 1.00 )        [單位：�
 
 | 既有函式／訊號 | 接線動作 |
 |---|---|
-| `main.gd::_on_wave_cleared()` | 波間顯示預選 UI（可與卡片／事件排程互斥，詳 §五 E-3） |
+| `main.gd::_on_wave_cleared()` | 波間依 §4.1／§4.4 R-1 排程：卡片（強制）→ 55% 事件（強制，最多 1 個強制模態）→ PREP 可選商店（`B`／HUD）→ 輕量預選控件 |
+| `main.gd::_on_card_picked()` | 保留既有 `if waves.current_wave > 0 and _rng.randf() < 0.55: show_event; return`；**不改為串接商店**（R-1） |
 | `main_campaign.gd::begin_run()` | 重置 `cd_left` 全部為 0、`active_effect = null`、`gcd_left = 0` |
 | `crystal.gd::play_active(grant)` | 保留特效播放，新增「依 `grant` 分派結算函式」；未註冊 grant 時仍可播預設 `crystal_active` 但不結算（向前相容） |
 | `crystal.gd::_break_down()` | 水晶碎裂時**中斷**持續型效果（晶壁護盾歸零、冰封解除、狂熱解除），守衛是否留存見 §五 E-4 |
+
+### 4.4 與工程對齊的兩項裁定（2026-12-24，R-1／R-2）
+
+**R-1 模態排程（修正本 GDD v1.0 §四 自相矛盾的排序寫法）**：
+- 波間**強制模態最多 1 個**：升級三選一卡恆開；`_on_card_picked` 內 55% 命中即開事件並 `return`，**本波不再開第二個強制模態**。
+- **商店不進入這條強制隊列**：它是 PREP 狀態下的**玩家主動開啟可選面板**（InputMap action **`panel_shop`**，預設 `B`；或點 HUD「商店」按鈕），事件後、選卡後、或未觸發事件時皆可開；**不與事件搶模態位（先後可分、同時不可）、不排隊、不強制、可隨時 `Esc` 關閉**。
+- 水晶技能預選為 PREP 內**輕量控件（非模態）**，可跳過。
+- 因此本 GDD 與 `economy-shop.md` 的「同波單模態」口徑統一為：**「同波最多 1 個強制模態；商店為可選覆蓋層」**，兩份文件不再衝突。
+
+**R-2 觸發手勢（回應工程實測 `main_input.handle()` 只吃鍵盤、左右鍵皆綁攻擊）**：
+- **撤回「點水晶」手勢**（`dev-plan.md` M7 舊語義「點水晶 → 技能選單」自 U4 起已不作戰中選單用途）；M7 觸發改為 **`C` 鍵（可重映射，InputMap action **`crystal_active`**）＋ HUD 上一個可點擊的技能按鈕**（Control 吃掉滑鼠事件，不落到戰場，避免與左右鍵攻擊衝突；⚠ 需 `hero.gd:237` 加 `is_pointer_over_ui()` 守衛，見 `04-ux-spec.md` §8.5 U-1）。
+- 不在 `main_input.gd` 新增滑鼠點擊戰場的管線；HUD 按鈕與 `C` 鍵走同一支 `_try_cast_active()` 入口，共用 §4.2 互斥鎖。
+- 可訪問性：按鈕與 `C` 鍵皆可重映射（`02-art-bible-v2.md` §6.6），按鈕帶三重編碼（圖標＋文字＋冷卻秒數）。
 
 ---
 
@@ -154,9 +177,9 @@ CD_eff = CD_base × clamp( 1.0 + ΣCD_reduce , 0.50 , 1.00 )        [單位：�
 
 | 類 | 情境 | 裁定 |
 |---|---|---|
-| **E-1 並發／重入** | 同幀雙觸發（`C` 鍵與點水晶同時）、或 GCD 內連按 | `gcd_left` 與 `active_effect` 在同一次 `_process` 內原子判定；第二次輸入直接忽略，不排隊、不扣冷卻 |
-| **E-2 邊界值** | `CD_eff` 被天賦＋裝備壓到下限；`crystal.shield` 已有開局護盾（`core_shield_1/2`、`econ_shield`） | 冷卻 `clamp(..., 0.50, 1.00)`；晶壁為**加法** `shield += 400` 但總上限 `crystal.max_hp × 0.5`，且不覆蓋 `max_shield` 既定開局護盾逻辑 |
-| **E-3 面板排程衝突** | 清波後同時觸發升級三選一卡（`main.gd:262` 55% 機率）、事件與商店 | 優先序：**卡片 → 事件／商店 → 水晶技能預選**；同波最多開 1 個模態；預選 UI 可跳過（沿用上次武裝），不強制玩家每次選 |
+| **E-1 並發／重入** | 同幀雙觸發（`C` 鍵與 HUD 技能按鈕同幀按下）、或 GCD 內連按 | `gcd_left` 與 `active_effect` 在同一次 `_process` 內原子判定；第二次輸入直接忽略，不排隊、不扣冷卻 |
+| **E-2 邊界值** | `CD_eff` 被天賦＋裝備壓到下限；`crystal.shield` 已有開局護盾（`core_shield_1/2`、`econ_shield`） | 冷卻 `clamp(..., 0.50, 1.00)`；晶壁為**加法** `shield += 400` 但總上限 `crystal.max_hp × 0.5`，且不覆蓋 `max_shield` 既定開局護盾邏輯 |
+| **E-3 面板排程衝突** | 清波後同時觸發升級三選一卡（`main.gd:262` 55% 機率）、事件與商店 | 依 §4.4 R-1：**同波最多 1 個強制模態**（卡片恆開；55% 事件命中即 `return`）；商店是 PREP **可選覆蓋層**（`B`／HUD，不排隊不強制）；預選為輕量控件可跳過（沿用上次武裝），不強制玩家每次選。完整模態優先序狀態機見 `docs/studio/04-ux-spec.md` §5 |
 | **E-4 水晶碎裂／死亡** | 晶壁作用中水晶碎裂、或英雄死亡時狂熱／守衛仍在場 | 水晶 `_break_down()` 立即清 `shield` 與所有持續型效果；英雄死亡時狂熱立即中止；臨時守衛隨水晶碎裂一併清除，避免死局殘留單位 |
 | **E-5 缺檔／映射缺失** | `ThemeCombat.grant_fx_id()` 未註冊 `skill_guard`／`skill_frenzy`、或 VFX 缺檔 | 特效回退 `unit_<theme_id>_crystal_active` 或 `Fx.impact()` 簡易回饋；**結算照常執行**，特效缺失不得造成技能失效（與 `theme-combat-framework.md` §一「未註冊回空字串，呼叫端保留舊行為」一致） |
 | **E-6 存檔／主題切換** | 玩家在波間開星盤改點 `skill_cooldown`、或 `on_theme_chosen()` 切換主題 | 星盤改點即時重算 `CD_eff`（不回溯已啟動冷卻）；`begin_run()`／`on_theme_chosen()` 重置冷卻與武裝槽；C21 後 10 主題共用同一套 5 技能，不因主題不同而消失 |
@@ -170,7 +193,8 @@ CD_eff = CD_base × clamp( 1.0 + ΣCD_reduce , 0.50 , 1.00 )        [單位：�
 | 前置 | `scripts/crystal.gd`、`scripts/balance.gd`、`scripts/meta.gd` | 水晶 HP／護盾／碎裂；`Balance.total_pct("cooldown")`；`Meta.has_feature("skill_cooldown")` 與 10 個技能／精通 grant |
 | 前置 | `data/talents/crystal.json` | 5 技能線與精通 grant 已存在，勿另立 ID；`skill_slot_1/2`、`econ_skill_slot` 按 §3.4 重釋義 |
 | 並行 | `scripts/theme_combat.gd`、`data/themes_combat.json` | 需補 `skill_guard*`／`skill_frenzy*` 的 `grant_fx_id()` 映射（缺省回 `crystal_active`）；10 個統一 `theme_id` 對齊見 `theme-pack-contract.md` §五 |
-| 下游 | `scripts/main.gd`、`scripts/main_campaign.gd`、`scripts/hud.gd`、`scripts/main_input.gd` | 預選 UI 排程、開局重置、冷卻 HUD 三重編碼、`C` 鍵／滑鼠點水晶輸入 |
+| 下游 | `scripts/main.gd`、`scripts/main_campaign.gd`、`scripts/hud.gd`、`scripts/main_input.gd` | 預選 UI 排程、開局重置、冷卻 HUD 三重編碼；輸入走 **`C` 鍵 + HUD 可點擊技能按鈕**（§4.4 R-2）；InputMap action 名與默認鍵見 `04-ux-spec.md` §3 |
+| UX | `docs/studio/04-ux-spec.md` §3／§4／§5 | 重映射表、HUD 技能按鈕（位置／尺寸／冷卻環／禁用態／三重編碼）、模態優先序；本 GDD 不重複定義 UI 幾何 |
 | 美術／UX | `02-art-bible-v2.md` §6.1／§6.3／§6.4／§6.7 | 三重編碼、無純紅閃、受設定頁開關控制；**本 GDD 不訂美術規格** |
 | 不碰 | `assets/`、`scripts/`、`export_presets.cfg`、`project.godot` | 本輪只交付設計規格，落地由 engineering-lead 排程 |
 
@@ -201,7 +225,7 @@ CD_eff = CD_base × clamp( 1.0 + ΣCD_reduce , 0.50 , 1.00 )        [單位：�
 
 - [ ] **A1 五技能實際結算**：`crystal.play_active(grant)` 對 5 個 grant 逐一觸發，水晶 HP／護盾、敵人 HP／控制、守軍單位數、英雄攻速／吸血皆產生可量測變化（不再只是特效）。
 - [ ] **A2 純冷卻與公式**：`CD_eff` 在有／無 `skill_cooldown`、有／無裝備 `cooldown` 詞條下與 §3.2 公式一致；下限 0.50 生效；跨波倒數、新局重置。
-- [ ] **A3 U4 交互**：波間可預選 1 項、戰中單鍵觸發，全程不彈 5 選單；`C` 鍵與點水晶雙觸發皆可用且受重映射。
+- [ ] **A3 U4 交互**：波間可預選 1 項、戰中單鍵觸發，全程不彈 5 選單；`C` 鍵與 HUD 技能按鈕雙觸發皆可用且皆受重映射（`04-ux-spec.md` §3 的 `crystal_active` action）；不再有「點水晶」手勢。
 - [ ] **A4 互斥鎖**：GCD 0.80 s、同幀雙觸發不重複結算、持續型同時最多 1 個；首領免疫冰封定身（改減速 50%）。
 - [ ] **A5 邊緣情況**：§五 E-1–E-6 全數通過，特別是水晶碎裂清持續效果、VFX 缺檔仍結算、面板優先序不疊開。
 - [ ] **A6 平衡＋可訪問性**：N≥20 種子 `active` 水晶 HP 中位數 60–90%、`passive` 不通關；5 技能三重編碼與設定頁開關聯動通過 `02-art-bible-v2.md` §6.7 驗收。

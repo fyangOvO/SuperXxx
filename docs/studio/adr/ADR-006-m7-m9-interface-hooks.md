@@ -48,7 +48,7 @@ frame2 vs frame6 = 0     frame3 vs frame7 = 0
 
 | 動作 | 幀數 | 前半 vs 後半平均差 | 判定 |
 |---|---:|---:|---|
-| `hero_idle_S.png` | 8 | **0** | 同樣重複半幅，但 idle 是**循環**，視覺一致，只是有效週期由 0.67 s 變 1.33 s（`IDLE_FPS = 6.0`）→ 記債，**本 ADR 不動** |
+| `hero_idle_S.png` | 8 | **0** | ⚠ **實測更正（art-director，2026-12-24；我用 Pillow 逐幀 md5 復算確認）**：不是「後半＝前半」，是 **8 幀全部相同**（S＝`ecd26958` ×8、SE＝`3e690e86` ×8）→ **idle 是靜幀**：沒有動畫就沒有週期，「0.67 → 1.33 s」「截 4 幀變 2 倍速」兩個說法**一併作廢**。截幀是無效操作 → `debt-idle-cycle` **關閉為非問題**，改記「idle ＝ 靜幀」既有缺陷（`art-bible` §8.5）；真解＝美術重製 4 幀呼吸循環（`04-asset-spec` A-10／P2，1.0 人日；若輸出 2048×576，`_frame_count()` 自動得 **4**，**工程零改動**） |
 | `hero_walk_S.png` | 8 | 20 | 8 幀各異，正常 |
 | `hero_attack_S.png` | 8 | 17 | 正常 |
 | `hero_attack_wave_S.png` | 8 | 17 | 正常 |
@@ -129,7 +129,12 @@ extends RefCounted
     - **5 個技能之間目前無法靠圖標區分**（全靠技能名文字 ＋ 冷卻環）→ 若要「一看圖標就認得技能」，需美術補 5 張專屬圖標並在 `data/skills/crystal_active.json` 給 `icon` 欄位；在此之前**不要把「圖標可區分技能」寫進任何驗收條**。
     - 這一條同時解釋了為什麼 GDD §2.3 的「三重編碼」在 M7 只能達到「徽章 ＋ 文字 ＋ 環」而**不是「專屬圖標 ＋ 文字 ＋ 環」**。
   - `cast()` 回 `false` 時 HUD 按鈕**抖一下並寫提示**（沿用 `hud.set_hint()` 的既有格式），不做音效懲罰。
-  - **待補**：`03-accessibility-spec.md` §4 I-09 的 InputMap action 清單需加一格 `crystal_active`（見修正 A-2）；HUD 按鈕的**滑鼠可點擊性**屬該規格「指標操作」條目，不在本 ADR 定義 UI 細節。
+  - **`04-ux-spec.md` §4.3 落盤後的補充（2026-12-24 晚，§7.1 對接表）**：
+    - InputMap action 名：**`crystal_active`（預設 `C`）**，與 `panel_shop`（`B`）一起進 34 條清單（ux-spec §3.1；修正 A-2 已結項）。
+    - 按鈕 `pressed` 與 `crystal_active` action 都指向 **`main._try_cast_active()` 單一入口**（ux-spec U-7）；`cast_from_click()` 保留但不算第二條路徑。
+    - 按鈕標籤由 `Access.bind_label("crystal_active")` 生成（ux-spec §3.6／U-8）→ 玩家改鍵後標籤跟著改。
+    - 按鈕 `mouse_filter = STOP`、位置與尺寸照 ux-spec §4.3（右下）；`disabled` 的四種原因文字（就緒／冷卻 Ns／互斥中／先關閉面板）照 ux-spec §4.3 表。
+    - ⚠ **硬前置 U-1**：`hero.gd:237-239` 用全域 `Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)`，**不看事件是否被 UI 吃掉** → 點按鈕的同一幀英雄仍會揮一刀。先落 `S0-14`（`hud.is_pointer_over_ui()` ＋ hero 短路）、再寫 `S4-11`（見新增不變量 I-33）。
 
 ### D-4（M9）新增 `scripts/shop_logic.gd`（純邏輯）＋ `scripts/shop_panel.gd`（UI）
 
@@ -147,7 +152,7 @@ _on_wave_cleared():   # 既有，一字不改
 _on_card_picked():    # 既有，一字不改（55% 事件 → return）
 # 新增（只在 PREP 生效，且不插入上面兩支）：
 main_input: KEY_B → if state == PREP and not modal_lock_active(): shop_panel.open()
-hud:        商店按鈕 → 同一入口（可訪問性：按鈕 + 可重映射 action `open_shop`）
+hud:        商店按鈕 → 同一入口（可訪問性：按鈕 + 可重映射 action `panel_shop`）
 shop_panel.open():  items = ShopLogic.roll(current_wave, seed, ...)；顯示；Esc/繼續 → close()
 ```
 **I-30 的精確表述因此改為**：「同波最多 1 個**強制**模態（卡片／事件）；商店與水晶技能預選是**可選／非模態**控件，但**開啟期間必須計入 `modal_lock_active()`**（否則玩家能在商店開著時讓英雄到處走）」。
@@ -173,8 +178,8 @@ func _advance_action() -> void:
 ```
 - `_frame_count()` **不改**（它決定 `hframes = 8`，決定幀寬 512）；`_tick_dead`／`_play_action` 不改。
 - 效果：`dead` 0.4 s 播完即停在末幀（`_action == "dead"` 之後 `_play_action` 直接 `return true`，`:291-292`，不會被其他動作打斷）→ 「站起再倒」消失。
-- **防漂移**：`ADR-004` 的 `tools/verify_asset_manifest.py` 加一條 L1 檢查——對每張 8 幀英雄圖集比對「後半 vs 前半」，輸出 `duplicate_halves: [...]`；若清單含 `dead` 而 `ACTION_PLAY_FRAMES` 沒有 `dead: 4`（或反之）→ **非零退出**。`idle` 也在清單裡 → 檢查規則必須明寫「`idle` 為循環動作，豁免」。
-- **`idle` 的重複半幅本 ADR 不改**：改了就變 2 倍速（6fps × 4 幀 = 0.67 s vs 現在 1.33 s），是體感改動 → 記債 `debt-idle-cycle`，需 art-director 點頭。
+- **防漂移**：`ADR-004` 的 `tools/verify_asset_manifest.py` 加一條 L1 檢查——對每張 8 幀英雄圖集比對「後半 vs 前半」，輸出 `duplicate_halves: [...]`；若清單含 `dead` 而 `ACTION_PLAY_FRAMES` 沒有 `dead: 4`（或反之）→ **非零退出**。⚠ 修正：`idle` 也在清單裡，但它其實是「8 幀全同」（不是後半重複）→ 檢查規則明寫「`idle` 豁免」仍成立；另實測 `attack`／`attack_wave` 是**回文 5 幀**（f0=f7、f1=f6、f2=f5），不會被這條命中。
+- **`idle` 本 ADR 不改（截幀方案已被 art-director 否決）**：實測 8 幀 md5 全同＝靜幀（見 §1.3 表更正）→ `debt-idle-cycle` 關閉為「非問題」；真解是重製 4 幀循環（A-10／P2）。工程側**不動 `IDLE_FPS`、不加 `ACTION_PLAY_FRAMES["idle"]`**。
 
 ### D-7（E-10）閃光收斂到 `Fx.flash_node()` 單一入口，峰值唯一來源
 
@@ -202,7 +207,9 @@ func flash_node(node: CanvasItem, duration := 0.16) -> void:
 ```
 - 三處呼叫統一：`hero.gd:650` → `Fx.flash_node(self)`（`modulate` 在 `CanvasItem` 上會**乘算傳染給子孫** → 一次覆蓋 body ＋ 武器覆蓋層 ＋ 8 個裝扮層）；`enemy.gd:861` → `Fx.flash_node(_sprite)`（沿用 `Fx.flash` 的目標，補上 kill 與開關）；`guard_soldier.gd:124` → `Fx.flash_node(self, 0.1)`。
 - `hero_rig.gd::flash()` **保留簽名**（`ADR-005` I-22 公開面凍結）但改為薄轉發：`func flash(peak := Color(2.4,2.4,2.4), duration := 0.16): Fx.flash_node(self, duration)`——舊呼叫端不會斷，`peak` 參數從此不再生效（`guard_soldier.gd:124` 的 `Color(1.7,2.0,2.4)` 一併收斂）。
-- **峰值只從 `Fx.flash_scale` 來**。設定值的來源是 **`user://ui.cfg` 的 `[access]` section**（既定事實：`cover_screen.gd:7`；`03-accessibility-spec.md` §3.4 定 key 表），由 **第 12 個 autoload `Access`** 讀寫（`03-accessibility-spec.md` §4 I-01）。本 ADR 只做兩件事：① 建立執行期 choke point `Fx.flash_scale`（預設 1.0）；② 不改 `Meta` 存檔版本（`ADR-003` 凍結 v2）、不新建第三個設定檔。**接線方式**：`Access` 初始化的最後一行呼叫 `Fx.flash_scale = Access.flash_scale()`（0..1），此後 UI 改設定 → `Access` 發 `changed` → 再賦值一次。**本 ADR 的程式在 `Access` 尚未存在時即可獨立上線**（欄位預設 1.0），這是刻意的最少耦合。
+- **峰值只從 `Fx.flash_scale` 來**。設定值的來源是 **`user://ui.cfg` 的 `[access]` section**（既定事實：`cover_screen.gd:7`；`03-accessibility-spec.md` §3.4 定 key 表），由 **第 12 個 autoload `Access`** 讀寫（`03-accessibility-spec.md` §4 I-01）。本 ADR 只做兩件事：① 建立執行期 choke point `Fx.flash_scale`（預設 1.0）；② 不改 `Meta` 存檔版本（`ADR-003` 凍結 v2）、不新建第三個設定檔。**接線方式**：`Access` 初始化的最後一行呼叫 `Fx.flash_scale = Access.flash_scale()`（0..1），此後 UI 改設定 → `Access` 發 `changed` → 再賦值一次。**本 ADR 的程式在 `Access` 尚未存在時即可獨立上線**（欄位預設 1.0），這是刻意的最少耦合。art-director 已在 `Access` 的 API 最小集補 `flash_scale() -> float`（回 `1.0` 或 `0.0`），並寫進她的 §4 I-01：`_ready()` 最後一行 `Fx.flash_scale = flash_scale()`、`changed("flash_enabled")` 再寫一次。**`Access` 寫 `Fx` 的欄位是她「零下游依賴」的唯一例外**（只寫資料、不呼叫方法、不建節點）——我接受這個例外，因為它把 choke point 留在 `Fx` 而不是散到呼叫端。
+
+**`hurt` 圖集自帶提亮 → 二次提亮要擋（art-director 實測 +78%~+83%，`ACTION_FPS["hurt"]=12`）**：`Fx.flash_node()` 是全域通用工具，**不該知道 hero 的 `_action`**（耦合方向錯）；所以守衛放在**呼叫端**：`hero.gd:650` 改成 `if _action != "hurt": Fx.flash_node(self)`（1 行）。等美術重烘 `hurt`（f1–f3 提亮歸零，`04-asset-spec` P1）後移除這 1 行。同一幀只有**一個**提亮來源。順帶：`Fx.flash_node()` 內建 **0.33 s 最小間隔**（≤3 次／秒，`art-bible` §6.4），由 `fx.gd` 自持一個 `_last_flash_ms`——這條在 `flash_scale = 0` 時不影響（本來就不建 tween）。
 
 ---
 
@@ -211,9 +218,10 @@ func flash_node(node: CanvasItem, duration := 0.16) -> void:
 | # | 修正 | 起因 | 影響條文 |
 |---:|---|---|---|
 | **A-1** | **接受第 12 個 autoload `Access`**（`scripts/access.gd`，唯讀 `user://ui.cfg`，零下游依賴）；`Fx.flash_scale` 的寫入方是它；`03-architecture.md` §1.2 已補述、§7.1 補記 `user://ui.cfg`　→　**已由用戶裁定採納（2026-12-24）：`Access` autoload ＋ `user://ui.cfg[access]`，控制清單 C-19 生效** | `03-accessibility-spec.md` §3.3 C-3／C-4、§4 I-01（art-director 指出 engineering-lead 需補記） | D-7 尾段改為「設定來源 = `ui.cfg[access]`」；`ADR-005` I-23 的「不新增 autoload」限定為**拆分範圍內**的約束（見 `03-architecture.md` §1.2 末註）；控制清單 C-04 改寫 |
-| **A-2** | **M7 的 `C` 鍵必須在 InputMap 遷移中成為一個 action**（例：`crystal_active`），否則 `03-accessibility-spec.md` §4 I-09 的「20 個 action 全部可重映射」會漏掉它 | 該規格的 action 清單有 `skill_q/e/r`／`act_charge/act_warcry/act_whirl`／`element_1..7`／`panel_*`，**沒有水晶主動技** —— 兩份文件在這一格對不上 | D-3 的落點不變（`main_input.gd`），但**實作時要與 I-09 的 7 個改點一起做**（`match key_event.keycode` → `event.is_action_pressed(...)`），否則會多一次改動 |
-| **A-3** | **`03-accessibility-spec.md` 未覆蓋「點水晶」手勢** —— 該規格的 20 個 action 與 §4 全部條目均無此項 | 本 ADR §7 的 B-1 仍然成立（BLK-4 未解） | §7 B-1 不變；但**裁定對象**明確了：不是「UX 另寫一份表」，而是 `03-accessibility-spec.md` §4 I-09 的 action 清單要不要加一格（`crystal_active` 已覆蓋鍵盤，滑鼠手勢則需新 action `crystal_active_mouse`） |
+| **A-2** | **M7 的 `C` 鍵必須在 InputMap 遷移中成為一個 action**（`crystal_active`） | 該規格 v1.0 的 action 清單沒有水晶主動技 —— 兩份文件在這一格對不上 | **✅ 已結（art-director 2026-12-24 更新）**：I-09 逐條列舉實為 **32** 條（「20」是 v1.0 粗數，已寫更正說明）→ 補 `crystal_active`(C) 33 → 補 `panel_shop`(B) 34。**終值 34 條**（與 ux-spec §3.1 同口徑）；D-3 的落點不變（`main_input.gd`），實作與 I-09 的 7 個改點一起做 |
+| **A-3** | ~~`03-accessibility-spec.md` 未覆蓋「點水晶」手勢~~ | ~~B-1 仍成立~~ | **✅ 已結（closures）**：GDD §4.4 R-2 撤回「點水晶」手勢、用戶裁定 `C` 鍵 ＋ HUD 按鈕 → **`crystal_active_mouse` 不新增**（HUD 按鈕是 `Control` 吃滑鼠事件、與 `C` 鍵同一支入口）；art-director 已在 I-09 的 `crystal_active` 註記此事 |
 | **A-4** | **按 GDD §4.4 R-1／R-2 改寫排程與手勢**：商店從「自動排隊模態」改為「PREP 可選覆蓋層（`B`／HUD 按鈕，不排隊、不與事件互斥）」；`_on_wave_cleared`／`_on_card_picked` **完全不動**；I-30 改為「最多 1 個**強制**模態 ＋ 商店開啟期間仍計入 `modal_lock_active()`」；「點水晶」正式撤回（`C` 鍵 ＋ HUD 按鈕） | GDD `crystal-active-skills.md` §4.4 R-1／R-2（design-strategist，2026-12-24，工作區已落盤未提交）；用戶對 BLK-4 的裁定與之相同 | D-3、D-4、I-30、§7 BLK-3 註；`04-epics-stories.md` 的 `S4-12`／`S5-03` 已同步 |
+| **A-5** | **接 `04-ux-spec.md`（737 行）§8.5 的 9 條工程邊界 U-1~U-9**：① action 改名（商店 `open_shop` → **`panel_shop`**，ux-spec §3.1 裁定，最終值）；② InputMap 總數 **34 條**（舊計數「20 個」作廢）＋ 13 條面板局部鍵不重映射；③ **模態鎖範圍擴為「任何覆蓋層」**（強制模態 ＋ 商店 ＋ 側邊面板，I-30 改寫）；④ 新增 **I-33**（UI 命中優先於戰場，U-1）；⑤ 新增 `S0-14`／`S5-07`／`S7-09` 三支 Story，`S0-06`／`S4-11`／`S5-03`／`S7-06` 四支改寫 | `04-ux-spec.md` §3.1／§1.5／§4.3／§4.7／§5.3／§8.5（design-strategist，2026-12-24） | §2 D-3／D-4、§3 I-30／I-33、§7.1（新增）；`04-epics-stories.md` 同步 |
 
 ---
 
@@ -224,9 +232,10 @@ func flash_node(node: CanvasItem, duration := 0.16) -> void:
 | **I-27** | M7 施放**原子判定**：同幀雙觸發（`C` 鍵 ＋ HUD 水晶技能按鈕 ＋ `cast_from_click()`，三者同一入口）只結算一次；第二次直接忽略——**不排隊、不扣冷卻、不開模態**（GDD §五 E-1） | 探針 `probe_crystal_active`：連續兩幀各呼叫 `cast()`，第 2 次回 `false` 且 `cd_left` 只被扣一次 |
 | **I-28** | M7 **不寫存檔**：`cd_left`／`gcd_left`／`active_effect`／`selected`／`plans` 皆為局內狀態；`begin_run()` 全量重置；技能結算只讀 `Balance.total_pct`／`Meta.has_feature`，**不寫 `Meta`**（GDD §五 E-6） | `git diff` 不得出現 `Meta.set`／`Meta.save`；`begin_run()` 後 5 個 `cd_left == 0` |
 | **I-29** | M9 **金幣封閉**：`run_gold` 只允許三處寫入——`begin_run()`（= `start_gold()`）、`_on_enemy_died()`（`:177` 公式**一字不改**）、商店扣款（且只在 `ShopLogic.buy()` 內）；**不寫 `Meta`**，失敗局丟棄（GDD §四） | `grep -n "run_gold" scripts/` 的寫入行數 = 3 |
-| **I-30** | **同波最多 1 個「強制」模態**（卡片恆開；55% 事件命中即 `return`——GDD R-1）；**商店與水晶技能預選是可選／非模態控件**，但**兩者開啟期間都必須計入 `main_panels.modal_lock_active()`**（唯一判定點）；`skill_runtime.cast()`（Q/E/R）與 `crystal_active.cast()` 都要吃這道 gate（順帶修債-09） | 探針：卡片開啟時 `cast()` 回 `false`；商店開啟時英雄不能走位／攻擊、`cast()` 回 `false` |
+| **I-30** | **同波最多 1 個「強制」模態**（卡片恆開；55% 事件命中即 `return`——GDD R-1）；**商店與水晶技能預選是可選／非模態控件**，但**兩者開啟期間都必須計入 `main_panels.modal_lock_active()`**（唯一判定點）；`skill_runtime.cast()`（Q/E/R）與 `crystal_active.cast()` 都要吃這道 gate（順帶修債-09） | 探針：卡片開啟時 `cast()` 回 `false`；商店開啟時英雄不能走位／攻擊、`cast()` 回 `false`。**依 ux-spec U-2（2026-12-24）：`modal_lock_active()` 的判定範圍含「強制模態 ＋ 商店 ＋ 側邊面板」三者，`C` 鍵同列封鎖名單** |
 | **I-31** | E-9 **只截可播幀數，不動 `hframes`、不改 `ACTION_FPS`**：`hframes` 由 `_frame_count()`＝`width/frame_px` 決定（8），`ACTION_FPS["dead"]` 保持 10.0 | `probe_hero_anim`：`_sprite.hframes == 8`、`_play_frames("dead") == 4`、死亡總時長 0.4 s ± 1 幀 |
-| **I-32** | 受擊閃光**唯一入口** `Fx.flash_node()`；新程式碼不得再 `create_tween()` 直接對 `modulate` 做閃光；峰值唯一來源 `Fx.flash_scale`（預設 1.0 → Color(2.4,2.4,2.4)） | `grep -rn "modulate" scripts/` 不得出現新的閃光 tween；探針測 `flash_scale = 0` 時 `modulate` 不變 |
+| **I-32** | 受擊閃光**唯一入口** `Fx.flash_node()`；新程式碼不得再 `create_tween()` 直接對 `modulate` 做閃光；峰值唯一來源 `Fx.flash_scale`（預設 1.0 → Color(2.4,2.4,2.4)）；**同一幀只有一個提亮來源**——`hero._action == "hurt"` 期間由 `hero.gd:650` 的呼叫端守衛短路（`Fx` 不認識 hero，耦合方向不得倒過來）；`Fx.flash_node()` 內建 0.33 s 最小間隔（≤3 次／秒） | `grep -rn "modulate" scripts/` 不得出現新的閃光 tween；探針測 `flash_scale = 0` 時 `modulate` 不變；`hurt` 期間 `flash_node` 呼叫次數 = 0 |
+| **I-33** | **UI 命中優先於戰場**（ux-spec U-1）：指標落在 HUD／面板任何 `Control` 上時（`hud.is_pointer_over_ui() == true`），`hero.gd` 的近戰／攻擊判定**必須不成立**——點 HUD 按鈕不得順帶揮刀。判準是「事件被 UI 吃掉」而**非**「滑鼠是否按著」 | 探針 `probe_hud_pointer`：`is_pointer_over_ui()` 回 `true` 時 `_try_attack()` 不進近戰分支；手動：點水晶技能鈕不同時揮刀（`AC-UX-06`） |
 
 ---
 
@@ -279,7 +288,7 @@ func flash_node(node: CanvasItem, duration := 0.16) -> void:
 
 ---
 
-## 7. 待裁定（**1 項，需 ux／design 決定，不自行拍板**）
+## 7. 原待裁定（**全部結案**：B-1 用戶裁定 · BLK-3 GDD 收斂 · UX 規格落盤）
 
 | # | 原待裁定 | **裁定（用戶，2026-12-24）** | 工程落地 |
 |---|---|---|---|
@@ -288,7 +297,28 @@ func flash_node(node: CanvasItem, duration := 0.16) -> void:
 另：`crystal-active-skills.md` §四 初版「…商店→水晶技能預選」與同節「同波最多 1 個模態（卡片／事件／商店／預選）」**互相矛盾**（若事件與商店都開，就是 2 個模態）。工程一度自行採嚴的那條（事件與商店互斥），**但該暫行裁定已被 GDD §4.4 R-1 取代（工程側更省：不動排程）**。**BLK-3 狀態（2026-12-24 晚）：GDD 已收斂**——`crystal-active-skills.md` §4.4 新增 **R-1／R-2 兩條裁定**（工作區已落盤，`design-strategist` 尚未 commit）：
 - **R-1**：波間**強制模態最多 1 個**（卡片恆開；55% 事件命中即 `return`）；**商店＝PREP 可選覆蓋層**（`B` 鍵／HUD 按鈕，不排隊、不強制、不與事件互斥）；**水晶技能預選＝輕量控件（非模態）**。GDD 並明寫「與 `economy-shop.md` 的同波單模態口徑統一為『同波最多 1 個強制模態；商店為可選覆蓋層』」。
 - **R-2**：**撤回「點水晶」手勢**，改 `C` 鍵（可重映射）＋ HUD 可點擊技能按鈕（Control 吃掉滑鼠事件不落到戰場）；不新增滑鼠點戰場管線。
-→ 本 ADR D-3／D-4 已按 R-1／R-2 改寫（見 §2 與下方修正 A-4）。**工程側不再需要改動排程**；殘留：`04-ux-spec.md`（Task #11）落盤後，`B` 鍵／HUD 商店按鈕的鍵位與幾何以它 §3／§4 為準。
+→ 本 ADR D-3／D-4 已按 R-1／R-2 改寫（見 §2 與修正 A-4）。**BLK-3 已關閉（2026-12-24 晚）**：`crystal-active-skills.md` §4.4 與 `04-ux-spec.md`（737 行）雙雙落盤，並由 engineering-lead 統一提交（兩份文件由設計口產出、依派工硬約束由工程統一 commit）。`B` 鍵／HUD 商店按鈕的鍵位與幾何**以 ux-spec §3／§4 為準**；它 §8.5 的 9 條工程邊界歸屬見下方 §7.1。
+
+
+### 7.1 與 `04-ux-spec.md` §8.5 的對接（U-1 ~ U-9）—— **本 ADR 直接引該節，不另做 GDD↔ADR 對照表**
+
+`design-strategist` 提議可補一張「GDD 節號 ↔ ADR 節號」兩欄表；**我判定不需要**：她 §8.5 已是逐條給「檔案:行 ＋ 改法」的清單，金額外一張表只會多一份要維護的對照。歸屬如下（左欄是她的編號，右欄是我這份 ADR 的落點）：
+
+| # | ux-spec 的工程邊界 | 本 ADR 落在哪 | Story |
+|---:|---|---|---|
+| **U-1** | `hero.gd:237` 用全域 `Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)`，不看事件是否被 UI 吃掉 → **點 HUD 按鈕會順帶揮一刀** | 採她的「改法②」：`if hud.is_pointer_over_ui(): return`（**不採 `_unhandled_input` 重寫**——那會牽動 hero 按住連續攻擊的語義，風險大於收益）。立 **I-33** | **`S0-14`（前置）→ `S4-11`** |
+| **U-2** | 模態守衛擴充：商店開啟時只放行 `panel_shop`／`Esc`／`I`/`K`/`H`；`modal_lock_active()` 判定範圍須含可選覆蓋層 | 改寫 I-30：`modal_lock_active()` ＝「**任何覆蓋層皆真**」（強制模態 ＋ 商店 ＋ 側邊面板），`crystal_active`（`C`）列入封鎖名單 | `S0-06`（擴大範圍）、`S5-03` |
+| **U-3** | R-UX-3：`main_input.gd:40` 之後 6 行 L4 前置守衛（白名單 `1`–`4`／空格／`=`／`Esc`） | 債-09 的**第二半**（第一半是 `skill_runtime.cast()` 吃 gate）。**照抄 ux-spec §1.5 的 6 行，不自創** | `S0-06` |
+| **U-4** | `_start_next_wave()` 的 4 個 gate 補 `shop_panel.visible` | 併入 `S5-03`（否則商店開著按空格會偷開波） | `S5-03` |
+| **U-5** | `close_top_modal()` 最前補 `shop_panel.close()`（商店是 L3 最上層） | 併入 `S5-03`；對應原則「關模態只有一個入口」（`main_panels.gd:71-81`） | `S5-03` |
+| **U-6** | `hud.set_boss(name, hp, max_hp, visible)` ＋ `_refresh_hud()` 傳值 | 不在 M7／M9 範圍 → 立 **`S7-09`**（EPIC-7） | `S7-09` |
+| **U-7** | `_try_cast_active()` 單一入口：`crystal_active` action 與按鈕 `pressed` 都指它；`cast_from_click()` 保留、不接手勢 | 與 D-3 的 (1)(2) 本意相同 → 採她的命名 `main._try_cast_active()`（在 `crystal_active.cast()` 外一層薄殼，HUD 可直接連訊號） | `S4-11` |
+| **U-8** | `Access.bind_label(action)`／`reset_access()`／`changed(key)` | 屬 `Access`（`S7-01`）；本 ADR 只在 D-7 承認它是 `Fx.flash_scale` 的寫入方 | `S7-01` |
+| **U-9** | `hud.is_pointer_over_ui() -> bool`、`hud.set_prep_mode(is_prep)` | 前者是 U-1 的必要條件 → `S0-14`；後者供 `S5-07`（商店鈕的 PREP 顯示） | `S0-14`、`S5-07` |
+
+**命名裁定（最終值，本 ADR 照改）**：商店 action ＝ **`panel_shop`**（**不取我先前提的 `open_shop`**）——理由：與 `panel_inventory`／`panel_crystal`／`panel_hero` 同前綴家族，重映射子頁分組可共用規則；且它是 toggle（再按一次關），`open_` 會讀成單向動作。水晶主動技 ＝ **`crystal_active`**（`C`）確認。**InputMap 總數 ＝ 34 條**（既有 32 ＋ 新增 2），另 **13 條面板局部鍵裁定不重映射**（ux-spec §3.5 明列，免得被當漏網）。本 ADR 先前引用的「20 個 action」是舊計數 → 以 ux-spec §3.1 的更正為準（`03-accessibility-spec.md` §4 I-09 標題仍用「20」→ 已請 art-director 改標題，不阻斷開發）。
+
+**商店可發現性兜底（ux-spec §4.7／R-UX-1，她採納了本 ADR 的提案）**：首次進入 `PREP` 時 HUD「商店 [B]」按鈕呼吸高亮 1.5 s（`cyan_hi` alpha 0.45 ↔ 1.0，≤ 1 次／秒），帶 4 條約束——① 只亮一次；② **A-01 閃光關 → 不做循環**，改靜態 2 px `cyan_hi` 亮框、金幣提示 5 s → 8 s；③ 非模態、不搶焦點、不擋空格開波；④ `run_gold < 最低價` → 改灰階 `steel` 框（避免誘導玩家點開一個全灰的商店）。工程成本＝`hud.set_prep_mode()` ＋ 一個 `Tween`，**不改任何邏輯、不進模態隊列** → `S5-07`。
 
 ---
 
