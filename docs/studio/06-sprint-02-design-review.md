@@ -5,7 +5,7 @@
 - 評審依據：`06-sprint-02-plan.md`、`04-epics-stories.md` 各卡 DoD、`01-design-baseline.md` §3.4.1（10 對凍結表）、`gdd/theme-pack-contract.md` §3.2／§3.3／§4.1、`adr/ADR-002` D-2／D-11、`01a-design-decisions.md` §六（**U7**）、`03-accessibility-spec.md` §4 `I-05`／`I-06`、`03-architecture-review.md` §8（BLK 表）
 - 評審範圍：**只問「設計對不對、有沒有越界」**；不評工時、不評程式品質、不重複 `06-sprint-02-qa.md` 的測試項
 - 本文件**不重複**計劃表的 Story 描述，只寫設計判定、證據與記錄項
-- **版本**：**v1.5（2026-12-24 夜，滾動）**—— 新增 **§9 `DEBT-det0`（`f13c132`）PASS**：根因 `Bone2D.rest` 零矩陣（16 骨⇄16 條）、修源頭未走白名單備案、W2 11 條一併清零；**確認基線收緊（W1／W2 退出白名單）**供 EXIT 門控；記 **V-9**（`rest` 寫法擴欄風險）、**V-10**（兩處探針註釋仍以「16 行常態」為前提）。§1 表 → **6 PASS／1 待審**。<br>**v1.4（2026-12-24 夜，滾動）**—— **V-8 閉合**：art-director 的微修已落 **`3f6f739`**（`design/assets-inventory.md:75` 生成器欄拆 `vfx-export` 四支／`ui-export` 兩張各自的生成器；次序聲明補「`ui_kit_contact.png` 隨 `gen_pixel_ui.py` 同批、`92e9267` 已刷新」）。我讀過整行 diff 並**訂正自己 v1.3 的一處錯**（`vfx-export` 的產出者是**四支**不是六支——`make_forest_pack_contact.py`／`make_wolf_contact_sheets.py` 寫到 `design/forest_enemies_gate`／`design/wolf_three_states_delivery`，不屬本列）。殘留 0、判定不變。<br>**v1.3**—— **補記 V-8**：`design/assets-inventory.md:75` 的**生成器欄**覆蓋不到 `design/ui-export/` 的兩張總覽圖（art-director 自查提出、**待主理人裁定**、非阻斷）；我已獨立核過行號／`git log`／md5，`S2-07` 判定**不變 PASS**。<br>**v1.2（2026-12-24 夜，滾動）**—— **V-7 閉合**：art-director 的 `6a2fb05` 已改 `a11y` **v1.3** §4 `I-05` 現況注／`art-bible` v2.3 G-8 落地注／`assets-inventory.md:75` 次序聲明，我逐檔核過（§6 V-7 閉合核對）；§8「掛在別人身上的待辦」清空。<br>**v1.1** —— 新增 **§5 `S2-07`（`92e9267`）PASS**（含**我獨立實跑三支生成器的冪等驗證**）與 **§6 `S7-11`（`1f357fd`）PASS**（含 U7 驗收逐條、V-7）；原 §5 BLK-2 → **§7**、原 §6 待審 → **§8**；§1 表更新為 **5 PASS／2 待審**。<br>**v1.0**（開卷）：`S1-01`（`4087580`）／`S1-03`（`187c05b`）／`terrain manifest`（`1046241`）PASS
+- **版本**：**v1.6（2026-12-24 夜，滾動）**—— 新增 **§10 `probe_hud_pointer` 輪詢化（`3df66f2`）PASS**：`_poll_physics()` 有界輪詢取代「等固定幀」，**守衛半由「只看第 3 幀」升級為「8 幀逐幀看」**、對照組 30 幀內命中，斷言仍 15 條、判據未軟化；記 **V-11**（README §3 標題「六條」vs 第 7 條）。**7 項全部審完：7 PASS／0 待審**，等 QA 回填後升 v2.0。<br>**v1.5（2026-12-24 夜，滾動）**—— 新增 **§9 `DEBT-det0`（`f13c132`）PASS**：根因 `Bone2D.rest` 零矩陣（16 骨⇄16 條）、修源頭未走白名單備案、W2 11 條一併清零；**確認基線收緊（W1／W2 退出白名單）**供 EXIT 門控；記 **V-9**（`rest` 寫法擴欄風險）、**V-10**（兩處探針註釋仍以「16 行常態」為前提）。§1 表 → **6 PASS／1 待審**。<br>**v1.4（2026-12-24 夜，滾動）**—— **V-8 閉合**：art-director 的微修已落 **`3f6f739`**（`design/assets-inventory.md:75` 生成器欄拆 `vfx-export` 四支／`ui-export` 兩張各自的生成器；次序聲明補「`ui_kit_contact.png` 隨 `gen_pixel_ui.py` 同批、`92e9267` 已刷新」）。我讀過整行 diff 並**訂正自己 v1.3 的一處錯**（`vfx-export` 的產出者是**四支**不是六支——`make_forest_pack_contact.py`／`make_wolf_contact_sheets.py` 寫到 `design/forest_enemies_gate`／`design/wolf_three_states_delivery`，不屬本列）。殘留 0、判定不變。<br>**v1.3**—— **補記 V-8**：`design/assets-inventory.md:75` 的**生成器欄**覆蓋不到 `design/ui-export/` 的兩張總覽圖（art-director 自查提出、**待主理人裁定**、非阻斷）；我已獨立核過行號／`git log`／md5，`S2-07` 判定**不變 PASS**。<br>**v1.2（2026-12-24 夜，滾動）**—— **V-7 閉合**：art-director 的 `6a2fb05` 已改 `a11y` **v1.3** §4 `I-05` 現況注／`art-bible` v2.3 G-8 落地注／`assets-inventory.md:75` 次序聲明，我逐檔核過（§6 V-7 閉合核對）；§8「掛在別人身上的待辦」清空。<br>**v1.1** —— 新增 **§5 `S2-07`（`92e9267`）PASS**（含**我獨立實跑三支生成器的冪等驗證**）與 **§6 `S7-11`（`1f357fd`）PASS**（含 U7 驗收逐條、V-7）；原 §5 BLK-2 → **§7**、原 §6 待審 → **§8**；§1 表更新為 **5 PASS／2 待審**。<br>**v1.0**（開卷）：`S1-01`（`4087580`）／`S1-03`（`187c05b`）／`terrain manifest`（`1046241`）PASS
 
 ---
 
@@ -18,10 +18,10 @@
 | 3 | `S2-07` `gen_pixel_ui.py` 合併式 manifest ＋ 覆蓋守衛 | `92e9267` | 待 | **PASS** | 合併式 manifest 保 14 條 `icon_elem_*`、boss 已改色則只補記錄不寫盤；我實跑三支連跑後 `assets/ui` 無 diff（§5） |
 | 4 | `S7-11` 字體檔對齊（裁定 ②／`U7`） | `1f357fd` | 待 | **PASS** | `FONT_FILES` 的 `hud`／`ui` 改指已入庫 Noto（與 `body`／`FONT_FALLBACK` 同檔）、`font()` 缺檔改 `push_warning`；autoload 仍 11（§6） |
 | 5 | `DEBT-det0` `det == 0` ×16 清查 | `f13c132` | 待 | **PASS** | 根因＝`Bone2D.rest` 零矩陣（**16 根骨 ⇄ 16 條**）；修源頭 `set_rest(位移)`＋骨架**離樹建好再入樹**（W2 11 條＝11 根非葉骨一併清零）；**W1／W2 退出白名單、再出現即紅**（§9） |
-| 6 | `probe_hud_pointer` 對照組輪詢化 | — | — | 待審 | — |
+| 6 | `probe_hud_pointer` 對照組輪詢化 | `3df66f2` | 待 | **PASS** | `_poll_physics()` 有界輪詢取代「等固定幀」；**守衛半反而變嚴**（8 幀逐幀看）、對照組 30 幀內命中；斷言仍 15 條、判據未軟化（§10） |
 | 7 | `terrain manifest` objects 21→36 | `1046241` | 待 | **PASS** | 舊 21 條 deep-equal、新 15 條 anchor 與 `forest_battlefield.gd` 逐條相符（§4） |
 
-**整體設計門控**：**滾動中**——已審 **6 項全 PASS**、無阻斷項；待審 **1 項**（`probe_hud_pointer` 輪詢化，工程在飛）。**白名單基線已收緊：W1／W2 退出（`DEBT-det0`），殘餘合法噪聲只剩 W3／W4 ＋ `probe_hero_anim` 的 W6 ×1**（§9 基線變化確認）。**BLK-2 的四項關閉判據工程證據已齊，最終關閉條件＝QA 獨立複跑通過**（§7）。
+**整體設計門控**：**滾動中——7 項全審完，全 PASS、無阻斷項、待審 0**。**白名單基線已收緊：W1／W2 退出（`DEBT-det0`），殘餘合法噪聲只剩 W3／W4 ＋ `probe_hero_anim` 的 W6 ×1**（§9 基線變化確認）。**等 QA 獨立複跑回填 §1「QA 獨立複跑」欄與 `06-sprint-02-qa.md` §6.3 錨點後，本文件升 v2.0 寫總結判定**；**BLK-2 的四項關閉判據工程證據已齊，最終關閉條件＝QA 獨立複跑通過**（§7）。
 
 ---
 
@@ -196,7 +196,7 @@
 
 ## 8. 待審（本文件滾動補）
 
-~~`DEBT-det0`（`det == 0` ×16 歸零或最小白名單）~~ → ✅ **已審 `f13c132`，PASS（§9）**。餘 **`probe_hud_pointer` 對照組輪詢化**（仍 15/0、單跑 3 次穩定；工程在飛：`tools/probes/probe_hud_pointer.gd` 工作區 `31+/9−`，我讀到新註釋已改口徑）—— hash 到手即按卡面 DoD 逐條核，結論補進 §1 表與新章節。
+~~`DEBT-det0`（`det == 0` ×16 歸零或最小白名單）~~ → ✅ **已審 `f13c132`，PASS（§9）**；~~`probe_hud_pointer` 對照組輪詢化~~ → ✅ **已審 `3df66f2`，PASS（§10）**。**本文件「待審」清空：7 項全審完、7 PASS／0 待審。** 餘下的不是待審，是**待回填**：QA 獨立複跑逐支數字與 `06-sprint-02-qa.md` §6.3 錨點到了 → 回填 §1「QA 獨立複跑」欄、把 §7 BLK-2 由 🟡 改判、然後升 **v2.0** 寫總結判定。
 
 **待辦（非本文件，掛在別人身上）**：~~四處「重跑順序注」→「順序無關」~~ **已完成（art-director `7cadb59`，3 檔 `11+/6−`）**：`design/assets-inventory.md` §2 注／`docs/studio/04-asset-spec.md` §5.3 注／`design/reference/2026-12-24_elem-icons/README.md` 統一改「**重跑（順序無關 · S2-07 `92e9267` 後）**」，含三支腳本職責 ＋ 驗收法（`git status --short assets/ui design/ui-export` 不應有改動），舊順序注保留為「**已作廢（S2-07 前）**」；art 自驗兩套順序（A：`pixel_ui→ui_icons→recolor`；B：`ui_icons→recolor→pixel_ui`）**278 檔 md5 全等、36 條 manifest 鍵序不變**（與我 §5 的獨立實跑一致）。
 - **第 4 處 `_archive/2026-12-25_boss-bar/MANIFEST.md`**：同步改了，但依倉庫 `.gitignore`（`:31`）**不入版本庫**——**主理人裁定①：保持 ignored、不 `git add -f`、不改 `.gitignore`**，僅本地盤更新。記在此免得下一個人對帳時以為漏提交。
@@ -233,3 +233,25 @@
 
 **記錄 V-10（低，可選）：兩處探針註釋仍以「16 行 `det == 0` 是常態」為前提，現已不成立。** ① `tools/probes/probe_reset_run_state.gd:18`「headless 建 HeroRig 的 Skeleton2D 會有 16 行既有 `det == 0` ERROR」；② `tools/probes/probe_flash.gd:143`「那會在 headless 下建 HeroRig 的 Skeleton2D，噴 16 行既有的『det == 0』ERROR」。→ `probe_hud_pointer.gd:15-16` 已由工程在飛那支改好口徑（我讀到新註釋「再看到 `det == 0` 就是紅」），**這兩支還舊**。建議下一支相關提交順帶改（純註釋、零行為），或記 Sprint-3 文件清掃。**不阻斷**。
 - 併入 V-10（不另起）：README §2.1 W2 列引的 `hero_rig.gd:139/141…` 是**修前** backtrace 行號（修前 139／141 ＝ 兩處 `add_child`；修後是 `:141`／`:143`）——那是對引擎訊息原文的忠實引用、**不算錯**，若要更保險可加「（修前行號）」。
+
+---
+
+## 10. `probe_hud_pointer` 對照組輪詢化（`3df66f2`）設計評審：**PASS**
+
+> 卡面：`06-sprint-02-plan.md` §2 第 6 項。來源：`05-sprint-01-qa.md` §1 留給 Sprint-2 的第 ② 條（`probe_hud_pointer` 對照組斷言 `FLAKY-SENSITIVE`，建議改輪詢等物理幀）。評審方式：讀 `git show 3df66f2`（2 檔 `38+/10−`）、`tools/probes/probe_hud_pointer.gd` 全文、`scripts/hud.gd:265-279`、`scripts/hero.gd:258-259`；**我未跑探針**。
+
+| 卡面 DoD | 核 | 證據 |
+|---|---|---|
+| 對照組改**有界輪詢物理幀**，不再依賴單幀時序 | ✅ | `_poll_physics(pred, max_frames)`（`:136-141`）：逐 `await physics_frame` 等謂詞變真、回 `[是否命中, 用掉幾幀]`；對照組 `POLL_MAX_FRAMES = 30`（`:26`，≈0.5s 寬鬆上限）→ 等不到才 FAIL；舊的「`await process_frame`×2 就下判斷」（賭運氣）已移除 |
+| 斷言仍 **15/0**、單跑 3 次穩定 | 採信工程回報（歸 QA 復跑） | 我靜態數 `_check` 呼叫點 **16 處**：`:39` 是載入失敗早退、`:73`／`:88` 是「真指標不在 HUD 上」才跑的條件式 → **正常路徑恰 15 條**，與 15/0 相符；**無新增、無刪除斷言**。3 次串行全綠＝工程自報 |
+| README §3 第 7 條同步 | ✅ | 改「**已落地**」口徑：寫明 `_poll_physics()` 所在、`GUARD_WAIT_FRAMES = 8`／`POLL_MAX_FRAMES = 30`、實測 2/30 命中、兩行 INFO 的格式（`:99-107`） |
+| **判據未軟化**（我逐行核） | ✅ | 對照組仍要求 `_attack_cd > 0` **真的出現**（`bool(ctrl[0])`，`:115-116`），只是「等」由固定 2 幀改成最多 30 幀；**守衛半反而變嚴**：舊寫法只在第 3 幀看一次，新寫法在 **8 個物理幀的每一幀**都取樣，任何一幀 `_attack_cd > 0` 即 FAIL（`:98-102`） |
+
+**→ 只有「等待方式」變了，判據沒變——這是設計口要的「修探針、不修結論」。** 另核三點：
+- **`_pointer_over_ui()` 的即時性**：新碼把 `hero._pointer_over_ui()` 斷言（`:96`）移到 `_press_mouse(true)` 之後**不再等幀**。我讀 `hud.gd:265-268` → `_hits_ui(_root, _pointer_position())`、`hero.gd:258-259` → `hud.is_pointer_over_ui()`：**純同步讀值**（override 寫入即生效）→ 不需等幀，**不會引入新的時序依賴**。
+- **守衛半不會誤放（假綠）**：`_attack_cd` 一旦被點著就 >0 再逐幀遞減，而輪詢是**每幀取樣**而非只看最後一幀 → 不會出現「第 1 幀打出去、第 8 幀 cd 已歸零就漏抓」。
+- **新增兩行 INFO 的歸屬**：`[HUD-PTR] INFO guard fired=… frames=…`／`control hit=… frames=…` 屬 README §2.2「探針自報 INFO（不算紅、不入白名單）」那類。**順帶一個現成觀測點**：這兩行可當 Sprint-2 EXIT 後「實際等幾幀」的漂移指標（工程自報 8/8、2/30）。
+
+**順手記 V-11（極低，可選）**：`tools/probes/README.md:97` 標題仍寫「寫探針的**六條**硬規矩」，本節內已有第 7 條（blockquote，`:99-107`）→ 標題與內容差一。改標題為「七條」或把 blockquote 冠成「補記（第 7 條）」即可。**不阻斷**、不影響任何斷言與門控。
+
+**設計面結論**：① 這支的意義是**測試可信度**——`05-sprint-01-qa.md` §1 第 ② 條指它「對時序／負載敏感」，擱著就會在 Sprint-2 起任何 CPU 噪聲下假紅；現在「等待有上限、命中幀數可查」；② 守衛半由「只看一幀」升級為「8 幀逐幀看」，覆蓋面**變大**而非縮小——與 `DEBT-det0` 的白名單收緊（§9）同一個方向；③ 行為面零改動：只動 `tools/probes/` 兩檔，`scripts/`／`assets/`／`data/` **一字未改** → 無 gameplay 風險、無設計口需追認的行為變更。
