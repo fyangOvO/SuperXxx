@@ -523,7 +523,7 @@
 | # | 可勾选条目 | 验证人 | 证据路径 | 状态 |
 |---|---|---|---|---|
 | 3.1 | quality-lead 独立复跑结论 = PASS（或 CONCERNS 经用户书面豁免） | quality-lead | 本文 §6、§7、§10 | ✅ **最终判定 = PASS（`HEAD=3862b0f`，C-1 已关闭）**：第一批 2 红（R13 28/2、R14 1/1）均已修并复跑转绿；**13 支探针 194 条断言全过** + `acceptance_probe 34/0/2` + `forest_smoke 64/0` + `skill_cast q=e=r=true` + `--quit` 0 错 + `audit` 孤立 1 + 无残留（§10.6/§10.7）；`probe_modal_gate` 22 → **24/0**（Esc/空格两条，`e0d9330`）关掉原 C-1 |
-| 3.2 | design-strategist 设计评审最终判定 = PASS | design-strategist | `05-sprint-01-design-review.md` **v2.1** §1「PASS（最终）」/§6.3 | ✅ **PASS（无留白）**（他 17:4x 回：§6.3 `AC-UX-04` = PASS、§6.1 非阻断留白 = 0、§6.2/§6.6 的 `probe_modal_gate` 22→24；与我 §10.6 同一口径）；文档 v2.1 **待主理人提交入库** |
+| 3.2 | design-strategist 设计评审最终判定 = PASS | design-strategist | `05-sprint-01-design-review.md` **v2.2** §1「PASS（最终）」/§6.3（§6.3/§6.6 已改引本文 §10.6/§10.7 + 锚点 `HEAD=3862b0f`） | ✅ **PASS（无留白）**（他 17:4x 回：§6.3 `AC-UX-04` = PASS、§6.1 非阻断留白 = 0、§6.2/§6.6 的 `probe_modal_gate` 22→24；与我 §10.6 同一口径；**v2.2 已把 §6.6 的引用从 §10.5 改成 §10.6/§10.7 + 锚点 `3862b0f`，并把 `=` 那条明确写成「只有读码证据、不算逐键实打」**）；文档 v2.2 **待主理人提交入库** |
 | 3.3 | D-01/D-02/D-03 三条口径修正是否已进 `05-sprint-01-plan.md` / `04-epics-stories.md` | 主理人 | 对应文件 | ⚠️ D-01/D-02 已被代码吸收（`probe_modal_gate` 断 `modal_lock_layer()`、`probe_reset_run_state` 断 `run_bonus` 清空、`main_input.gd` 已删 `KEY_EQUAL`）；**文档侧三处 7 键残留**（`03-architecture-review.md:292`、`adr/ADR-006:311`）已由 design-strategist 报主理人，不阻断 |
 | 3.4 | `AC-UX-04`（S0-06）／`AC-UX-06` 前半（S0-14）两条抽查通过记录 | design-strategist 复签 | 设计评审 §6 | ✅ **已复签**：`AC-UX-04` = PASS（无留白，含 `e0d9330` 的 Esc/空格 2 条）；`AC-UX-06` 前半 = 过他签（`probe_hud_pointer` 15 条含对照组 `_attack_cd > 0`）。我的证据包：§10.4 的 4 条 + §10.5 #12 的 15 条 + §10.7 的 2 条 |
 
