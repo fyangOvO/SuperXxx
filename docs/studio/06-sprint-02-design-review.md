@@ -5,7 +5,7 @@
 - 評審依據：`06-sprint-02-plan.md`、`04-epics-stories.md` 各卡 DoD、`01-design-baseline.md` §3.4.1（10 對凍結表）、`gdd/theme-pack-contract.md` §3.2／§3.3／§4.1、`adr/ADR-002` D-2／D-11、`01a-design-decisions.md` §六（**U7**）、`03-accessibility-spec.md` §4 `I-05`／`I-06`、`03-architecture-review.md` §8（BLK 表）
 - 評審範圍：**只問「設計對不對、有沒有越界」**；不評工時、不評程式品質、不重複 `06-sprint-02-qa.md` 的測試項
 - 本文件**不重複**計劃表的 Story 描述，只寫設計判定、證據與記錄項
-- **版本**：**v1.4（2026-12-24 夜，滾動）**—— **V-8 閉合**：art-director 的微修已落 **`3f6f739`**（`design/assets-inventory.md:75` 生成器欄拆 `vfx-export` 四支／`ui-export` 兩張各自的生成器；次序聲明補「`ui_kit_contact.png` 隨 `gen_pixel_ui.py` 同批、`92e9267` 已刷新」）。我讀過整行 diff 並**訂正自己 v1.3 的一處錯**（`vfx-export` 的產出者是**四支**不是六支——`make_forest_pack_contact.py`／`make_wolf_contact_sheets.py` 寫到 `design/forest_enemies_gate`／`design/wolf_three_states_delivery`，不屬本列）。殘留 0、判定不變。<br>**v1.3**—— **補記 V-8**：`design/assets-inventory.md:75` 的**生成器欄**覆蓋不到 `design/ui-export/` 的兩張總覽圖（art-director 自查提出、**待主理人裁定**、非阻斷）；我已獨立核過行號／`git log`／md5，`S2-07` 判定**不變 PASS**。<br>**v1.2（2026-12-24 夜，滾動）**—— **V-7 閉合**：art-director 的 `6a2fb05` 已改 `a11y` **v1.3** §4 `I-05` 現況注／`art-bible` v2.3 G-8 落地注／`assets-inventory.md:75` 次序聲明，我逐檔核過（§6 V-7 閉合核對）；§8「掛在別人身上的待辦」清空。<br>**v1.1** —— 新增 **§5 `S2-07`（`92e9267`）PASS**（含**我獨立實跑三支生成器的冪等驗證**）與 **§6 `S7-11`（`1f357fd`）PASS**（含 U7 驗收逐條、V-7）；原 §5 BLK-2 → **§7**、原 §6 待審 → **§8**；§1 表更新為 **5 PASS／2 待審**。<br>**v1.0**（開卷）：`S1-01`（`4087580`）／`S1-03`（`187c05b`）／`terrain manifest`（`1046241`）PASS
+- **版本**：**v1.5（2026-12-24 夜，滾動）**—— 新增 **§9 `DEBT-det0`（`f13c132`）PASS**：根因 `Bone2D.rest` 零矩陣（16 骨⇄16 條）、修源頭未走白名單備案、W2 11 條一併清零；**確認基線收緊（W1／W2 退出白名單）**供 EXIT 門控；記 **V-9**（`rest` 寫法擴欄風險）、**V-10**（兩處探針註釋仍以「16 行常態」為前提）。§1 表 → **6 PASS／1 待審**。<br>**v1.4（2026-12-24 夜，滾動）**—— **V-8 閉合**：art-director 的微修已落 **`3f6f739`**（`design/assets-inventory.md:75` 生成器欄拆 `vfx-export` 四支／`ui-export` 兩張各自的生成器；次序聲明補「`ui_kit_contact.png` 隨 `gen_pixel_ui.py` 同批、`92e9267` 已刷新」）。我讀過整行 diff 並**訂正自己 v1.3 的一處錯**（`vfx-export` 的產出者是**四支**不是六支——`make_forest_pack_contact.py`／`make_wolf_contact_sheets.py` 寫到 `design/forest_enemies_gate`／`design/wolf_three_states_delivery`，不屬本列）。殘留 0、判定不變。<br>**v1.3**—— **補記 V-8**：`design/assets-inventory.md:75` 的**生成器欄**覆蓋不到 `design/ui-export/` 的兩張總覽圖（art-director 自查提出、**待主理人裁定**、非阻斷）；我已獨立核過行號／`git log`／md5，`S2-07` 判定**不變 PASS**。<br>**v1.2（2026-12-24 夜，滾動）**—— **V-7 閉合**：art-director 的 `6a2fb05` 已改 `a11y` **v1.3** §4 `I-05` 現況注／`art-bible` v2.3 G-8 落地注／`assets-inventory.md:75` 次序聲明，我逐檔核過（§6 V-7 閉合核對）；§8「掛在別人身上的待辦」清空。<br>**v1.1** —— 新增 **§5 `S2-07`（`92e9267`）PASS**（含**我獨立實跑三支生成器的冪等驗證**）與 **§6 `S7-11`（`1f357fd`）PASS**（含 U7 驗收逐條、V-7）；原 §5 BLK-2 → **§7**、原 §6 待審 → **§8**；§1 表更新為 **5 PASS／2 待審**。<br>**v1.0**（開卷）：`S1-01`（`4087580`）／`S1-03`（`187c05b`）／`terrain manifest`（`1046241`）PASS
 
 ---
 
@@ -17,11 +17,11 @@
 | 2 | `S1-03` `hero.gd::_atlas_path()` 走 `hero_id` | `187c05b` | 待 | **PASS** | `hero_id` 唯一來源為 `ThemeCatalog`、H0 別名回落、`nosword` 活碼保留（§3） |
 | 3 | `S2-07` `gen_pixel_ui.py` 合併式 manifest ＋ 覆蓋守衛 | `92e9267` | 待 | **PASS** | 合併式 manifest 保 14 條 `icon_elem_*`、boss 已改色則只補記錄不寫盤；我實跑三支連跑後 `assets/ui` 無 diff（§5） |
 | 4 | `S7-11` 字體檔對齊（裁定 ②／`U7`） | `1f357fd` | 待 | **PASS** | `FONT_FILES` 的 `hud`／`ui` 改指已入庫 Noto（與 `body`／`FONT_FALLBACK` 同檔）、`font()` 缺檔改 `push_warning`；autoload 仍 11（§6） |
-| 5 | `DEBT-det0` `det == 0` ×16 清查 | — | — | 待審 | — |
+| 5 | `DEBT-det0` `det == 0` ×16 清查 | `f13c132` | 待 | **PASS** | 根因＝`Bone2D.rest` 零矩陣（**16 根骨 ⇄ 16 條**）；修源頭 `set_rest(位移)`＋骨架**離樹建好再入樹**（W2 11 條＝11 根非葉骨一併清零）；**W1／W2 退出白名單、再出現即紅**（§9） |
 | 6 | `probe_hud_pointer` 對照組輪詢化 | — | — | 待審 | — |
 | 7 | `terrain manifest` objects 21→36 | `1046241` | 待 | **PASS** | 舊 21 條 deep-equal、新 15 條 anchor 與 `forest_battlefield.gd` 逐條相符（§4） |
 
-**整體設計門控**：**滾動中**——已審 5 項全 PASS、無阻斷項；待審 2 項（`DEBT-det0`／`probe_hud_pointer`）。**BLK-2 的四項關閉判據工程證據已齊，最終關閉條件＝QA 獨立複跑通過**（§7）。
+**整體設計門控**：**滾動中**——已審 **6 項全 PASS**、無阻斷項；待審 **1 項**（`probe_hud_pointer` 輪詢化，工程在飛）。**白名單基線已收緊：W1／W2 退出（`DEBT-det0`），殘餘合法噪聲只剩 W3／W4 ＋ `probe_hero_anim` 的 W6 ×1**（§9 基線變化確認）。**BLK-2 的四項關閉判據工程證據已齊，最終關閉條件＝QA 獨立複跑通過**（§7）。
 
 ---
 
@@ -196,7 +196,7 @@
 
 ## 8. 待審（本文件滾動補）
 
-`DEBT-det0`（`det == 0` ×16 歸零或最小白名單）、`probe_hud_pointer` 對照組輪詢化（仍 15/0、單跑 3 次穩定）—— 工程 hash 到手即按卡面 DoD 逐條核，結論補進 §1 表與新章節。
+~~`DEBT-det0`（`det == 0` ×16 歸零或最小白名單）~~ → ✅ **已審 `f13c132`，PASS（§9）**。餘 **`probe_hud_pointer` 對照組輪詢化**（仍 15/0、單跑 3 次穩定；工程在飛：`tools/probes/probe_hud_pointer.gd` 工作區 `31+/9−`，我讀到新註釋已改口徑）—— hash 到手即按卡面 DoD 逐條核，結論補進 §1 表與新章節。
 
 **待辦（非本文件，掛在別人身上）**：~~四處「重跑順序注」→「順序無關」~~ **已完成（art-director `7cadb59`，3 檔 `11+/6−`）**：`design/assets-inventory.md` §2 注／`docs/studio/04-asset-spec.md` §5.3 注／`design/reference/2026-12-24_elem-icons/README.md` 統一改「**重跑（順序無關 · S2-07 `92e9267` 後）**」，含三支腳本職責 ＋ 驗收法（`git status --short assets/ui design/ui-export` 不應有改動），舊順序注保留為「**已作廢（S2-07 前）**」；art 自驗兩套順序（A：`pixel_ui→ui_icons→recolor`；B：`ui_icons→recolor→pixel_ui`）**278 檔 md5 全等、36 條 manifest 鍵序不變**（與我 §5 的獨立實跑一致）。
 - **第 4 處 `_archive/2026-12-25_boss-bar/MANIFEST.md`**：同步改了，但依倉庫 `.gitignore`（`:31`）**不入版本庫**——**主理人裁定①：保持 ignored、不 `git add -f`、不改 `.gitignore`**，僅本地盤更新。記在此免得下一個人對帳時以為漏提交。
@@ -204,3 +204,32 @@
 **V-8（~~待主理人裁定~~ → ✅ **已閉合 `3f6f739`**）**：`design/assets-inventory.md:75` 生成器欄微修已落（見 §5 V-8 閉合核對三條）；我並在此訂正自己 v1.3 的一處誤記（`vfx-export` 產出者為**四支** `make_*_contact.py`，非六支）。
 
 **掛在別人身上的待辦已清空**：`I-05` 現況注補 `S7-11` 已落一句 → ✅ **已閉合 `6a2fb05`**（見 V-7；`a11y` v1.3／`art-bible` G-8 落地注／`assets-inventory` 次序聲明）。全部審完後本文件升 **v2.0** 並寫總結判定。
+
+---
+
+## 9. `DEBT-det0`（`f13c132`）設計評審：**PASS**
+
+> 卡面：`06-sprint-02-plan.md` §2 第 5 項（並見 §5 風險表「`DEBT-det0` 根因在引擎內部／註定不歸零 → 限時排查…如實回報，不硬壓」）。評審方式：讀 `git show f13c132`（2 檔 `23+/15−`）、`scripts/hero_rig.gd` 全文相關段、`tools/probes/README.md` 差異、`git show f13c132^:scripts/hero_rig.gd` 修前對照；**我未跑探針**（本波硬規則：工程跑探針期間其他人不啟 Godot）。
+
+| 卡面 DoD | 核 | 證據 |
+|---|---|---|
+| ① 定位零縮放 `Transform2D` 來源 | ✅ | 來源**不是** CanvasItem 縮放（工程 main.tscn 診斷「zero-det CanvasItems 0」）而是 `Bone2D.rest`：`Bone2D.new()` 的 rest 預設**零矩陣**（只有編輯器存檔會寫），`Skeleton2D::_update_bone_setup()` 對 `get_skeleton_rest()` 求 `affine_inverse()` → 每骨一條 `det == 0`。**數目對證（我實算）**：`hero_rig.gd:118-120` 的 `order` 恰 **16 根骨** ＝ 每次載 `main.tscn` 的 **16 條**；`BONES`（`:31-48`）每條只有 `[parent, position]`、無零縮放因子 → 16 條只能來自 rest |
+| ② **修源頭**（未走「最小白名單」備案） | ✅ | `hero_rig.gd:135` 每根骨 `bone.set_rest(Transform2D(0.0, bone.position))`：旋轉 0 ＋ 位移 → **det = 1**；且 rest 取「**相對父骨的本地** rest」（`:129` 先設 `bone.position`、`:141`／`:143` 才入樹，座標系一致）→ 與編輯器建骨同義。**卡面的備案條款（引擎內部不可消除 → 寫明來源＋最小白名單）因此作廢**——備案是下限，不是目標 |
+| ③ 載入 `main.tscn` 後 `det == 0` 歸 0 | 採信工程回報 | 14 支探針（`probe_boot 35/0`、`hero_roster 20/0`、`hero_anim 22/0`、`face 2/0`、`enemy_sheets 10/0`、`talent_panel 12/0`、`flash 29/0`、`gate 24/0`、`reset 32/0`、`hud_pointer 15/0` 等）＋`acceptance 34/0/2`＋`forest_smoke 64/0`＋`skill_cast q/e/r=true`＋`--quit` exit 0／`SCRIPT ERROR` 0／只剩 W3，全部自報 det 0；**我未復跑**（歸 QA §3.5 TC-D01／D07 逐支 `grep -c`） |
+| ④ README W1 條同步 | ✅ | 逐行讀 diff：§2.1 表 **W1／W2 兩列改「已清零…不再豁免：再出現即紅」＋根因＋修法**（`:71-72`）；§1「會載 `main.tscn` 的探針」段改「W1／W2 已清零，只餘退出期 W3／W4」；§2.2「什麼不算紅」改「**W3／W4／W6**」並明寫「W1／W2 已由 `DEBT-det0` 清零 → 再出現即紅（不是白名單）」；§3 第 3 條鬆綁（不再說「載 `main.tscn` 會噴 W1／W2」）；§6 回歸鏈兩列改「W1／W2 已清零，只餘 W3」；§2.1 標題改 **W1~W6** |
+| ⑤ 順帶清 W2（`No Bone2D children` ×11） | ✅（範圍內） | 同函式、同風險面：`add_child(_skeleton)` 由迴圈**前**（原 `:117`）移到迴圈**後**（`:148`）→ 整棵骨架離樹建好再入樹；READY 由子而父，非葉骨當下已見自己的 Bone2D 子骨。**數目對證（我實算）**：非葉骨 **11 根**（16 − 5 葉：`head`／`hand_l`／`hand_r`／`foot_l`／`foot_r`）＝ 修前 W2 **11 條** |
+| ⑥ 不動結構（節點名／掛點／掛骨方式／動畫軌道路徑／`face_snapshot`） | ✅ | `git show --stat f13c132` **只 2 檔**（`scripts/hero_rig.gd`＋`tools/probes/README.md`）；diff 僅 3 個 hunk、**全在 `_build_skeleton`**：`order` 16 名未改、`BONES`／`PARTS`／`ANCHORS` 未改、`_build_parts()`／`_build_animation_player()` 未動 → 節點路徑 `Skeleton2D/root/...` 與動畫軌道路徑不變；`face_snapshot.txt` **無 diff**（未新增／改名 const 或 func）→ 合 I-22 |
+| ⑦ 無視覺變化 | 設計同意（讀碼） | 部件仍 `bone.add_child(spr)`（`:195`），渲染走節點 transform；`rest` 只被 `Skeleton2D` 的 bone_setup 消費——**全倉 `modification_stack`／`set_bone_rest`／IK 皆 0 命中**（我 grep 過 `scripts/`）→ **沒有任何東西用 rest 改寫節點 transform** → 畫面不變。root 骨 rest 相對 `Skeleton2D`、其餘相對父骨，座標系一致 |
+
+**設計面結論**：① 這支真正的價值**不是「少 16 行噪音」，是補上「會被噪聲掩蓋的真錯」這個盲區**——修前每次載 `main.tscn` 固定刷 16 條 `ERROR`，新 `ERROR` 容易被當噪聲掠過；工程**沒走「最小白名單」備案而修源頭，是我按卡面最想要的結果**。② 修法在**引擎語義層**（rest 明寫）而非「加係數繞過」——與 `S1-01` 把 `hero_roster` 抬成單一事實源同一種思路：**把隱式假設寫成明碼**。③ 備案既然作廢，卡面「最小白名單」那半句**不要再當可選路徑引用**（EXIT 口徑見下）。
+
+**⚙ 基線變化確認（主理人要我把「白名單縮小」這件事寫實，EXIT 據此寫門控）**
+- **方向是單向收緊**（只刪豁免、不新增也不放寬）：`W1`、`W2` 由「豁免但計數」→ **「再出現即紅」**；殘餘合法噪聲 ＝ **`W3`／`W4`（退出期）＋ `probe_hero_anim` 的 `W6` ×1**；`W5`（Thread 未落地）一向不豁免。
+- **我確認這項基線變化成立**，建議 EXIT 門控句寫成：「**所有探針／回歸鏈／`--quit` 的 `det == 0` 與 `No Bone2D children` 計數必須為 0；白名單只剩 W3／W4 ＋ `probe_hero_anim` 的 W6×1；出現 W1／W2／W5 任一行即紅**」。→ 這是**比 Sprint-1 更嚴**的門檻（Sprint-1 是「W1 16＋W2 11 算合法噪聲」）。
+- **與 QA 對齊（我對稿無出入）**：`06-sprint-02-qa.md` §1.2 已把 W1／W2 列為**已刪除**、寫明「原『不可消除 → 最小白名單』備案條款**作廢**（工程沒走）」、TC-D01／D07 逐支 `grep -c` 歸零、TC-D03 查 README 同步 → 與我讀到的 README §2.1 **同口徑**（該檔現仍為 quality-lead 在飛修改中，我只讀未改）。
+- **歷史文件不動**：`05-sprint-01-qa.md` §1.2.1 的 W1~W4 是 **Sprint-1 凍結紀錄**，維持原樣（QA 採「在 `06` §1.2 記『W1／W2 失效』」）→ **我同意這個做法**，不加指路也可。
+
+**記錄 V-9（低，可選）：`rest` 寫法在 `BONES` 擴欄時會靜默失真。** `bone.set_rest(Transform2D(0.0, bone.position))` 硬寫「只有位移」。今日 `BONES` 16 條全是 `[parent, position]`（`:31-48`）→ 正確；但日後若在 `BONES` 加角度／縮放欄（例如改 `bone.rotation`），rest 仍會停在「無旋轉」→ bone_setup 的 length／angle 會算歪（**不會崩、不會噴錯**，但與實際本地 transform 不一致）。二選一：把該行改成 `bone.set_rest(bone.transform)`（此時 rotation／scale 都已設好，rest 必然自洽），或在常量旁註「加角度欄時同步改 rest」。**不阻斷**（現值正確）。
+
+**記錄 V-10（低，可選）：兩處探針註釋仍以「16 行 `det == 0` 是常態」為前提，現已不成立。** ① `tools/probes/probe_reset_run_state.gd:18`「headless 建 HeroRig 的 Skeleton2D 會有 16 行既有 `det == 0` ERROR」；② `tools/probes/probe_flash.gd:143`「那會在 headless 下建 HeroRig 的 Skeleton2D，噴 16 行既有的『det == 0』ERROR」。→ `probe_hud_pointer.gd:15-16` 已由工程在飛那支改好口徑（我讀到新註釋「再看到 `det == 0` 就是紅」），**這兩支還舊**。建議下一支相關提交順帶改（純註釋、零行為），或記 Sprint-3 文件清掃。**不阻斷**。
+- 併入 V-10（不另起）：README §2.1 W2 列引的 `hero_rig.gd:139/141…` 是**修前** backtrace 行號（修前 139／141 ＝ 兩處 `add_child`；修後是 `:141`／`:143`）——那是對引擎訊息原文的忠實引用、**不算錯**，若要更保險可加「（修前行號）」。
