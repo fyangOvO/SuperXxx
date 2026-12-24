@@ -96,14 +96,14 @@
 
 | 不验项 | 为什么不验（属于谁） | 已核过：不会误判红 |
 |---|---|---|
-| `S11` 字号下限 ≥16px（现况 26 处 <16、HUD 4 处） | EPIC-7 / 后续 Story | `probe_boot.gd` 35 项＝11 autoload 名+序 + method 存在性 + 4 条 ADR-001 渲染基线，**无字号断言**；`probe_talent_panel.gd` 只比 rect 的 `label_count/label_digest/visible_count/visible_digest`，**无 `font_size`** |
+| `S11` 字号下限 ≥16px / `AC-UX-08`（现况 26 处 <16、HUD 4 处 `hud.gd:75/94/97/101`） | **不只是「别期」——epics 里目前零 Story 承接（设计侧真缺口，design-strategist 17:2x 确认）**：`S7-05` 是文本缩放（`Access.fs()`，路线 A 明文「不改既有字号」）≠ 字号清理；`ux-spec` §8.4 写死不动 `ui_theme.gd` 的 92 处既有字号 | `probe_boot.gd` 35 项＝11 autoload 名+序 + method 存在性 + 4 条 ADR-001 渲染基线，**无字号断言**；`probe_talent_panel.gd` 只比 rect 的 `label_count/label_digest/visible_count/visible_digest`，**无 `font_size`**。**建议 Sprint-2 补卡 `S7-10`**（`I-06` 26 处机械替换 ＋ HUD 4 处，0.3d 量级） |
 | `Access` autoload（第 12 个）与 `A-01`~`A-12` 十二项设置 | EPIC-7（`S7-01`） | `probe_boot.EXPECTED_AUTOLOADS` **11 个，不含 `Access`**；`project.godot` 仍是 11 个属**预期**，不记缺件 |
 | `AC-UX-01`／`11`（设置页 9 項／★ 三項 disabled） | `S7-01`／`S7-08`（EPIC-7，Sprint-2 起） | 本期无 `Access`、无设置页；`probe_boot` 11 autoload 不含 `Access` 属预期 |
 | `AC-UX-02`／`03`（34 條 InputMap／改鍵三處文字） | `S7-06`（EPIC-7） | Sprint-1 未遷 InputMap；`project.godot` 仍舊鍵位 |
 | `AC-UX-05`（同波不出現三連模態）／`09`（商店 5 種禁用態） | `S5-03`／`S5-07`（M9 商店，別期） | 本期不建商店面板；`S0-06` 只做「有覆蓋層就封鎖」，不改排程 |
 | `AC-UX-07`（Boss 血條） | `S7-09`／`S12`（別期） | 美術 A-2 只改 `bar_fill_boss.png` 顏色，UI 與數值顯示不在本期 |
 | `AC-UX-08`（HUD 字號 ≥16） | `S11`（後續，見本表第一行） | 已核：探針無 `font_size` 斷言 |
-| `AC-UX-10`（新玩家首測 4/5） | 屬 **Playtest 簽收**，美術／UI 都未落地前無法測 | Sprint-1 無 `assets/ui` 新 UI（除 A-1/A-2 圖標改色），不排 Playtest |
+| `AC-UX-10`（新玩家首測 4/5） | 屬 **Playtest 簽收**，美術／UI 都未落地前無法測；**前件 = `S4-10`（`C` 鍵 action）＋`S4-11`（HUD 水晶技能按鈕）**（否则「W03 前 ≥4/5 施放过水晶技能」無從量） | Sprint-1 無 `assets/ui` 新 UI（除 A-1/A-2 圖標改色），不排 Playtest |
 | `AC-UX-12`（13 條豁免的替代路徑） | `S7-06` 之後（規格自己寫「P1 落地後補驗，落地前此項記為已知缺口而非通過」） | 本期不驗，且**不得**被當成通過 |
 | `AC-UX-04` | **本期验（S0-06）** | 见 TC-06-04 / TC-06-05 |
 | `AC-UX-06` | **本期只验前半**（`is_pointer_over_ui()` 守衛）；按鈕本體 `S4-11` | 见 TC-14-02 / TC-14-03 |
