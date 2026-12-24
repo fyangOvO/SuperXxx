@@ -5,7 +5,7 @@
 - 評審依據：`06-sprint-02-plan.md`、`04-epics-stories.md` 各卡 DoD、`01-design-baseline.md` §3.4.1（10 對凍結表）、`gdd/theme-pack-contract.md` §3.2／§3.3／§4.1、`adr/ADR-002` D-2／D-11、`01a-design-decisions.md` §六（**U7**）、`03-accessibility-spec.md` §4 `I-05`／`I-06`、`03-architecture-review.md` §8（BLK 表）
 - 評審範圍：**只問「設計對不對、有沒有越界」**；不評工時、不評程式品質、不重複 `06-sprint-02-qa.md` 的測試項
 - 本文件**不重複**計劃表的 Story 描述，只寫設計判定、證據與記錄項
-- **版本**：**v1.0（2026-12-24 夜，滾動開卷）**—— 已收 `S1-01`（`4087580`）PASS、`S1-03`（`187c05b`）PASS、`terrain manifest`（`1046241`）PASS；餘 4 項（`S2-07`／`S7-11`／`DEBT-det0`／`probe_hud_pointer`）待工程 hash 後續填
+- **版本**：**v1.1（2026-12-24 夜，滾動）**—— 新增 **§5 `S2-07`（`92e9267`）PASS**（含**我獨立實跑三支生成器的冪等驗證**）與 **§6 `S7-11`（`1f357fd`）PASS**（含 U7 驗收逐條、V-7 `I-05` 現況注待補三點）；原 §5 BLK-2 → **§7**、原 §6 待審 → **§8**；§1 表更新為 **5 PASS／2 待審**。<br>**v1.0**（開卷）：`S1-01`（`4087580`）／`S1-03`（`187c05b`）／`terrain manifest`（`1046241`）PASS
 
 ---
 
@@ -15,13 +15,13 @@
 |---:|---|---|---|---|---|
 | 1 | `S1-01` `hero_roster[theme_id] → hero_id` | `4087580` | 待 | **PASS** | 10 對逐字、API 回副本、未知回落 H0、舊解析兼容（§2） |
 | 2 | `S1-03` `hero.gd::_atlas_path()` 走 `hero_id` | `187c05b` | 待 | **PASS** | `hero_id` 唯一來源為 `ThemeCatalog`、H0 別名回落、`nosword` 活碼保留（§3） |
-| 3 | `S2-07` `gen_pixel_ui.py` 合併式 manifest ＋ 覆蓋守衛 | — | — | 待審 | — |
-| 4 | `S7-11` 字體檔對齊（裁定 ②／`U7`） | — | — | 待審 | — |
+| 3 | `S2-07` `gen_pixel_ui.py` 合併式 manifest ＋ 覆蓋守衛 | `92e9267` | 待 | **PASS** | 合併式 manifest 保 14 條 `icon_elem_*`、boss 已改色則只補記錄不寫盤；我實跑三支連跑後 `assets/ui` 無 diff（§5） |
+| 4 | `S7-11` 字體檔對齊（裁定 ②／`U7`） | `1f357fd` | 待 | **PASS** | `FONT_FILES` 的 `hud`／`ui` 改指已入庫 Noto（與 `body`／`FONT_FALLBACK` 同檔）、`font()` 缺檔改 `push_warning`；autoload 仍 11（§6） |
 | 5 | `DEBT-det0` `det == 0` ×16 清查 | — | — | 待審 | — |
 | 6 | `probe_hud_pointer` 對照組輪詢化 | — | — | 待審 | — |
 | 7 | `terrain manifest` objects 21→36 | `1046241` | 待 | **PASS** | 舊 21 條 deep-equal、新 15 條 anchor 與 `forest_battlefield.gd` 逐條相符（§4） |
 
-**整體設計門控**：**滾動中**——已審 3 項全 PASS、無阻斷項；待審 4 項。**BLK-2 的四項關閉判據工程證據已齊，最終關閉條件＝QA 獨立複跑通過**（§5）。
+**整體設計門控**：**滾動中**——已審 5 項全 PASS、無阻斷項；待審 2 項（`DEBT-det0`／`probe_hud_pointer`）。**BLK-2 的四項關閉判據工程證據已齊，最終關閉條件＝QA 獨立複跑通過**（§7）。
 
 ---
 
@@ -103,7 +103,59 @@
 
 ---
 
-## 5. BLK-2 關閉狀態（設計口記帳）
+## 5. `S2-07`（`92e9267`）設計評審：**PASS**
+
+> 卡面：`04-epics-stories.md` EPIC-2 `S2-07`；計劃：§2 第 3 項／§3.4（修法底線）。評審方式：讀 `tools/gen_pixel_ui.py`／`tools/probes/README.md` 差異 ＋ 讀現檔 ＋ **我獨立實跑三支生成器**（純 python，不啟 Godot）。
+
+| 核對項 | 核 | 證據 |
+|---|---|---|
+| ① `write_manifest()` 合併式 | ✅ | `gen_pixel_ui.py:534-564`：先讀現檔 → `merged = dict(existing)`（**保頂層鍵序**）→ 覆寫 `format_version`／`style`／`palette` → `textures` **先走既有鍵**（本腳本有的換新記錄、沒有的原樣留）→ 再把新鍵追加 → `indent=2` 寫回 |
+| ② 只刷新自己 **22** 條、**14** 條 `icon_elem_*` 原樣保留 | ✅ | 我實跑輸出：`22 textures (+14 preserved) -> manifest 36 entries`；現檔 36 條、`icon_elem_*` 14 條全在、**鍵序不變**（首 3 鍵 `panel.png`／`panel_inset.png`／`btn_normal.png`；末 3 鍵 `icon_elem_dark.png`／`icon_elem_dark_glyph.png` 一組） |
+| ③ 壞 JSON → warning 後重建 | ✅ | `:544-552` `except (OSError, json.JSONDecodeError)` 與「非 dict」兩處都 `print("warning: … rewriting from scratch")` |
+| ④ `boss_bar_already_recolored()` 色板**單一來源** | ✅ | `:255-272`；`from recolor_boss_bar import KEEP as BOSS_BAR_KEEP, SWAP as BOSS_BAR_SWAP`（`:44`）；判據 `not (cols & old_cols) and cols <= new_cols`；`recolor_boss_bar.py:28-32` `SWAP` 2 舊→2 新、`KEEP` 高光 `#E89E7C` |
+| ⑤ 已改色 → `keep_on_disk=True` **只補 manifest 不寫盤** | ✅ | `:282-285`；現檔 `bar_fill_boss.png` 條目 ＝ `{"size":[64,16],"baked_scale":2,"margin":[8,4,8,4],"note":"高精度無縫分段填充 boss"}`，與 `save()` 路徑（`:286-294`，同 margin/scale/size/note）**逐欄相同** → 見 V-6 |
+| ⑥ docstring：重跑順序 ＋ manifest 合約 ＋ boss 守衛 | ✅ | `:11-25`（4 步順序、合約「連跑兩次要 byte-identical」、boss 守衛、指向 `assets-inventory.md:80`／`04-asset-spec.md:384`） |
+| ⑦ README §5 改「順序無關」 | ✅ | `tools/probes/README.md` §5 整段重寫（原「…會覆寫…別顛倒」→「S2-07 之後順序不再互相破壞」＋三支生成器各一句＋推薦順序＋判據＋總覽圖註）；原「待辦（Sprint-2）」條已刪 |
+| ⑧ `design/ui-export/ui_kit_contact.png` 一併入庫 | ✅ | `git show --stat`：`Bin 31603 → 31605`。我逐色核：**舊圖** boss 血條為舊紫 `#7E6098` 3888 px／`#46345C` 1872 px、新高光 0；**新圖**為 `#9A78B8` 3888 px／`#5B466F` 1872 px、`#E89E7C` 2304 px 不變（＝`KEEP`）。新圖仍見 1296 px 舊紫是 **`icon_hero.png` 本身的紫色**（1× 144 px × 3×3），**不是殘留 bug**（我核過 `assets/ui/icon_hero.png` 含 144 px `#7E6098`） |
+| ⑨ **冪等（我獨立實跑）** | ✅ | `python tools/gen_pixel_ui.py` **×2** → 第 2 次後 `git status --short -- assets/ui design/ui-export tools` **無輸出**；md5 不變：`manifest f6a9f270…`／`bar_fill_boss 309d57ce…`／`ui_kit_contact abb91c80…`。再跑 `gen_ui_icons.py`（`files=14 bad=0 manifest_textures=36`）與 `recolor_boss_bar.py`（`alpha identical: True`）→ `assets/ui` **仍無 diff**。→ **三支連跑、順序打亂也不髒樹**（與工程自測一致） |
+| ⑩ 其餘兩支幂等、audit 孤立 1 | 採信工程回報 | 我實跑已覆蓋前兩支；`audit_project.py` 未跑（非設計口職權） |
+
+**設計面結論**：① 此前「誰單獨重跑 `gen_pixel_ui.py` 就靜默丟 14 條圖標記錄 / 還原 boss 舊色」的**地雷解除**，重跑順序從「人記」變成「程式保證」；② `bar_fill_boss.png` 的擁有權在**已改色後轉給 `recolor_boss_bar.py`**（`gen_pixel_ui.py` 只補記錄），色板常數只有一份來源 → 不會兩處漂移；③ 總覽圖納入同一次提交，離線參考資料與 `assets/ui/` 對齊。
+
+**記錄 V-6（低，可選）**：`keep_on_disk` 分支把 `(w * 2, h * 2)` 與邊距 `(4, 2, 4, 2)` 寫成字面值（`:283-284`），與 `save()` 路徑的 margin 參數（`:294`）**分兩處**；日後若改條高／邊距要同步改兩處才不會讓 manifest 記錄與實檔不一致。建議抽一組 `BAR_FILL_GEOM`／把邊距提成常量共用。**不阻斷**（現值逐欄相同，我已核）。
+
+**設計意見（主理人問「contact 導出圖是否要寫進 `04-asset-spec`／`assets-inventory` 口徑」）**：**不需要改資產清單口徑。** 理由：`design/assets-inventory.md:75` 已把 `design/ui-export/*` 歸為「**僅離線預覽，不進發布包**」，本就不進資產帳；把它寫進資產規格反而讓它看起來像受管資產。**但建議一句次序聲明**（屬 art-director 的檔，我不改）：「總覽圖由生成器隨批重畫；與 `assets/ui/` 不一致時**以 `assets/ui/` 為準**」——今日舊總覽圖停在舊紫就是這種情況，**不是規格錯、是離線參考圖過期**。此句可掛 `assets-inventory.md:75` 或 `assets/terrain/README.md`（同類註記）旁。
+
+---
+
+## 6. `S7-11`（`1f357fd`）設計評審：**PASS**
+
+> 卡面：`04-epics-stories.md` EPIC-7 `S7-11`；裁定：`01a-design-decisions.md` §六 **`U7`**（2026-12-24 主理人裁定 ②）；計劃：§2 第 4 項／§3.5。評審方式：讀 `git show 1f357fd`（單檔 `scripts/ui_theme.gd`，`+9 / −4`）＋ 讀 `project.godot`／`assets/fonts/`／`scripts/` grep；**未跑探針**。
+
+| U7 驗收項 | 核 | 證據 |
+|---|---|---|
+| `grep "FusionPixel"`／`"ArkPixel"` 在 `scripts/` **只剩註釋** | ✅ | 我實跑兩支並列：`grep -rn "FusionPixel" scripts/` 與 `grep -rn "ArkPixel" scripts/` → **都只命中 `scripts/ui_theme.gd:9` 那一行註釋** |
+| `FONT_FILES` 不再指不存在的 `.ttf` | ✅ | `ui_theme.gd:11-12`：`"hud"`／`"ui"` → `res://assets/fonts/NotoSansTC-Variable.ttf`（＝`FONT_FALLBACK` 同一檔）；`"body"`／`"title"` 未動（Noto Sans／Noto Serif）。**四 key 指向的檔都在庫**（`assets/fonts/` 只有兩檔 Noto ＋ 2 `.import` ＋ 2 OFL） |
+| `font()` 缺檔改 **`push_warning`**（不再靜默） | ✅ | `:207` `push_warning("[UiTheme] 字體檔缺檔：%s（kind=%s）→ 降級 %s" % [path, kind, FONT_FALLBACK])`；文案含檔案路徑、kind、降級目標 → 可一眼定位 |
+| **autoload 仍 11**（禁加第 12 個） | ✅ | 我讀 `project.godot` `[autoload]`：**11**（`Sfx`／`Music`／`Meta`／`ThemeCatalog`／`Balance`／`Fx`／`SkillFx`／`ThemeCombat`／`UiTheme`／`UiTrans`／`WindowParker`）→ 未加新 autoload |
+| 未動 `fetch_fonts.py`（選項 ① 工具、非阻斷） | ✅ | `git show --stat` 只 1 檔 `scripts/ui_theme.gd` |
+| 未動 `pixel_label.gd` 位圖圖集 | ✅ | 同一提交只 1 檔；`pixel_font_atlas.*`／`pixel_title_atlas.*` 未在 diff |
+| 註釋寫明裁定 ② | ✅ | `:8-10`：四個 key 全走 Noto；像素 UI 文字暫不啟用（上游 `.otf`、與 `I-05` 像素字只 12/24/36 衝突、見 `S7-11` 決策記錄 ②）；hud／ui 改走像素字屬 **P3 再議**；屆時要先對齊 `assets/fonts/` 落盤檔名與本表兩端 |
+| 渲染結果不變（不改黃金檔） | ✅ | `hud`／`ui` 現在與 `FONT_FALLBACK` **同檔** → 改前改後都是 Noto → `probe_talent_panel`／`probe_perf` 黃金檔不應變（工程報 `probe_boot 35/0 warn=0`、`probe_face_snapshot 2/0` **且 `face_snapshot.txt` 無 diff**；提交只動 1 檔，我讀 `git show --stat` 確認無快照改動） |
+| 探針實跑值（boot 35/0 warn=0、face 2/0、`--quit` exit 0／`SCRIPT ERROR` 0／只 W3） | 採信工程回報 | 我未跑（本波硬規則）；獨立復跑歸 QA |
+
+**「降級寫明白」到位判定（裁定 ② 的核心不是改字體、是把話說清）**：✅ **到位**——三層都寫明白了：① **代碼註釋**講清「為什麼不用像素字＋何時再議（P3）＋再議要先做什麼」；② **運行期**缺檔有 `push_warning`（路徑／kind／降級目標），不再靜默；③ **四 key  指向實存檔** → 今日實跑**零警告**，`warn=0` 與 `probe_boot 35/0` 相符。→ `I-05` v1.2 現況注裡那句「全程靜默回落」自此**不再成立**（見 V-7）。
+
+**記錄 V-7（建議，屬 art-director 的檔，我不改）**：`03-accessibility-spec.md` §4 `I-05` 現況注（`v1.2`，`:347`）有三處因 `1f357fd` 而**過期**：
+1. 「像素字（12px 設計）」列的**現況**仍寫 `hud`=FusionPixel-12px／`ui`=ArkPixel-12px → 現況已是**四 key 全 Noto**；
+2. 「處置待定（字體檔修不修由主理人／工程定案）」→ 已**裁定 ②（`U7`）**，且已落地 `1f357fd`；
+3. 「全程**靜默**回落 `FONT_FALLBACK`」→ 現在缺檔會 `push_warning`（今日零警告）。
+→ 建議 art-director 在 `I-05` 現況注補一句：「**`S7-11` 已落（`1f357fd`）：`FONT_FILES` 的 `hud`／`ui` 改指 `NotoSansTC-Variable.ttf`（與 `FONT_FALLBACK`／`body` 同檔）、`font()` 缺檔改 `push_warning`；`fs_pixel()` 自 P3 再議，`I-06` 的 ≥16 仍按 Noto 度量**」。`02-art-bible-v2.md` v2.3 §5.1 G-8 現況欄同理（它是「僅 Noto」的事實陳述，仍成立，可補「已落地 hash」）。
+→ 主理人問的「`FONT_FILES` 的 `hud`／`ui` 值與 `body` 同檔是否需要補進 I-05 現況注」：**需要**，而且不只這一句（上述三點都要）。**我已直接告訴 art-director**。
+
+---
+
+## 7. BLK-2 關閉狀態（設計口記帳）
 
 | 判據 | 證據 | 狀態 |
 |---|---|---|
@@ -117,6 +169,8 @@
 
 ---
 
-## 6. 待審（本文件滾動補）
+## 8. 待審（本文件滾動補）
 
-`S2-07`（冪等＋覆蓋守衛）、`S7-11`（字體裁定 ②／`U7` 檢核）、`DEBT-det0`、`probe_hud_pointer` 輪詢化 —— 工程 hash 到手即按卡面 DoD 逐條核，結論補進 §1 表與新章節。
+`DEBT-det0`（`det == 0` ×16 歸零或最小白名單）、`probe_hud_pointer` 對照組輪詢化（仍 15/0、單跑 3 次穩定）—— 工程 hash 到手即按卡面 DoD 逐條核，結論補進 §1 表與新章節。
+
+**待辦（非本文件，掛在別人身上）**：~~四處「重跑順序注」→「順序無關」~~ **已完成（art-director `7cadb59`）**：`design/assets-inventory.md` §2 注／`docs/studio/04-asset-spec.md` §5.3 注／`design/reference/2026-12-24_elem-icons/README.md` 已改「順序無關＋冪等」並附驗收法（`git status --short` 不應多出 `assets/ui`／`design/ui-export` 改動）；第 4 處 `_archive/2026-12-25_boss-bar/MANIFEST.md` 同步改但被 `.gitignore:31` 忽略（未入提交）。**仍未做**：`I-05` 現況注補 `S7-11` 已落一句（見 V-7）。全部審完後本文件升 **v2.0** 並寫總結判定。
