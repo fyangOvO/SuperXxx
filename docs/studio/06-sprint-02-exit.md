@@ -3,7 +3,7 @@
 - 日期：2026-12-24　·　主理人（team-lead）汇编　·　冲刺周期：约 1 小时（原估 ≈ 1.95 人日，4 人并行）
 - 范围：`06-sprint-02-plan.md` §2 的 **7 项**（`S1-01`／`S1-03`／`S2-07`／`S7-11`／`DEBT-det0`／`probe_hud_pointer` 轮询化／`assets/terrain/manifest.json` 补齐）
 - 本文件是 Sprint-2 Wave 1 的**唯一关闭记录**：门控判定、交付清单、关闭事项、遗留、过程回顾、Sprint-3 派发建议、签字点。
-- 证据源：`06-sprint-02-qa.md`（QA 独立复跑，判定 **PASS**，锚点 `HEAD=0b7741d`）、`06-sprint-02-design-review.md` **v2.1**（设计评审，7 项 PASS + 总结判定 PASS，建议放行）、`tools/probes/README.md`（跑法与「绿」的定义，白名单已收紧）。
+- 证据源：`06-sprint-02-qa.md`（QA 独立复跑，判定 **PASS**，锚点 `HEAD=0b7741d`）、`06-sprint-02-design-review.md` **v2.2**（设计评审，7 项 PASS + 总结判定 PASS，建议放行）、`tools/probes/README.md`（跑法与「绿」的定义，白名单已收紧）。
 
 ---
 
@@ -17,7 +17,7 @@
 | 14 支探针 | **全绿**：exit 0 ＋ `RESULT fail=0`，合计 **222 条断言** | QA §6.1（锚点 `0b7741d`）；主理人抽核逐支数字与 Sprint-1 一致（196 + 20 + 6 = 222，无回归） |
 | 回归链 | `acceptance_probe 34/0/2`、`forest_smoke 64/0`、`skill_cast_probe q/e/r=true`、`--quit` exit 0 且 `SCRIPT ERROR` 0 / `det == 0` 0、`audit_project.py` 脚本 64 / 孤立 1（仅 `scripts/sprite_stack.gd`，既有） | QA §6.2 |
 | 噪声白名单（**单边收紧**） | **W1（`det == 0`）与 W2（`No Bone2D children`）已从白名单移除**，整轮 20 份日志实测全 0；残余只剩 W3／W4（退出期）＋ `probe_hero_anim` 的 W6×1 | QA §1.2／§6.2；`tools/probes/README.md` §2.1 |
-| 双签 | QA = **PASS**（锚点 `0b7741d`；锚点后仅 docs 提交，结论对 HEAD 成立）；设计 = **PASS（v2.1，无条件，建议放行）** | `06-sprint-02-qa.md` §6.3；`06-sprint-02-design-review.md` §1／§11 |
+| 双签 | QA = **PASS**（锚点 `0b7741d`；锚点后仅 docs 提交，结论对 HEAD 成立）；设计 = **PASS（v2.2，无条件，建议放行）** | `06-sprint-02-qa.md` §6.3；`06-sprint-02-design-review.md` §1／§11 |
 
 > **QA 独立复跑结论（原文口径）**：14 支探针 222 条断言全过（`exit 0` + `fail=0`）；回归链 `acceptance_probe PASS=34 FAIL=0 SKIP=2`、`forest_smoke checks=64 fails=0`、`skill_cast_probe q=e=r=true`、`--quit` exit 0 且 `SCRIPT ERROR` 0、`audit_project.py` 孤立 1；`det == 0` 与 `No Bone2D children` 全 0；`S2-07` 连跑两次 0 diff；terrain 36 条 + `build_props --verify` 15/15；判定 **PASS**，锚点 `HEAD=0b7741d`。
 
@@ -31,9 +31,9 @@
 |---:|---|---|---|
 | 1 | 7 项全部落地，**BLK-2 关闭**（计划 §3.2 四项判据） | ✅ | ① `data/themes/index.json` `format_version: 2` + `hero_roster` 10 对（`4087580`）；② `ThemeCatalog.hero_roster()`／`hero_id_for()`／`current_hero_id()` 可用（`probe_hero_roster 20/0`）；③ `grep -c 'return "res://assets/sprites/hero_%s_%s.png"' scripts/hero.gd` == **0**（`187c05b`）；④ `probe_hero_anim 22/0` 且 48 条路径与拆前同一集合（`ls assets/sprites \| grep -c '^hero_h0'` == 0）。QA 独立复跑通过 + 主理人签字 |
 | 2 | 本波 4 条硬验收 | ✅ | `S2-07` 幂等（QA 亲手连跑两次 `gen_pixel_ui.py`，`assets/ui` 与 `design/ui-export` 零 diff，manifest 36 条键序不变，md5 `f6a9f270…`／`309d57ce…`／`abb91c80…` 全同）；`S7-11` grep `FusionPixel`／`ArkPixel` 只剩 1 行注释、`probe_boot 35/0 warn=0`（autoload 仍 11）、`face_snapshot.txt` 无 diff；`DEBT-det0` 逐支 `det == 0` **16 → 0**（W2 11 → 0）；`probe_hud_pointer` **15/0 ×3**，三次 INFO 逐字相同（`guard fired=false frames=8/8`、`control hit=true frames=2/30`） |
-| 3 | QA 独立复跑 PASS ＋ 设计评审 PASS | ✅ | QA §6.3「PASS（锚点 `0b7741d`；CONCERNS-1 已由主理人裁定接受为例外 → 关闭，未闭合项 0）」；设计评审 v2.1 §11「PASS——7 项全 PASS + QA PASS，建议放行」 |
+| 3 | QA 独立复跑 PASS ＋ 设计评审 PASS | ✅ | QA §6.3「PASS（锚点 `0b7741d`；CONCERNS-1 已由主理人裁定接受为例外 → 关闭，未闭合项 0）」；设计评审 v2.2 §11「PASS——7 项全 PASS + QA PASS，建议放行」 |
 | 4 | 无新增 `SCRIPT ERROR`／无新增孤立脚本／噪声口径 | ✅ | 整轮 20 份日志 `SCRIPT ERROR` 0、`det == 0` 0、`No Bone2D children` 0；`--quit` 只剩 W3（`6 ObjectDB instances were leaked` + `3 resources still in use`，与 Sprint-1 同值）；`audit_project.py` 脚本 64 / 孤立 1 / 数据 17 孤立 0 |
-| 5 | Git 工作区干净 | ✅ | 全部 Story 与配套 docs 均已提交；`forest_seed_coverage.json` 探针写出的 `generated_at` 已 `git checkout --` 还原；`.tmp_eval/` 诊断脚本 gitignored 且已清 |
+| 5 | Git 工作区干净 | ✅ | 全部 Story 与配套 docs 均已提交；`forest_seed_coverage.json` 探针写出的 `generated_at` 已 `git checkout --` 还原；`.tmp_eval/` 为 gitignored 本机临时目录（不影响工作区干净；含诊断脚本与 QA `--verify` 重建输出 `pixel_grove_rebuild/`，未入库） |
 
 **白名单收紧门控句（定稿，后续 Sprint 沿用）**：所有探针／回归链／`--quit` 的 `det == 0` 与 `No Bone2D children` 计数必须为 0；白名单只剩 W3／W4 ＋ `probe_hero_anim` 的 W6×1；出现 W1／W2／W5 任一行即红。
 
@@ -49,7 +49,7 @@
 | 4 | `S7-11` 字体档对齐（裁定 ②／U7） | `1f357fd` | `probe_boot` 35/0 warn=0；`probe_face_snapshot` 2/0 | 工程择 **A＋B 互补**：`FONT_FILES` 的 `hud`/`ui` 改指 `NotoSansTC-Variable.ttf`（＝`FONT_FALLBACK`/`body` 同档），`font()` 缺档改 `push_warning` 后回落；注释写明裁定②；未加 autoload（仍 11）、未动 `fetch_fonts.py`／`pixel_label.gd`；grep 只剩 1 行注释；`face_snapshot.txt` 无 diff；渲染零变化 |
 | 5 | `DEBT-det0`：`det == 0` ×16 清查（**未走备案，真归零**） | `f13c132` | 逐支 `det == 0` 计数 | 根因（读 `skeleton_2d.cpp`）：`Bone2D.rest` 默认零矩阵、运行时不从 transform 推导 → `Skeleton2D::_update_bone_setup()` 对每根骨 `affine_inverse()` → 16 根骨 16 条。修：`bone.set_rest(Transform2D(0.0, bone.position))`（相对父骨本地 rest，det=1）；另 `Skeleton2D` 改为离树建好最后才 `add_child` → **W2 ×11 一并归零**；不动结构、无视觉变化；无副作用旁证：`probe_perf 6/0`（median 6.90ms vs golden 6.89，偏 0.1%）、`probe_draw 3/0`（`_draw calls=2 · helper calls=2`）、`probe_face_snapshot 2/0`；README W1／W2 移出白名单，改「已清零：再出现即红」 |
 | 6 | `probe_hud_pointer` 对照组断言轮询化 | `3df66f2` | 自身 **15/0 ×3** | 新增 `_poll_physics(pred, max_frames)` 有界轮询物理帧；`GUARD_WAIT_FRAMES=8`（8 帧内任一帧 `_attack_cd > 0` 即 FAIL，比旧码更严）、`POLL_MAX_FRAMES=30`（实测 2/30）；对照组断言未删、判据未软化；Sprint-1 的 FLAKY-SENSITIVE 销项 |
-| 7 | `assets/terrain/manifest.json` objects 21 → 36 | `1046241`（＋`28229ea` README） | 纯 Python（QA 复核） | 新增 pixel-grove 15 条（末尾追加、schema 一致）；旧 21 条逐条深等；`object_count: 36`；量测口径以旧 21 条反推校准（21/21 精确复现）；`build_props.py --verify` 15/15 byte-identical；`qa_props.py` 14/15（唯一 `stone_bridge` = 既有书面例外，见 §4）；README 更新（21 旧 + 15 新、合成图仍旧 21 件、`scatter_decor` 注意段、`isolated` 门槛说明、`build/write_readme.py` 与 `build/render_objects.py` 覆写警示） |
+| 7 | `assets/terrain/manifest.json` objects 21 → 36 | `1046241`（＋`28229ea` README） | 纯 Python（QA 复核） | 新增 pixel-grove 15 条（末尾追加、schema 一致）；旧 21 条逐条深等；`object_count: 36`；量测口径以旧 21 条反推校准（21/21 精确复现）；`build_props.py --verify` 15/15 byte-identical；`qa_props.py` 14/15（唯一 `stone_bridge` = 既有书面例外，见 §5 第 13 项）；README 更新（21 旧 + 15 新、合成图仍旧 21 件、`scatter_decor` 注意段、`isolated` 门槛说明、`build/write_readme.py` 与 `build/render_objects.py` 覆写警示） |
 
 ### 3.1 配套提交（不占 Story 编号）
 
@@ -62,9 +62,9 @@
 | `6a2fb05` | V-7：`03-accessibility-spec.md` v1.2→**v1.3**（`I-05` 现况注对齐 `S7-11`）；`02-art-bible-v2.md` G-8 补「已落地 `S7-11`/`1f357fd`」；`assets-inventory.md` 补 contact 次序声明（以 `assets/ui/` 为准） |
 | `208a496`／`3f6f739`／`0a0484a` | 评审 v1.2（V-7 闭合）；`assets-inventory.md:75` 生成器归属更正（V-8）；评审 v1.4（V-8 闭合 + 订正 vfx 四支非六支） |
 | `de2679c`／`682e8d2`／`d306d38` | 评审 v1.5／v1.6／v1.7（`DEBT-det0` PASS、`probe_hud_pointer` PASS → 7 PASS／0 待审；V-9~V-11 → Sprint-3 文件清扫；白名单门控句定稿） |
-| `92b44fb`／`feea7e8`／`e920b5f` | 评审 **v2.0 终稿**（QA 复跑回填、**BLK-2 ✅ 已关闭**、总结判定 PASS；同步 `04-epics-stories.md` §10 与 `03-architecture-review.md` §7/§8.2/§11）；**v2.1** 措辞订正（`05-sprint-01-qa.md`「原文冻结 + 已加 v1.4 勘误注 `c0604ac`」；`04-epics` BLK-1 列改 ✅ 已关闭、BLK 汇总行改「4 条全关」）；v2.1 措辞 nit（「对当前 HEAD」改「对 `92b44fb` 及其后 docs-only 提交（至 `feea7e8`）」） |
+| `92b44fb`／`feea7e8`／`e920b5f`／`2463282` | 评审 **v2.0 终稿**（QA 复跑回填、**BLK-2 ✅ 已关闭**、总结判定 PASS；同步 `04-epics-stories.md` §10 与 `03-architecture-review.md` §7/§8.2/§11）；**v2.1** 措辞订正（`05-sprint-01-qa.md`「原文冻结 + 已加 v1.4 勘误注 `c0604ac`」；`04-epics` BLK-1 列改 ✅ 已关闭、BLK 汇总行改「4 条全关」）；v2.1 措辞 nit（「对当前 HEAD」改「对 `92b44fb` 及其后 docs-only 提交（至 `feea7e8`）」）；**v2.2** 补挂账与出处引用（§8 补 Q-16；CONCERNS-1 出处改引 `art-asset-register.md:325-326` 并括注 QA Q-13；锚点后 9 档＝7 docs + 2 README 的字面订正；判定不变） |
 | `c3a23c6`／`bf73815`／`39cb02a`／`a645414`／`0b7741d` | `06-sprint-02-qa.md`：QA 计划（14 支 220→222 口径、白名单变化、TC-01~TC-07 用例、门控 5 条、串行纪律）；在途口径（W1/W2 退出、文档判据放宽、`--quit` 实测计数） |
-| `c5144b7`／`c0604ac` | QA 独立复跑回填（**PASS @ `0b7741d`**，14 支 222 条、20 份日志全 0、`S2-07` ×2、terrain 校验、BLK-2 四判据齐）；两裁定落地（CONCERNS-1 关闭；Q-14 勘误 `05-sprint-01-qa.md` +4/−0） |
+| `c5144b7`／`c0604ac`／`8a2929d`／`af5eaf5` | QA 独立复跑回填（**PASS @ `0b7741d`**，14 支 222 条、20 份日志全 0、`S2-07` ×2、terrain 校验、BLK-2 四判据齐）；两裁定落地（CONCERNS-1 关闭；Q-14 勘误 `05-sprint-01-qa.md` +4/−0）；CONCERNS-1 出处改引 `art-asset-register.md:325-326` + 新增 Q-15／Q-16（`8a2929d`）；Q-15 关闭（`af5eaf5`） |
 | `28229ea`／`d40c8b7` | `assets/terrain/README.md` 口径修正 + §4.1/§4.2（21 旧 + 15 新、注意段、`isolated` 说明、两张覆写警示）；`stone_bridge` 两处 README 字面对齐主理人裁定 ①（`design/reference/pixel_grove_props/README.md:51`、`tools/pixel_grove_props/README.md:70`，「处置待主理人裁定」→「已裁定①接受为书面例外、不重生」，2 档 2+/2−） |
 
 ---
@@ -92,12 +92,12 @@
 | 5 | V-11：`tools/probes/README.md` 标题「六条硬规矩」但已有第 7 条 | 极低 | Sprint-3 文件清扫 |
 | 6 | Q-12：`iso_terrain.gd:94 scatter_decor()` 消费 `objects` 全表（无 cls/size 过滤） | 潜伏缺陷（今日仅 `modern_forest` enabled → 零影响） | **Sprint-3 优先卡**（启用任何非森林主题前必须加过滤，挡第二主题） |
 | 7 | `audit_project.py` 对 hero 零规则（`theme-pack-contract.md:210` 的 CI 检查尚未存在） | 守门缺口 | Sprint-3 工程小卡（守 E-1：禁止无 `hero_id` 的新 48 表） |
-| 8 | H1 48 表入库前置包（已解禁，**本波不入库**；QA Q-16 同记）：B1 `probe_hero_anim` 的 H1 缺表 6 条须随入库同批改写（H1 有表→走 `hero_h1_*`、warn 0；用尚未有表的 hero_id 如 `h2_corp_data_reaper`/`modern_corp` 保留回落/warn-once/cache 负向验证）；B2 `tools/build_pixellab_hero_a0.py` 加 `--hero-id` + 拒绝写别名的 guard；B3 原始素材尚未生成（等 PixelLab/retrodiffusion 额度）；B4 `art-asset-register.md` H1 登记行 + PixelLab 凭据（与 G-9 同批补）；B5 规格按 art-bible §2.1；B6 `assets-inventory.md`／`theme-hero-asset-plan.md`／`pixellab-daily-log.md` 入账 | 阻塞 H1 入库 | Sprint-3 开卡（art 主责 B2/B4/B6，工程 B1，B3 等素材） |
+| 8 | H1 48 表入库前置包（已解禁，**本波不入库**；QA Q-16 同记）：B1 `probe_hero_anim` 的 S1-03 那 6 条须随入库同批复查：其中 **2 条立即转红**（`:152` 48 条全回落别名、`:155` `_roster_warned` 恰一键 h1）、1 条待实跑复核（`:158` `_roster_path_cache` == 48）、3 条不受影响（`:139`／`:148`／`:165`）；改法＝双分支（H1 有表→走 `hero_h1_*`、warn 0；负向改用尚未有表的 hero_id 如 `h2_corp_data_reaper`/`modern_corp` 保留回落/warn-once/cache 验证）；B2 `tools/build_pixellab_hero_a0.py` 加 `--hero-id` + 拒绝写别名的 guard；B3 原始素材尚未生成（等 PixelLab/retrodiffusion 额度）；B4 `art-asset-register.md` H1 登记行 + PixelLab 凭据（与 G-9 同批补）；B5 规格按 art-bible §2.1；B6 `assets-inventory.md`／`theme-hero-asset-plan.md`／`pixellab-daily-log.md` 入账 | 阻塞 H1 入库 | Sprint-3 开卡（art 主责 B2/B4/B6，工程 B1，B3 等素材） |
 | 9 | 7 条发布红线全开：G-9（H0 凭据）、G-1（森林敌人 40 表等）、G-2（crystal/tower/barracks/mob/fx）、G-7（terrain 原 21 件 Doubao 授权）、G-5（wolf 条款）、G-6（ChatGPT 插画商用条款）、G-10（stacking 仅补登记） | 发布前置，**不阻 Phase 5** | 各归属 Sprint（授权补齐与资产收口） |
 | 10 | 设计侧未闭环验证类：真人键鼠手感、多种子 N≥20 胜率、R4W12 终局首領可击倒性 VERIFY、可见全屏帧率 | 验证缺口 | Sprint-3+ 随功能落地补 |
 | 11 | `tools/fetch_fonts.py` `.otf` 补丁 | 选项①工具、非阻断可拖 | 留待日后启用像素字时再做 |
 | 12 | `tools/scan_font_sizes.py`（`AC-04` 扫描脚本未入库） | 归工程/CI | `S7-10` 开卡时一并（`S7-10` 依赖 `S7-11` 已解 + `S3-05/06/09`） |
-| 13 | `stone_bridge` qa_props 14/15 | 既有书面例外 | 主理人裁定接受（CONCERNS-1 关闭；裁定原文见 `design/art-asset-register.md:325-326`「接受為書面例外（不重生）」）；两处 README 字面已对齐（`d40c8b7`，见 §3.1）；QA Q-15 已关闭 |
+| 13 | `stone_bridge` qa_props 14/15 | 既有书面例外 | 主理人裁定接受（CONCERNS-1 关闭，QA 文档编号 Q-13；裁定原文见 `design/art-asset-register.md:325-326`「接受為書面例外（不重生）」）；两处 README 字面已对齐（`d40c8b7`，见 §3.1）；QA Q-15 已关闭 |
 
 ---
 
