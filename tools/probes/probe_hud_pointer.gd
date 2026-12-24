@@ -11,10 +11,19 @@ extends SceneTree
 ## 跑法：godot --headless --path . -s tools/probes/probe_hud_pointer.gd
 ## 退出碼：0 = 全部 PASS；1 = 有 FAIL。
 ##
-## 注：本探針載入 main.tscn（需要真的 hero/hud 在場景樹裡）。headless 建 HeroRig 的 Skeleton2D
-## 會有 16 行既有的 `Condition "det == 0" is true` ERROR（probe_modal_gate 同樣有），與本守衛無關。
+## 注：本探針載入 main.tscn（需要真的 hero/hud 在場景樹裡）。
+## Sprint-2 `DEBT-det0`（f13c132）之後，HeroRig 的 det == 0 ×16 與 W2 ×11 都已清零 →
+## 這支探針現在只該有退出期 W3／W4；**再看到 `det == 0` 就是紅**（README §2.1）。
+##
+## 時序（README §3 第 7 條）：行為斷言不吃「等固定幾幀」的運氣——
+## 守衛那半用有界輪詢（GUARD_WAIT_FRAMES 個物理幀內 `_attack_cd` 都不准變正），
+## 對照組那半用有界輪詢（POLL_MAX_FRAMES 個物理幀內等到 `_attack_cd > 0` 為止）。
 
 const MAIN_SCENE := "res://scenes/main.tscn"
+## 守衛：指標壓在 HUD 上，等這麼多個物理幀都必須「不開火」。
+const GUARD_WAIT_FRAMES := 8
+## 對照組：有界輪詢上限（物理幀）；正常 1~2 幀就會命中，30 幀 = 0.5s 是寬鬆上限。
+const POLL_MAX_FRAMES := 30
 
 var _pass := 0
 var _fail := 0
@@ -84,12 +93,13 @@ func _run() -> void:
 	hero.set("input_locked", false)
 	hero.set("_attack_cd", 0.0)
 	_press_mouse(true)
-	await process_frame
-	await process_frame
-	await process_frame
 	_check("hero._pointer_over_ui() == true（守衛條件成立）", bool(hero.call("_pointer_over_ui")) == true)
+	## 有界輪詢：GUARD_WAIT_FRAMES 個物理幀內只要有一幀 `_attack_cd > 0` 就算被點著（FAIL）。
+	var guard: Array = await _poll_physics(
+		func() -> bool: return float(hero.get("_attack_cd")) > 0.0, GUARD_WAIT_FRAMES)
+	print("[HUD-PTR] INFO guard fired=%s frames=%d/%d" % [str(guard[0]), int(guard[1]), GUARD_WAIT_FRAMES])
 	_check("指標在 HUD 上按左鍵 → 不進近戰分支（_attack_cd 仍 0）",
-		is_zero_approx(float(hero.get("_attack_cd"))), str(hero.get("_attack_cd")))
+		not bool(guard[0]), "fired at physics frame %d: _attack_cd=%s" % [int(guard[1]), str(hero.get("_attack_cd"))])
 	_press_mouse(false)
 	await process_frame
 
@@ -98,10 +108,12 @@ func _run() -> void:
 	hero.set("input_locked", false)
 	hero.set("_attack_cd", 0.0)
 	_press_mouse(true)
-	await process_frame
-	await process_frame
+	## 有界輪詢（不賭固定幀數）：最多 POLL_MAX_FRAMES 個物理幀，等到 `_attack_cd > 0` 就收工。
+	var ctrl: Array = await _poll_physics(
+		func() -> bool: return float(hero.get("_attack_cd")) > 0.0, POLL_MAX_FRAMES)
+	print("[HUD-PTR] INFO control hit=%s frames=%d/%d" % [str(ctrl[0]), int(ctrl[1]), POLL_MAX_FRAMES])
 	_check("對照組：指標離開 HUD 後按左鍵 → 近戰打出去（_attack_cd > 0）",
-		float(hero.get("_attack_cd")) > 0.0, str(hero.get("_attack_cd")))
+		bool(ctrl[0]), "no attack within %d physics frames: _attack_cd=%s" % [POLL_MAX_FRAMES, str(hero.get("_attack_cd"))])
 	_press_mouse(false)
 	hud.set_pointer_override(Vector2.ZERO, false)
 	await process_frame
@@ -117,6 +129,16 @@ func _press_mouse(pressed: bool) -> void:
 	ev.pressed = pressed
 	ev.position = Vector2(400, 300)
 	Input.parse_input_event(ev)
+
+
+## 有界輪詢（README §3 第 7 條）：逐物理幀等 `pred()` 變真，最多 max_frames 幀。
+## 回傳 `[是否命中, 用掉幾幀]`；用來替代「等固定 N 幀就下判斷」的賭運氣寫法。
+func _poll_physics(pred: Callable, max_frames: int) -> Array:
+	for i in max_frames:
+		await physics_frame
+		if bool(pred.call()):
+			return [true, i + 1]
+	return [false, max_frames]
 
 
 func _check(label: String, ok: bool, detail: String = "") -> void:

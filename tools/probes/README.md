@@ -96,7 +96,13 @@ godot.cmd --headless --path "D:/超級混亂" -s tools/probes/<probe>.gd ; echo 
 
 ## 3. 寫探針的六條硬規矩（踩過才知道）
 
-> 第 7 條（2026-12-24 補）：**計時類斷言要容忍負載**——不要用固定幀數賭狀態（例如「等 N 幀後 `_attack_cd > 0`」），改用輪詢到上限或改斷言最終狀態；`probe_hud_pointer` 的對照組即屬對時序／負載敏感，Sprint-2 建議改寫。
+> 第 7 條（2026-12-24 補；Sprint-2 已落地）：**計時類斷言要容忍負載**——不要用固定幀數賭狀態（例如「等 N 幀後
+> `_attack_cd > 0`」），改用**有界輪詢物理幀**（`await physics_frame`，最多 N 幀；本目錄寫法見
+> `probe_hud_pointer.gd::_poll_physics()`，回 `[是否命中, 用掉幾幀]`）或改斷言最終狀態。
+> `probe_hud_pointer` 已改：守衛半 `GUARD_WAIT_FRAMES = 8` 個物理幀內 `_attack_cd` 不准變正、
+> 對照組 `POLL_MAX_FRAMES = 30` 幀內輪詢到 `_attack_cd > 0` 為止（實測 2/30 命中）；並印
+> `[HUD-PTR] INFO guard fired=… frames=… / control hit=… frames=…` 兩行，讓「實際等了几幀」可查。
+> 斷言總數不變仍 **15/0**，串行連跑 3 次全綠。
 
 1. **`_init()` 裡查不到 autoload**：`-s` 模式下 `_init()` 早於引擎把 autoload 掛進 root。
    一律 `func _init(): _run.call_deferred()`，在 `_run()` 裡才 `get_root().get_node_or_null("Fx")`。
