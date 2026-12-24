@@ -67,7 +67,7 @@ python tools/pixel_grove_props/build_props.py --out assets/terrain/objects --ski
 `design/reference/pixel_grove_props/QA.json`：**14/15 pass**。
 - 14 檔全過：尺寸、二值 alpha（semi 0）、色數 6–20、最外 1px 透明、地面接合、`.import` 齊且 `source_file` 相符、重建 md5 一致。
 - **`stone_bridge.png` FAIL**：`border_clear=false`（340×206 恰為 sprite bbox，四邊無 1px 留白）、`ground_sits=null`（非 128/192 標準畫布，不落地）；其餘項目（二值 alpha、10 色、`.import`、重建一致）全過。
-  技術影響評估：`default_texture_filter=0`（最近鄰）＋ `.import` 的 `mipmaps/generate=false`＋ 不走 tile atlas，**無取樣溢色風險**；1px 留白屬「所有地表物件統一規格」的合規項，不是可見缺陷。處置待主理人裁定（見下）。
+  技術影響評估：`default_texture_filter=0`（最近鄰）＋ `.import` 的 `mipmaps/generate=false`＋ 不走 tile atlas，**無取樣溢色風險**；1px 留白屬「所有地表物件統一規格」的合規項，不是可見缺陷。**已裁定 ①（2026-12-24）接受為書面例外、不重生**（見 `design/reference/pixel_grove_props/README.md` §QA 與 `design/art-asset-register.md`「已知不達標」列；下一節「未搬入的工具」非裁定內容）。
 
 ## 未搬入的工具（仍留在 `.tmp_eval/pixel_grove/`，gitignored）
 

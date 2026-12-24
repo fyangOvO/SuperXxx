@@ -48,7 +48,7 @@ python tools/pixel_grove_props/build_props.py --out assets/terrain/objects --ski
 ## QA（`QA.json`，2026-12-24）
 **14/15 pass**。逐檔檢查：尺寸／alpha 二值（semi 0）／色數 ≤24／最外 1px 安全邊／地面接合（最低不透明列 = 122 或 186）／`.import` 齊且 `source_file` 相符／與重建結果 md5 一致。
 - 過關 14 檔：色數 6（`gravestone`、`stone_column`）～20（`well`），opaque 1,409（`torch`）～12,504（`well`）。
-- **未過 1 檔：`stone_bridge.png`** — `border_clear=false`（340×206 恰為 sprite bbox，四邊無 1px 透明留白）、`ground_sits=null`（非 128/192 標準畫布，不落地）。其餘項目全過（二值 alpha、10 色、`.import`、重建一致）。技術影響：nearest filter ＋ mipmaps off ＋ 不進 tile atlas → 無取樣溢色風險；處置待主理人裁定（接受為例外 or 加 1px 留白重生為 342×208 並改 anchor 171,101 → 需同步 `forest_battlefield.gd`／`asset_specs.json`）。
+- **未過 1 檔：`stone_bridge.png`** — `border_clear=false`（340×206 恰為 sprite bbox，四邊無 1px 透明留白）、`ground_sits=null`（非 128/192 標準畫布，不落地）。其餘項目全過（二值 alpha、10 色、`.import`、重建一致）。技術影響：nearest filter ＋ mipmaps off ＋ 不進 tile atlas → 無取樣溢色風險。**主理人裁定（2026-12-24）＝ ① 接受為書面例外（不重生）**：bbox 貼邊是設計使然（`stone_bridge` 是疊在 5 格橋面地磚上的 overlay）；最近鄰 ＋ 無 mipmap ＋ 不進 atlas → 無溢色風險，屬「統一規格」合規項而非可見缺陷；改 342×208 需連動 `forest_battlefield.gd`／`asset_specs.json`／anchor，收益為零。**本例外僅限此 1 檔**（其餘 14 檔仍照「最外 1px 透明」規格執行）；QA 已記 Q-13／CONCERNS-1 並關閉（同 `design/art-asset-register.md`「已知不達標」列）。
 
 ## Hi-Bit 後續主題素材包
 - 位置：`assets/_standby/pixel_grove_hi_bit/`（受 `assets/_standby/.gdignore` 保護，不進 Godot 匯入、不增加 1.0 森林執行開銷）
