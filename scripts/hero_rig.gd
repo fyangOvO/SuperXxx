@@ -115,12 +115,10 @@ func _ready() -> void:
 func _build_skeleton() -> void:
 	_skeleton = Skeleton2D.new()
 	_skeleton.name = "Skeleton2D"
-	add_child(_skeleton)
 	var order := ["root", "spine", "chest", "head", "arm_l", "forearm_l", "hand_l",
 		"arm_r", "forearm_r", "hand_r", "thigh_l", "shin_l", "foot_l",
 		"thigh_r", "shin_r", "foot_r"]
-	## 末端骨沒有子骨可自動推導長度，會產生尺度 0 的 rest transform；
-	## 明確給 1px 長度，避免 Godot 在各幀 inverse transform 時報 det == 0。
+	## 末端骨（沒有 Bone2D 子骨）無法自動推導長度，明確給 1px 長度與角度。
 	var parents: Dictionary = {}
 	for bname in order:
 		parents[String(BONES[bname][0])] = true
@@ -129,8 +127,12 @@ func _build_skeleton() -> void:
 		var bone := Bone2D.new()
 		bone.name = bname
 		bone.position = entry[1]
-		# 末端骨沒有子骨可自動推導長度，明確給 1px 長度，
-		# 避免 rest transform 尺度為 0 而在 inverse 時報 det == 0
+		## DEBT-det0：Bone2D.rest 的預設值是**零矩陣**，Godot 不會從 transform 自動推導
+		## （只有編輯器存檔才寫 rest）。Skeleton2D::_update_bone_setup() 會對
+		## get_skeleton_rest() 求 affine_inverse()，rest 為零矩陣就每根骨各報一次
+		## `Condition "det == 0" is true`（16 根骨 = 16 條）。這裡把 rest 明寫成該骨
+		## 相對父骨的本地 rest（只有位移，det = 1），與編輯器建骨同義。
+		bone.set_rest(Transform2D(0.0, bone.position))
 		if not parents.has(bname):
 			bone.set_autocalculate_length_and_angle(false)
 			bone.length = 1.0
@@ -140,6 +142,10 @@ func _build_skeleton() -> void:
 		else:
 			_bone_nodes[parent].add_child(bone)
 		_bone_nodes[bname] = bone
+	## DEBT-det0／W2：整棵骨架先離樹建好、最後才掛上 rig。邊建邊入樹時，每根骨在
+	## NOTIFICATION_READY 當下還看不到自己的 Bone2D 子骨 → calculate_length_and_rotation()
+	## 印 `No Bone2D children of node …`（11 行 W2）；整棵一起入樹就有子骨可算，警告歸零。
+	add_child(_skeleton)
 
 
 func _build_parts() -> void:

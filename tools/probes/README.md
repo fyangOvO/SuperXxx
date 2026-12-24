@@ -42,7 +42,8 @@ godot.cmd --headless --path "D:/超級混亂" -s tools/probes/<probe>.gd ; echo 
 | `probe_hud_pointer.gd` | S0-14（U-1） | `[HUD-PTR] RESULT pass=15 fail=0` | — | — |
 
 **會載入 `main.tscn` 的探針**：`probe_modal_gate`、`probe_reset_run_state`、`probe_hud_pointer`
-（需要真的節點在場景樹裡）。它們必然帶出 §2.1 的 W1／W2 引擎噪聲，屬既有基線。
+（需要真的節點在場景樹裡）。**Sprint-2 `DEBT-det0` 之後 W1／W2 已清零**（原 W1 ×16、W2 ×11），
+這些探針現在只餘退出期噪聲 W3／W4。
 
 **只讀腳本／資源、不進場景樹的探針**：其餘全部。其中 `probe_flash` 例外地會 `load("res://scripts/hero.gd").new()`
 （執行期載入、不進樹）——刻意避開 W1／W2，才能把閃光路徑的訊號看清楚。
@@ -55,7 +56,7 @@ godot.cmd --headless --path "D:/超級混亂" -s tools/probes/<probe>.gd ; echo 
 
 1. **進程退出碼 = 0**（親手讀 `echo $?`；`timeout` 回 `124` 就是紅，即使它已印出 `RESULT pass=N fail=0`）；
 2. **探針自家 `RESULT` 行 `fail=0`**（本目錄格式：`[...] RESULT pass=N fail=0`）；
-3. **輸出無 `SCRIPT ERROR`、無 GDScript 解析／執行期報錯**；`GDScript backtrace` 只能當白名單警告（W2）的附文出現，
+3. **輸出無 `SCRIPT ERROR`、無 GDScript 解析／執行期報錯**；`GDScript backtrace` 只能當白名單警告（W6）的附文出現，
    掛在非白名單訊息後的 backtrace 一律算紅；
 4. **所有 `ERROR` / `WARNING` 行都落在 §2.1 的白名單裡**（逐條計數；不在白名單的任何 `ERROR` → 直接 FAIL，並記行號）；
 5. **斷言來自實測計數**＋**反例／負向自證在**（例如 `probe_draw` 的 `SKIP` 路徑、`probe_hud_pointer` 的對照組、
@@ -63,12 +64,12 @@ godot.cmd --headless --path "D:/超級混亂" -s tools/probes/<probe>.gd ; echo 
 
 > 白名單不是「忽略 ERROR」，而是**把既有引擎級噪聲逐條點名計數**——這樣新出現的 ERROR 一定會被看見。
 
-### 2.1 引擎噪聲白名單（W1~W5，逐條抄自 QA 文件 §1.2.1）
+### 2.1 引擎噪聲白名單（W1~W6，逐條抄自 QA 文件 §1.2.1；**W1／W2 已由 `DEBT-det0` 清零**）
 
 | # | 噪聲原文（模式） | 出處 | 本輪實測 | 備註 |
 |---:|---|---|---|---|
-| **W1** | `ERROR: Condition "det == 0" is true.` + `at: affine_invert (core/math/transform_2d.cpp:51)` | 零縮放 `Transform2D` 求逆 | 每次載入 `main.tscn` **固定 16 條**（`probe_modal_gate`／`probe_reset_run_state`／`probe_hud_pointer`／`acceptance_probe`／`forest_smoke`／`skill_cast_probe`） | 既有基線；**掩蓋真錯** → 記 `DEBT-det0`，Sprint-2 修 |
-| **W2** | `WARNING: No Bone2D children of node <name>. Cannot calculate bone length or angle reliably.` + `at: calculate_length_and_rotation (scene/2d/skeleton_2d.cpp:451)` + 附文 `GDScript backtrace … _build_skeleton (res://scripts/hero_rig.gd:139/141…)` | `HeroRig._build_skeleton` 骨架回退 | 與該場景實例化的 `HeroRig` 部件數同（`probe_modal_gate` 11 條）；**只要全部出自 `skeleton_2d.cpp:451` 即豁免，但必須計數** | 既有基線 |
+| **W1** | `ERROR: Condition "det == 0" is true.` + `at: affine_invert (core/math/transform_2d.cpp:51)` | 零縮放 `Transform2D` 求逆 | **已清零：`DEBT-det0` 修完後全部探針 0 條**（修前每次載入 `main.tscn` 固定 16 條） | **不再豁免**：再出現即紅。根因：`hero_rig.gd::_build_skeleton()` 用 `Bone2D.new()` 造骨，`Bone2D.rest` 預設是**零矩陣**（只有編輯器存檔會寫），`Skeleton2D::_update_bone_setup()` 對 `get_skeleton_rest()` 求 `affine_inverse()` → 16 根骨各報一次。修法：每根骨 `bone.set_rest(Transform2D(0.0, bone.position))` |
+| **W2** | `WARNING: No Bone2D children of node <name>. Cannot calculate bone length or angle reliably.` + `at: calculate_length_and_rotation (scene/2d/skeleton_2d.cpp:451)` + 附文 `GDScript backtrace … _build_skeleton (res://scripts/hero_rig.gd:139/141…)` | `HeroRig._build_skeleton` 骨架回退 | **已清零：0 條**（修前 11 條） | **不再豁免**：再出現即紅。根因：骨架邊建邊入樹，每根骨 `NOTIFICATION_READY` 當下還看不到自己的 Bone2D 子骨。修法：整棵 `Skeleton2D` 先離樹建好，最後才 `add_child(_skeleton)` |
 | **W3** | 退出期 `WARNING: N ObjectDB instances were leaked at exit` + `ERROR: N resources still in use at exit` | 引擎退出清理（本專案主要是 `Music` autoload 的 `crystal_cave.mp3` / `creepy_forest.ogg` 串流） | 幾乎每一支都有，常見 **6 leaked / 3 resources**（`probe_boot`、`--quit`、本目錄多數探針）；`probe_modal_gate` 3 resources | 既有基線 |
 | **W4** | `ERROR: N RID allocations of type '…' were leaked at exit` + `ERROR: Pages in use exist at exit in PagedAllocator…` | 引擎退出清理（只在 headless 關停時） | `probe_modal_gate`（`N13RendererDummy…MaterialStorage…` 各 1） | 既有基線 |
 | **W5** | `WARNING: A Thread object is being destroyed without its completion having been realized.` | **掛死探針**的退出期 | 本目錄探針不應出現 | **不豁免**：掛死本身是紅 |
@@ -80,7 +81,8 @@ godot.cmd --headless --path "D:/超級混亂" -s tools/probes/<probe>.gd ; echo 
 
 ### 2.2 「什麼不算紅」（別誤判）
 
-- **W1~W4 的任何一條都不算紅**，只要條數與上表同級且出處列（`transform_2d.cpp:51` / `skeleton_2d.cpp:451` / 退出期）對得上。
+- **W3／W4／W6 的任何一條都不算紅**，只要條數與上表同級且出處列（退出期／RID／`hero_anim` 誘發）對得上。
+  **W1／W2 已由 `DEBT-det0` 清零 → 再出現即紅**（不是白名單）。
 - **探針自報的 INFO / DBG 行不算紅**：`[HERO] INFO duplicate_sheets: 8 / 8 向`（R-2 待併回）、
   `[SHEETS] INFO WOLF_ATTACK_TIME=0.6667s → 多停 0.250s`（debt-05）、
   `[PROBE][DBG] cards raw visible=…`（`acceptance_probe`）都是**資訊列舉**，不計分。
@@ -103,8 +105,8 @@ godot.cmd --headless --path "D:/超級混亂" -s tools/probes/<probe>.gd ; echo 
    連帶整支腳本 `Failed to load script`。改法：`var balance: Variant = get_root().get_node_or_null("Balance")`，
    再 `.get("run_bonus")` / `.call("...")`；需要 class_name 腳本的靜態方法時用 `load("res://scripts/equipment.gd").call("roll", …)`。
 3. **同理不要靜態 `extends` 有 autoload 依賴的 `class_name` 腳本**（例：`extends Hero`）→ 一樣是 `Identifier not found`。
-   要拿 Hero 的行為又不想載 `main.tscn`（W1／W2）時，用**執行期** `load("res://scripts/hero.gd").new()`：
-   不進樹 → 不觸發 `_ready()`（不會建骨架）、不噴 W1／W2。
+   要拿 Hero 的行為又不想載 `main.tscn`（Skeleton2D／大量節點，跑得慢）時，用**執行期** `load("res://scripts/hero.gd").new()`：
+   不進樹 → 不觸發 `_ready()`（不會建骨架）。`probe_flash` 就是這樣跑的。
 4. **`Object.get_meta(key, null)` 在 key 不存在時會噴 `ERROR: The object does not have any 'meta' values with the key …`**。
    一律先 `has_meta(key)` 再 `get_meta(key)`（`fx.gd` 的 `_flash_tween` 就是這樣修的）。
 5. **掃原始碼的斷言要先剝註釋再數**（`probe_flash` §7）：只數縮排 0 的頂層宣告（`probe_face_snapshot`）、
@@ -171,8 +173,8 @@ godot --headless --path . --import
 | 探針 | 跑法 | 期望 | 備註 |
 |---|---|---|---|
 | `acceptance_probe` | `godot --headless --path . res://tools/acceptance_probe.tscn` | `[PROBE] === 結果: PASS=34 FAIL=0 SKIP=2 ===` | 真輸入事件 + 執行期物件狀態；S0-06 之後「卡片開著按 I/K 無效、按 1 選卡」也在裡面（+4 條） |
-| `forest_smoke` | `godot --headless --path . res://tools/forest_smoke.tscn` | `[SMOKE] checks=64 fails=0 ALL PASS` | 森林戰場回歸；帶 W1 ×16 |
-| `skill_cast_probe` | `godot --headless --path . res://tools/skill_cast_probe.tscn` | `q=true e=true r=true` | 技能施放回歸；帶 W1 ×16 |
+| `forest_smoke` | `godot --headless --path . res://tools/forest_smoke.tscn` | `[SMOKE] checks=64 fails=0 ALL PASS` | 森林戰場回歸；W1／W2 已清零，只餘 W3 |
+| `skill_cast_probe` | `godot --headless --path . res://tools/skill_cast_probe.tscn` | `q=true e=true r=true` | 技能施放回歸；W1／W2 已清零，只餘 W3 |
 | 啟動自檢 | `godot --headless --path . --quit` | exit 0、`SCRIPT ERROR` = 0、無 `det == 0` | 只允許 W3（實測 6 leaked / 3 resources） |
 | 靜態審計 | `python tools/audit_project.py` | **孤立腳本 ≤ 1 且僅 `scripts/sprite_stack.gd`** | 該檔是主理人裁定保留的既有孤立腳本，不是新問題 |
 
