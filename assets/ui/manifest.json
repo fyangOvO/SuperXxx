@@ -290,6 +290,118 @@
       ],
       "baked_scale": 4,
       "note": "高精度像素夜森林備援封面"
+    },
+    "icon_elem_wind.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "元素圖標底板：風（24×24 ×3，A 案，R-8 兩層）"
+    },
+    "icon_elem_wind_glyph.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "元素圖標符號：三旋弧（24×24 ×3，固定 #E4ECEF）"
+    },
+    "icon_elem_fire.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "元素圖標底板：火（24×24 ×3，A 案，R-8 兩層）"
+    },
+    "icon_elem_fire_glyph.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "元素圖標符號：雙尖焰（24×24 ×3，固定 #E4ECEF）"
+    },
+    "icon_elem_ice.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "元素圖標底板：冰（24×24 ×3，A 案，R-8 兩層）"
+    },
+    "icon_elem_ice_glyph.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "元素圖標符號：六角結晶（24×24 ×3，固定 #E4ECEF）"
+    },
+    "icon_elem_thunder.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "元素圖標底板：雷（24×24 ×3，A 案，R-8 兩層）"
+    },
+    "icon_elem_thunder_glyph.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "元素圖標符號：鋸齒閃電（24×24 ×3，固定 #E4ECEF）"
+    },
+    "icon_elem_poison.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "元素圖標底板：毒（24×24 ×3，A 案，R-8 兩層）"
+    },
+    "icon_elem_poison_glyph.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "元素圖標符號：三角毒滴＋氣泡（24×24 ×3，固定 #E4ECEF）"
+    },
+    "icon_elem_light.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "元素圖標底板：光（24×24 ×3，A 案，R-8 兩層）"
+    },
+    "icon_elem_light_glyph.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "元素圖標符號：八芒星（24×24 ×3，固定 #E4ECEF）"
+    },
+    "icon_elem_dark.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "元素圖標底板：暗（24×24 ×3，A 案，R-8 兩層）"
+    },
+    "icon_elem_dark_glyph.png": {
+      "size": [
+        72,
+        72
+      ],
+      "baked_scale": 3,
+      "note": "元素圖標符號：缺口月牙＋星點（24×24 ×3，固定 #E4ECEF）"
     }
   }
 }

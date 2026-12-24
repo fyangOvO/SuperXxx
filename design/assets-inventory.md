@@ -31,7 +31,7 @@
 | `assets/fonts/` | 4 | 27.47 MB | `NotoSansTC-Variable.ttf`、`NotoSerifTC-Variable.ttf` + 两份 OFL 文本 | `UiTheme.font()` 分层字体，缺席 Fusion/Ark 时回落 Noto | **SIL OFL 1.1**（授权文本随附） |
 | `assets/fx/skills/` | 222 | 23.33 MB | 技能/分级/主题战斗/氛围特效（`skill_*` 40、`tier_*` 39、`unit_*` 77、`amb_*` 35、`boss_*` 10、`mob_*` 10、`element_*` 7、`pickup_*` 2） | `SkillFx` / `Fx` 读 `data/*.json` 按 id 加载 | **MIT**（pixelfx，`tools/pixelfx/LICENSE`、`NOTICE.md`）；**属 B 可重建**，见 §2 |
 | `assets/audio/` | 19 | 19.61 MB | 14 个音效 wav + 4 首音乐（2 首已接线：`crystal_cave.mp3`/`creepy_forest.ogg`；2 首备用：`cave_theme.ogg`/`field_of_dreams.mp3`）+ `music/CREDITS.txt` | `Sfx` / `Music` 按 key 播放 | 音乐：**CC0 1.0**（CREDITS.txt，OpenGameArt）；14 个 wav：**已核实登记**（2026-12-24：14/14 SHA-256 逐字节匹配 `_standby/sfx/rpg_sound_pack`，CC0 1.0，映射见 `design/ludo-toolbox-audit.md`） |
-| `assets/ui/` | 38 | 9.26 MB | 主题像素 UI 套件 22 张 + manifest、点阵标题/字体图集、4 张高张力插画 jpg、2 张透明抠图人物、`hero_promo.miora` | `UiTheme` 读 `assets/ui/manifest.json`；封面/剧情/演出读 jpg 与 cutout | 套件与图集：`tools/gen_pixel_ui.py`、`gen_pixel_font_atlas.py` 原创生成（**属 B**）；插画与抠图：用户以 ChatGPT Images 生成（商用条款待逐条核对） |
+| `assets/ui/` | 52 | 9.26 MiB | 主题像素 UI 套件 22 张 + manifest、**元素图标 14 档**（`icon_elem_{wind,fire,ice,thunder,poison,light,dark}[_glyph].png`，2026-12-24）、点阵标题/字体图集、4 张高张力插画 jpg、2 张透明抠图人物、`hero_promo.miora` | `UiTheme` 读 `assets/ui/manifest.json`；封面/剧情/演出读 jpg 与 cutout；图标 → `hud.gd:126` / `loadout_panel.gd:120`（**挂载待工程，见 §2 注**） | 套件与图集：`tools/gen_pixel_ui.py`、`gen_pixel_font_atlas.py` 原创生成（**属 B**）；**元素图标：`tools/gen_ui_icons.py` 原创生成（属 B，2026-12-24 新增）**；`bar_fill_boss.png` 改色：`tools/recolor_boss_bar.py`；插画与抠图：用户以 ChatGPT Images 生成（商用条款待逐条核对） |
 | `assets/ui/talent/` | 129 | 0.13 MB | 星盘节点/分支/徽章/进度条等像素素材 + `manifest.json` | `TalentStyle` / `TalentChart` 读取 | 原创，`tools/gen_talent_assets.py` 生成（**属 B**） |
 | `assets/forest/` | 21 | 0.21 MB | 森林地形装饰、树、崖、围栏、遗迹等 20 张 + 说明 | `ForestBattlefield` / `gen_forest_assets.py` 产物 | 原创，`tools/gen_forest_assets.py` 生成（**属 B**） |
 | `assets/terrain/` | 27 | 0.16 MB | 等角地形图集、21 件地表物件、符文圈、出生点、`manifest.json`、`README.md` | `ForestBattlefield` / `IsoTerrain` 按 `manifest.json` 的 `file` 动态加载 | 用户以 Doubao `seedream_5.0_flash` 生成 + 离线 `build/obj3.py` 后处理（**该脚本不在仓库，不可在仓库内重建**）；授权**未登记，待补** |
@@ -63,6 +63,7 @@
 |---|---|---|---|---|
 | `assets/fx/skills/*.png` | 222 / 23.33 MB | `tools/build_skill_progressions.mjs`、`build_theme_combat.mjs`、`build_scene_ambient.mjs` → `tools/export_pixelfx_skills.mjs` | `data/skills.json`、`data/theme_units.json`、`data/scene_ambient.json`、`tools/pixelfx/`（MIT） | **完全可重建**；重跑后与旧图 diff，确认仅预期差异 |
 | `assets/ui/*.png`（22 张套件，像素小图）+ `assets/ui/manifest.json` | 23 / 0.02 MB | `tools/gen_pixel_ui.py` | 脚本内色票/尺寸常量 | 原创；可重跑，`manifest.json` 同步生成 |
+| **`assets/ui/icon_elem_*.png`（元素图标 14 档 = 底板 7 + `_glyph` 7）** | 14 / 0.017 MB | `tools/gen_ui_icons.py` | 脚本内 24×24 逐像素定义 | 原创、可重跑；A 案（符号 `#E4ECEF`）／两层 14 档。规格 `docs/studio/04-asset-spec.md` §1（v1.1）；QA `design/reference/2026-12-24_elem-icons/QA.json` |
 | `assets/ui/pixel_font_atlas.*`、`pixel_title_atlas.*` | 4 / 0.17 MB | `tools/gen_pixel_font_atlas.py` | 脚本内字形表 | 原创；可重跑 |
 | `assets/ui/talent/*` | 129 / 0.13 MB | `tools/gen_talent_assets.py` | `data/talents/*.json` + 脚本内绘制 | 原创；可重跑 |
 | `assets/forest/*`（含 `ramps/ramps.json`） | 21 / 0.21 MB | `tools/gen_forest_assets.py` | 脚本内程序绘制 | 原创；可重跑 |
@@ -70,6 +71,8 @@
 | `design/vfx-export/*`、`design/ui-export/*` 联系表 | — | `tools/make_*_contact.py`、`make_ambient_contact.py` 等 | 上述产物 | 仅离线预览，不进发布包 |
 
 > 本次**没有重跑任何生成器**（避免无意改写已验收画面）。移出发布包前建议逐个在独立副本重跑并比对哈希；`assets/terrain/*` 因离线后处理脚本未入库，**不算可重建**，仍在 A 类。
+>
+> **⚠ 重跑顺序（2026-12-24 补）**：`tools/gen_pixel_ui.py` 会**整体重写** `assets/ui/manifest.json`（只含它自己的 22 条），并把 `bar_fill_boss.png` 还原成旧色 `#7E6098`／`#46345C`。正确顺序 ＝ `gen_pixel_ui.py` → **`gen_ui_icons.py`**（补回 14 条 manifest）→ **`recolor_boss_bar.py`**（把 boss 条改回 `#9A78B8`／`#5B466F`，它从 `_archive/2026-12-25_boss-bar/` 读原版、幂等）。
 
 ## 3. C 来源素材 `assets/_source/`（965 文件 / 19.36 MB，`.gdignore`）
 

@@ -1,0 +1,271 @@
+{
+  "generated": "2026-12-24",
+  "generator": "tools/gen_ui_icons.py",
+  "spec": "docs/studio/04-asset-spec.md §1.1/§1.2/§1.6 (v1.1)",
+  "decisions": {
+    "R-4": "A 案 glyph #E4ECEF",
+    "R-8": "兩層 14 檔 (plate + glyph)"
+  },
+  "files": {
+    "icon_elem_wind.png": {
+      "kind": "plate",
+      "size": [
+        72,
+        72
+      ],
+      "semi": 0,
+      "opaque": 4248,
+      "colors": 3,
+      "color_list": [
+        "#090E13",
+        "#17212B",
+        "#9FB3C8"
+      ],
+      "bake3": true,
+      "border_clear": true,
+      "glyph_ratio": 0.8194
+    },
+    "icon_elem_wind_glyph.png": {
+      "kind": "glyph",
+      "size": [
+        72,
+        72
+      ],
+      "semi": 0,
+      "opaque": 414,
+      "colors": 1,
+      "color_list": [
+        "#E4ECEF"
+      ],
+      "bake3": true,
+      "border_clear": true,
+      "glyph_ratio": 0.0799,
+      "glyph_outside_plate_px": 0
+    },
+    "icon_elem_fire.png": {
+      "kind": "plate",
+      "size": [
+        72,
+        72
+      ],
+      "semi": 0,
+      "opaque": 4248,
+      "colors": 3,
+      "color_list": [
+        "#090E13",
+        "#17212B",
+        "#9FB3C8"
+      ],
+      "bake3": true,
+      "border_clear": true,
+      "glyph_ratio": 0.8194
+    },
+    "icon_elem_fire_glyph.png": {
+      "kind": "glyph",
+      "size": [
+        72,
+        72
+      ],
+      "semi": 0,
+      "opaque": 1170,
+      "colors": 2,
+      "color_list": [
+        "#E4ECEF",
+        "#FFFFFF"
+      ],
+      "bake3": true,
+      "border_clear": true,
+      "glyph_ratio": 0.2257,
+      "glyph_outside_plate_px": 0
+    },
+    "icon_elem_ice.png": {
+      "kind": "plate",
+      "size": [
+        72,
+        72
+      ],
+      "semi": 0,
+      "opaque": 4248,
+      "colors": 3,
+      "color_list": [
+        "#090E13",
+        "#17212B",
+        "#9FB3C8"
+      ],
+      "bake3": true,
+      "border_clear": true,
+      "glyph_ratio": 0.8194
+    },
+    "icon_elem_ice_glyph.png": {
+      "kind": "glyph",
+      "size": [
+        72,
+        72
+      ],
+      "semi": 0,
+      "opaque": 576,
+      "colors": 2,
+      "color_list": [
+        "#E4ECEF",
+        "#FFFFFF"
+      ],
+      "bake3": true,
+      "border_clear": true,
+      "glyph_ratio": 0.1111,
+      "glyph_outside_plate_px": 0
+    },
+    "icon_elem_thunder.png": {
+      "kind": "plate",
+      "size": [
+        72,
+        72
+      ],
+      "semi": 0,
+      "opaque": 4248,
+      "colors": 3,
+      "color_list": [
+        "#090E13",
+        "#17212B",
+        "#9FB3C8"
+      ],
+      "bake3": true,
+      "border_clear": true,
+      "glyph_ratio": 0.8194
+    },
+    "icon_elem_thunder_glyph.png": {
+      "kind": "glyph",
+      "size": [
+        72,
+        72
+      ],
+      "semi": 0,
+      "opaque": 648,
+      "colors": 2,
+      "color_list": [
+        "#E4ECEF",
+        "#FFFFFF"
+      ],
+      "bake3": true,
+      "border_clear": true,
+      "glyph_ratio": 0.125,
+      "glyph_outside_plate_px": 0
+    },
+    "icon_elem_poison.png": {
+      "kind": "plate",
+      "size": [
+        72,
+        72
+      ],
+      "semi": 0,
+      "opaque": 4248,
+      "colors": 3,
+      "color_list": [
+        "#090E13",
+        "#17212B",
+        "#9FB3C8"
+      ],
+      "bake3": true,
+      "border_clear": true,
+      "glyph_ratio": 0.8194
+    },
+    "icon_elem_poison_glyph.png": {
+      "kind": "glyph",
+      "size": [
+        72,
+        72
+      ],
+      "semi": 0,
+      "opaque": 648,
+      "colors": 2,
+      "color_list": [
+        "#E4ECEF",
+        "#FFFFFF"
+      ],
+      "bake3": true,
+      "border_clear": true,
+      "glyph_ratio": 0.125,
+      "glyph_outside_plate_px": 0
+    },
+    "icon_elem_light.png": {
+      "kind": "plate",
+      "size": [
+        72,
+        72
+      ],
+      "semi": 0,
+      "opaque": 4248,
+      "colors": 3,
+      "color_list": [
+        "#090E13",
+        "#17212B",
+        "#9FB3C8"
+      ],
+      "bake3": true,
+      "border_clear": true,
+      "glyph_ratio": 0.8194
+    },
+    "icon_elem_light_glyph.png": {
+      "kind": "glyph",
+      "size": [
+        72,
+        72
+      ],
+      "semi": 0,
+      "opaque": 504,
+      "colors": 2,
+      "color_list": [
+        "#E4ECEF",
+        "#FFFFFF"
+      ],
+      "bake3": true,
+      "border_clear": true,
+      "glyph_ratio": 0.0972,
+      "glyph_outside_plate_px": 0
+    },
+    "icon_elem_dark.png": {
+      "kind": "plate",
+      "size": [
+        72,
+        72
+      ],
+      "semi": 0,
+      "opaque": 4248,
+      "colors": 3,
+      "color_list": [
+        "#090E13",
+        "#17212B",
+        "#9FB3C8"
+      ],
+      "bake3": true,
+      "border_clear": true,
+      "glyph_ratio": 0.8194
+    },
+    "icon_elem_dark_glyph.png": {
+      "kind": "glyph",
+      "size": [
+        72,
+        72
+      ],
+      "semi": 0,
+      "opaque": 1017,
+      "colors": 2,
+      "color_list": [
+        "#E4ECEF",
+        "#FFFFFF"
+      ],
+      "bake3": true,
+      "border_clear": true,
+      "glyph_ratio": 0.1962,
+      "glyph_outside_plate_px": 0
+    }
+  },
+  "contrast": {
+    "glyph_on_plate": 13.61,
+    "rim_on_moss": 3.03,
+    "rim_on_panel": 8.47,
+    "rim_on_slate_hi": 4.76,
+    "rim_on_plate": 7.57,
+    "plate_on_moss": 2.5
+  },
+  "manifest_textures": 36
+}

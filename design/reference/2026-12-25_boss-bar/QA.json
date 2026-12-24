@@ -1,0 +1,51 @@
+{
+  "file": "assets/ui/bar_fill_boss.png",
+  "spec": "docs/studio/04-asset-spec.md §2.2/§2.5 (v1.1)",
+  "tool": "tools/recolor_boss_bar.py",
+  "backup": "_archive/2026-12-25_boss-bar/bar_fill_boss.png",
+  "swap": {
+    "#7E6098": "#9A78B8",
+    "#46345C": "#5B466F"
+  },
+  "kept": "#E89E7C",
+  "before": {
+    "size": [
+      64,
+      16
+    ],
+    "opaque": 768,
+    "semi": 0,
+    "colors": 3,
+    "counts": {
+      "#7E6098": 432,
+      "#46345C": 208,
+      "#E89E7C": 128
+    },
+    "mode": "#7E6098"
+  },
+  "after": {
+    "size": [
+      64,
+      16
+    ],
+    "opaque": 768,
+    "semi": 0,
+    "colors": 3,
+    "counts": {
+      "#9A78B8": 432,
+      "#5B466F": 208,
+      "#E89E7C": 128
+    },
+    "mode": "#9A78B8"
+  },
+  "alpha_identical": true,
+  "contrast": {
+    "body_9A78B8_on_night_17212B": 4.46,
+    "dark_5B466F_on_night_17212B": 1.98,
+    "hi_E89E7C_on_night_17212B": 7.46,
+    "rim_E4ECEF_on_body_9A78B8": 3.05,
+    "rim_E4ECEF_on_night_17212B": 13.61,
+    "OLD_body_7E6098_on_night_17212B": 3.11
+  },
+  "rim_not_baked": "1px #E4ECEF rim is drawn by the HUD StyleBoxFlat (spec §2.3) — not in this PNG"
+}

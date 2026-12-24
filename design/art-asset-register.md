@@ -286,3 +286,20 @@
 | 人物摳圖 | 以 WorkBuddy 內建摳圖（`buddy-image-processing` matting）為 `hero_promo.jpg`、`hero_portrait_story.jpg` 去背，補齊右腿水晶帶造成的缺口後輸出 `assets/ui/hero_promo_cutout.png`（960×1440 RGBA）與 `assets/ui/hero_portrait_cutout.png`（832×1248 RGBA）；**摳圖衍生自上述 ChatGPT Images 母版，商用條款同樣待核對** |
 | 去重與接入 | `cover_screen.gd` 對話時切換 `cover_bg.png` 像素底並隱藏選單，避免封面英雄與對話立繪重複；`story_dialogue.gd`／`cover_info_panel.gd` 改用透明半身摳圖；`ui_cinematic.gd` 章節／通關改用透明全身摳圖 `(800,0) 680×900`，直接疊於像素戰場；`tools/ui_probe.gd` 同步「天賦星盤」選單名 |
 | 驗證 | Godot 4.7.2 headless 匯入 0 剖析錯誤；UI 探針 28 PASS / 0 FAIL / 0 SCRIPT ERROR；離屏四張實機圖 `design/ui-export/v2_*.png` 目視確認；窗口看門狗全程釘在 `-3000,-3000`、無殘留進程 |
+
+### 2026-12-24 · Sprint-1 P0 元素圖標 14 檔 ＋ Boss 血條改色（自繪程序生成）
+
+> 規格：`docs/studio/04-asset-spec.md` **v1.1** §1（圖標 16 枚 ＝ 23 檔）／§2（`bar_fill_boss.png` 三色替換）。
+> 裁定：**R-4 ＝ A 案**（符號固定 `#E4ECEF`，不跟 LUT）、**R-8 ＝ 兩層 14 檔**（底板 ＋ `_glyph`）。
+
+| 項目 | 內容 |
+|---|---|
+| 來源／工具 | **本工作室自繪程序生成**（無第三方素材）：`tools/gen_ui_icons.py`（14 檔圖標）、`tools/recolor_boss_bar.py`（血條三色替換）。兩支腳本皆可重跑，無 RNG、無外部輸入 |
+| 生成 ID | 無（程序化，非生成式工具）；逐檔指紋見 `design/reference/2026-12-24_elem-icons/QA.json` |
+| 授權／憑證 | **本工作室自有（原創，可重跑）** → 不新增發布紅線（`02-art-bible-v2.md` §5.3 的 7 條紅線不因本批變動） |
+| 產出（新增 14 檔） | `assets/ui/icon_elem_{wind,fire,ice,thunder,poison,light,dark}.png`（底板 7）＋ 同名 `_glyph.png`（符號 7）；72×72（24×24 邏輯格 ×3 NEAREST）、RGBA8、**alpha 二值（semi 0）**、**3 色（底板）／1–2 色（符號）**、最外 1px 安全邊、`baked_scale 3` |
+| 產出（替換 1 檔） | `assets/ui/bar_fill_boss.png`：`#7E6098`→`#9A78B8`（432 px）、`#46345C`→`#5B466F`（208 px）、`#E89E7C`（128 px）不動；opaque 768／semi 0／3 色不變、alpha 逐像素相同；改前原版備份 `_archive/2026-12-25_boss-bar/`（含 `MANIFEST.md`＋`.gdignore`） |
+| 色票與對比 | 符號 `#E4ECEF` on 底板 `#17212B` **13.61**；板緣 `#9FB3C8` vs 苔綠 `#52624E` **3.03**／vs 面板 `#0D161F` **8.47**／vs `#34434B` **4.76**；Boss 主體 `#9A78B8` vs `#17212B` **4.46**（改前 `#7E6098` 3.11） |
+| 掛載點（工程，未接） | `hud.gd:126`（元素列）、`hud.gd:274`（元素字色改 `COLOR["text"]`）、`loadout_panel.gd:120`、`inventory_panel.gd:190-191`（品級）、`card_panel.gd:88-93`（tier）、`enemy.gd:132-135`+`:197-201`（危險度）、`hud.gd` 新增 `_boss_bar`（`make_bar("boss", 720, 22)` ＋ `StyleBoxFlat` 1px `#E4ECEF` 亮邊）→ 見 `04-asset-spec.md` §1.7／§2.3 |
+| 三件套 | ① 量化 QA：`design/reference/2026-12-24_elem-icons/QA.json`（14 檔逐項）、`design/reference/2026-12-25_boss-bar/QA.json`；② 對照圖：`design/ui-export/icon_elem_contact.png`（底板／符號／三背景疊合）、`design/reference/2026-12-25_boss-bar/palette_before_after.png`；③ **實機合成圖：待工程掛載後補**（`inengine_*.png`，1600×900） |
+| 狀態 | **圖標 14 檔已入庫、量化 QA 全過；`bar_fill_boss.png` 已改色。實機合成圖與引擎掛載待工程（S2／S3／S12）** |
