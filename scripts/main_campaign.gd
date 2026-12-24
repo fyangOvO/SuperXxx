@@ -40,8 +40,11 @@ func on_summary_continue() -> void:
 	begin_run(host._run_gain)
 
 
-## 重置一局：狀態、英雄、水晶、建築、箭塔、兵營、面板與鏡頭全部回到開局配置。
-func begin_run(gain: int) -> void:
+## 新局重置（S0-03／ADR-006 D-02）：把「一局開始時要歸零的局內狀態」收成單一入口。
+## **`begin_run()` 與 `on_theme_chosen()` 都只透過這裡重置**——之後 M7／M9 的局內狀態
+## 一律在這裡註冊，不要在各自呼叫端補一行（否則遲早漏一邊）。
+## 末尾兩條具名鉤子是**註釋**，不是呼叫：S4-02／S5-04 落地時把註釋換成真的呼叫。
+func _reset_run_state() -> void:
 	host.state = host.State.PREP
 	host._paused = false
 	Engine.time_scale = 1.0
@@ -71,6 +74,13 @@ func begin_run(gain: int) -> void:
 	host._panels.close_side_panels()
 	host.inventory.reset_reforges()
 	host.hud.hide_alert()
+	## TODO(S4-02): crystal_active.reset_run_state()  ← M7 cd_left 归零（＋GCD／active_effect／selected）
+	## TODO(S5-04): 全塔 run_boost 清空              ← M9 run_boost
+
+
+## 重置一局：狀態、英雄、水晶、建築、箭塔、兵營、面板與鏡頭全部回到開局配置。
+func begin_run(gain: int) -> void:
+	_reset_run_state()
 	if host.forest_active:
 		host.cam_rig.configure(host.forest_map.config.get("camera", {}), host._arena.overview_focus())
 	host.cam_rig.set_overview(false, true)
@@ -90,7 +100,7 @@ func on_theme_chosen(theme_id: String) -> void:
 	if not host.waves.reload_campaign(path):
 		host.hud.set_hint("主題載入失敗：%s" % ThemeCatalog.theme_display_name(theme_id))
 		return
-	Balance.reset_run()
+	_reset_run_state()
 	host.hud.set_hint("%s 開始（%s）　·　空白鍵開波　·　Q/E 技能　·　I 背包　·　K 水晶星盤　·　H 英雄星盤" % [
 		ThemeCatalog.theme_display_name(theme_id), host.waves.campaign_display_name()])
 
