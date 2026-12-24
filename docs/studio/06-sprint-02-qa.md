@@ -106,7 +106,8 @@
 | `28229ea` | terrain `README` 跟随 objects 21→36（口径修正） | docs only |
 | `b57a09d` | 设计评审开卷 `06-sprint-02-design-review.md` v1.0：`S1-01`／`S1-03`／terrain manifest 记 **PASS**；BLK-2 记「证据齐·待 QA 复跑」 | 定稿条件写成「**QA 独立复跑通过**」→ BLK-2 的关闭签字在我这边（§6） |
 | `92e9267` | S2-07 `gen_pixel_ui.py` manifest 改**合并式** ＋ boss 血条**已改色则跳过**；`tools/probes/README.md` §5 同步改写；导出图 `design/ui-export/ui_kit_contact.png` 重画为新色 | `git show --stat` = `gen_pixel_ui.py` +116/−…、`README.md` 31 行、`ui_kit_contact.png` 31603→31605（**设计导出图变了 = 我自己复跑时也会重画它 → 复跑前后要看它 diff 是否为空，§3.3 TC-07-11**）；提交信息自报「连跑两次 diff 为空 / manifest md5 `f6a9f27…` / boss `309d57c…` / 36 条键序不变」= **工程自报，未采信**；**我还没读 92e9267 后的 `gen_pixel_ui.py` 正文**（只读 git show 摘要） |
-| **在路上** | `S7-11`／`DEBT-det0`／`probe_hud_pointer` 轮询化（工程） | 18:4x `git status` 见 ` M scripts/ui_theme.gd`（**工程在制品，我没碰也没跑**） |
+| `1f357fd` | S7-11 `UiTheme.FONT_FILES` 的 `hud`/`ui` 改指已入库 `NotoSansTC-Variable.ttf`（裁定②：不启像素 UI 文字）＋ 缺档 `push_warning` 不静默降级 | `scripts/ui_theme.gd` **+9/−4（只此一档）**；提交信息自报「`grep -rn 'FusionPixel\|ArkPixel' scripts/` 只剩 `ui_theme.gd:9` 一行注释；`probe_boot 35/0`；`probe_face_snapshot 2/0` 且 `face_snapshot.txt` **无 diff**；`--quit` exit 0、SCRIPT ERROR 0、只剩 W3」= **工程自报，未采信**（复跑时我不只看 grep，还要看 `FONT_FILES` 四个值全指向**存在的**档 + `probe_boot` autoload 仍 11） |
+| **在路上** | `DEBT-det0`／`probe_hud_pointer` 轮询化（工程） | 18:2x `git status` 空；工程还有 2 项未入库 → **仍不启 Godot** |
 
 ---
 
