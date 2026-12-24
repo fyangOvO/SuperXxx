@@ -138,7 +138,7 @@
 | 不變 | ① `pixel_label.gd` 的位圖圖集（`assets/ui/pixel_font_atlas.*`／`pixel_title_atlas.*`）**不受影響**、仍渲染、仍守整數倍；② `03-accessibility-spec.md` §4 `I-05` 的「像素字 12／24／36」不變（只是目前 UI 文字沒有像素字在用） |
 | 對 `S7-10` 的約束 | `S7-10` 的 4 處 HUD 字號（14／15／16 → **16**）**按 Noto 度量照走**；已量測（NotoSansTC，`Font.get_string_size`）：`_crystal_sub` 154→**176** px（容器由 `_crystal_bar` 320 決定，不擠）、「守軍 12 / 12」78→**83**、金幣 65→**69**（六位 **86** ≤ 96）、「操作說明 [F1]」82→**94**（鈕寬 168 不動、鈕高 **34 → 40**）；行高 22／23 → **24**；頂列可用 1600−48＝**1552** |
 | 驗收 | `grep -n "FusionPixel" scripts/` 與 `grep -n "ArkPixel" scripts/` **只剩註釋**（`FONT_FILES` 不再指不存在的 `.ttf`，或已改 `push_warning`）；`probe_boot` **35/0**（**autoload 仍 11，禁加第 12 個 autoload 做字體**）；`probe_face_snapshot` **2/0**，重錄**只增不改**（I-22）；`S7-10` 的 4 處 HUD 字號按 Noto 預算照走 |
-| 同口徑三處 | `03-accessibility-spec.md` **v1.2** §4 `I-05` 現況注；`02-art-bible-v2.md` **v2.3** §5.1 G-8 現況欄 ＋ §5.2 G-8 關閉標準；`04-epics-stories.md` `S7-11`（三選一表保留備查）／`S7-10` 注 ①④ |
+| 同口徑三處 | `03-accessibility-spec.md` **v1.3** §4 `I-05` 現況注（2026-12-24 對齊 `1f357fd`，`6a2fb05`）；`02-art-bible-v2.md` **v2.3** §5.1 G-8 現況欄 ＋ §5.2 G-8 關閉標準（已補「已落地 `S7-11`／`1f357fd`」）；`04-epics-stories.md` `S7-11`（三選一表保留備查）／`S7-10` 注 ①④ |
 | 落地 | Sprint-2 Wave 1（`06-sprint-02-plan.md` §2 第 4 項）；**先於 `S7-10`**（`S7-10` 依賴本裁定）。**已落地 `1f357fd`（2026-12-24 夜，單檔 `scripts/ui_theme.gd`）**：工程擇 **A＋B 互補**——`FONT_FILES` 的 `hud`／`ui` 改指 `NotoSansTC-Variable.ttf`（＝`FONT_FALLBACK`／`body` 同檔）**且** `font()` 缺檔改 `push_warning("[UiTheme] 字體檔缺檔：…→ 降級 …")`；未加 autoload（仍 **11**）、未動 `fetch_fonts.py`／`pixel_label.gd`。評審：`06-sprint-02-design-review.md` §6（**PASS**） |
 
 > 記錄日期：2026-12-24 夜（Sprint-2 開卡）。本文只記「裁定是什麼、修法底線、驗收長什麼樣」；實作細節與 hash 以 `S7-11` 的提交信息為準。

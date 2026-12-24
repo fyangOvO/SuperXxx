@@ -5,7 +5,7 @@
 - 評審依據：`06-sprint-02-plan.md`、`04-epics-stories.md` 各卡 DoD、`01-design-baseline.md` §3.4.1（10 對凍結表）、`gdd/theme-pack-contract.md` §3.2／§3.3／§4.1、`adr/ADR-002` D-2／D-11、`01a-design-decisions.md` §六（**U7**）、`03-accessibility-spec.md` §4 `I-05`／`I-06`、`03-architecture-review.md` §8（BLK 表）
 - 評審範圍：**只問「設計對不對、有沒有越界」**；不評工時、不評程式品質、不重複 `06-sprint-02-qa.md` 的測試項
 - 本文件**不重複**計劃表的 Story 描述，只寫設計判定、證據與記錄項
-- **版本**：**v1.1（2026-12-24 夜，滾動）**—— 新增 **§5 `S2-07`（`92e9267`）PASS**（含**我獨立實跑三支生成器的冪等驗證**）與 **§6 `S7-11`（`1f357fd`）PASS**（含 U7 驗收逐條、V-7 `I-05` 現況注待補三點）；原 §5 BLK-2 → **§7**、原 §6 待審 → **§8**；§1 表更新為 **5 PASS／2 待審**。<br>**v1.0**（開卷）：`S1-01`（`4087580`）／`S1-03`（`187c05b`）／`terrain manifest`（`1046241`）PASS
+- **版本**：**v1.2（2026-12-24 夜，滾動）**—— **V-7 閉合**：art-director 的 `6a2fb05` 已改 `a11y` **v1.3** §4 `I-05` 現況注／`art-bible` v2.3 G-8 落地注／`assets-inventory.md:75` 次序聲明，我逐檔核過（§6 V-7 閉合核對）；§8「掛在別人身上的待辦」清空。<br>**v1.1** —— 新增 **§5 `S2-07`（`92e9267`）PASS**（含**我獨立實跑三支生成器的冪等驗證**）與 **§6 `S7-11`（`1f357fd`）PASS**（含 U7 驗收逐條、V-7）；原 §5 BLK-2 → **§7**、原 §6 待審 → **§8**；§1 表更新為 **5 PASS／2 待審**。<br>**v1.0**（開卷）：`S1-01`（`4087580`）／`S1-03`（`187c05b`）／`terrain manifest`（`1046241`）PASS
 
 ---
 
@@ -144,14 +144,21 @@
 | 渲染結果不變（不改黃金檔） | ✅ | `hud`／`ui` 現在與 `FONT_FALLBACK` **同檔** → 改前改後都是 Noto → `probe_talent_panel`／`probe_perf` 黃金檔不應變（工程報 `probe_boot 35/0 warn=0`、`probe_face_snapshot 2/0` **且 `face_snapshot.txt` 無 diff**；提交只動 1 檔，我讀 `git show --stat` 確認無快照改動） |
 | 探針實跑值（boot 35/0 warn=0、face 2/0、`--quit` exit 0／`SCRIPT ERROR` 0／只 W3） | 採信工程回報 | 我未跑（本波硬規則）；獨立復跑歸 QA |
 
-**「降級寫明白」到位判定（裁定 ② 的核心不是改字體、是把話說清）**：✅ **到位**——三層都寫明白了：① **代碼註釋**講清「為什麼不用像素字＋何時再議（P3）＋再議要先做什麼」；② **運行期**缺檔有 `push_warning`（路徑／kind／降級目標），不再靜默；③ **四 key  指向實存檔** → 今日實跑**零警告**，`warn=0` 與 `probe_boot 35/0` 相符。→ `I-05` v1.2 現況注裡那句「全程靜默回落」自此**不再成立**（見 V-7）。
+**「降級寫明白」到位判定（裁定 ② 的核心不是改字體、是把話說清）**：✅ **到位**——三層都寫明白了：① **代碼註釋**講清「為什麼不用像素字＋何時再議（P3）＋再議要先做什麼」；② **運行期**缺檔有 `push_warning`（路徑／kind／降級目標），不再靜默；③ **四 key  指向實存檔** → 今日實跑**零警告**，`warn=0` 與 `probe_boot 35/0` 相符。→ `I-05` v1.2 現況注裡那句「全程靜默回落」自此**不再成立**（見 V-7；`I-05` 現況注已於 **v1.3** 對齊 `1f357fd`，`6a2fb05`）。
 
-**記錄 V-7（建議，屬 art-director 的檔，我不改）**：`03-accessibility-spec.md` §4 `I-05` 現況注（`v1.2`，`:347`）有三處因 `1f357fd` 而**過期**：
+**記錄 V-7（~~建議~~ → ✅ **已閉合 `6a2fb05`**，2026-12-24）**：`03-accessibility-spec.md` §4 `I-05` 現況注（`v1.2`，`:347`）有三處因 `1f357fd` 而**過期**：
 1. 「像素字（12px 設計）」列的**現況**仍寫 `hud`=FusionPixel-12px／`ui`=ArkPixel-12px → 現況已是**四 key 全 Noto**；
 2. 「處置待定（字體檔修不修由主理人／工程定案）」→ 已**裁定 ②（`U7`）**，且已落地 `1f357fd`；
 3. 「全程**靜默**回落 `FONT_FALLBACK`」→ 現在缺檔會 `push_warning`（今日零警告）。
+
 → 建議 art-director 在 `I-05` 現況注補一句：「**`S7-11` 已落（`1f357fd`）：`FONT_FILES` 的 `hud`／`ui` 改指 `NotoSansTC-Variable.ttf`（與 `FONT_FALLBACK`／`body` 同檔）、`font()` 缺檔改 `push_warning`；`fs_pixel()` 自 P3 再議，`I-06` 的 ≥16 仍按 Noto 度量**」。`02-art-bible-v2.md` v2.3 §5.1 G-8 現況欄同理（它是「僅 Noto」的事實陳述，仍成立，可補「已落地 hash」）。
 → 主理人問的「`FONT_FILES` 的 `hud`／`ui` 值與 `body` 同檔是否需要補進 I-05 現況注」：**需要**，而且不只這一句（上述三點都要）。**我已直接告訴 art-director**。
+
+**→ 閉合核對（`6a2fb05`，3 檔 `5+/5−`，我逐檔讀過）**：
+- ✅ **`03-accessibility-spec.md` v1.2 → v1.3**（**仍 917 行**）：版本頭記「僅 §4 `I-05` 現況注對齊 `S7-11`／`1f357fd`（裁定 ②／`U7`）落地，無政策變更」；**§4 `I-05` 像素字列兩格照建議改**——現況欄「`ui_theme.gd:13-18`：`FONT_FILES` 四 key **全指 Noto**（`hud`／`ui`／`body` 同 `NotoSansTC-Variable.ttf`，`title` 為 `NotoSerifTC-Variable.ttf`；註解註明像素 UI 文字暫不啟用、上游為 `.otf`、P3 再議）」；驗收欄「已裁定 ② 且已落地 `1f357fd`／`font()`（`:202-217`）缺檔 `push_warning`（`:206-208`）／四 key 在庫→今日實跑零警告／`fs_pixel()` 自 P3 再議／`I-06` 的 ≥16 仍按 Noto 度量／日後 P3 要先對齊兩端檔名」。**舊句「處置待定」「全程靜默回落」已不在文中**（我 grep 確認）。
+- ✅ **`02-art-bible-v2.md`**（版本**仍 v2.3**，未升 v2.4——同口徑落地注）：§5.1 G-8 現況欄把「〔v2.3 補實測〕」標明**時點＝`S7-11` 落地前**、末尾補「**已由 `S7-11`（`1f357fd`）落地**」細節並指向 `I-05` v1.3；§5.2 G-8 關閉標準列加「已落地 `S7-11`／`1f357fd`」。
+- ✅ **`design/assets-inventory.md:75`**（140 行）：`design/vfx-export/*`、`design/ui-export/*` 列末加**次序聲明**——「總覽圖由生成器隨批重畫，是**下遊派生視圖**；與 `assets/ui/*.png` 不一致時**以 `assets/ui/` 為準**；舊總覽圖停在舊紫 `#7E6098` 屬**預覽過期、非規格錯**」。**帳口徑未改**（仍「僅離線預覽，不進發布包」）→ 與我 §5 的設計意見一致（不把總覽圖寫進資產帳，只加優先序聲明）。art 註明「沒寫 S2-07 已重畫 contact」（要跑 `make_*_contact.py` 才刷新）——正確，`ui_kit_contact.png` 是 `gen_pixel_ui.py` 的 `make_contact()` 重畫的（本波已隨 `92e9267` 入庫），非 `make_*_contact.py`。
+- **V-7 閉合判定：✅ 已閉合**（無殘留）。`S7-11` 卡與 `01a` `U7` 的「同口徑三處」我同步把 `I-05` 版本號 `v1.2` → **`v1.3`**。
 
 ---
 
@@ -176,4 +183,4 @@
 **待辦（非本文件，掛在別人身上）**：~~四處「重跑順序注」→「順序無關」~~ **已完成（art-director `7cadb59`，3 檔 `11+/6−`）**：`design/assets-inventory.md` §2 注／`docs/studio/04-asset-spec.md` §5.3 注／`design/reference/2026-12-24_elem-icons/README.md` 統一改「**重跑（順序無關 · S2-07 `92e9267` 後）**」，含三支腳本職責 ＋ 驗收法（`git status --short assets/ui design/ui-export` 不應有改動），舊順序注保留為「**已作廢（S2-07 前）**」；art 自驗兩套順序（A：`pixel_ui→ui_icons→recolor`；B：`ui_icons→recolor→pixel_ui`）**278 檔 md5 全等、36 條 manifest 鍵序不變**（與我 §5 的獨立實跑一致）。
 - **第 4 處 `_archive/2026-12-25_boss-bar/MANIFEST.md`**：同步改了，但依倉庫 `.gitignore`（`:31`）**不入版本庫**——**主理人裁定①：保持 ignored、不 `git add -f`、不改 `.gitignore`**，僅本地盤更新。記在此免得下一個人對帳時以為漏提交。
 
-**仍未做**：`I-05` 現況注補 `S7-11` 已落一句（見 V-7）。全部審完後本文件升 **v2.0** 並寫總結判定。
+**掛在別人身上的待辦已清空**：`I-05` 現況注補 `S7-11` 已落一句 → ✅ **已閉合 `6a2fb05`**（見 V-7；`a11y` v1.3／`art-bible` G-8 落地注／`assets-inventory` 次序聲明）。全部審完後本文件升 **v2.0** 並寫總結判定。
