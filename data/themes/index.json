@@ -1,5 +1,18 @@
 {
+  "format_version": 2,
   "default_theme_id": "modern_forest",
+  "hero_roster": {
+    "modern_forest": "h0_forest_monkey",
+    "modern_street": "h1_street_block_patrol",
+    "modern_corp": "h2_corp_data_reaper",
+    "ancient": "h3_ancient_halberdier",
+    "xuanhuan": "h4_xuanhuan_sect_disciple",
+    "magic": "h5_magic_arcane_magus",
+    "tech": "h6_tech_mech_tech",
+    "demon": "h7_demon_abyss_warlock",
+    "divine": "h8_divine_celestial_paladin",
+    "chaos": "h9_chaos_rift_chimera"
+  },
   "themes": [
     {
       "id": "modern_forest",

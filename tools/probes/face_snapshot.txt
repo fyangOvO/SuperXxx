@@ -1147,11 +1147,17 @@
 
 ## res://scripts/theme_catalog.gd
   extends Node
+  const CATALOG_FORMAT_SUPPORTED
   const CATALOG_PATH
+  const DEFAULT_HERO_ROSTER
+  const HERO_ROSTER_FALLBACK
   var default_theme_id
   var selected_theme_id
   func available_theme_ids() -> Array[String]
   func campaign_path_for(theme_id: String) -> String
+  func current_hero_id() -> String
+  func hero_id_for(theme_id: String) -> String
+  func hero_roster() -> Dictionary
   func select_theme(theme_id: String) -> bool
   func selected_campaign_path() -> String
   func theme_count() -> int

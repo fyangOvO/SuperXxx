@@ -27,6 +27,7 @@ godot.cmd --headless --path "D:/超級混亂" -s tools/probes/<probe>.gd ; echo 
 | 探針 | 對應 Story | 期望輸出尾行 | 黃金檔 / 產物 | `-- --write` |
 |---|---|---|---|---|
 | `probe_boot.gd` | S0-01 | `[BOOT] RESULT pass=35 fail=0 warn=0` | — | — |
+| `probe_hero_roster.gd` | S1-01（BLK-2 1/3） | `[ROSTER] RESULT pass=20 fail=0` | — | — |
 | `probe_forest_seed.gd` | S0-02 | `[SEED] RESULT pass=5 fail=0` | `forest_golden.json`（5 seed × 6 張陣列 SHA-256） | ✅ 有 |
 | `probe_face_snapshot.gd` | S0-07 | `[FACE] RESULT pass=2 fail=0` | `face_snapshot.txt`（64 檔 · 1308 行公開面） | ✅ 有 |
 | `probe_hero_anim.gd` | S0-08（+S0-04 E-9） | `[HERO] RESULT pass=16 fail=0` | —（含 8 向 duplicate 的 INFO 行） | — |
