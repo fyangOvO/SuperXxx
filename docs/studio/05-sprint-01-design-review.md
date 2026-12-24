@@ -5,7 +5,7 @@
 - 評審依據：`01-design-baseline.md`（支柱 P1–P4／範圍分層）／`01a-design-decisions.md` §一（U1–U6 定稿）／`gdd/crystal-active-skills.md`（M7）／`gdd/economy-shop.md`（M9）／`gdd/theme-pack-contract.md`（S14）／`04-ux-spec.md` v1.1／`02-art-bible-v2.md` §6／`03-accessibility-spec.md` v1.1／`04-asset-spec.md`
 - 評審範圍：**只問「設計對不對、有沒有越界」**，不評工時、不評程式品質、不重複 `05-sprint-01-qa.md` 的測試項
 - 本文件**不重複** Sprint-1 計劃表的 Story 描述，只寫設計判定與發現
-- **版本**：**v2.1（Sprint-1 收尾定稿 · 2026-12-24 夜）**—— §1 判定由「PASS（有條件）」改 **PASS（最終）**；新增 **§6 EXIT**（判定更新／D-01~D-03 閉合／`AC-UX-04`・`AC-UX-06` 複簽／`plan §2` 逐列對帳／邊界外與工作區／收尾實跑）；§2、§5 的 D 項加「已閉合」標記。**v2.1 補**：`C-1` 由 `e0d9330` 關閉（`probe_modal_gate` 22→**24/0**）→ §1／§6.1 的非阻斷留白改 **0**、§6.3 `AC-UX-04` 改 **PASS（無留白）**、§6.2／§6.6 的 `probe_modal_gate` 數字同步 24；§6.4 的 `plan §2` 三格已由主理人改完並複讀確認；§7 補「字體檔裁定 ②」一列。<br>（v1 為 2026-12-24 早的範圍檢查版，內容已完整併入，無另存。）
+- **版本**：**v2.2（Sprint-1 收尾定稿 · 2026-12-24 夜）**—— §1 判定由「PASS（有條件）」改 **PASS（最終）**；新增 **§6 EXIT**（判定更新／D-01~D-03 閉合／`AC-UX-04`・`AC-UX-06` 複簽／`plan §2` 逐列對帳／邊界外與工作區／收尾實跑）；§2、§5 的 D 項加「已閉合」標記。**v2.1 補**：`C-1` 由 `e0d9330` 關閉（`probe_modal_gate` 22→**24/0**）→ §1／§6.1 的非阻斷留白改 **0**、§6.3 `AC-UX-04` 改 **PASS（無留白）**、§6.2／§6.6 的 `probe_modal_gate` 數字同步 24；§6.4 的 `plan §2` 三格已由主理人改完並複讀確認；§7 補「字體檔裁定 ②」一列。**v2.2 補（引用收准）**：§6.3／§6.6 的證據改引 `05-sprint-01-qa.md` **§10.6／§10.7**、錨點 **`HEAD=3862b0f`**（13/13 綠、**194 條**、`probe_modal_gate 24/0`、`acceptance_probe 34/0/2`；§10.5 的 192 條／gate 22 為舊批）；§6.3 補上 6 行探針原文，並**明寫 `=`（`KEY_EQUAL`）一條只有讀碼證據、不算「逐鍵實打」**。<br>（v1 為 2026-12-24 早的範圍檢查版，內容已完整併入，無另存。）
 
 ---
 
@@ -109,10 +109,12 @@
 
 ### 6.3 `AC-UX-04`／`AC-UX-06` 前半：設計復簽（對應 `05-sprint-01-qa.md` §3.4／§4 門控 3.4）
 
-| 條 | 證據（quality-lead 獨立復跑；主批 `HEAD=5d0d627`，`probe_modal_gate` 的 24 條為 `e0d9330` 後） | 我的復簽 |
+| 條 | 證據（quality-lead 獨立復跑；錨點 **`HEAD=3862b0f`**，`05-sprint-01-qa.md` §10.6／§10.7） | 我的復簽 |
 |---|---|---|
-| **`AC-UX-04`**（L4 期間 `Q/E/R/F/G/V/1–7/C`／左右鍵皆無效、`Esc` 仍可暫停） | `acceptance_probe` **34/0/2**：`清單4-L4卡片開著I無效`、`清單4-L4卡片開著K無效`、`清單4-L4層名為cards`（= `modal_lock_layer()=cards`）、`清單4-按1選卡收起面板`；`probe_modal_gate` **24/0**（`e0d9330` 新增 2 條實打：`卡片開著時 Esc 仍可暫停（time_scale 1→0），再按一次恢復 0→1` ／ `卡片開著時 空格不開波（state 仍 PREP=0、cards 仍 visible）`，`04fa1ed` 把 README 22→24）；源碼 `main_input.gd:43-47` 為**顯式白名單放行**而非黑名單漏網 | **PASS（無留白）**。原 `C-1`（白名單 6 鍵裡 `Esc`／`空格` 兩鍵無自動化斷言）**已由 `e0d9330` 關閉、復跑 24/0**；「下次有人改這條 `if` 會把 `Esc`／空格一起封掉而無紅」的風險點現已被兩條紅線鎖住（`probe_modal_gate.gd:96-114`），**設計側 close** |
-| **`AC-UX-06` 前半**（`is_pointer_over_ui() == true` 時點按鈕不同時揮刀） | `probe_hud_pointer` **15/0**：注入鉤子 `hud.set_pointer_override(pos, enabled)` ＋ `parse_input_event` 真送左鍵；**含對照組**（`指標在 HUD 上按左鍵 → 不進近戰分支（_attack_cd 仍 0）` ／ `對照組：指標離開 HUD 後 → 近戰打出去（_attack_cd > 0）`）；`hero.gd:237-239` 守衛已落地；`face_snapshot +3/−0` | **PASS**。**按鈕本體（四態文字／點按鈕不揮刀）仍屬 `S4-11`，本期不簽**，屆時重簽整條 `AC-UX-06` |
+| **`AC-UX-04`**（L4 期間 `Q/E/R/F/G/V/1–7/C`／左右鍵皆無效、`Esc` 仍可暫停） | `acceptance_probe` **34/0/2**（原文 4 行）：`[PROBE][PASS] 清單4-L4卡片開著I無效 ｜ inventory._panel.visible=false`／`清單4-L4卡片開著K無效 ｜ talent_panel.visible=false layer=cards`／`清單4-L4層名為cards ｜ modal_lock_layer()=cards`／`清單4-按1選卡收起面板 ｜ cards.visible=false`；`probe_modal_gate` **24/0**（`e0d9330` 新增 2 條，原文）：`[GATE PASS] 卡片開著時 Esc 仍可暫停（time_scale 1→0），再按一次恢復 0→1（白名單放行，C-1）`／`[GATE PASS] 卡片開著時 空格不開波（state 仍 PREP=0、cards 仍 visible，C-1）`；`04fa1ed` 把 README 22→24；源碼 `main_input.gd:43-47` 為**顯式 6 鍵放行**而非黑名單漏網。<br>**界線講清楚**：`=`（`KEY_EQUAL`）那一條**沒有探針專條**，證據是**讀碼**（`main_input.gd` 已無 `KEY_EQUAL`、ux-spec v1.1 已刪 `=`）＋ QA 的 `TC-06-05` 讀碼結論 —— **不算「逐鍵實打」**，本復簽也不把它寫成實打 | **PASS（無留白）**。原 `C-1`（白名單 6 鍵裡 `Esc`／`空格` 兩鍵無自動化斷言）**已由 `e0d9330` 關閉、复跑 24/0**；「下次有人改這條 `if` 會把 `Esc`／空格一起封掉而無紅」的風險點現已被兩條紅線鎖住（`probe_modal_gate.gd:96-114`），**設計側 close** |
+| **`AC-UX-06` 前半**（`is_pointer_over_ui() == true` 時點按鈕不同時揮刀） | `probe_hud_pointer` **15/0**：注入鉤子 `hud.set_pointer_override(pos, enabled)` ＋ `parse_input_event` 真送左鍵；**含對照組**（`[HUD-PTR PASS] 指標在 HUD 上按左鍵 → 不進近戰分支（_attack_cd 仍 0）` ／ `對照組：指標離開 HUD 後按左鍵 → 近戰打出去（_attack_cd > 0）`）；`hero.gd:237-239` 守衛已落地；`face_snapshot +3/−0` | **PASS**。**按鈕本體（四態文字／點按鈕不揮刀）仍屬 `S4-11`，本期不簽**，屆時重簽整條 `AC-UX-06` |
+
+> 註：上表引的探針輸出原文，其欄位分隔的 `|` 在此**改寫成全角 `｜`**（免得把 Markdown 表格撐破），字句本身未改；要對原始輸出請看 `05-sprint-01-qa.md` §10.6／§10.7 或 `tools/probes/probe_modal_gate.gd:96-114`。
 
 ### 6.4 `05-sprint-01-plan.md` §2 狀態表逐列對帳（對 `git log`，不只看表）
 
@@ -148,9 +150,9 @@
 | `tools/probes/forest_seed_coverage.json`（曾 dirty） | `S0-13` 探針輸出（`generated_at` 被復跑刷新） | **已還原／已清**（收尾時 `git status` 不再列它）；日後復跑仍請 `git checkout --` 還原，或把 `generated_at` 排除在比對外 |
 | 8 份未提交的 `docs/` 修改（`02-art-bible-v2.md`／`03-accessibility-spec.md`／`03-architecture-review.md`／`04-epics-stories.md`／`04-ux-spec.md`／`05-sprint-01-design-review.md`／`05-sprint-01-plan.md`／`adr/ADR-006`） | 文檔側收尾（本審、`S7-10`／`S7-11`／`S2-07` 三張新卡、D-03 四處 7 鍵清理、`AC-UX` 歸屬、v1.2／v2.3 現況注） | 由主理人統一 commit（我不提交）；**不含任何 `scripts/`／`data/`／`assets/` 改動**。`05-sprint-01-qa.md` 已由 quality-lead 提交（`ceb4651`／`3862b0f`） |
 
-### 6.6 收尾實跑（我引用 `05-sprint-01-qa.md` §10.5，非我自己跑的數字）
+### 6.6 收尾實跑（我引用 `05-sprint-01-qa.md` §10.6／§10.7，非我自己跑的數字）
 
-13 支探針（`HEAD=5d0d627`，17:24–17:27 同一次復跑，全部 `exit 0`）：`probe_boot 35/0`、`probe_forest_seed 5/0`、`probe_face_snapshot 2/0`、`probe_hero_anim 16/0`、`probe_enemy_sheets 10/0`、`probe_talent_panel 12/0`、`probe_perf 6/0`、`probe_draw 3/0`（`DRAW_CALLED · HELPER_OK`）、`probe_forest_seed_coverage 7/0`、`probe_modal_gate 24/0`（`e0d9330` 為關 `C-1` 由 22 加 2 條；README `04fa1ed` 同步 22→24）、`probe_flash 29/0`、`probe_reset_run_state 32/0`、`probe_hud_pointer 15/0`。**我覆核的事實**：上述 13 支檔案都在 `tools/probes/`、`tools/probes/README.md` 已入庫（`5d0d627`）、`51af9c1`／`5d0d627`／`8caabe1`／`6a82e63`／`07230f9` 均能在 `git log` 解析到對應提交。**我沒有重跑任何探針**（設計評審不代替 QA）。
+13 支探針的**終值**見 `05-sprint-01-qa.md` **§10.6／§10.7**，錨點 **`HEAD=3862b0f`**（quality-lead 17:46:50–17:47:43 獨占串行復跑，跑前 `tasklist | grep -i godot` 無輸出）→ **13/13 綠、斷言 194 條**（原 192，多出的 2 條即 `e0d9330` 為關 `C-1` 所加）：`probe_boot 35/0`、`probe_forest_seed 5/0`、`probe_face_snapshot 2/0`、`probe_hero_anim 16/0`、`probe_enemy_sheets 10/0`、`probe_talent_panel 12/0`、`probe_perf 6/0`、`probe_draw 3/0`（`DRAW_CALLED · HELPER_OK`）、`probe_forest_seed_coverage 7/0`、`probe_modal_gate 24/0`、`probe_flash 29/0`、`probe_reset_run_state 32/0`、`probe_hud_pointer 15/0`。**引數字時以 §10.6／§10.7 為準**——§10.5 是 v1.2 那一批（`HEAD=5d0d627`、192 條、`probe_modal_gate` 22）的舊記錄，已被取代。**我覆核的事實**：上述 13 支檔案都在 `tools/probes/`、`tools/probes/README.md` 已入庫（`04fa1ed` 後 gate 為 24 條）、`8caabe1`／`6a82e63`／`51af9c1`／`5d0d627`／`07230f9`／`e0d9330`／`04fa1ed` 均能在 `git log` 解析到對應提交。**我沒有重跑任何探針**（設計評審不代替 QA）。
 
 ---
 
