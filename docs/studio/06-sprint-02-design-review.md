@@ -5,7 +5,7 @@
 - 評審依據：`06-sprint-02-plan.md`、`04-epics-stories.md` 各卡 DoD、`01-design-baseline.md` §3.4.1（10 對凍結表）、`gdd/theme-pack-contract.md` §3.2／§3.3／§4.1、`adr/ADR-002` D-2／D-11、`01a-design-decisions.md` §六（**U7**）、`03-accessibility-spec.md` §4 `I-05`／`I-06`、`03-architecture-review.md` §8（BLK 表）
 - 評審範圍：**只問「設計對不對、有沒有越界」**；不評工時、不評程式品質、不重複 `06-sprint-02-qa.md` 的測試項
 - 本文件**不重複**計劃表的 Story 描述，只寫設計判定、證據與記錄項
-- **版本**：**v1.2（2026-12-24 夜，滾動）**—— **V-7 閉合**：art-director 的 `6a2fb05` 已改 `a11y` **v1.3** §4 `I-05` 現況注／`art-bible` v2.3 G-8 落地注／`assets-inventory.md:75` 次序聲明，我逐檔核過（§6 V-7 閉合核對）；§8「掛在別人身上的待辦」清空。<br>**v1.1** —— 新增 **§5 `S2-07`（`92e9267`）PASS**（含**我獨立實跑三支生成器的冪等驗證**）與 **§6 `S7-11`（`1f357fd`）PASS**（含 U7 驗收逐條、V-7）；原 §5 BLK-2 → **§7**、原 §6 待審 → **§8**；§1 表更新為 **5 PASS／2 待審**。<br>**v1.0**（開卷）：`S1-01`（`4087580`）／`S1-03`（`187c05b`）／`terrain manifest`（`1046241`）PASS
+- **版本**：**v1.3（2026-12-24 夜，滾動）**—— **補記 V-8**：`design/assets-inventory.md:75` 的**生成器欄**覆蓋不到 `design/ui-export/` 的兩張總覽圖（art-director 自查提出、**待主理人裁定**、非阻斷）；我已獨立核過行號／`git log`／md5，`S2-07` 判定**不變 PASS**。<br>**v1.2（2026-12-24 夜，滾動）**—— **V-7 閉合**：art-director 的 `6a2fb05` 已改 `a11y` **v1.3** §4 `I-05` 現況注／`art-bible` v2.3 G-8 落地注／`assets-inventory.md:75` 次序聲明，我逐檔核過（§6 V-7 閉合核對）；§8「掛在別人身上的待辦」清空。<br>**v1.1** —— 新增 **§5 `S2-07`（`92e9267`）PASS**（含**我獨立實跑三支生成器的冪等驗證**）與 **§6 `S7-11`（`1f357fd`）PASS**（含 U7 驗收逐條、V-7）；原 §5 BLK-2 → **§7**、原 §6 待審 → **§8**；§1 表更新為 **5 PASS／2 待審**。<br>**v1.0**（開卷）：`S1-01`（`4087580`）／`S1-03`（`187c05b`）／`terrain manifest`（`1046241`）PASS
 
 ---
 
@@ -126,6 +126,18 @@
 
 **設計意見（主理人問「contact 導出圖是否要寫進 `04-asset-spec`／`assets-inventory` 口徑」）**：**不需要改資產清單口徑。** 理由：`design/assets-inventory.md:75` 已把 `design/ui-export/*` 歸為「**僅離線預覽，不進發布包**」，本就不進資產帳；把它寫進資產規格反而讓它看起來像受管資產。**但建議一句次序聲明**（屬 art-director 的檔，我不改）：「總覽圖由生成器隨批重畫；與 `assets/ui/` 不一致時**以 `assets/ui/` 為準**」——今日舊總覽圖停在舊紫就是這種情況，**不是規格錯、是離線參考圖過期**。此句可掛 `assets-inventory.md:75` 或 `assets/terrain/README.md`（同類註記）旁。
 
+**記錄 V-8（art-director 自查提出 · 待主理人裁定 · 非阻斷）**：同一列 `design/assets-inventory.md:75` 的**生成器欄**只寫「`tools/make_*_contact.py`、`make_ambient_contact.py` 等」，**覆蓋不到位於 `design/ui-export/` 的兩張總覽圖**。art-director 只讀複核後回報主理人，**未自行改檔**（V-7 是單提交、已落 `6a2fb05`）。我獨立核過（`sed`/`grep`/`git log`/`md5sum`，未跑生成器）：
+
+| 我核的項 | 結果 |
+|---|---|
+| `tools/gen_pixel_ui.py` | `:503 def make_contact()` → `:529 sheet.save(EXPORT / "ui_kit_contact.png")`；`__main__` 呼叫在 `:586 make_contact()`（`:584 make_cover_bg()`／`:585 total = write_manifest()` 之後 → **先 manifest 後 contact**，與 S2-07 的 manifest 合併式不衝突） |
+| `tools/gen_ui_icons.py` | `:384 outp = EXPORT / "icon_elem_contact.png"`、`:386 sheet.save(outp)` → art 引 `:384` 正確；若指「落盤行」建議寫 `:384-386` |
+| `git log -- design/ui-export/ui_kit_contact.png` | 最新 = **`92e9267`**（S2-07）→ 總覽圖**確實隨生成物入庫**（非孤兒檔） |
+| md5 | `ui_kit_contact.png abb91c80d630c9b75ec63688c7085bdb`（與 QA TC-07-11 參照值、我 v1.1 實跑同值）、`icon_elem_contact.png 43d2cf9e58709b2b59cc3a7cb7e5cc4a`（未受本波影響） |
+| 其餘 contact 腳本 | `make_ambient_contact.py`／`make_forest_pack_contact.py`／`make_skill_contact.py`／`make_theme_contact.py`／`make_tier_contact.py`／`make_wolf_contact_sheets.py` → 全是 `design/vfx-export/*` 那批（不在 `ui-export`） |
+
+→ 判定：**Sprint-1 帶下來的既有小不精確，不是 S2-07 引入**（`92e9267` 只動 `gen_pixel_ui.py` 的 manifest 與 boss 守衛，未動 inventory）。**建議微修（若主理人放行，art 另起一提交 `docs(assets): …`）**：生成器欄拆兩類——`design/vfx-export/*` ← 上述六支 `make_*contact*.py`；`design/ui-export/*` ← `gen_pixel_ui.py::make_contact()`（`:503`，`ui_kit_contact.png`）與 `gen_ui_icons.py`（`:384`，`icon_elem_contact.png`）；次序聲明那句補一句「`ui_kit_contact.png` 隨 `gen_pixel_ui.py` 同批，已於 `92e9267` 刷新」。**`S2-07` 判定不變（PASS）**，本項不阻斷、不計入門控。
+
 ---
 
 ## 6. `S7-11`（`1f357fd`）設計評審：**PASS**
@@ -182,5 +194,7 @@
 
 **待辦（非本文件，掛在別人身上）**：~~四處「重跑順序注」→「順序無關」~~ **已完成（art-director `7cadb59`，3 檔 `11+/6−`）**：`design/assets-inventory.md` §2 注／`docs/studio/04-asset-spec.md` §5.3 注／`design/reference/2026-12-24_elem-icons/README.md` 統一改「**重跑（順序無關 · S2-07 `92e9267` 後）**」，含三支腳本職責 ＋ 驗收法（`git status --short assets/ui design/ui-export` 不應有改動），舊順序注保留為「**已作廢（S2-07 前）**」；art 自驗兩套順序（A：`pixel_ui→ui_icons→recolor`；B：`ui_icons→recolor→pixel_ui`）**278 檔 md5 全等、36 條 manifest 鍵序不變**（與我 §5 的獨立實跑一致）。
 - **第 4 處 `_archive/2026-12-25_boss-bar/MANIFEST.md`**：同步改了，但依倉庫 `.gitignore`（`:31`）**不入版本庫**——**主理人裁定①：保持 ignored、不 `git add -f`、不改 `.gitignore`**，僅本地盤更新。記在此免得下一個人對帳時以為漏提交。
+
+**V-8（待主理人裁定 · 非阻斷）**：`design/assets-inventory.md:75` 生成器欄微修（拆 `design/vfx-export/*` 與 `design/ui-export/*` 兩類、次序聲明補「`ui_kit_contact.png` 隨 `gen_pixel_ui.py` 同批，已於 `92e9267` 刷新」）。art-director 已候命，放行即另起 `docs(assets): …`；落地後我把它並進本文件 §5 記錄（見 §5 V-8）。
 
 **掛在別人身上的待辦已清空**：`I-05` 現況注補 `S7-11` 已落一句 → ✅ **已閉合 `6a2fb05`**（見 V-7；`a11y` v1.3／`art-bible` G-8 落地注／`assets-inventory` 次序聲明）。全部審完後本文件升 **v2.0** 並寫總結判定。
