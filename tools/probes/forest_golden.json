@@ -1,0 +1,168 @@
+{
+  "algo": "sha256",
+  "fields": [
+    "terrain",
+    "height",
+    "flags",
+    "zone",
+    "road_mask",
+    "blocked"
+  ],
+  "format_version": 1,
+  "generated_at": "2026-12-24T08:18:08",
+  "maps": {
+    "1": {
+      "aggregate_sha256": "1cd73122b7644e5fe4d46658e28dfba25fb139694967906e4e52d4b1862a0951",
+      "args": "58df2ae9b9fe8f266d780c3bceb26162af71cdf9e1d12f194a6b95e7caf08992",
+      "bytes": {
+        "blocked": 28561,
+        "flags": 28561,
+        "height": 28561,
+        "road_mask": 28561,
+        "terrain": 28561,
+        "zone": 28561
+      },
+      "cells": 28561,
+      "seed": 1,
+      "sha256": {
+        "blocked": "bb44e6a115339fb1703ae8ee5a887ffa78f4dd5187326502e5cb7011a4b2d478",
+        "flags": "5429291728f993b1cc48374655386b521b43263af65cff41393a2433fdaef918",
+        "height": "cc4e0480b83493ad5f26e4fcde9180fb9895b63138dc52399a3a778a82158194",
+        "road_mask": "32a3d46b9391fb4001f3919c56d50c86a0eb09cde09fc7886199782434dec12e",
+        "terrain": "ae13a1005674d13e7b2e90994c74d3c2a0dcb028f794a72a2b46d766b2876d41",
+        "zone": "fff4a0cb35c21f7ce717f10fc01182b17dd735fa9265bfa106b1c280683bb743"
+      },
+      "total_bytes": 171366,
+      "validation": {
+        "buildings": 19,
+        "fallback_used": false,
+        "ok": true,
+        "spawns": 8
+      }
+    },
+    "20261223": {
+      "aggregate_sha256": "c7ec742e2e19ca601a597353fa4cca99d7e1aaf7f0b3758a35e8d08f31d682ce",
+      "args": "58df2ae9b9fe8f266d780c3bceb26162af71cdf9e1d12f194a6b95e7caf08992",
+      "bytes": {
+        "blocked": 28561,
+        "flags": 28561,
+        "height": 28561,
+        "road_mask": 28561,
+        "terrain": 28561,
+        "zone": 28561
+      },
+      "cells": 28561,
+      "seed": 20261223,
+      "sha256": {
+        "blocked": "bb44e6a115339fb1703ae8ee5a887ffa78f4dd5187326502e5cb7011a4b2d478",
+        "flags": "7d988a4e6087ad429f7a4074cc0691a5c3f6ca6b8e1d289cde287e4f61eb844b",
+        "height": "cc4e0480b83493ad5f26e4fcde9180fb9895b63138dc52399a3a778a82158194",
+        "road_mask": "ad7da411f7f222e0a2948ae60eaa9808ff6471d53ae6074344ed416fd11c04df",
+        "terrain": "d680c5e81dfe292c8bf97ee1c81766a9c42fbc3d66b7bf4368003c53683a52cb",
+        "zone": "fff4a0cb35c21f7ce717f10fc01182b17dd735fa9265bfa106b1c280683bb743"
+      },
+      "total_bytes": 171366,
+      "validation": {
+        "buildings": 19,
+        "fallback_used": false,
+        "ok": true,
+        "spawns": 8
+      }
+    },
+    "42": {
+      "aggregate_sha256": "1b3864b70782091c65e19f8ecb2764b670892f06eaa5b31da406178235025b14",
+      "args": "58df2ae9b9fe8f266d780c3bceb26162af71cdf9e1d12f194a6b95e7caf08992",
+      "bytes": {
+        "blocked": 28561,
+        "flags": 28561,
+        "height": 28561,
+        "road_mask": 28561,
+        "terrain": 28561,
+        "zone": 28561
+      },
+      "cells": 28561,
+      "seed": 42,
+      "sha256": {
+        "blocked": "bb44e6a115339fb1703ae8ee5a887ffa78f4dd5187326502e5cb7011a4b2d478",
+        "flags": "f1d47402fef3a8afc22edf2770eec12a33e08aa3434242cda13e03595ef17a83",
+        "height": "cc4e0480b83493ad5f26e4fcde9180fb9895b63138dc52399a3a778a82158194",
+        "road_mask": "47bd481fd50185eb9993ecb2e0a3eadb5173d4674d138722bbadc2fbab16eb7f",
+        "terrain": "84d5edcd1e72ddffbdbe602ff3933ae3711b471b14187d69af70e87f5b5f576f",
+        "zone": "fff4a0cb35c21f7ce717f10fc01182b17dd735fa9265bfa106b1c280683bb743"
+      },
+      "total_bytes": 171366,
+      "validation": {
+        "buildings": 19,
+        "fallback_used": false,
+        "ok": true,
+        "spawns": 8
+      }
+    },
+    "7": {
+      "aggregate_sha256": "4d7e4bc88acc534d31131a2d355ebd568dfa23aa18f60b99b4343351ea78c9f8",
+      "args": "58df2ae9b9fe8f266d780c3bceb26162af71cdf9e1d12f194a6b95e7caf08992",
+      "bytes": {
+        "blocked": 28561,
+        "flags": 28561,
+        "height": 28561,
+        "road_mask": 28561,
+        "terrain": 28561,
+        "zone": 28561
+      },
+      "cells": 28561,
+      "seed": 7,
+      "sha256": {
+        "blocked": "bb44e6a115339fb1703ae8ee5a887ffa78f4dd5187326502e5cb7011a4b2d478",
+        "flags": "ff48bd7f246b6f36576261155498af20a108cf2f203f525bc4268fdf879efb8d",
+        "height": "cc4e0480b83493ad5f26e4fcde9180fb9895b63138dc52399a3a778a82158194",
+        "road_mask": "cffd825fc154930e8cad4937d3f5ac3522dcc7f91f377bc473e4c0fb1da9a927",
+        "terrain": "75bcb0b0d61252ac157d841b2f83e560641c2428713a70ce20d4134df42ea186",
+        "zone": "fff4a0cb35c21f7ce717f10fc01182b17dd735fa9265bfa106b1c280683bb743"
+      },
+      "total_bytes": 171366,
+      "validation": {
+        "buildings": 19,
+        "fallback_used": false,
+        "ok": true,
+        "spawns": 8
+      }
+    },
+    "999": {
+      "aggregate_sha256": "3cea5f11204d25b3c519d625b1ba3ccb9a6d860a4738d195f796a67b3d5e851a",
+      "args": "58df2ae9b9fe8f266d780c3bceb26162af71cdf9e1d12f194a6b95e7caf08992",
+      "bytes": {
+        "blocked": 28561,
+        "flags": 28561,
+        "height": 28561,
+        "road_mask": 28561,
+        "terrain": 28561,
+        "zone": 28561
+      },
+      "cells": 28561,
+      "seed": 999,
+      "sha256": {
+        "blocked": "bb44e6a115339fb1703ae8ee5a887ffa78f4dd5187326502e5cb7011a4b2d478",
+        "flags": "4040a885d102487e200d7933535536c93748699a2b411290c48b29730a195c59",
+        "height": "cc4e0480b83493ad5f26e4fcde9180fb9895b63138dc52399a3a778a82158194",
+        "road_mask": "c912bc7c7690d03be5bf8d5d12ac9dc5e7b0b51984edaf9b098922900b1c6cae",
+        "terrain": "0b139b150d872771b872d3d5e497f05e0448d6cbc92f6ab0ae96db131734b3e6",
+        "zone": "fff4a0cb35c21f7ce717f10fc01182b17dd735fa9265bfa106b1c280683bb743"
+      },
+      "total_bytes": 171366,
+      "validation": {
+        "buildings": 19,
+        "fallback_used": false,
+        "ok": true,
+        "spawns": 8
+      }
+    }
+  },
+  "note": "SHA-256 of ForestMap generated arrays; ADR-005 I-21 hard gate. Re-record with: godot --headless --path . -s tools/probes/probe_forest_seed.gd -- --write",
+  "seeds": [
+    20261223,
+    1,
+    7,
+    42,
+    999
+  ]
+}
