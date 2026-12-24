@@ -1,0 +1,56 @@
+{
+  "cases": {
+    "crystal/none": {
+      "label_count": 1,
+      "label_digest": "b0ad3feb8cfc9fe8",
+      "node_id": "armory_affix_1",
+      "visible_count": 85,
+      "visible_digest": "fc15f659e7f4ff90"
+    },
+    "crystal/selected": {
+      "label_count": 2,
+      "label_digest": "c1d3f24240e61b6a",
+      "node_id": "armory_affix_1",
+      "visible_count": 85,
+      "visible_digest": "fc15f659e7f4ff90"
+    },
+    "crystal/show_all": {
+      "label_count": 2,
+      "label_digest": "c1d3f24240e61b6a",
+      "node_id": "armory_affix_1",
+      "visible_count": 175,
+      "visible_digest": "e9d5c175cc38630a"
+    },
+    "hero/none": {
+      "label_count": 5,
+      "label_digest": "0fe3087f57f4ba9a",
+      "node_id": "act_charge_1",
+      "visible_count": 41,
+      "visible_digest": "a30ff1ab8a229860"
+    },
+    "hero/selected": {
+      "label_count": 5,
+      "label_digest": "8d6983e8627a1410",
+      "node_id": "act_charge_1",
+      "visible_count": 41,
+      "visible_digest": "a30ff1ab8a229860"
+    },
+    "hero/show_all": {
+      "label_count": 7,
+      "label_digest": "d077ba15f96e6034",
+      "node_id": "act_charge_1",
+      "visible_count": 58,
+      "visible_digest": "77adb4e4a5ab3c1b"
+    }
+  },
+  "format_version": 1,
+  "states": [
+    "none",
+    "selected",
+    "show_all"
+  ],
+  "trees": [
+    "crystal",
+    "hero"
+  ]
+}
