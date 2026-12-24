@@ -851,3 +851,19 @@ tasklist | grep -i godot || echo "no godot process"
 **唯一遗留 CONCERNS = C-1（`AC-UX-04` 的 `Esc`／空格无自动化断言）**：详见 §7 R18。不阻断放行，建议 Sprint-2 补 1 条（约 15 分钟）。
 **另记 2 条 Sprint-2 技术债（不在 Sprint-1 修）**：`DEBT-det0`（W1 的 16 条 `det == 0` 每次载主场景刷屏，且会掩盖真错）、`p90/p99 不可当门槛`（§10.5 注）。
 **放行仍须用户签字** —— 我的判定是建议性门控（advisory），最终由主理人/用户决定。
+
+---
+
+### 10.7 C-1 的现场核验（17:47 · **工作区未提交**的 `probe_modal_gate.gd`）
+
+17:47 我看到 engineering-lead 正在工作区补 C-1（`git diff tools/probes/probe_modal_gate.gd`：**新增 2 条断言**，源码注释写 `關 C-1／QA R18`）：
+
+- `[GATE PASS] 卡片開著時 Esc 仍可暫停（time_scale 1→0），再按一次恢復 0→1（白名單放行，C-1）`
+- `[GATE PASS] 卡片開著時 空格不開波（state 仍 PREP=0、cards 仍 visible，C-1）`
+
+我对**工作区版本**串行试跑：`[GATE] RESULT pass=24 fail=0`、退出 0（**22 → 24 条**）。
+
+**我的评审**：修法对 —— ① `Esc` 按**两次**并在跑完恢复 `time_scale = 1.0`，不会把"暂停"带进后续断言（这正是我 §3.8 TC-06-04 写的边界）；② 空格那条同时断 `state == 0` 与 `cards.visible`，能抓"空格被当成选卡键把面板收掉"这个更隐蔽的错法。
+
+**⚠ 该补丁此刻未提交** → 本文 §10.6 的判定仍按**已入库**的 22 条锚点（`HEAD=a5c28dc`）写 **CONCERNS**。
+**一旦它入库且我复跑 `24/0`，C-1 关闭 → 我的最终判定可从 CONCERNS 升级为 PASS**（届时只剩：Sprint-2 技术债 2 条 + 门控 3.2 设计签字 + 门控 5 主理人提交文档/`.uid` —— 都不是我方可签项）。
