@@ -881,5 +881,5 @@ tasklist | grep -i godot || echo "no godot process"
 
 ##### 10.7.1 锚点之后到 HEAD 之间的提交（**复跑结论对 HEAD 仍成立**）
 
-17:5x `git status --short` **已无输出（工作区干净）**，`HEAD=2e944ee`。`git diff --stat 3862b0f..HEAD` 我逐行核过：**只动 `docs/studio/*.md` 与 10 个 `.uid`**（`49e43ca` uid、`fbef808`/`300abd6`/`2e944ee` 与我的 `4a661ed`/`12e6cf8` 文档）—— **0 个 `scripts/`、0 个 `data/`、0 个 `assets/`、0 个 `tools/*.gd` 改动**。
+17:5x `git status --short` **已无输出（工作区干净）**，`HEAD=2e944ee`（本节落盘的 commit `b7e39f3` 自身也是 docs-only，所以「HEAD 会继续往前走、但代码类没动」这件事一直成立）。`git diff --stat 3862b0f..HEAD` 我逐行核过：**只动 `docs/studio/*.md` 与 10 个 `.uid`**（`49e43ca` uid、`fbef808`/`300abd6`/`2e944ee` 与我的 `4a661ed`/`12e6cf8` 文档）—— **0 个 `scripts/`、0 个 `data/`、0 个 `assets/`、0 个 `tools/*.gd` 改动**。
 → 因此 **`HEAD=3862b0f` 上那 194 条断言的复跑结论，对 `HEAD=2e944ee` 同样成立**（探针只看代码/数据，这两类没动）；要复核只需重跑（§8 命令速查，串行、跑前 `tasklist | grep -i godot` 无输出，约 3 分钟）。
