@@ -116,6 +116,42 @@ func run() -> void:
 		_check("清單3-選卡面板", raw_visible == true, "cards.visible=%s (has_next=%s)" % [str(raw_visible), str(has_next)])
 		_check("清單3-回到PREP", int(_main.get("state")) == 0, "state=%d" % int(_main.get("state")))
 
+	# --- 清單 4 前置：L4 白名單（R-UX-3）------------------------------------
+	## S0-06 之後，卡片還開著時戰鬥鍵全封，只放行 1/2/3/4／空格／Esc（6 鍵白名單）。
+	## 所以清單 4 的 I/K 必須先「按 1 選一張卡」把 cards 收起來，否則測到的是守衛而不是面板。
+	var cards_now = _main.get("cards")
+	var panels = _main.get("_panels")
+	if cards_now != null and bool(cards_now.get("visible")):
+		_press_key(KEY_I)
+		await get_tree().process_frame
+		var inv_blocked: bool = not _panel_visible(_main.get("inventory"))
+		_press_key(KEY_K)
+		await get_tree().process_frame
+		var tp_locked = _main.get("talent_panel")
+		var talent_blocked: bool = tp_locked != null and not bool(tp_locked.get("visible"))
+		var layer: String = ""
+		if panels != null and panels.has_method("modal_lock_layer"):
+			layer = str(panels.call("modal_lock_layer"))
+		_check("清單4-L4卡片開著I無效", inv_blocked, "inventory._panel.visible=false")
+		_check("清單4-L4卡片開著K無效", talent_blocked, "talent_panel.visible=false layer=%s" % layer)
+		_check("清單4-L4層名為cards", layer == "cards", "modal_lock_layer()=%s" % layer)
+
+		# 按 1 選第一張卡（card_panel._input 吃 KEY_1）→ cards 收起
+		_press_key(KEY_1)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		_check("清單4-按1選卡收起面板", not bool(cards_now.get("visible")),
+			"cards.visible=%s" % str(cards_now.get("visible")))
+		# 選卡後有機率彈事件面板（同在 L4 白名單內）→ 先關掉，否則後面的 I/K 會被再次擋下
+		var ev_guard := 0
+		while ev_guard < 8 and _main.get("event_panel") != null and bool(_main.get("event_panel").visible):
+			if panels != null and panels.has_method("close_top_modal"):
+				panels.call("close_top_modal")
+			else:
+				_main.get("event_panel").set("visible", false)
+			await get_tree().process_frame
+			ev_guard += 1
+
 	# --- 清單 4：I/K 面板、Esc 暫停、死亡/修復/結算 -----------------------
 	_press_key(KEY_I)
 	await get_tree().process_frame
