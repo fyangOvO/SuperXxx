@@ -659,7 +659,11 @@ func take_damage(amount: float) -> void:
 	if Meta.has_feature("hero_mast_parry") and _parry_cd <= 0.0 and randf() < PARRY_CHANCE:
 		_parry(dmg)
 	hp = maxf(0.0, hp - dmg)
-	_rig.flash()
+	## E-10（ADR-006 D-7）：閃光收斂到 Fx.flash_node(self)；峰值只從 Fx.flash_scale 來。
+	## `hurt` 圖集自帶 +78%~+83% 提亮，再疊一層閃光會二次提亮 → hurt 動作期間短路。
+	## （等美術重烘不帶提亮的 hurt 後，移除這 1 行守衛即可。）
+	if _action != "hurt":
+		Fx.flash_node(self)
 	if hp <= 0.0:
 		alive = false
 		respawn_left = respawn_time

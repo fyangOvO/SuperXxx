@@ -121,7 +121,8 @@ func take_damage(amount: float, _element := "") -> void:
 	if hp <= 0.0:
 		_die()
 	elif _rig != null:
-		_rig.flash(Color(1.7, 2.0, 2.4), 0.1)
+		## E-10：閃光唯一入口。守軍只有 _rig 一個子節點，modulate 由 self 往下傳染。
+		Fx.flash_node(self, 0.1)
 
 
 func _pick_guard_target() -> Enemy:

@@ -267,12 +267,69 @@ func spark(world: Vector2, color := Color(1.0, 0.85, 0.5), amount := 8) -> void:
 	get_tree().create_timer(1.0).timeout.connect(particles.queue_free)
 
 
-func flash(sprite: Sprite2D) -> void:
-	if sprite == null:
+## ---- E-10（ADR-006 D-7）：閃光收斂到單一入口 -----------------------------
+## 全專案只有這一個地方決定「閃多亮」。呼叫端一律走 `flash_node()`：
+##   hero.gd → `Fx.flash_node(self)`（Node2D 的 modulate 會乘算傳染給子孫，
+##               一次覆蓋 body ＋ 武器覆蓋層 ＋ 8 個裝扮層）
+##   enemy.gd → `Fx.flash_node(_sprite)`／guard_soldier.gd → `Fx.flash_node(self, 0.1)`
+##   HeroRig.flash() 保留簽名但改薄轉發（ADR-005 I-22 公開面凍結）
+## 峰值唯一來源是 `flash_scale`（0.0 = 閃光關）：設 0 時**連 tween 都不建**。
+## 由 Access（S7-01）寫入；Access 還不存在時本欄位預設 1.0，本檔可獨立運作。
+var flash_scale := 1.0
+
+const FLASH_PEAK_DEFAULT := 2.4
+## 同一節點的最短閃光間隔（秒）。連擊時 moduate 不再互相覆寫（見 03 章 §7.1 債-08）。
+const FLASH_MIN_INTERVAL := 0.33
+
+## 實際套用閃光的次數（探針用：不讀私有欄位也能驗「有沒有閃」）。
+var flash_calls := 0
+
+var _flash_last_msec: Dictionary = {}
+
+
+## 峰值只從 flash_scale 來：0.0 → 白（＝不閃）；1.0 → Color(2.4,2.4,2.4)；中間線性。
+func flash_peak() -> Color:
+	if flash_scale <= 0.01:
+		return Color.WHITE
+	var v: float = 1.0 + (FLASH_PEAK_DEFAULT - 1.0) * clampf(flash_scale, 0.0, 1.0)
+	return Color(v, v, v)
+
+
+## 節點閃光唯一入口。duration 是總時長（前 25% 升到峰值、後 75% 落回白）。
+func flash_node(node: CanvasItem, duration := 0.16) -> void:
+	if node == null or not is_instance_valid(node):
 		return
-	var tween := create_tween()
-	tween.tween_property(sprite, "modulate", Color(2.2, 2.2, 2.2), 0.04)
-	tween.tween_property(sprite, "modulate", Color.WHITE, 0.14)
+	var peak := flash_peak()
+	if peak == Color.WHITE:
+		return
+	var now := Time.get_ticks_msec()
+	var id := node.get_instance_id()
+	var last: int = int(_flash_last_msec.get(id, -1000000000))
+	if now - last < int(FLASH_MIN_INTERVAL * 1000.0):
+		return
+	_flash_last_msec[id] = now
+	flash_calls += 1
+	var prev: Variant = null
+	if node.has_meta("_flash_tween"):
+		prev = node.get_meta("_flash_tween")
+	if prev != null and prev is Tween and (prev as Tween).is_valid():
+		(prev as Tween).kill()
+	node.modulate = Color.WHITE
+	var tween := node.create_tween()
+	tween.tween_property(node, "modulate", peak, duration * 0.25)
+	tween.tween_property(node, "modulate", Color.WHITE, duration * 0.75)
+	node.set_meta("_flash_tween", tween)
+
+
+## 探針用：清掉節流記錄並歸零計數（避免跨測試互相影響）。
+func reset_flash_throttle() -> void:
+	_flash_last_msec.clear()
+	flash_calls = 0
+
+
+## 舊入口（保留以維持 I-22 公開面）。等價於 flash_node，峰值同樣只看 flash_scale。
+func flash(sprite: Sprite2D) -> void:
+	flash_node(sprite)
 
 
 func _quad(world: Vector2, start_scale: float, end_scale: float, duration: float, color: Color, code: String) -> void:

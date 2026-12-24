@@ -858,7 +858,8 @@ func take_damage(amount: float, element_name := "") -> void:
 		_attack_left = 0.0
 	if _fx_cd <= 0.0:
 		_fx_cd = 0.12
-		Fx.flash(_sprite)
+		## E-10：閃光唯一入口 Fx.flash_node()（峰值只看 Fx.flash_scale，關掉時不建 tween）。
+		Fx.flash_node(_sprite)
 		Fx.spark(world_pos, Color(1.0, 0.85, 0.5), 6)
 	if kind == BOSS and not _summoned and hp > 0.0 and hp <= max_hp * 0.3:
 		_summoned = true

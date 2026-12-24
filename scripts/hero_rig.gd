@@ -375,14 +375,11 @@ func set_flip(flip: bool) -> void:
 			spr.flip_h = flip
 
 
+## E-10（ADR-006 D-7）：簽名保留（I-22 公開面凍結），實作改薄轉發到 Fx.flash_node()。
+## `peak` 參數自此不再生效——峰值唯一來源是 `Fx.flash_scale`；留著是為了不讓舊呼叫端斷。
+@warning_ignore("unused_parameter")
 func flash(peak := Color(2.4, 2.4, 2.4), duration := 0.16) -> void:
-	for part_name in _parts:
-		var spr: Sprite2D = _parts[part_name]
-		if spr == null or not spr.visible:
-			continue
-		var tween := create_tween()
-		tween.tween_property(spr, "modulate", peak, duration * 0.25)
-		tween.tween_property(spr, "modulate", Color.WHITE, duration * 0.75)
+	Fx.flash_node(self, duration)
 
 
 func set_direction(direction: String) -> void:
