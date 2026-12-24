@@ -1,0 +1,167 @@
+# tools/probes — Sprint-1 探針（headless 邏輯層 L1）
+
+本目錄是 Sprint-1「治理地基」那一批**只讀不寫遊戲狀態**的 headless 探針：它們釘住不變量、
+黃金值與「唯一判定點」這類用讀碼證明不了的東西。跑法全部一樣，只有 -s 後面換檔名：
+
+```bash
+godot --headless --path . -s tools/probes/<probe>.gd ; echo "exit=$?"
+# Windows（本機）：
+godot.cmd --headless --path "D:/超級混亂" -s tools/probes/<probe>.gd ; echo "exit=$?"
+```
+
+> 一次跑全部（bash）：
+> ```bash
+> for p in boot forest_seed face_snapshot hero_anim enemy_sheets talent_panel \
+>          perf draw forest_seed_coverage modal_gate flash reset_run_state hud_pointer; do
+>   godot --headless --path . -s tools/probes/probe_$p.gd > /tmp/probe_$p.log 2>&1
+>   echo "$p exit=$? $(grep -h 'RESULT' /tmp/probe_$p.log | tail -1)"
+> done
+> ```
+
+---
+
+## 1. 一頁速查表（跑法 / 期望 RESULT / 黃金檔）
+
+全部退出碼規則一致：**0 = 綠、1 = 有 FAIL、124（timeout）= 紅**。
+
+| 探針 | 對應 Story | 期望輸出尾行 | 黃金檔 / 產物 | `-- --write` |
+|---|---|---|---|---|
+| `probe_boot.gd` | S0-01 | `[BOOT] RESULT pass=35 fail=0 warn=0` | — | — |
+| `probe_forest_seed.gd` | S0-02 | `[SEED] RESULT pass=5 fail=0` | `forest_golden.json`（5 seed × 6 張陣列 SHA-256） | ✅ 有 |
+| `probe_face_snapshot.gd` | S0-07 | `[FACE] RESULT pass=2 fail=0` | `face_snapshot.txt`（64 檔 · 1308 行公開面） | ✅ 有 |
+| `probe_hero_anim.gd` | S0-08（+S0-04 E-9） | `[HERO] RESULT pass=16 fail=0` | —（含 8 向 duplicate 的 INFO 行） | — |
+| `probe_enemy_sheets.gd` | S0-09 | `[SHEETS] RESULT pass=10 fail=0` | —（含 `WOLF_ATTACK_TIME` 漂移 INFO，debt-05） | — |
+| `probe_talent_panel.gd` | S0-10 | `[PANEL] RESULT pass=12 fail=0` | `talent_panel_golden.json`（2 tree × 3 state 的 rect digest） | ✅ 有 |
+| `probe_perf.gd` | S0-11 | `[PERF] RESULT pass=6 fail=0` | `probe_perf.json`（median/mean/p90/p99/max ms、物件數、記憶體） | ✅ 有 |
+| `probe_draw.gd` | S0-12（G-1） | `[DRAW] VERDICT DRAW_CALLED · HELPER_OK …` + `[DRAW] RESULT pass=3 fail=0` | —（**自報判定**：`DRAW_CALLED` / `SKIP` / `HELPER_OK` / `HELPER_ERR`，不許偽綠） | — |
+| `probe_forest_seed_coverage.gd` | S0-13（G-11） | `[COV] RESULT pass=7 fail=0` | `forest_seed_coverage.json`（**每次重寫**，見 §4） | ❌（無條件寫） |
+| `probe_modal_gate.gd` | S0-06 | `[GATE] RESULT pass=22 fail=0` | — | — |
+| `probe_flash.gd` | S0-05（E-10） | `[FLASH] RESULT pass=29 fail=0` | — | — |
+| `probe_reset_run_state.gd` | S0-03 | `[RESET] RESULT pass=32 fail=0` | — | — |
+| `probe_hud_pointer.gd` | S0-14（U-1） | `[HUD-PTR] RESULT pass=15 fail=0` | — | — |
+
+**會載入 `main.tscn` 的探針**：`probe_modal_gate`、`probe_reset_run_state`、`probe_hud_pointer`
+（需要真的節點在場景樹裡）。它們必然帶出 §2.1 的 W1／W2 引擎噪聲，屬既有基線。
+
+**只讀腳本／資源、不進場景樹的探針**：其餘全部。其中 `probe_flash` 例外地會 `load("res://scripts/hero.gd").new()`
+（執行期載入、不進樹）——刻意避開 W1／W2，才能把閃光路徑的訊號看清楚。
+
+---
+
+## 2. 「綠」的定義（與 `docs/studio/05-sprint-01-qa.md` §1.2 同一口徑）
+
+一條探針紀錄要算**綠**，必須**同時**滿足 5 條，缺一條即**紅**：
+
+1. **進程退出碼 = 0**（親手讀 `echo $?`；`timeout` 回 `124` 就是紅，即使它已印出 `RESULT pass=N fail=0`）；
+2. **探針自家 `RESULT` 行 `fail=0`**（本目錄格式：`[...] RESULT pass=N fail=0`）；
+3. **輸出無 `SCRIPT ERROR`、無 GDScript 解析／執行期報錯**；`GDScript backtrace` 只能當白名單警告（W2）的附文出現，
+   掛在非白名單訊息後的 backtrace 一律算紅；
+4. **所有 `ERROR` / `WARNING` 行都落在 §2.1 的白名單裡**（逐條計數；不在白名單的任何 `ERROR` → 直接 FAIL，並記行號）；
+5. **斷言來自實測計數**＋**反例／負向自證在**（例如 `probe_draw` 的 `SKIP` 路徑、`probe_hud_pointer` 的對照組、
+   `probe_flash` 的「閃光關不建 tween」）＋ **`SKIP` 有計數且寫明理由**。
+
+> 白名單不是「忽略 ERROR」，而是**把既有引擎級噪聲逐條點名計數**——這樣新出現的 ERROR 一定會被看見。
+
+### 2.1 引擎噪聲白名單（W1~W5，逐條抄自 QA 文件 §1.2.1）
+
+| # | 噪聲原文（模式） | 出處 | 本輪實測 | 備註 |
+|---:|---|---|---|---|
+| **W1** | `ERROR: Condition "det == 0" is true.` + `at: affine_invert (core/math/transform_2d.cpp:51)` | 零縮放 `Transform2D` 求逆 | 每次載入 `main.tscn` **固定 16 條**（`probe_modal_gate`／`probe_reset_run_state`／`probe_hud_pointer`／`acceptance_probe`／`forest_smoke`／`skill_cast_probe`） | 既有基線；**掩蓋真錯** → 記 `DEBT-det0`，Sprint-2 修 |
+| **W2** | `WARNING: No Bone2D children of node <name>. Cannot calculate bone length or angle reliably.` + `at: calculate_length_and_rotation (scene/2d/skeleton_2d.cpp:451)` + 附文 `GDScript backtrace … _build_skeleton (res://scripts/hero_rig.gd:139/141…)` | `HeroRig._build_skeleton` 骨架回退 | 與該場景實例化的 `HeroRig` 部件數同（`probe_modal_gate` 11 條）；**只要全部出自 `skeleton_2d.cpp:451` 即豁免，但必須計數** | 既有基線 |
+| **W3** | 退出期 `WARNING: N ObjectDB instances were leaked at exit` + `ERROR: N resources still in use at exit` | 引擎退出清理（本專案主要是 `Music` autoload 的 `crystal_cave.mp3` / `creepy_forest.ogg` 串流） | 幾乎每一支都有，常見 **6 leaked / 3 resources**（`probe_boot`、`--quit`、本目錄多數探針）；`probe_modal_gate` 3 resources | 既有基線 |
+| **W4** | `ERROR: N RID allocations of type '…' were leaked at exit` + `ERROR: Pages in use exist at exit in PagedAllocator…` | 引擎退出清理（只在 headless 關停時） | `probe_modal_gate`（`N13RendererDummy…MaterialStorage…` 各 1） | 既有基線 |
+| **W5** | `WARNING: A Thread object is being destroyed without its completion having been realized.` | **掛死探針**的退出期 | 本目錄探針不應出現 | **不豁免**：掛死本身是紅 |
+
+**不在白名單 → 出現即 FAIL**：`SCRIPT ERROR`、GDScript 解析／型別錯、`Unable to open file: res://.godot/imported/*.ctex`
+（匯入快取缺件是真錯 → 跑 `godot --headless --path . --import`）、`Drawing is only allowed inside NOTIFICATION_DRAW`、
+`Invalid access to property or key …`、`Invalid call. Nonexistent function …`。
+
+### 2.2 「什麼不算紅」（別誤判）
+
+- **W1~W4 的任何一條都不算紅**，只要條數與上表同級且出處列（`transform_2d.cpp:51` / `skeleton_2d.cpp:451` / 退出期）對得上。
+- **探針自報的 INFO / DBG 行不算紅**：`[HERO] INFO duplicate_sheets: 8 / 8 向`（R-2 待併回）、
+  `[SHEETS] INFO WOLF_ATTACK_TIME=0.6667s → 多停 0.250s`（debt-05）、
+  `[PROBE][DBG] cards raw visible=…`（`acceptance_probe`）都是**資訊列舉**，不計分。
+- **`probe_perf` 的絕對毫秒數會隨機器浮動**：判準是「與 `probe_perf.json` 的 median 偏離 < 50%（`DRIFT_FAIL_RATIO`）」
+  ＋ engine/renderer 名稱相同，不是比大小。
+- **`probe_forest_seed_coverage` 每次重寫 `forest_seed_coverage.json` 的 `generated_at`**：不是回歸漂移（見 §4）。
+- **`acceptance_probe` 的 2 個 `SKIP`**：headless 無法注入物理按鍵、48 波長跑不在單次 smoke 範圍，已附理由 → 合法。
+
+---
+
+## 3. 寫探針的六條硬規矩（踩過才知道）
+
+1. **`_init()` 裡查不到 autoload**：`-s` 模式下 `_init()` 早於引擎把 autoload 掛進 root。
+   一律 `func _init(): _run.call_deferred()`，在 `_run()` 裡才 `get_root().get_node_or_null("Fx")`。
+2. **`-s` 腳本裡不要靜態引用 autoload 識別字**（`Balance.` / `Fx.` / `Meta.` / `ThemeCatalog.` / `Equipment.`）：
+   探針腳本在 autoload 註冊前就被編譯 → `Compile Error: Identifier not found: Balance`，
+   連帶整支腳本 `Failed to load script`。改法：`var balance: Variant = get_root().get_node_or_null("Balance")`，
+   再 `.get("run_bonus")` / `.call("...")`；需要 class_name 腳本的靜態方法時用 `load("res://scripts/equipment.gd").call("roll", …)`。
+3. **同理不要靜態 `extends` 有 autoload 依賴的 `class_name` 腳本**（例：`extends Hero`）→ 一樣是 `Identifier not found`。
+   要拿 Hero 的行為又不想載 `main.tscn`（W1／W2）時，用**執行期** `load("res://scripts/hero.gd").new()`：
+   不進樹 → 不觸發 `_ready()`（不會建骨架）、不噴 W1／W2。
+4. **`Object.get_meta(key, null)` 在 key 不存在時會噴 `ERROR: The object does not have any 'meta' values with the key …`**。
+   一律先 `has_meta(key)` 再 `get_meta(key)`（`fx.gd` 的 `_flash_tween` 就是這樣修的）。
+5. **掃原始碼的斷言要先剝註釋再數**（`probe_flash` §7）：只數縮排 0 的頂層宣告（`probe_face_snapshot`）、
+   或逐行剝掉 `#…` 之後再 `find()`。否則文件註釋裡的 `Fx.flash_node(` 會被算成呼叫而假紅。
+6. **會改狀態的探針要自己歸零再重跑**：`Fx.reset_flash_throttle()`、`hud.set_pointer_override(pos, false)`、
+   `Engine.time_scale = 1.0`；`main.queue_free()` 後 `await process_frame` 再 `quit()`，否則退出期會多噴洩漏。
+
+---
+
+## 4. 黃金檔與 `--write` 注意事項
+
+| 檔 | 誰寫 | 何時寫 | 注意 |
+|---|---|---|---|
+| `forest_golden.json` | `probe_forest_seed` | 檔不存在、或 `-- --write` | 改了 `forest_map` 生成邏輯 → hash 變 = **回退判據**（ADR-005 I-21）；不是「重錄就好」 |
+| `face_snapshot.txt` | `probe_face_snapshot` | 檔不存在、或 `-- --write` | 只在**刻意擴充公開面**時重錄，且 diff 應為純新增（例：S0-05 `+7 / −0`、S0-14 `+3 / −0`）；提交訊息要寫「公開面新增 N 項」 |
+| `talent_panel_golden.json` | `probe_talent_panel` | 檔不存在、或 `-- --write` | 星盤 rect/digest；改排版才重錄 |
+| `probe_perf.json` | `probe_perf` | 檔不存在、或 `-- --write` | 換機器／換引擎版本後再重錄，並在提交訊息寫實測 median |
+| `forest_seed_coverage.json` | `probe_forest_seed_coverage` | **每次執行都寫**（含 `generated_at`） | 它只是**產物**不是黃金檔；跑完請 `git checkout -- tools/probes/forest_seed_coverage.json` 還原，避免把時間戳提交進去 |
+
+```bash
+# 重錄（先確認 diff 合理再提交）
+godot --headless --path . -s tools/probes/probe_face_snapshot.gd -- --write
+git diff --stat tools/probes/face_snapshot.txt
+# 重錄後一定要用「比對模式」再跑一次，必須 pass / fail=0
+godot --headless --path . -s tools/probes/probe_face_snapshot.gd
+```
+
+---
+
+## 5. 素材生成器重跑順序（**別顛倒**）
+
+`tools/gen_pixel_ui.py` 重跑時會**整體重寫** `assets/ui/manifest.json`（只寫它自己那 22 條），
+並把 `assets/ui/bar_fill_boss.png` 還原成舊色（`#7E6098`/`#46345C`）——誰單獨重跑它，
+**14 條元素圖標 manifest 條目與 Boss 血條改色會靜默丟失**。正確順序（後兩支冪等）：
+
+```bash
+python tools/gen_pixel_ui.py      # 1) 會覆寫 manifest + 還原 boss 血條舊色
+python tools/gen_ui_icons.py      # 2) 補回 7+7 元素圖標與其 manifest 條目
+python tools/recolor_boss_bar.py  # 3) 重新改色 boss 血條（#9A78B8 / #5B466F / #E89E7C）
+```
+
+新增／改動 `assets/**` 之後要跑一次匯入，否則執行期 `load()` 找不到 `.ctex`（見 §2.1 的 ctex 條目）：
+
+```bash
+godot --headless --path . --import
+```
+
+> 待辦（Sprint-2）：把 `gen_pixel_ui.py` 的 manifest 寫入改成**合併式**或加上「覆蓋額外條目」守衛，
+> 讓重跑順序不再需要人記。
+
+---
+
+## 6. 不在本目錄、但同一條回歸鏈上的探針
+
+| 探針 | 跑法 | 期望 | 備註 |
+|---|---|---|---|
+| `acceptance_probe` | `godot --headless --path . res://tools/acceptance_probe.tscn` | `[PROBE] === 結果: PASS=34 FAIL=0 SKIP=2 ===` | 真輸入事件 + 執行期物件狀態；S0-06 之後「卡片開著按 I/K 無效、按 1 選卡」也在裡面（+4 條） |
+| `forest_smoke` | `godot --headless --path . res://tools/forest_smoke.tscn` | `[SMOKE] checks=64 fails=0 ALL PASS` | 森林戰場回歸；帶 W1 ×16 |
+| `skill_cast_probe` | `godot --headless --path . res://tools/skill_cast_probe.tscn` | `q=true e=true r=true` | 技能施放回歸；帶 W1 ×16 |
+| 啟動自檢 | `godot --headless --path . --quit` | exit 0、`SCRIPT ERROR` = 0、無 `det == 0` | 只允許 W3（實測 6 leaked / 3 resources） |
+| 靜態審計 | `python tools/audit_project.py` | **孤立腳本 ≤ 1 且僅 `scripts/sprite_stack.gd`** | 該檔是主理人裁定保留的既有孤立腳本，不是新問題 |
+
+---
+
+*最後更新：Sprint-1 收尾（S0-03／S0-05／S0-14 落地後）。新增探針請同步更新 §1 表。*
