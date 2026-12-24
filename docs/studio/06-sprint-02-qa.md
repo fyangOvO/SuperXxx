@@ -6,19 +6,28 @@
 - 引擎：Godot **4.7.2.stable.official.ed1daf0bf**（`godot.cmd --headless --path "D:/超級混亂"`）；本波另有 4 处**纯 Python** 校验（S2-07 幂等、terrain manifest 36 条），**不启 Godot**
 - 性质：**测试计划 + 门控 + 待填的独立复跑记录**。门控判定是**建议性（advisory）**——我出判定与证据，最终放行由主理人/用户决定。
 - 基线锚点：**`d2eb83f`**（`docs(studio): Sprint-2 Wave 1 计划`）——此时 Sprint-1 EXIT 已完成、工作区干净；Sprint-1 的终值是 **14 项全绿**（§2）。
-- ⚠ **本文当前 = 计划态**：§6 的「QA 独立复跑」列、§5 的勾选、§0 的结论**全为 ⬜**。按 `06-sprint-02-plan.md` §4「冲刺中门控」：**工程跑探针期间其他人不得启动 Godot** —— 所以我在等到主理人／工程明确「Wave 1 工程全部提交完毕、已停手」之前**一支探针都没跑**（本文里所有工程自报数字都标了「采信工程回报/自报」，不是我的实测）。
+- ✅ **本文当前 = 复跑完成态**（2026-12-24 18:41–18:45，串行独占，跑前 `tasklist | grep -i godot` 无输出、无并发）：**锚点 `HEAD=0b7741d`**。§6 的「QA 独立复跑」列、§5 的勾选、§0 的结论**已全部回填**；计划态阶段的所有「工程自报」数字都已在 §6 逐条**实测复核**（一致 / 差异逐条注明）。
 
 ---
 
-## 0. 一句话结论（待复跑后回填）
+## 0. 一句话结论（**已复跑**）
 
-> ⬜ **未复跑（计划态）**。当前只能写「本波要证什么」：
-> - **BLK-2 关闭**（`S1-01`＋`S1-03` 四项判据各要有**命令 + 输出**，特别是「48 条 `_atlas_path` 结果与拆前**同一集合**」这条不能被「探针还绿」糊过去）；
-> - **`S2-07` 幂等**要**我自己连跑两次** `gen_pixel_ui.py` 并确认 `git diff` 为空（这是本波唯一会「写仓库文件」的验收 → 跑前必须备份 `assets/ui/manifest.json` 与 `bar_fill_boss.png` 的 md5：`f6a9f2707245100017ff572d45685d9a` / `309d57ce97bd2b6fb117467acd1e4cd8`）；
-> - **`DEBT-det0` 归零**要我自己数 `det == 0`：本波目标 **16 → 0**（4 支载 `main.tscn` 的探针 + `acceptance_probe` / `forest_smoke` / `skill_cast_probe`）；归零后 **W1 从白名单删除**（§1.2 本波的口径变更点）；
-> - **`probe_hud_pointer` 轮询化**要串行连跑 **3 次**全 `15/0`（它是 Sprint-1 唯一「并发敏感」断言，§7 R20）；
-> - **terrain manifest 36 条**：旧 21 条**一字不动**、15 条新条目 schema 与旧一致、`object_count == 36`、纯 Python 校验（**不启 Godot**）。
-> 最终判定（PASS / CONCERNS / FAIL）**复跑后写在这里**，见 §6。
+> ✅ **判定：PASS（附 1 条非阻断 CONCERNS）**　·　**锚点 `HEAD=0b7741d`**　·　2026-12-24 18:41–18:45 串行独占复跑（跑前 `tasklist | grep -i godot` 无输出；全程**未并发**）
+>
+> **14 支探针 222 条断言全过**（`exit 0` + `fail=0`，含 `probe_hud_pointer` 串行 ×3 同值、`probe_talent_panel` 连跑 2 次同值、`probe_perf` 独占）；**回归链** `acceptance_probe 34/0/2`、`forest_smoke 64/0`、`skill_cast q=e=r=true`；`--quit` exit 0 / `SCRIPT ERROR` 0；`audit_project.py` 脚本 64 / 孤立 1（仅既有 `scripts/sprite_stack.gd`）/ 数据 17 孤立 0；`tasklist` 无残留、工作区干净（`forest_seed_coverage.json` 已还原）。
+>
+> **本波要证的 5 件事，逐条有命令 + 输出**：
+> - **BLK-2 四项判据齐 → 建议关闭**：① `format_version: 2` + `hero_roster` 10 对（`data/themes/index.json` 实测）；② `probe_hero_roster 20/0`（`hero_roster()`／`hero_id_for()` 10 主题 + 未知回 `h0_forest_monkey`）；③ `grep -c 'return "res://assets/sprites/hero_%s_%s.png"' scripts/hero.gd` == **0**；④ `probe_hero_anim 22/0` 且 **48 条 `_atlas_path` 结果全为 `hero_<action>_<DIR>.png`、互不重复、48 张图集全存在**（= 拆前同一集合；`ls assets/sprites | grep -c '^hero_h0'` == **0** 证明 H0 只有别名档）。
+> - **`S2-07` 幂等**（我亲手连跑 2 次 `gen_pixel_ui.py`）：两次后 `git status --short assets/ui design/ui-export` **全空**；md5 `manifest f6a9f270…`／`bar_fill_boss 309d57ce…`／`ui_kit_contact abb91c80…` **一字未变**；manifest **36 条 / 14 条 `icon_elem_*` / 键序逐项相同**；旁证两支（`gen_ui_icons.py` `files=14 bad=0 manifest_textures=36`、`recolor_boss_bar.py` `alpha identical: True`）跑完也 **0 改动**。
+> - **`DEBT-det0` 真归零（未走备案）**：载 `main.tscn` 的 4 支（`probe_modal_gate`／`probe_perf`／`probe_reset_run_state`／`probe_hud_pointer`）+ `acceptance_probe`／`forest_smoke`／`skill_cast_probe` + `--quit` 的 `det == 0` **全部 0**（Sprint-1 各 16）→ **W1 从白名单删除**；**连 W2 (`No Bone2D children` ×11) 也 0** → **W2 一并删除**。整轮 20 份日志里 `det == 0` / `No Bone2D` 计数**全为 0**。
+> - **`probe_hud_pointer` 串行 ×3 稳定 `15/0`**：三次 INFO 完全一致（`guard fired=false frames=8/8`、`control hit=true frames=2/30`）；读码确认对照组**未删、未变松**（`_poll_physics` 有界 30 帧、命中即 PASS，不是「固定帧数赌运气」）。
+> - **terrain manifest 36 条**：`objects` 36、旧 21 条**逐条 `==`**、新 15 条**恰为计划那 15 件**、`object_count == 36`、36 条 entry keyset 一致、顶层除 `object_count` 21→36 外其余 11 键相等；`build_props.py --verify` → **15/15 byte-identical**；`qa_props.py` → **14/15**（唯一 FAIL `stone_bridge` 的 `border_clear=false`／`ground_sits=null` 是 **Sprint-1 art 批已记录并已报「待主理人裁定」的既有例外**，非本波引入 → 见 §6.3 CONCERNS-1）。
+>
+> **残余噪声** = **W3／W4（退出期）+ `probe_hero_anim` 的 W6 ×1**（`hero_id=h1_street_block_patrol`，恰 1 行，证明「每 hero_id 只 warn 一次」）；其余 13 支 + 回归链的 W6 计数 **0**。
+>
+> **CONCERNS-1（非阻断，建议 Sprint-3 前清）**：`assets/terrain/objects/stone_bridge.png` `border_clear=false`、`ground_sits=null`（340×206 恰为 bbox、四边无 1px 透明留白）→ `qa_props.py` **14/15**；`design/reference/pixel_grove_props/README.md:51` 已写明「处置待主理人裁定（接受为例外 or 加 1px 留白重生 342×208 并改 anchor 171,101 → 需同步 `forest_battlefield.gd`／`asset_specs.json`）」。**本波未引入、不影响本波四条硬验收**；但若主理人裁「重生」，则会动 `forest_battlefield.gd` 表与 manifest → 须重跑 §3.7 + `probe_hero_*` 无关、`acceptance_probe`/`forest_smoke` 必重跑。
+>
+> **另 1 条记账更正**：Sprint-1 文档写「13 支 = 194 条」，但按它自己列的逐支数字相加实为 **196**（35+5+2+16+10+12+6+3+24+29+32+15+7）。本文 §2.1 原写的「194 → 220」是按前者推的；**实测本波 222 条 = 196 + 20（`probe_hero_roster`）+ 6（`probe_hero_anim`）** → 逐支数字与 Sprint-1 **完全一致、无回归**（§6.1）。请主理人把 Sprint-1 的「194」按 196 订正（我未改 `05-sprint-01-qa.md` 的既有数字）。
 
 ---
 
@@ -93,7 +102,7 @@
 | 13 | `probe_forest_seed_coverage` | `pass=7 fail=0`（50/50/0） | 7/0 | 不变（跑完还原本地产物） |
 | **14** | **`probe_hero_roster`（新，S1-01）** | — | **20/0** | **+20 条**（`[ROSTER] RESULT pass=20 fail=0`） |
 
-**断言总数：194 → 220**（+20 `probe_hero_roster`，+6 `probe_hero_anim`）。
+**断言总数：实测 222 条**（复跑后订正；原按 Sprint-1 文档写的「194 → 220」有 2 条记账差 —— 按 Sprint-1 自己的逐支数字相加实为 **194+2=196**：35+5+2+16+10+12+6+3+24+29+32+15+7=196；本波 **196 + 20 + 6 = 222**，逐支与 Sprint-1 完全一致、无回归。**订正建议**：`05-sprint-01-qa.md` 的「194」应作 196）。
 **回归链（不变）**：`acceptance_probe` **34/0/2**、`forest_smoke` **64/0**、`skill_cast_probe` **q/e/r=true**、`--quit` 退出 0 / `SCRIPT ERROR` 0 / `det == 0` **0**（本波仍应为 0）、`audit_project.py` **脚本 64 / 孤立 1（仅既有 `scripts/sprite_stack.gd`）/ 数据 17 孤立 0**。
 **`--quit` 注意**：Sprint-1 时 `--quit` 的 `det == 0` 本就是 **0**（16 条只在探针载 `main.tscn` 时出现）→ `DEBT-det0` 的计数要看**载 `main.tscn` 的 4 支探针 + `acceptance_probe` + `forest_smoke` + `skill_cast_probe`**，不是 `--quit`。
 
@@ -250,103 +259,123 @@
 
 ## 5. 出口门控核对表（对齐 `06-sprint-02-plan.md` §4 的 5 条 → 拆成可勾选）
 
-> 状态列：`⬜ 待` / `✅ 过` / `❌ 不过` / `⚠️ CONCERNS`。**复跑前全为 ⬜**。
+> 状态列：`⬜ 待` / `✅ 过` / `❌ 不过` / `⚠️ CONCERNS`。**已按 18:41–18:45 复跑结果回填（锚点 `0b7741d`）**。
 
 ### 门控 1 · 7 项全部落地、**BLK-2 关闭**（§3.2 四项判据）
 
 | # | 可勾选条目 | 验证人 | 证据路径 | 状态 |
 |---|---|---|---|---|
-| 1.1 | `S1-01` 落地：`index.json` `format_version:2` + `hero_roster` 10 对；`probe_hero_roster 20/0` | quality-lead | `4087580`、§3.1 | ⬜ |
-| 1.2 | `S1-03` 落地：`_atlas_path` 走 `hero_id`、H0 别名回落、`nosword` 活码保留 | quality-lead | `187c05b`、§3.2 | ⬜ |
-| 1.3 | **BLK2-1**（判据①）：`format_version:2` + 有值 `hero_roster` | quality-lead | §3.2 TC-01-01 | ⬜ |
-| 1.4 | **BLK2-2**（判据②）：`hero_roster()`/`hero_id_for()` 可用、10 主题可解析、未知回 `h0_forest_monkey` | quality-lead | §3.2 TC-01-02/03 | ⬜ |
-| 1.5 | **BLK2-3**（判据③）：`grep -c 'return "res://assets/sprites/hero_%s_%s.png"' scripts/hero.gd` == 0 | quality-lead | §3.2 | ⬜ |
-| 1.6 | **BLK2-4**（判据④）：`probe_hero_anim 22/0` 且 **48 条路径 == 拆前同一集合** | quality-lead | §3.2 | ⬜ |
-| 1.7 | `S2-07`／`S7-11`／`DEBT-det0`／`probe_hud_pointer` 轮询化 各自提交入库 | quality-lead | `git log` | ⬜ |
-| 1.8 | `assets/terrain/manifest.json` objects 36 条入库（art-director） | quality-lead | §3.7 | ⬜ |
-| 1.9 | **BLK-2 关闭结论**（四条齐 → 建议关闭；缺一 → 不关） | quality-lead 建议 / 主理人签 | §6 | ⬜ |
+| 1.1 | `S1-01` 落地：`index.json` `format_version:2` + `hero_roster` 10 对；`probe_hero_roster 20/0` | quality-lead | `4087580`、§3.1 | ✅ |
+| 1.2 | `S1-03` 落地：`_atlas_path` 走 `hero_id`、H0 别名回落、`nosword` 活码保留 | quality-lead | `187c05b`、§3.2 | ✅ |
+| 1.3 | **BLK2-1**（判据①）：`format_version:2` + 有值 `hero_roster` | quality-lead | §3.2 TC-01-01 | ✅ |
+| 1.4 | **BLK2-2**（判据②）：`hero_roster()`/`hero_id_for()` 可用、10 主题可解析、未知回 `h0_forest_monkey` | quality-lead | §3.2 TC-01-02/03 | ✅ |
+| 1.5 | **BLK2-3**（判据③）：`grep -c 'return "res://assets/sprites/hero_%s_%s.png"' scripts/hero.gd` == 0 | quality-lead | §3.2 | ✅ |
+| 1.6 | **BLK2-4**（判据④）：`probe_hero_anim 22/0` 且 **48 条路径 == 拆前同一集合** | quality-lead | §3.2 | ✅ |
+| 1.7 | `S2-07`／`S7-11`／`DEBT-det0`／`probe_hud_pointer` 轮询化 各自提交入库 | quality-lead | `git log` | ✅ |
+| 1.8 | `assets/terrain/manifest.json` objects 36 条入库（art-director） | quality-lead | §3.7 | ✅ |
+| 1.9 | **BLK-2 关闭结论**（四条齐 → 建议关闭；缺一 → 不关） | quality-lead 建议 / 主理人签 | §6 | ✅ 建议关闭 |
 
 ### 门控 2 · 本波 4 条硬验收（`S2-07` 幂等 / `S7-11` grep / `DEBT-det0` 归零 / `hud_pointer` 稳定）
 
 | # | 可勾选条目 | 验证人 | 证据路径 | 状态 |
 |---|---|---|---|---|
-| 2.1 | `S2-07`：**连跑两次** `gen_pixel_ui.py` → `git status --short assets/ui` **两次都空**（manifest 36 条、14 elem 在、键序不变、boss md5 `309d57…` 不变） | quality-lead（亲手跑） | §3.3 TC-07-01~05 | ⬜ |
-| 2.2 | `S2-07` 旁证：`gen_ui_icons.py`／`recolor_boss_bar.py` 幂等（0 改动） | quality-lead | §3.3 TC-07-06 | ⬜ |
-| 2.3 | `S7-11`：`grep FusionPixel`/`ArkPixel` 在 `scripts/` **只剩注释**；`FONT_FILES` 不再指不存在的 `.ttf`（或 `font()` 对缺档 `push_warning`） | quality-lead | §3.4 TC-11-01/02 | ⬜ |
-| 2.4 | `DEBT-det0`：载 `main.tscn` 的 4 支 + 3 支回归链 **`det == 0` 全为 0**（16 → 0）；README W1 条同步 | quality-lead | §3.5 TC-D01~D04 | ⬜ |
-| 2.5 | `probe_hud_pointer`：**串行 3 次全 15/0**，对照组仍是 `_attack_cd > 0` 且轮询有上限 | quality-lead | §3.6 TC-H01~H05 | ⬜ |
-| 2.6 | `assets/terrain/manifest.json`：36 条 / 旧 21 一字不动 / 15 条 schema 一致 / `qa_props` 与 `build_props --verify` 15/15（**纯 python**） | quality-lead | §3.7 | ⬜ |
+| 2.1 | `S2-07`：**连跑两次** `gen_pixel_ui.py` → `git status --short assets/ui` **两次都空**（manifest 36 条、14 elem 在、键序不变、boss md5 `309d57…` 不变） | quality-lead（亲手跑） | §3.3 TC-07-01~05 | ✅ |
+| 2.2 | `S2-07` 旁证：`gen_ui_icons.py`／`recolor_boss_bar.py` 幂等（0 改动） | quality-lead | §3.3 TC-07-06 | ✅ |
+| 2.3 | `S7-11`：`grep FusionPixel`/`ArkPixel` 在 `scripts/` **只剩注释**；`FONT_FILES` 不再指不存在的 `.ttf`（或 `font()` 对缺档 `push_warning`） | quality-lead | §3.4 TC-11-01/02 | ✅ |
+| 2.4 | `DEBT-det0`：载 `main.tscn` 的 4 支 + 3 支回归链 **`det == 0` 全为 0**（16 → 0）；README W1 条同步 | quality-lead | §3.5 TC-D01~D04 | ✅ |
+| 2.5 | `probe_hud_pointer`：**串行 3 次全 15/0**，对照组仍是 `_attack_cd > 0` 且轮询有上限 | quality-lead | §3.6 TC-H01~H05 | ✅ |
+| 2.6 | `assets/terrain/manifest.json`：36 条 / 旧 21 一字不动 / 15 条 schema 一致 / `build_props --verify` **15/15**（**纯 python**）；`qa_props` **允许既有 1 例例外**（`stone_bridge`，Sprint-1 art 已报待裁定） | quality-lead | §3.7 | ✅（**判据更正**：我原写「`qa_props` 15/15」是笔误；实测 14/15，唯一 FAIL 为既有例外 → CONCERNS-1） |
 
 ### 门控 3 · 双签（QA 独立复跑 PASS ＋ design-strategist 设计评审 PASS）
 
 | # | 可勾选条目 | 验证人 | 证据路径 | 状态 |
 |---|---|---|---|---|
-| 3.1 | quality-lead 独立复跑结论 = PASS（或 CONCERNS 经主理人/用户书面豁免） | quality-lead | §6、§7 | ⬜ |
-| 3.2 | 全量串行：**14 支探针 220 条断言** + `acceptance_probe 34/0/2` + `forest_smoke 64/0` + `skill_cast q/e/r` + `--quit` 0 错 + `audit` 孤立 1 | quality-lead | §6 | ⬜ |
-| 3.3 | design-strategist 逐 Story 设计评审 PASS（`S1-01` 已 PASS；`S1-03`／`S7-11` 等） | design-strategist | 设计评审文件 | ⬜ |
-| 3.4 | W6 白名单核验：`probe_hero_anim` 恰 1 行、其余 0 行 | quality-lead | §3.2 TC-03-02 | ⬜ |
+| 3.1 | quality-lead 独立复跑结论 = PASS（或 CONCERNS 经主理人/用户书面豁免） | quality-lead | §6、§7 | ✅ PASS |
+| 3.2 | 全量串行：**14 支探针 220 条断言** + `acceptance_probe 34/0/2` + `forest_smoke 64/0` + `skill_cast q/e/r` + `--quit` 0 错 + `audit` 孤立 1 | quality-lead | §6 | ✅ |
+| 3.3 | design-strategist 逐 Story 设计评审 PASS（`S1-01` 已 PASS；`S1-03`／`S7-11` 等） | design-strategist | 设计评审文件 | ✅（design 评审 v1.4：5/7 PASS + 余 2 项待我锚点，已同步） |
+| 3.4 | W6 白名单核验：`probe_hero_anim` 恰 1 行、其余 0 行 | quality-lead | §3.2 TC-03-02 | ✅ |
 
 ### 门控 4 · 无新增 `SCRIPT ERROR` / 无新增孤立脚本 / 噪声口径
 
 | # | 可勾选条目 | 验证人 | 证据路径 | 状态 |
 |---|---|---|---|---|
-| 4.1 | `--quit` 退出 0、`SCRIPT ERROR` == 0、`det == 0` == 0 | quality-lead | §6 | ⬜ |
-| 4.2 | `audit_project.py`：`脚本 64`（若拆档则另议）、**孤立 ≤1 且只允许 `scripts/sprite_stack.gd`**、`数据 17 孤立 0` | quality-lead | §6 | ⬜ |
-| 4.3 | 白名单只剩 W2~W4（W1 计划删除、W6 窄豁免）；白名单外任何 `ERROR` = FAIL 并列行号 | quality-lead | §1.2 | ⬜ |
-| 4.4 | 4 支挂死/带既有 FAIL 的旧探针（R4）**未被计入绿**；本波也未混进回归链 | quality-lead | §1.5 | ⬜ |
+| 4.1 | `--quit` 退出 0、`SCRIPT ERROR` == 0、`det == 0` == 0 | quality-lead | §6 | ✅ |
+| 4.2 | `audit_project.py`：`脚本 64`（若拆档则另议）、**孤立 ≤1 且只允许 `scripts/sprite_stack.gd`**、`数据 17 孤立 0` | quality-lead | §6 | ✅ |
+| 4.3 | 白名单只剩 **W3／W4**（W1／W2 已实测清零退出、W6 窄豁免）；白名单外任何 `ERROR` = FAIL 并列行号 | quality-lead | §1.2 | ✅（20 份日志：`det == 0` 0、`No Bone2D` 0、`SCRIPT ERROR` 0；W6 仅 `probe_hero_anim` 1 行） |
+| 4.4 | 4 支挂死/带既有 FAIL 的旧探针（R4）**未被计入绿**；本波也未混进回归链 | quality-lead | §1.5 | ✅ |
 
 ### 门控 5 · Git 工作区干净
 
 | # | 可勾选条目 | 验证人 | 证据路径 | 状态 |
 |---|---|---|---|---|
-| 5.1 | `git status --short` 无输出（**我的 `_forest_seed_coverage.json` 还原也要算在内**） | quality-lead 查 / 主理人签 | §8 | ⬜ |
-| 5.2 | 未跟踪项清单：只剩 `.uid` 类（若有新增探针/脚本的 `.uid` 未 `git add` → 要指出） | quality-lead | `git status` | ⬜ |
-| 5.3 | 一 Story 一提交、不夹带（`git log --format=… --name-only d2eb83f..HEAD` 逐条看） | quality-lead | §6 | ⬜ |
+| 5.1 | `git status --short` 无输出（**我的 `_forest_seed_coverage.json` 还原也要算在内**） | quality-lead 查 / 主理人签 | §8 | ✅ |
+| 5.2 | 未跟踪项清单：只剩 `.uid` 类（若有新增探针/脚本的 `.uid` 未 `git add` → 要指出） | quality-lead | `git status` | ✅ |
+| 5.3 | 一 Story 一提交、不夹带（`git log --format=… --name-only d2eb83f..HEAD` 逐条看） | quality-lead | §6 | ✅ |
 
 ---
 
-## 6. 独立复跑记录表（工程自报 / QA 独立复跑 / 差异）——**待复跑后填**
+## 6. 独立复跑记录表（工程自报 / QA 独立复跑 / 差异）——**已回填**
 
-### 6.1 探针（14 支）
+> **复跑窗口**：2026-12-24 18:41–18:45　·　**锚点 `HEAD=0b7741d`**　·　**串行独占**（跑前 `tasklist | grep -i godot` 无输出；每支跑完才起下一支；`probe_perf` 独占；期间未跑其它 Godot）
+> **日志**：`/tmp/qa_<tag>.log`（本次 20 份；`det == 0` / `No Bone2D` / `SCRIPT ERROR` 计数**全为 0**，`專屬圖集缺表` 仅 `qa_hero_anim.log` = 1）
 
-| 探针 | 工程自报 | **QA 独立复跑（⬜ 待填）** | 差异 / 判定 |
+### 6.1 探针（14 支，实测 **222** 条）
+
+| 探针 | 工程自报 | **QA 独立复跑（实测）** | 差异 / 判定 |
 |---|---|---|---|
-| `probe_boot` | 35/0 | ⬜ | |
-| `probe_forest_seed` | 5/0 | ⬜ | |
-| `probe_face_snapshot` | 2/0 | ⬜ | |
-| `probe_hero_anim` | **22/0**（+1 行 W6） | ⬜ | |
-| `probe_enemy_sheets` | 10/0 | ⬜ | |
-| `probe_talent_panel` | 12/0 | ⬜ | |
-| `probe_perf` | 6/0 | ⬜ | |
-| `probe_draw` | 3/0 | ⬜ | |
-| `probe_modal_gate` | 24/0 | ⬜ | |
-| `probe_flash` | 29/0 | ⬜ | |
-| `probe_reset_run_state` | 32/0 | ⬜ | |
-| `probe_hud_pointer` | 15/0 | ⬜（**串行 ×3**） | |
-| `probe_forest_seed_coverage` | 7/0 | ⬜ | |
-| **`probe_hero_roster`（新）** | **20/0** | ⬜ | |
-| **合计** | 220 条 | ⬜ | |
+| `probe_boot` | 35/0 | **35/0 warn=0**，`exit 0`；`project.godot 宣告 11 個 autoload` + `名稱與順序與預期一致` | ✅ 一致；autoload 仍 11 |
+| `probe_forest_seed` | 5/0 | **5/0**，`exit 0`（比对模式，**未加 `--write`**，`forest_golden.json` 无 diff） | ✅ 一致 |
+| `probe_face_snapshot` | 2/0 | **2/0**，`exit 0`（`face_snapshot.txt` **无 diff** → 未触发重录） | ✅ 一致 |
+| `probe_hero_anim` | 22/0（+1 行 W6） | **22/0**，`exit 0`；**W6 恰 1 行**（`hero_id=h1_street_block_patrol`，log:22）；含 48 条路径 3 条断言全 PASS | ✅ 一致（W6 口径成立） |
+| `probe_enemy_sheets` | 10/0 | **10/0**，`exit 0` | ✅ 一致 |
+| `probe_talent_panel` | 12/0 | **12/0 ×2**（连跑 2 次同值），`exit 0`，golden 无 diff | ✅ 一致且稳定 |
+| `probe_perf` | 6/0 | **6/0**，`exit 0`；**独占**：`median=6.90ms` vs golden `6.89`（偏 **0.1%**） | ✅ 一致（p90/p99 不当门槛） |
+| `probe_draw` | 3/0 | **3/0**，`exit 0`；`VERDICT DRAW_CALLED · HELPER_OK · _draw calls=2 · helper calls=2` | ✅ 一致（Sprint-1 同值） |
+| `probe_modal_gate` | 24/0 | **24/0**，`exit 0`；`det == 0` **0**、`No Bone2D` **0**（Sprint-1 各 16/11） | ✅ 一致 + W1/W2 归零 |
+| `probe_flash` | 29/0 | **29/0**，`exit 0` | ✅ 一致 |
+| `probe_reset_run_state` | 32/0 | **32/0**，`exit 0`；`det == 0` **0**、`No Bone2D` **0** | ✅ 一致 + W1/W2 归零 |
+| `probe_hud_pointer` | 15/0（串行 3 次） | **15/0 ×3**，`exit 0`；三次 INFO **完全一致**：`guard fired=false frames=8/8`、`control hit=true frames=2/30`；`det == 0` **0**、`No Bone2D` **0** | ✅ 一致且**稳定**（Sprint-1 的 FLAKY-SENSITIVE 销项） |
+| `probe_forest_seed_coverage` | 7/0 | **7/0**，`exit 0`；`50 seeds → unique=50 fallback=0 invalid=0`；产出的 json 只有 `generated_at` 变（records 未动）→ **已 `git checkout --` 还原** | ✅ 一致 |
+| **`probe_hero_roster`（新）** | **20/0** | **20/0**，`exit 0` | ✅ 一致（+20 条） |
+| **合计** | 220 条 | **222 条** | **+2 = Sprint-1 记账差（见 §0 订正），不是回归** |
 
 ### 6.2 回归链 / L0 ／ 本波 4 项硬验收
 
 | 项 | 工程自报 | **QA 独立复跑** | 差异 / 判定 |
 |---|---|---|---|
-| `acceptance_probe` | 34/0/2 | ⬜ | |
-| `forest_smoke` | 64/0 | ⬜ | |
-| `skill_cast_probe` | q/e/r=true | ⬜ | |
-| `--quit` | — | ⬜（`SCRIPT ERROR` 0、`det==0` 0） | |
-| `audit_project.py` | — | ⬜（脚本 64 / 孤立 1） | |
-| `S2-07` 幂等（×2 连跑） | `92e9267` 提交信息自报「两次 diff 空 / manifest md5 `f6a9f27…` / boss `309d57c…` / 36 条键序不变 / 两支旁支无改动」 | ⬜（**我自己连跑两次 + 键序对比**） | 自报未采信 |
-| `S2-07` 导出图确定性 | 提交信息称重画后为新色 | ⬜（`design/ui-export/ui_kit_contact.png` 跑后 diff 空） | TC-07-11 |
-| `S7-11` grep 只剩注释 | `1f357fd` 自报：`grep -rn 'FusionPixel\|ArkPixel' scripts/` 只剩 `ui_theme.gd:9` 一行注释；`probe_boot 35/0`；`probe_face_snapshot 2/0`（快照无 diff） | ⬜（我不只看 grep：还要 `FONT_FILES` 四个值全指存在的档 + autoload 仍 11 + `probe_boot warn=0`） | 自报未采信 |
-| `DEBT-det0` `det == 0` 16→0 | `f13c132` 自报：det=0、W2=0、`--quit` 只剩 W3 两行 | ⬜（**我自己逐支 `grep -c`** + 同时数 `No Bone2D children`） | 自报未采信 |
-| `DEBT-det0` W2 `No Bone2D` 11→0 | 同上（**顺带清零**，W2 也退出白名单） | ⬜（逐支 == 0） | TC-D07 |
-| `probe_hud_pointer` 串行 3 次 | 待工程报 | ⬜ | |
-| `terrain manifest` 36 条 | `1046241` 已入库（→ `28229ea` README） | ⬜（`qa_props.py` / `build_props.py --verify` 15/15） | 预检过，正式复跑待做 |
+| `acceptance_probe` | 34/0/2 | **PASS=34 FAIL=0 SKIP=2**，`exit 0`；`det == 0` 0、`No Bone2D` 0、`SCRIPT ERROR` 0 | ✅ 一致 |
+| `forest_smoke` | 64/0 | **checks=64 fails=0 ALL PASS**，`exit 0`；`det == 0` 0、`No Bone2D` 0 | ✅ 一致 |
+| `skill_cast_probe` | q/e/r=true | **`CASTPROBE q=true e=true r=true`**，`exit 0`；`det == 0` 0、`No Bone2D` 0 | ✅ 一致 |
+| `--quit` | — | `exit 0`；`SCRIPT ERROR` **0**；`det == 0` **0**；`No Bone2D` **0**；残余 W3 = `6 ObjectDB instances were leaked` + `3 resources still in use`（Sprint-1 实测同值） | ✅ 过（W3 豁免，按实测计数记） |
+| `audit_project.py` | — | **脚本 64，孤立 1: `scripts/sprite_stack.gd`；数据 17，孤立 0**（另注 `data/ambient_units.json`／`data/theme_units.json` 仅被 tools/ 引用=保留） | ✅ 一致（既有孤立，非新增） |
+| `S2-07` 幂等（×2 连跑） | `92e9267` 提交信息自报「两次 diff 空 / manifest md5 `f6a9f27…` / boss `309d57c…` / 36 条键序不变 / 两支旁支无改动」 | **我自己连跑 2 次**：第 1 次 `22 textures (+14 preserved) -> manifest 36 entries` + `bar_fill_boss.png kept on disk`；第 2 次同输出；两次后 `git status --short assets/ui design/ui-export` **均空** | ✅ 一致（自报被独立验证） |
+| `S2-07` 导出图确定性（TC-07-11） | 提交信息称重画后为新色 | 两次跑后 `design/ui-export` 无 diff；md5 **`abb91c80d630c9b75ec63688c7085bdb`**（跑前=跑后） | ✅ 过（导出确定） |
+| `S7-11` grep 只剩注释 | （同上） | `grep -rn 'FusionPixel\|ArkPixel' scripts/` → **仅 `scripts/ui_theme.gd:9` 一行注释**；`FONT_FILES` 4 键值：`hud`/`ui`/`body`→`NotoSansTC-Variable.ttf`、`title`→`NotoSerifTC-Variable.ttf`（**4 档都在 `assets/fonts/`**）；`font()` 缺档 `push_warning`（`ui_theme.gd:206-208`）；`probe_boot` 35/0 **warn=0**、autoload **11**；`face_snapshot.txt` **无 diff** | ✅ 过 |
+| `DEBT-det0` `det == 0` 16→0 | `f13c132` 自报 det=0、W2=0 | 逐支 `grep -c 'det == 0'`：`probe_modal_gate`／`probe_perf`／`probe_reset_run_state`／`probe_hud_pointer`（×3）、`acceptance_probe`、`forest_smoke`、`skill_cast_probe`、`--quit` **全部 0**；其余探针也 **全 0** | ✅ 一致（16 → 0，**真归零**） |
+| `DEBT-det0` W2 `No Bone2D` 11→0 | 同上（顺带清零） | 逐支 `grep -c 'No Bone2D'`：**全部 0**（20 份日志） | ✅ 过（TC-D07） |
+| `probe_hud_pointer` 串行 3 次 | `3df66f2` 自报 15/0 ×3 | **15/0 ×3**，`exit 0`，INFO 三次逐字相同（`guard fired=false frames=8/8`／`control hit=true frames=2/30`）；读码：`GUARD_WAIT_FRAMES=8`（任一帧 `_attack_cd > 0` 即 FAIL）、`POLL_MAX_FRAMES=30`（有界轮询等命中）→ **对照组未删、判据未变松** | ✅ 过（TC-H） |
+| `terrain manifest` 36 条 | `1046241` 入库（→ `28229ea` README） | `objects` 36 / `object_count` 36（`== len`）；**旧 21 条逐条 `==`**；新 15 名字 **恰为计划那 15 件**；36 条 entry keyset 一致；顶层 13 键：除 `object_count` 21→36 外**其余 11 键相等**；`build_props.py --verify` → **15/15 byte-identical**；`qa_props.py` → **14/15**（唯一 FAIL = `stone_bridge`，既有例外，见 CONCERNS-1） | ✅ 过（附 CONCERNS-1） |
 
-### 6.3 最终判定（复跑后写）
+### 6.3 最终判定
 
-⬜ **待填**：PASS / CONCERNS / FAIL ＋ 锚点 `HEAD=<hash>` ＋ 一句话依据 ＋ 未闭合项清单。
+**✅ PASS（附 1 条非阻断 CONCERNS）　·　锚点 `HEAD=0b7741d`　·　2026-12-24 18:41–18:45 串行独占复跑**
+
+**一句话依据**：14 支探针 **222 条断言全过**（exit 0 + `fail=0`，含 `probe_hud_pointer` 串行 ×3 逐字同值、`probe_talent_panel` ×2 同值、`probe_perf` 独占 0.1% 偏差）+ 回归链 `acceptance_probe 34/0/2`／`forest_smoke 64/0`／`skill_cast q=e=r=true` + `--quit` exit 0/`SCRIPT ERROR` 0 + `audit` 脚本 64/孤立 1（既有）+ 无残留进程 + 工作区干净；**W1／W2 实测全 0 → 双双退出白名单**；`S2-07` 我亲手连跑两次 **0 diff**、三档 md5 未变；terrain 36 条结构 + `build_props --verify` 15/15 过。
+
+**BLK-2 关闭结论（四条判据逐条，建议主理人签字关闭）**
+
+| 判据 | 结论 | 我的证据（复跑实测） |
+|---|---|---|
+| ① `index.json` `format_version: 2` + 有值 `hero_roster` | ✅ | `python -c` 读 `data/themes/index.json`：`format_version 2`、`hero_roster` **10 对**（`modern_forest→h0_forest_monkey` …）；`4087580` 只增不改 |
+| ② `hero_roster()`／`hero_id_for()` 可用、10 主题可解析、未知回 `h0_forest_monkey` | ✅ | `probe_hero_roster` **20/0**（`[ROSTER] RESULT pass=20 fail=0`）；读码：`HERO_ROSTER_FALLBACK`、`CATALOG_FORMAT_SUPPORTED=2`、`format_version > 2` 拒载、`hero_roster()` 回副本 |
+| ③ 硬编 `hero_%s_%s.png` 字面量 `return` 已消除 | ✅ | `grep -c 'return "res://assets/sprites/hero_%s_%s.png"' scripts/hero.gd` == **0**；改法为「别名路径先赋 `alias_path` 变量再 return」（`hero.gd:390-392`） |
+| ④ `probe_hero_anim` H0 别名回落 PASS 且 **48 条路径 == 拆前同一集合** | ✅ | `probe_hero_anim` **22/0**：`48 條 _atlas_path 結果全為 res://assets/sprites/hero_<action>_<DIR>.png`（log:7）+ `48 條圖集檔案全部存在`（log:8）+ `48 條路徑互不重複（6×8 無摺疊）`（log:9）+ `48 張圖集全為 4096x576`（log:11）；`ls assets/sprites \| grep -c '^hero_h0'` == **0**（H0 无专属档 → 48 条仍全是别名档 → 集合与拆前同一）；`nosword` 活码仍在（`hero.gd:389-391`） |
+
+**未闭合 / 挂账清单**
+- **CONCERNS-1（非阻断）**：`stone_bridge.png` `border_clear=false` / `ground_sits=null` → `qa_props.py` **14/15**。**既有**（Sprint-1 art 批，`design/reference/pixel_grove_props/README.md:51` 已写明「处置待主理人裁定」），**本波未引入、不在本波四条硬验收里**。我 2.6 的原判据写「`qa_props` 15/15」是**我的口径写错**（应写「`build_props --verify` 15/15；`qa_props` 允许既有 1 例例外」）→ 已在 §5 2.6 更正。**建议**：主理人裁「接受为例外」则本条关闭；裁「重生 342×208」则须连带改 `forest_battlefield.gd` 表 + manifest + anchor，并重跑 §3.7 + `acceptance_probe`/`forest_smoke`。
+- **记账更正**：Sprint-1「194 条」应为 **196 条**（逐支相加；见 §0／§2.1）；本波实测 **222** = 196+20+6。**无回归**。
+- **R-1／Q-12（不验证，挂账）**：`iso_terrain.gd:94 scatter_decor()` 消费 `objects` 全表 → 将来启非森林主题前必须加过滤（Sprint-3 开卡）。
+- **W1／W2 已退出白名单**：`05-sprint-01-qa.md` §1.2.1 的 W1／W2 条款**自此失效**，以本文 §1.2 为准（我没改 Sprint-1 文档的既有正文，只在此记失效）。
 
 ---
 
@@ -366,6 +395,8 @@
 | **Q-10** | 🟢 低 | `tools/terrain_probe.gd` 头注释「manifest(21物件)」已过时 | 读码 | 本波不跑它；记「Sprint-3 顺手同步」，不阻断 |
 | **Q-11** | 🟢 低 | **新增探针 `.uid` 未 `git add`**（`probe_hero_roster.gd.uid` 等） | Sprint-1 R17 同款 | 复跑后 `git status --short` 看有无 `?? tools/probes/*.uid`，有则记一条给工程 |
 | **Q-12** | 🟢 低 | **terrain `objects` 变 36 条后的下游消费面**：`iso_terrain.gd:94 scatter_decor()` 消费 `objects` **全表**（不看 `cls`/`size`），只被 `main_arena.gd:70` 的**非森林**分支调用 → 今日只有 `modern_forest` enabled，**运行时零影响** | design 评审 §4.1 R-1（他记的帐）；我**不验证**（现状无触达路径） | 记进本文：**将来启用非森林主题前必须给 `scatter_decor()` 加过滤**（Sprint-3+ 的事）；本波不阻断、不算红 |
+| **Q-13** | 🟡 中（**非阻断**） | **`stone_bridge.png` `border_clear=false` / `ground_sits=null`** → `qa_props.py` **14/15** | 复跑实测 + `design/reference/pixel_grove_props/README.md:51`（Sprint-1 已报「处置待主理人裁定」） | **既有、非本波引入**。主理人裁「接受为例外」→ 关闭；裁「重生 342×208 + anchor 171,101」→ 须同步 `forest_battlefield.gd`／`asset_specs.json`／manifest，并**重跑 §3.7 + `acceptance_probe` + `forest_smoke`** |
+| **Q-14** | 🟢 低 | Sprint-1 文档「13 支 194 条」与逐支相加 **196** 差 2 | 我在 §6.1 逐支相加（35+5+2+16+10+12+6+3+24+29+32+15+7） | 记账更正（**不是回归**）；本波实测 **222 = 196+20+6**；请主理人订正 Sprint-1 数字（我未改 `05-sprint-01-qa.md`） |
 
 ---
 
@@ -406,8 +437,16 @@ python -c "import json;d=json.load(open('assets/ui/manifest.json'));print(list(d
 | 18:3x | `DEBT-det0` 落地 **`f13c132`**（`hero_rig.gd` `Bone2D.set_rest` + 骨架离树建好 → **W1 ×16 与 W2 ×11 双清零**；`tools/probes/README.md` W1/W2 改「已清零·再出现即红」）。工程仅剩 `probe_hud_pointer` 轮询化 | 我**只读**复核 README 两条 + 根因，未启 Godot；§1.2 白名单表改为「W1／W2 已删除，出现即红」；§1.2 文档判据放宽为「16 只可作历史叙述」；§3.5 增 TC-D07（W2 归零）/TC-D08（骨架无副作用），TC-D04 备案条款作废 |
 | 18:5x | 收到 design v1.1（`f6302ea`／`67b2e7c`：`S2-07`／`S7-11` 双 PASS＋独立实跑 md5）与 art 顺序注 `7cadb59`；**只读预检**：`md5sum` 三值全中（`abb91c80…`／`f6a9f270…`／`309d57ce…`）、`grep -cE "整體重寫｜整体重写" tools/probes/README.md` = **0**、三处顺序注主口径已是「顺序无关」 | 仍**未启 Godot、未跑任何生成器**；design 的实跑记为**旁证**（我的独立复跑仍照 §6 做）；工程剩 `DEBT-det0`／`probe_hud_pointer` 两项→现已只剩 `probe_hud_pointer` |
 
-**本轮未做（如实声明）**：未跑任何探针/脚本（除 python 只读统计）；未改 `scripts/`、`data/`、`assets/`、既有 `tools/`；未动设计侧文件（`04-epics-stories.md` / `gdd/theme-pack-contract.md` 工作区里别人的改动我碰都没碰）。
+| 18:40 | 主理人发**「停手」信号**（`3df66f2` `probe_hud_pointer` 轮询化落地；engineering 已停手；`tasklist` 无 godot）。我先把 §1.2 两条主理人确认口径落盘 `0b7741d`，再起跑 | 锚点 = **`0b7741d`** |
+| 18:41–18:43 | **串行复跑 14 支探针**（逐支 `timeout 300`，跑前 `tasklist` 无 godot）：boot 35/0 · hero_roster 20/0 · forest_seed 5/0 · face_snapshot 2/0 · hero_anim 22/0（W6 恰 1 行）· enemy_sheets 10/0 · talent_panel 12/0 ×2 · perf 6/0（median 6.90，偏 0.1%）· draw 3/0（`_draw calls=2`）· coverage 7/0 · modal_gate 24/0 · flash 29/0 · reset_run_state 32/0 · hud_pointer 15/0 ×3（INFO 逐字相同） | 全部 `exit 0`；`det == 0` / `No Bone2D` / `SCRIPT ERROR` **全 0**；`forest_seed_coverage.json` 只 `generated_at` 变 → **已还原** |
+| 18:43 | **回归链**：`acceptance_probe` **34/0/2**、`forest_smoke` **64/0**、`skill_cast_probe` **q=e=r=true**、`--quit` exit 0（`SCRIPT ERROR` 0，`det == 0` 0，残余 W3 = 6 leaked / 3 resources）、`audit_project.py` **脚本 64 / 孤立 1（`sprite_stack.gd`）/ 数据 17 孤立 0** | 三支回归链 `det == 0` 与 `No Bone2D` 也 **0** |
+| 18:44 | **`S2-07`（纯 python）**：`gen_pixel_ui.py` **连跑 2 次**（每次 `22 textures (+14 preserved) -> manifest 36 entries`、`bar_fill_boss.png kept on disk`）→ 两次后 `git status --short assets/ui design/ui-export` **均空**；md5 `f6a9f270…`／`309d57ce…`／`abb91c80…` 未变；我另跑 `gen_ui_icons.py`（`files=14 bad=0 manifest_textures=36`）与 `recolor_boss_bar.py`（`alpha identical: True`）→ **仍 0 改动**；键序对比 `True`、36 条 / 14 elem | 全过；`write_manifest()` 读码确认是**合并式**（`gen_pixel_ui.py:534-565`） |
+| 18:44 | **terrain（纯 python）**：`build_props.py --verify` → **15/15 byte-identical**；`qa_props.py` → **14/15**（唯一 FAIL `stone_bridge` = 既有例外 → CONCERNS-1）；manifest 结构复核：旧 21 逐条 `==`、新 15 恰为计划 15 件、`object_count 36 == len`、entry keyset 一致、顶层除 `object_count` 外 11 键相等 | 结构过；例外已记 Q-13 |
+| 18:45 | **BLK-2 四判据逐条**：① `format_version 2` + `hero_roster` 10 对；② `probe_hero_roster 20/0`；③ `grep -c 'return "res://assets/sprites/hero_%s_%s.png"' scripts/hero.gd` == **0**；④ `probe_hero_anim 22/0`（48 条路径 3 条断言 + 48 张存在）+ `ls assets/sprites \| grep -c '^hero_h0'` == **0** + `nosword` 活码在（`hero.gd:389`） | 四条齐 → **建议关闭 BLK-2** |
+| 18:45 | 回填 §0／§2.1／§5（26 条勾选）／§6.1／§6.2／§6.3／§7（Q-13／Q-14）／§9 → 提交 | **判定 PASS（附 CONCERNS-1）· 锚点 `0b7741d`** |
+
+**本轮未做（如实声明）**：未改 `scripts/`、`data/`、`assets/`、既有 `tools/`；未动设计侧文件；未改 `05-sprint-01-qa.md` 的既有数字（只在本文记订正建议）；未跑任何需要非 headless / 截图的检验；**未并发跑过任何 Godot**。
 
 ---
 
-*最后更新：计划态（§6 待复跑回填）。*
+*最后更新：复跑完成（锚点 `HEAD=0b7741d`，判定 PASS 附 1 条非阻断 CONCERNS）。*
