@@ -35,7 +35,7 @@ godot.cmd --headless --path "D:/超級混亂" -s tools/probes/<probe>.gd ; echo 
 | `probe_perf.gd` | S0-11 | `[PERF] RESULT pass=6 fail=0` | `probe_perf.json`（median/mean/p90/p99/max ms、物件數、記憶體） | ✅ 有 |
 | `probe_draw.gd` | S0-12（G-1） | `[DRAW] VERDICT DRAW_CALLED · HELPER_OK …` + `[DRAW] RESULT pass=3 fail=0` | —（**自報判定**：`DRAW_CALLED` / `SKIP` / `HELPER_OK` / `HELPER_ERR`，不許偽綠） | — |
 | `probe_forest_seed_coverage.gd` | S0-13（G-11） | `[COV] RESULT pass=7 fail=0` | `forest_seed_coverage.json`（**每次重寫**，見 §4） | ❌（無條件寫） |
-| `probe_modal_gate.gd` | S0-06 | `[GATE] RESULT pass=22 fail=0` | — | — |
+| `probe_modal_gate.gd` | S0-06（+C-1：AC-UX-04 白名單 6 鍵） | `[GATE] RESULT pass=24 fail=0` | — | — |
 | `probe_flash.gd` | S0-05（E-10） | `[FLASH] RESULT pass=29 fail=0` | — | — |
 | `probe_reset_run_state.gd` | S0-03 | `[RESET] RESULT pass=32 fail=0` | — | — |
 | `probe_hud_pointer.gd` | S0-14（U-1） | `[HUD-PTR] RESULT pass=15 fail=0` | — | — |
@@ -86,10 +86,13 @@ godot.cmd --headless --path "D:/超級混亂" -s tools/probes/<probe>.gd ; echo 
   ＋ engine/renderer 名稱相同，不是比大小。
 - **`probe_forest_seed_coverage` 每次重寫 `forest_seed_coverage.json` 的 `generated_at`**：不是回歸漂移（見 §4）。
 - **`acceptance_probe` 的 2 個 `SKIP`**：headless 無法注入物理按鍵、48 波長跑不在單次 smoke 範圍，已附理由 → 合法。
+- **⚠ 禁止並發跑探針**：同一工作區同時跑兩支以上（或同一支跑兩份）會互搶 `.godot` 快取與 `forest_seed_coverage.json` 等會被重寫的產物。2026-12-24 實測：並發時 `probe_forest_seed_coverage` 只印到第 1 條 PASS 就 `exit 1`（無 FAIL 行）、`probe_hud_pointer` 的「對照組按左鍵」時序斷言偶發 14/1；**單獨串行**重跑（hud_pointer ×3、coverage ×1、整批 13 支 ×1）全綠。→ 一律**逐支串行**跑；並發造成的紅記 `FLAKY` 並以單跑復證，不得當成代碼回歸。
 
 ---
 
 ## 3. 寫探針的六條硬規矩（踩過才知道）
+
+> 第 7 條（2026-12-24 補）：**計時類斷言要容忍負載**——不要用固定幀數賭狀態（例如「等 N 幀後 `_attack_cd > 0`」），改用輪詢到上限或改斷言最終狀態；`probe_hud_pointer` 的對照組即屬對時序／負載敏感，Sprint-2 建議改寫。
 
 1. **`_init()` 裡查不到 autoload**：`-s` 模式下 `_init()` 早於引擎把 autoload 掛進 root。
    一律 `func _init(): _run.call_deferred()`，在 `_run()` 裡才 `get_root().get_node_or_null("Fx")`。
