@@ -49,7 +49,7 @@
 
 ## 2. EPIC-1 · 主題與英雄身分契約（ADR-002）
 
-**前置**：`S1-01` 是 **BLK-2** 的關閉者（不落地就不准進 H1 48 表）。**已落地**：`S1-01` `4087580`（`index.json` 頂層 `hero_roster` ＋ `ThemeCatalog.hero_roster()`／`hero_id_for()`／`current_hero_id()`）＋ `S1-03` `187c05b`（`hero.gd::_atlas_path()` 改走 `current_hero_id()`）→ **四項判據工程證據齊，最終關閉待 QA 獨立複跑**（見 §10 BLK-2 列、`06-sprint-02-design-review.md` §2）。
+**前置**：`S1-01` 是 **BLK-2** 的關閉者（不落地就不准進 H1 48 表）。**已落地**：`S1-01` `4087580`（`index.json` 頂層 `hero_roster` ＋ `ThemeCatalog.hero_roster()`／`hero_id_for()`／`current_hero_id()`）＋ `S1-03` `187c05b`（`hero.gd::_atlas_path()` 改走 `current_hero_id()`）→ **✅ BLK-2 已關閉（2026-12-24／25）**：四項判據設計口逐條核過 ＋ **QA 獨立複跑 PASS（錨點 `0b7741d`；`probe_hero_roster 20/0`、`probe_hero_anim 22/0`、grep 硬編 `return` == 0）** ＋ 主理人簽字（見 §10 BLK-2 列、`06-sprint-02-design-review.md` §7）。**H1 48 表解禁（本波不入庫）**。
 
 > **本輪新發現（art-director `04-asset-spec` §3.5，我已用 md5 復算確認）**：`hero_attack_<DIR>.png` 與 `hero_attack_wave_<DIR>.png` 的 **8 個方向逐位元組完全相同**（S 兩張的 8 幀 md5 都是 `[ecd26958, 066e23d6, b9c89feb, efa09dc8, b4bf32b6, efa09dc8, 066e23d6, ecd26958]`）→ 所謂「48 表」實際只有 **40 張唯一圖**，普攻與波攻共用同一套動畫；另 `attack` 是**回文 5 幀**（f0=f7、f1=f6、f2=f5，第 1 與第 8 幀＝idle 幀）。**處置待主理人拍板（art 的 R-2）**：(a) 併回 1 套（省 8 檔，`_atlas_texture()` 對 `attack_wave` 回退讀 `attack`，**成本 0.25 人日**）／(b) 重製 `attack_wave`。**在拍板前 `S0-08` 的 48 條路徑斷言照舊（48 條「邏輯路徑」不變），但探針要另出一行 `duplicate_sheets: 8`**，免得下一個人以為是 bug。
 
@@ -220,7 +220,7 @@
 | # | BLK | 量化關閉判據（做到才算關） | 誰做 | 目前狀態 |
 |---:|---|---|---|---|
 | **BLK-1** | 零自動化探針 → 41 條驗收跑不了 | ① 6 支探針齊（`probe_boot`／`probe_forest_seed`／`probe_hero_anim`／`probe_enemy_sheets`／`probe_talent_panel`／`probe_perf`）＋ `face_snapshot`；② 全部 `godot --headless --path . -s …` **退出碼 0**；③ `forest_golden.json` 已入庫；④ 一支 `tools/probes/README.md` 寫明每支的跑法與「綠」的定義 | engineering-lead | **進行中**：2／6 已跑通（`probe_boot` `pass=35 fail=0`；`probe_forest_seed` `pass=5 fail=0`） |
-| **BLK-2** | `hero_roster` 缺失 → 阻塞 H1 48 表入库 | ① `data/themes/index.json` 有 `hero_roster` 且 `format_version=2`；② `ThemeCatalog.hero_roster()`／`hero_id_for()` 可用；③ `hero.gd::_atlas_path()` **不再有硬編碼回傳**（`grep` 無 `return "res://assets/sprites/hero_%s_%s.png"`）；④ `probe_hero_anim` 對 H0 別名回落 PASS 且 48 條路徑等於拆前集合 | engineering-lead（程式）＋ art-director（`hero_id` 表確認） | **🟡 工程證據齊（`S1-01` `4087580`＋`S1-03` `187c05b`；四項判據由設計口逐條核過，見 `06-sprint-02-design-review.md`）；關閉條件：QA 獨立複跑通過後落 ✅** |
+| **BLK-2**（✅ **已關閉 2026-12-24／25**） | ~~`hero_roster` 缺失 → 阻塞 H1 48 表入库~~ | ① `data/themes/index.json` 有 `hero_roster` 且 `format_version=2`；② `ThemeCatalog.hero_roster()`／`hero_id_for()` 可用；③ `hero.gd::_atlas_path()` **不再有硬編碼回傳**（`grep` 無 `return "res://assets/sprites/hero_%s_%s.png"`）；④ `probe_hero_anim` 對 H0 別名回落 PASS 且 48 條路徑等於拆前集合 | engineering-lead（程式）＋ art-director（`hero_id` 表確認） | **✅ 已關閉**：四項判據**設計口逐條核過**（`06-sprint-02-design-review.md` §2／§3／§7）＋ **QA 獨立複跑 PASS（錨點 `0b7741d`，`06-sprint-02-qa.md` §6.3）**：① `format_version 2`＋`hero_roster` 10 對；② **`probe_hero_roster` 20/0**；③ **`grep -c` 硬編 `return` == 0**；④ **`probe_hero_anim` 22/0** 且 48 條路徑＝拆前同一集合（`ls assets/sprites ｜ grep -c '^hero_h0'` == 0）；＋ 主理人簽字。**→ H1 48 表解禁（本波不入庫）** |
 | ~~BLK-3~~ | ~~GDD 模態口徑矛盾~~ | **已關閉（2026-12-24 晚，engineering-lead 統一提交）**：① GDD §4.4 R-1／R-2 已落盤；② `04-ux-spec.md`（737 行）§3.1 `panel_shop` 命名裁定、§5.3 模態互斥矩陣、§8.5 U-1~U-9 工程對接清單已落盤；③ 兩份文件由設計口產出、依派工硬約束由工程統一 commit | design-strategist（內容）／engineering-lead（提交） | **✅ 已關**（殘留 1 格不阻斷：`03-accessibility-spec.md` §4 I-09 標題的「20 個」待 art-director 改為 **34**） |
 | ~~BLK-4~~ | ~~「點水晶」手勢~~ | **已關閉（2026-12-24 用戶裁定）**：`C` 鍵 ＋ HUD 水晶技能按鈕（同一 `crystal_active` 入口，`cast_from_click()` 保留但不綁滑鼠；`crystal_hit.gd` 不建） | 已落 ADR-006 §2 D-3／評審 §9.1 | **✅ 已關**（殘留 1 格：`03-accessibility-spec.md` §4 I-09 補 action `crystal_active`，不阻斷開發） |
 
@@ -236,7 +236,7 @@
 
 | Story／Story 群 | 等什麼 | 為什麼不能先做 |
 |---|---|---|
-| H1 48 表入库（任何相關 Story） | **BLK-2** | `_atlas_path` 硬編回傳（`hero.gd:351`）→ H1 來了一定覆蓋 H0；且沒有 `hero_id` 就沒有合法檔名 |
+| ~~H1 48 表入库（任何相關 Story）~~ **已解除（2026-12-24／25）** | ~~**BLK-2**~~ → **BLK-2 已關**（§10；QA `0b7741d`） | ~~`_atlas_path` 硬編回傳（`hero.gd:351`）→ H1 來了一定覆蓋 H0；且沒有 `hero_id` 就沒有合法檔名~~ → 現：`_atlas_path()` 走 `hero_id`（`S1-03` `187c05b`）、`hero_roster` 為單一事實源（`S1-01` `4087580`）。**解禁但本波不入庫**（`06-sprint-02-plan.md` §3.2），由 art-director 下一波開卡 |
 | `S3-09`（`talent_chart` 三檔拆分） | **G-1**（`S0-12`） | 方案未定就開工，可能整份重做（方案 A vs B 工作量差 ~50%） |
 | ~~`S4-04` ~ `S4-08`（M7 任何結算）~~ **已解鎖** | — | GDD §4.4 R-1 已收斂：結算寫在 `CrystalActive`，不碰排程，口徑不再變 |
 | ~~`S4-12`（波間預選）、EPIC-5 全部~~ **已解鎖** | — | 同上（R-1 把商店移出強制隊列後，順序問題消失） |

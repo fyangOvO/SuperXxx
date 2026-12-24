@@ -5,7 +5,7 @@
 - 評審依據：`06-sprint-02-plan.md`、`04-epics-stories.md` 各卡 DoD、`01-design-baseline.md` §3.4.1（10 對凍結表）、`gdd/theme-pack-contract.md` §3.2／§3.3／§4.1、`adr/ADR-002` D-2／D-11、`01a-design-decisions.md` §六（**U7**）、`03-accessibility-spec.md` §4 `I-05`／`I-06`、`03-architecture-review.md` §8（BLK 表）
 - 評審範圍：**只問「設計對不對、有沒有越界」**；不評工時、不評程式品質、不重複 `06-sprint-02-qa.md` 的測試項
 - 本文件**不重複**計劃表的 Story 描述，只寫設計判定、證據與記錄項
-- **版本**：**v1.7（2026-12-24 夜，滾動）**—— **記主理人裁定**：V-9／V-10／V-11 記 **Sprint-3 文件清掃**（本波不開提交；V-9 的 `set_rest(bone.transform)` 列 Sprint-3 首個小卡）；白名單門控句採用 §9 措辭；`05-sprint-01-qa.md` §1.2.1 保持 Sprint-1 凍結。判定不變（7 PASS／0 待審）。<br>**v1.6（2026-12-24 夜，滾動）**—— 新增 **§10 `probe_hud_pointer` 輪詢化（`3df66f2`）PASS**：`_poll_physics()` 有界輪詢取代「等固定幀」，**守衛半由「只看第 3 幀」升級為「8 幀逐幀看」**、對照組 30 幀內命中，斷言仍 15 條、判據未軟化；記 **V-11**（README §3 標題「六條」vs 第 7 條）。**7 項全部審完：7 PASS／0 待審**，等 QA 回填後升 v2.0。<br>**v1.5（2026-12-24 夜，滾動）**—— 新增 **§9 `DEBT-det0`（`f13c132`）PASS**：根因 `Bone2D.rest` 零矩陣（16 骨⇄16 條）、修源頭未走白名單備案、W2 11 條一併清零；**確認基線收緊（W1／W2 退出白名單）**供 EXIT 門控；記 **V-9**（`rest` 寫法擴欄風險）、**V-10**（兩處探針註釋仍以「16 行常態」為前提）。§1 表 → **6 PASS／1 待審**。<br>**v1.4（2026-12-24 夜，滾動）**—— **V-8 閉合**：art-director 的微修已落 **`3f6f739`**（`design/assets-inventory.md:75` 生成器欄拆 `vfx-export` 四支／`ui-export` 兩張各自的生成器；次序聲明補「`ui_kit_contact.png` 隨 `gen_pixel_ui.py` 同批、`92e9267` 已刷新」）。我讀過整行 diff 並**訂正自己 v1.3 的一處錯**（`vfx-export` 的產出者是**四支**不是六支——`make_forest_pack_contact.py`／`make_wolf_contact_sheets.py` 寫到 `design/forest_enemies_gate`／`design/wolf_three_states_delivery`，不屬本列）。殘留 0、判定不變。<br>**v1.3**—— **補記 V-8**：`design/assets-inventory.md:75` 的**生成器欄**覆蓋不到 `design/ui-export/` 的兩張總覽圖（art-director 自查提出、**待主理人裁定**、非阻斷）；我已獨立核過行號／`git log`／md5，`S2-07` 判定**不變 PASS**。<br>**v1.2（2026-12-24 夜，滾動）**—— **V-7 閉合**：art-director 的 `6a2fb05` 已改 `a11y` **v1.3** §4 `I-05` 現況注／`art-bible` v2.3 G-8 落地注／`assets-inventory.md:75` 次序聲明，我逐檔核過（§6 V-7 閉合核對）；§8「掛在別人身上的待辦」清空。<br>**v1.1** —— 新增 **§5 `S2-07`（`92e9267`）PASS**（含**我獨立實跑三支生成器的冪等驗證**）與 **§6 `S7-11`（`1f357fd`）PASS**（含 U7 驗收逐條、V-7）；原 §5 BLK-2 → **§7**、原 §6 待審 → **§8**；§1 表更新為 **5 PASS／2 待審**。<br>**v1.0**（開卷）：`S1-01`（`4087580`）／`S1-03`（`187c05b`）／`terrain manifest`（`1046241`）PASS
+- **版本**：**v2.0 · 終稿（2026-12-24／25）**—— **7 項全 PASS ＋ QA 獨立複跑 PASS（錨點 `0b7741d`，14 支 222 條）**：§1 表「QA 獨立複跑」欄回填完成、**§7 BLK-2 由 🟡 改判 ✅ 已關閉**（四判據設計口核 ＋ QA 實測 ＋ 主理人簽字）、§11 寫**總結判定（建議放行）**；記入主理人裁定三條（CONCERNS-1 `stone_bridge` 既有書面例外接受關閉／Q-14 帳目訂正 194→196、本波 196+20+6=222 無回歸／Q-12 `scatter_decor` 留 Sprint-3 卡）。<br>**v1.7（2026-12-24 夜，滾動）**—— **記主理人裁定**：V-9／V-10／V-11 記 **Sprint-3 文件清掃**（本波不開提交；V-9 的 `set_rest(bone.transform)` 列 Sprint-3 首個小卡）；白名單門控句採用 §9 措辭；`05-sprint-01-qa.md` §1.2.1 保持 Sprint-1 凍結。判定不變（7 PASS／0 待審）。<br>**v1.6（2026-12-24 夜，滾動）**—— 新增 **§10 `probe_hud_pointer` 輪詢化（`3df66f2`）PASS**：`_poll_physics()` 有界輪詢取代「等固定幀」，**守衛半由「只看第 3 幀」升級為「8 幀逐幀看」**、對照組 30 幀內命中，斷言仍 15 條、判據未軟化；記 **V-11**（README §3 標題「六條」vs 第 7 條）。**7 項全部審完：7 PASS／0 待審**，等 QA 回填後升 v2.0。<br>**v1.5（2026-12-24 夜，滾動）**—— 新增 **§9 `DEBT-det0`（`f13c132`）PASS**：根因 `Bone2D.rest` 零矩陣（16 骨⇄16 條）、修源頭未走白名單備案、W2 11 條一併清零；**確認基線收緊（W1／W2 退出白名單）**供 EXIT 門控；記 **V-9**（`rest` 寫法擴欄風險）、**V-10**（兩處探針註釋仍以「16 行常態」為前提）。§1 表 → **6 PASS／1 待審**。<br>**v1.4（2026-12-24 夜，滾動）**—— **V-8 閉合**：art-director 的微修已落 **`3f6f739`**（`design/assets-inventory.md:75` 生成器欄拆 `vfx-export` 四支／`ui-export` 兩張各自的生成器；次序聲明補「`ui_kit_contact.png` 隨 `gen_pixel_ui.py` 同批、`92e9267` 已刷新」）。我讀過整行 diff 並**訂正自己 v1.3 的一處錯**（`vfx-export` 的產出者是**四支**不是六支——`make_forest_pack_contact.py`／`make_wolf_contact_sheets.py` 寫到 `design/forest_enemies_gate`／`design/wolf_three_states_delivery`，不屬本列）。殘留 0、判定不變。<br>**v1.3**—— **補記 V-8**：`design/assets-inventory.md:75` 的**生成器欄**覆蓋不到 `design/ui-export/` 的兩張總覽圖（art-director 自查提出、**待主理人裁定**、非阻斷）；我已獨立核過行號／`git log`／md5，`S2-07` 判定**不變 PASS**。<br>**v1.2（2026-12-24 夜，滾動）**—— **V-7 閉合**：art-director 的 `6a2fb05` 已改 `a11y` **v1.3** §4 `I-05` 現況注／`art-bible` v2.3 G-8 落地注／`assets-inventory.md:75` 次序聲明，我逐檔核過（§6 V-7 閉合核對）；§8「掛在別人身上的待辦」清空。<br>**v1.1** —— 新增 **§5 `S2-07`（`92e9267`）PASS**（含**我獨立實跑三支生成器的冪等驗證**）與 **§6 `S7-11`（`1f357fd`）PASS**（含 U7 驗收逐條、V-7）；原 §5 BLK-2 → **§7**、原 §6 待審 → **§8**；§1 表更新為 **5 PASS／2 待審**。<br>**v1.0**（開卷）：`S1-01`（`4087580`）／`S1-03`（`187c05b`）／`terrain manifest`（`1046241`）PASS
 
 ---
 
@@ -13,15 +13,23 @@
 
 | 順序 | 項 | 提交 | QA 獨立複跑 | 設計評審 | 一句話結論 |
 |---:|---|---|---|---|---|
-| 1 | `S1-01` `hero_roster[theme_id] → hero_id` | `4087580` | 待 | **PASS** | 10 對逐字、API 回副本、未知回落 H0、舊解析兼容（§2） |
-| 2 | `S1-03` `hero.gd::_atlas_path()` 走 `hero_id` | `187c05b` | 待 | **PASS** | `hero_id` 唯一來源為 `ThemeCatalog`、H0 別名回落、`nosword` 活碼保留（§3） |
-| 3 | `S2-07` `gen_pixel_ui.py` 合併式 manifest ＋ 覆蓋守衛 | `92e9267` | 待 | **PASS** | 合併式 manifest 保 14 條 `icon_elem_*`、boss 已改色則只補記錄不寫盤；我實跑三支連跑後 `assets/ui` 無 diff（§5） |
-| 4 | `S7-11` 字體檔對齊（裁定 ②／`U7`） | `1f357fd` | 待 | **PASS** | `FONT_FILES` 的 `hud`／`ui` 改指已入庫 Noto（與 `body`／`FONT_FALLBACK` 同檔）、`font()` 缺檔改 `push_warning`；autoload 仍 11（§6） |
-| 5 | `DEBT-det0` `det == 0` ×16 清查 | `f13c132` | 待 | **PASS** | 根因＝`Bone2D.rest` 零矩陣（**16 根骨 ⇄ 16 條**）；修源頭 `set_rest(位移)`＋骨架**離樹建好再入樹**（W2 11 條＝11 根非葉骨一併清零）；**W1／W2 退出白名單、再出現即紅**（§9） |
-| 6 | `probe_hud_pointer` 對照組輪詢化 | `3df66f2` | 待 | **PASS** | `_poll_physics()` 有界輪詢取代「等固定幀」；**守衛半反而變嚴**（8 幀逐幀看）、對照組 30 幀內命中；斷言仍 15 條、判據未軟化（§10） |
-| 7 | `terrain manifest` objects 21→36 | `1046241` | 待 | **PASS** | 舊 21 條 deep-equal、新 15 條 anchor 與 `forest_battlefield.gd` 逐條相符（§4） |
+| 1 | `S1-01` `hero_roster[theme_id] → hero_id` | `4087580` | **PASS**（`0b7741d`） | **PASS** | 10 對逐字、API 回副本、未知回落 H0、舊解析兼容（§2） |
+| 2 | `S1-03` `hero.gd::_atlas_path()` 走 `hero_id` | `187c05b` | **PASS**（`0b7741d`） | **PASS** | `hero_id` 唯一來源為 `ThemeCatalog`、H0 別名回落、`nosword` 活碼保留（§3） |
+| 3 | `S2-07` `gen_pixel_ui.py` 合併式 manifest ＋ 覆蓋守衛 | `92e9267` | **PASS**（`0b7741d`） | **PASS** | 合併式 manifest 保 14 條 `icon_elem_*`、boss 已改色則只補記錄不寫盤；我實跑三支連跑後 `assets/ui` 無 diff（§5） |
+| 4 | `S7-11` 字體檔對齊（裁定 ②／`U7`） | `1f357fd` | **PASS**（`0b7741d`） | **PASS** | `FONT_FILES` 的 `hud`／`ui` 改指已入庫 Noto（與 `body`／`FONT_FALLBACK` 同檔）、`font()` 缺檔改 `push_warning`；autoload 仍 11（§6） |
+| 5 | `DEBT-det0` `det == 0` ×16 清查 | `f13c132` | **PASS**（`0b7741d`） | **PASS** | 根因＝`Bone2D.rest` 零矩陣（**16 根骨 ⇄ 16 條**）；修源頭 `set_rest(位移)`＋骨架**離樹建好再入樹**（W2 11 條＝11 根非葉骨一併清零）；**W1／W2 退出白名單、再出現即紅**（§9） |
+| 6 | `probe_hud_pointer` 對照組輪詢化 | `3df66f2` | **PASS**（`0b7741d`） | **PASS** | `_poll_physics()` 有界輪詢取代「等固定幀」；**守衛半反而變嚴**（8 幀逐幀看）、對照組 30 幀內命中；斷言仍 15 條、判據未軟化（§10） |
+| 7 | `terrain manifest` objects 21→36 | `1046241` | **PASS**（`0b7741d`） | **PASS** | 舊 21 條 deep-equal、新 15 條 anchor 與 `forest_battlefield.gd` 逐條相符（§4） |
 
-**整體設計門控**：**滾動中——7 項全審完，全 PASS、無阻斷項、待審 0**。**白名單基線已收緊：W1／W2 退出（`DEBT-det0`），殘餘合法噪聲只剩 W3／W4 ＋ `probe_hero_anim` 的 W6 ×1**（§9 基線變化確認）。**等 QA 獨立複跑回填 §1「QA 獨立複跑」欄與 `06-sprint-02-qa.md` §6.3 錨點後，本文件升 v2.0 寫總結判定**；**BLK-2 的四項關閉判據工程證據已齊，最終關閉條件＝QA 獨立複跑通過**（§7）。
+**QC 回填（「QA 獨立複跑」欄七行同一次複跑：`06-sprint-02-qa.md` §6.3，錨點 `HEAD=0b7741d`，18:41–18:45 串行獨占，跑前無 godot 進程；QA 回填提交 `c5144b7`）**
+- ① **範圍與數字**：14 支探針 **222 條**斷言全過（exit 0 ＋ `fail=0`）；回歸鏈 `acceptance_probe 34/0/2`／`forest_smoke 64/0`／`skill_cast q=e=r=true`／`--quit` exit 0（`SCRIPT ERROR` 0、`det == 0` 0、殘餘 W3＝6 leaked／3 resources）；`audit` 腳本 64／孤立 1（既有 `scripts/sprite_stack.gd`）／資料 17 孤立 0；無殘留進程、工作區乾淨。
+- ② **`S2-07`（`92e9267`）**：QA 親手連跑 `gen_pixel_ui.py` ×2 → `assets/ui`／`design/ui-export` **0 diff**、md5 三值全中（`f6a9f270…`／`309d57ce…`／`abb91c80…`）→ 與我 v1.1 實跑（§5）**互證**；讀碼確認 `write_manifest()` 合併式（`gen_pixel_ui.py:534-565`）。
+- ③ **`DEBT-det0`（`f13c132`）**：QA 逐支 `grep -c` **實測 `det == 0` 全 0、`No Bone2D children` 全 0**（Sprint-1 為 16／11）→ **W1／W2 退出白名單成立**（§9）；骨架修復無副作用（`probe_hero_anim 22/0`、`probe_face_snapshot 2/0`、`probe_draw 3/0`、`probe_perf` median 6.90ms／偏 0.1%）。
+- ④ **`probe_hud_pointer`（`3df66f2`）**：QA **串行 ×3 全 15/0**、三次 INFO **逐字相同**（`guard fired=false frames=8/8`／`control hit=true frames=2/30`）；讀碼確認對照組未刪、未鬆（`GUARD_WAIT_FRAMES=8`／`POLL_MAX_FRAMES=30` 有界）。
+- ⑤ **`terrain`（`1046241`）**：QA 驗 manifest **36 條**結構 ＋ `build_props.py --verify` **15/15**；`qa_props.py` **14/15**，唯一 FAIL 是 `stone_bridge`（`border_clear=false`／`ground_sits=null`）→ **art 既有書面例外**（`design/reference/pixel_grove_props/README.md:51`「處置待主理人裁定」）→ **主理人裁定：接受為例外、本條關閉**（不影響本項 PASS，見 §4）。
+- ⑥ **錨點後只有 docs 提交**（`682e8d2`／`d306d38`／`c5144b7`；我核過 `git log --stat 0b7741d..HEAD`）→ 複跑結論**對 HEAD 仍成立**。
+
+**整體設計門控**：**✅ 通過（設計口簽核）**——7 項設計評審**全 PASS** ＋ QA 獨立複跑 **PASS（`0b7741d`）**、無未閉合阻斷項、**門控 3 雙簽達成**。**BLK-2 四判據全過 → ✅ 已關閉（§7）**；**H1 48 表解禁（本波不入庫）**。白名單已收緊：W1／W2 退出（§9），殘餘合法噪聲只剩 W3／W4 ＋ `probe_hero_anim` 的 W6 ×1。總結判定見 **§11**。
 
 ---
 
@@ -180,23 +188,29 @@
 
 ---
 
-## 7. BLK-2 關閉狀態（設計口記帳）
+## 7. BLK-2 關閉狀態（設計口記帳）：**✅ 已關閉（2026-12-24／25，錨點 `0b7741d`）**
 
-| 判據 | 證據 | 狀態 |
-|---|---|---|
-| ① `index.json` 有 `hero_roster` 且 `format_version=2` | `4087580`（`data/themes/index.json`） | ✅ |
-| ② `ThemeCatalog.hero_roster()`／`hero_id_for()` 可用 | `4087580`（`theme_catalog.gd:133-151`）；`probe_hero_roster` 20 條 | ✅（探針值採信工程回報） |
-| ③ `hero.gd::_atlas_path()` 無硬編碼直回 | `187c05b`（`hero.gd:392-394` 先賦值再 `return`；`grep -n 'return "res://assets/sprites/hero_%s_%s.png"' scripts/hero.gd` 應為 0） | ✅（讀碼確認結構，grep 可由 QA 復跑） |
-| ④ `probe_hero_anim` H0 別名回落 PASS 且 48 條路徑等於拆前集合 | `187c05b`（22/0，工程回報；48 條路徑段未改） | ✅（待 QA 復跑） |
+| 判據 | 設計口核（讀碼） | QA 獨立複跑（`06-sprint-02-qa.md` §6.3） | 狀態 |
+|---|---|---|---|
+| ① `index.json` 有 `hero_roster` 且 `format_version=2` | `4087580`（`data/themes/index.json`，10 對逐字對過 `01-design-baseline.md` §3.4.1） | `python -c` 讀檔：`format_version 2`、`hero_roster` **10 對**；`4087580` 只增不改 | ✅ |
+| ② `ThemeCatalog.hero_roster()`／`hero_id_for()` 可用（含未知回落 H0） | `4087580`（`theme_catalog.gd:133-151`；`HERO_ROSTER_FALLBACK = h0_forest_monkey`） | **`probe_hero_roster` 20/0**；讀碼：`CATALOG_FORMAT_SUPPORTED=2`、`format_version > 2` 拒載、`hero_roster()` 回副本 | ✅ |
+| ③ `hero.gd::_atlas_path()` 無硬編碼直回 | `187c05b`（`hero.gd:392-394` 先賦 `alias_path` 再 `return`） | **`grep -c 'return "res://assets/sprites/hero_%s_%s.png"' scripts/hero.gd` == 0** | ✅ |
+| ④ `probe_hero_anim` H0 別名回落 PASS 且 48 條路徑等於拆前集合 | `187c05b`（22/0，工程回報；路徑段未改） | **`probe_hero_anim` 22/0**：48 條路徑全為 `hero_<action>_<DIR>.png`、互不重複、48 張全在、全 4096×576；`ls assets/sprites ｜ grep -c '^hero_h0'` == **0** → 與拆前同一集合；`nosword` 活碼仍在（`hero.gd:389-391`） | ✅ |
 
-- **設計判定**：**四項判據工程證據齊**；`04-epics-stories.md` §10 與 `03-architecture-review.md` §8 的 BLK-2 已標為「🟡 工程證據齊，**最終關閉條件：QA 獨立複跑通過**」。
-- H1 48 表入库：**等 QA 複跑通過後解禁**（`06-sprint-02-plan.md` §3.2 註「本波不實際入庫，只解鎖」）。
+- **關閉判定**：四項判據**設計口逐條核過（讀碼）＋ QA 獨立複跑實測全過 ＋ 主理人簽字** → **BLK-2 ✅ 已關閉**。
+- **已同步**：`04-epics-stories.md` §10 BLK-2 列（🟡 → ✅）與 EPIC-1 前置；`03-architecture-review.md` §7 阻斷表 BLK-2 列與「放行判定」、§8.2「現在不要開」的 H1 48 表列。
+- **H1 48 表：解禁**（`06-sprint-02-plan.md` §3.2 註「本波不實際入庫，只解鎖」→ **本波不入庫、只解鎖**，由 art-director 下一波開卡）。
+- **W1／W2 白名單**：QA 實測 `det == 0` 與 `No Bone2D children` 全 0（Sprint-1 各 16／11）→ W1／W2 **確實退出白名單**（§9 基線變化確認**已被實測兌現**）。
 
 ---
 
-## 8. 待審（本文件滾動補）
+## 8. 待審（**0 項，已清空**；本節留作「此後還等什麼」的記錄）
 
-~~`DEBT-det0`（`det == 0` ×16 歸零或最小白名單）~~ → ✅ **已審 `f13c132`，PASS（§9）**；~~`probe_hud_pointer` 對照組輪詢化~~ → ✅ **已審 `3df66f2`，PASS（§10）**。**本文件「待審」清空：7 項全審完、7 PASS／0 待審。** 餘下的不是待審，是**待回填**：QA 獨立複跑逐支數字與 `06-sprint-02-qa.md` §6.3 錨點到了 → 回填 §1「QA 獨立複跑」欄、把 §7 BLK-2 由 🟡 改判、然後升 **v2.0** 寫總結判定。
+~~`DEBT-det0`（`det == 0` ×16 歸零或最小白名單）~~ → ✅ **已審 `f13c132`，PASS（§9）**；~~`probe_hud_pointer` 對照組輪詢化~~ → ✅ **已審 `3df66f2`，PASS（§10）**。**本文件「待審」清空：7 項全審完、7 PASS／0 待審。** ~~待回填：QA 獨立複跑逐支數字與 `06-sprint-02-qa.md` §6.3 錨點~~ → ✅ **已回填（錨點 `0b7741d`，QA `c5144b7`；§1 欄位 ＋ §7 BLK-2 改判 ＋ §11 總結判定）**。**本節此後無待辦。**
+
+**帳目訂正（主理人裁定採納，QA 提出）**：Sprint-1 的「**194 條**」逐支相加實為 **196 條**（差 2）；本波 **222 = 196 + 20（`probe_hero_roster`）+ 6（`probe_hero_anim` 16→22）**，逐支與 Sprint-1 完全一致 → **無回歸**。`05-sprint-01-qa.md` 不改（Sprint-1 凍結）；訂正記在 `06-sprint-02-qa.md` §0／§2.1／Q-14 與本節。**
+
+**Q-12／R-1（掛 Sprint-3 卡，主理人裁定）**：`iso_terrain.gd:94 scatter_decor()` 消費 `objects` 全表 → **啟用非森林主題前必須加過濾**（`06-sprint-02-qa.md` §7 Q-12；我 §4.1 R-1）。**本波不驗證**，但**必須在 Sprint-3 開卡**（否則第二個主題一開就散出森林道具）。
 
 **待辦（非本文件，掛在別人身上）**：~~四處「重跑順序注」→「順序無關」~~ **已完成（art-director `7cadb59`，3 檔 `11+/6−`）**：`design/assets-inventory.md` §2 注／`docs/studio/04-asset-spec.md` §5.3 注／`design/reference/2026-12-24_elem-icons/README.md` 統一改「**重跑（順序無關 · S2-07 `92e9267` 後）**」，含三支腳本職責 ＋ 驗收法（`git status --short assets/ui design/ui-export` 不應有改動），舊順序注保留為「**已作廢（S2-07 前）**」；art 自驗兩套順序（A：`pixel_ui→ui_icons→recolor`；B：`ui_icons→recolor→pixel_ui`）**278 檔 md5 全等、36 條 manifest 鍵序不變**（與我 §5 的獨立實跑一致）。
 - **第 4 處 `_archive/2026-12-25_boss-bar/MANIFEST.md`**：同步改了，但依倉庫 `.gitignore`（`:31`）**不入版本庫**——**主理人裁定①：保持 ignored、不 `git add -f`、不改 `.gitignore`**，僅本地盤更新。記在此免得下一個人對帳時以為漏提交。
@@ -257,3 +271,68 @@
 **順手記 V-11（極低，可選）**：`tools/probes/README.md:97` 標題仍寫「寫探針的**六條**硬規矩」，本節內已有第 7 條（blockquote，`:99-107`）→ 標題與內容差一。改標題為「七條」或把 blockquote 冠成「補記（第 7 條）」即可。**不阻斷**、不影響任何斷言與門控。
 
 **設計面結論**：① 這支的意義是**測試可信度**——`05-sprint-01-qa.md` §1 第 ② 條指它「對時序／負載敏感」，擱著就會在 Sprint-2 起任何 CPU 噪聲下假紅；現在「等待有上限、命中幀數可查」；② 守衛半由「只看一幀」升級為「8 幀逐幀看」，覆蓋面**變大**而非縮小——與 `DEBT-det0` 的白名單收緊（§9）同一個方向；③ 行為面零改動：只動 `tools/probes/` 兩檔，`scripts/`／`assets/`／`data/` **一字未改** → 無 gameplay 風險、無設計口需追認的行為變更。
+
+---
+
+## 11. 總結判定（v2.0 · 終稿）
+
+### 判定：**✅ PASS —— 設計口簽核通過，建議放行**
+
+| 維度 | 結論 |
+|---|---|
+| **設計評審** | **7／7 PASS**（§2～§10），無阻斷項、無待審 |
+| **QA 獨立複跑** | **PASS**，錨點 `HEAD=0b7741d`（14 支 **222 條**；附 1 條非阻斷 CONCERNS-1） |
+| **BLK-2** | **✅ 已關閉**（四判據：設計口逐條核 ＋ QA 實測 ＋ 主理人簽字）→ **H1 48 表解禁（本波不入庫）** |
+| **門控 3 雙簽** | 設計評審 PASS ＋ QA 複跑 PASS → **達成** |
+| **工作區** | 乾淨；錨點後只有 docs 提交（`682e8d2`／`d306d38`／`c5144b7`） |
+
+### 11.1 逐項一頁（7 項）
+
+| # | 項 | 提交 | 設計判 | QA 實測（`0b7741d`） | 一句話 |
+|---:|---|---|---|---|---|
+| 1 | `S1-01` `hero_roster` 單一事實源 | `4087580` | PASS | `probe_hero_roster 20/0` | 10 對逐字、回副本、未知回落 H0 |
+| 2 | `S1-03` `_atlas_path()` 走 `hero_id` | `187c05b` | PASS | `probe_hero_anim 22/0`；grep 硬編 `return` == 0 | 48 條路徑集合與拆前相同（互不重複、48 張全在，其中 8 對內容重複屬已知 R-2）、`nosword` 活碼保留 |
+| 3 | `S2-07` 合併式 manifest ＋ 覆蓋守衛 | `92e9267` | PASS | 親跑 ×2 → `assets/ui`／`design/ui-export` **0 diff**、md5 三值同 | 重跑安全由「人記」變「程式保證」 |
+| 4 | `S7-11` 字體層級對齊（裁定 ②／`U7`） | `1f357fd` | PASS | 四 key 全在庫、實跑零警告 | 降級寫明白三層到位；`I-05` v1.3 已對齊 |
+| 5 | `DEBT-det0` `det == 0` ×16 清查 | `f13c132` | PASS | `det == 0` **0**、`No Bone2D children` **0**（原 16／11） | 修源頭（`rest` 明寫）＋ **W1／W2 退出白名單** |
+| 6 | `probe_hud_pointer` 對照組輪詢化 | `3df66f2` | PASS | 串行 ×3 全 **15/0**、三次 INFO 逐字同 | 等待有界、**守衛半更嚴**、判據未鬆 |
+| 7 | `terrain manifest` objects 21→36 | `1046241` | PASS | manifest 36 條結構 ＋ `build_props --verify` **15/15**；`qa_props` 14/15（1 例既有例外） | 舊 21 條 deep-equal、新 15 條 anchor 逐條相符 |
+
+### 11.2 設計口最在意的三件事（這波到底換到了什麼）
+
+1. **單一事實源**——`hero_roster` 抬到 `data/themes/index.json` 頂層（`S1-01`），`hero.gd` 不再硬編字串（`S1-03`）：**「同一件事兩份資料」的孤島被拆掉**，H1 10 主題不再需要改程式。
+2. **重跑安全**——`S2-07` 合併式 manifest ＋ boss 已改色守衛 ＋ 順序無關實測：素材重跑從「靠人記順序」變成「程式保證」，且**我與 QA 各自獨立連跑兩次、`0 diff`、md5 三值相同**。
+3. **把盲區補上、把門檻抬高**——`S7-11` 把降級寫明白（三層）；`DEBT-det0` 不只砍 16 行噪音，而是**修源頭、讓白名單單邊收緊**（W1／W2 再出現即紅）——這比 Sprint-1 的門檻更嚴；`probe_hud_pointer` 讓「等待」有界而「判據」不變。
+
+### 11.3 記錄項去向（無一懸空）
+
+| 記錄 | 內容 | 去向 |
+|---|---|---|
+| V-1／V-2 | 卡面勘誤（`S1-01` 守門探針、`S1-02` 前置已完成） | ✅ 已當場改 `04-epics-stories.md` |
+| V-5 | `_atlas_cache` 舊 hero 不清 → 上界 | **Sprint-3**（上界調參卡，等 G-7 實測數字） |
+| V-6 | `keep_on_disk` 字面值可抽常量 | **Sprint-3**（低·可選） |
+| V-7 | `I-05` 現況注三處過期 | ✅ 已閉合（art `6a2fb05`，a11y **v1.3**） |
+| V-8 | `assets-inventory.md:75` 生成器欄 | ✅ 已閉合（art `3f6f739`） |
+| V-9 | `set_rest(位移)` 擴欄會靜默失真 | **Sprint-3 首個小卡**（改 `set_rest(bone.transform)`）——主理人裁定 |
+| V-10 | 兩處探針註釋仍以「16 行常態」為前提 | **Sprint-3 文件清掃**——主理人裁定 |
+| V-11 | README §3 標題「六條」vs 第 7 條 | **Sprint-3 文件清掃**——主理人裁定 |
+| Q-12／R-1 | `iso_terrain.gd:94 scatter_decor()` 消費 `objects` 全表 | **Sprint-3 開卡（優先）**：啟非森林主題前必須過濾——主理人裁定、本波不驗證 |
+| CONCERNS-1 | `stone_bridge` `qa_props` **14/15**（`border_clear=false`／`ground_sits=null`） | **art 既有書面例外**（`design/reference/pixel_grove_props/README.md:51`）→ **主理人裁定接受、本條關閉**；不進本波門控 |
+| Q-14 | Sprint-1「194」實為 **196**；本波 **222**＝196+20+6 | 已記 `06-sprint-02-qa.md` §0／§2.1 與本文件 §8；`05-sprint-01-qa.md` 凍結不改 |
+
+### 11.4 設計紅線掃描（四條全過）
+
+- **主導策略**：本波 7 項全屬治理／契約／工具面；唯一碰執行期的是 `f13c132`（補 `Bone2D.rest`，**無視覺、無行為變更**——`probe_perf` median 6.90ms 偏 0.1%、`probe_draw 3/0`、`probe_hero_anim 22/0`）→ **無**。
+- **經濟失衡**：未動經濟／掉落／進度曲線 → 不適用。
+- **認知過載**：未動版面／字級（`S7-11` 只改字體落點，`I-06` 的 ≥16 不變）→ **無**。
+- **支柱漂移**：`BLK-2` 關閉方向與 ADR-002（**一主題一英雄**／`hero_id` 唯一入口）一致；白名單收緊與「不拿白名單當藉口」一致 → **無漂移**。
+
+### 11.5 給主理人／用戶的三件事
+
+1. **放行**：門控 3 雙簽已達成 → 建議 `06-sprint-02-exit.md` 直接寫放行；**白名單門控句照 §9 措辭**（`det == 0` 與 `No Bone2D children` 必須為 0；白名單只剩 W3／W4 ＋ `probe_hero_anim` 的 W6×1；W1／W2／W5 任一即紅）。
+2. **BLK-2 簽字**：四判據齊（§7）→ 簽後解禁 **H1 48 表**（本波不入庫；art-director 已在待命核「H1 入庫解鎖」）。
+3. **Sprint-3 開卡建議（依優先序）**：① `scatter_decor()` 過濾（Q-12／R-1，**擋第二主題，最優先**）；② `_atlas_cache` 上界（V-5，待 G-7 實測）；③ 文件／代碼清掃小卡（V-6／V-9／V-10／V-11 可併一張）；④ 承接 Sprint-1 遺留（主理人已收）。
+
+---
+
+**設計口簽署**：文策淵（design-strategist）· 2026-12-24／25 · 本文件為**設計判定**，非測試執行報告（測試結論見 `06-sprint-02-qa.md` §6）。
