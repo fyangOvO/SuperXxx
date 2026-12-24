@@ -18,15 +18,17 @@
   "res://scripts/ui_transition.gd",
   "res://scripts/window_parker.gd"
  ],
- "scripts_total": 63,
- "dead_scripts": [],
+ "scripts_total": 64,
+ "dead_scripts": [
+  "scripts/sprite_stack.gd"
+ ],
  "data_total": 17,
  "dead_data": [],
  "tool_only_data": [
   "data/ambient_units.json",
   "data/theme_units.json"
  ],
- "assets_total": 3765,
+ "assets_total": 1747,
  "unused_assets": [
   "assets/_source/.gdignore",
   "assets/_source/_contact-battle.png",
@@ -1301,6 +1303,38 @@
   [
    "assets/fx/skills/unit_frost_ice_boss_nova.png",
    "assets/fx/skills/unit_frost_ice_crystal_active.png"
+  ],
+  [
+   "assets/sprites/hero_attack_E.png",
+   "assets/sprites/hero_attack_wave_E.png"
+  ],
+  [
+   "assets/sprites/hero_attack_N.png",
+   "assets/sprites/hero_attack_wave_N.png"
+  ],
+  [
+   "assets/sprites/hero_attack_NE.png",
+   "assets/sprites/hero_attack_wave_NE.png"
+  ],
+  [
+   "assets/sprites/hero_attack_NW.png",
+   "assets/sprites/hero_attack_wave_NW.png"
+  ],
+  [
+   "assets/sprites/hero_attack_S.png",
+   "assets/sprites/hero_attack_wave_S.png"
+  ],
+  [
+   "assets/sprites/hero_attack_SE.png",
+   "assets/sprites/hero_attack_wave_SE.png"
+  ],
+  [
+   "assets/sprites/hero_attack_SW.png",
+   "assets/sprites/hero_attack_wave_SW.png"
+  ],
+  [
+   "assets/sprites/hero_attack_W.png",
+   "assets/sprites/hero_attack_wave_W.png"
   ]
  ],
  "dynamic_lines": [
@@ -1319,6 +1353,10 @@
   {
    "file": "scripts/forest_battlefield.gd",
    "line": "var path := \"res://assets/terrain/\" + String(prop[\"file\"])"
+  },
+  {
+   "file": "scripts/hero.gd",
+   "line": "return \"res://assets/sprites/hero_%s_%s.png\" % [action, facing]"
   },
   {
    "file": "scripts/hero.gd",
@@ -1407,8 +1445,8 @@
    35704
   ],
   "assets/sprites": [
-   78476539,
-   78476539
+   33665082,
+   33665082
   ],
   "assets/terrain": [
    170570,

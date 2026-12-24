@@ -1,0 +1,27 @@
+{
+  "hero_id": "H1",
+  "theme_id": "modern_street",
+  "slug": "block_patrol",
+  "display_name": "街區巡防員／霓虹盾衛 (Block Patrol)",
+  "date": "2026-12-24",
+  "stage": "concept_pass",
+  "concept": {
+    "tool": "ImageGen",
+    "model": "hy-image-3.5",
+    "file": "H1_block_patrol.png",
+    "size": [2048, 2048],
+    "prompt_file": "prompt.md",
+    "qa": "PASS - single full-body 3/4 view, readable silhouette, palette matches art-direction.md street row, no text/watermark/UI"
+  },
+  "pixel_preview": {
+    "tool": "local PIL LANCZOS + 48-color median cut",
+    "files": ["_pixel_preview_128.png", "_pixel_preview_512.png"],
+    "status": "reference_only_not_for_assets"
+  },
+  "next": [
+    "當 PixelLab generations_today 恢復（每日北京 08:00 +5）或 retrodiffusion 新會話可用時，以 concept_image_url 呼叫 create_character(mode=pro 或 v3, size=128, 8dir)",
+    "8 向原畫 QA 通過後跑 tools/build_pixellab_hero_a0.py 泛化版產出 48 張 hero_<action>_<FACING>.png 入庫",
+    "在 design/art-asset-register.md 補登來源／生成 ID／授權"
+  ],
+  "license": "ImageGen 平台生成，商用條款依服務條款；僅作內部造型錨點，未進遊戲運行時"
+}

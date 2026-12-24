@@ -6,7 +6,7 @@ config_version=5
 config/name="Crystal Survivors"
 config/description="塔防 + 肉鴿：守護中心水晶，三幕倖存"
 run/main_scene="res://scenes/cover.tscn"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.7", "gl_compatibility")
 
 [autoload]
 

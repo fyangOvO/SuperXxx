@@ -32,6 +32,10 @@ const GEAR_VARIANT_CODES := {
 	"foot": ["", "ankleboot", "tallboot", "warboot", "warboot"],
 	"cape": ["", "cape", "cloak", "longrobe", "longrobe"],
 }
+## PixelLab A0 赤瞳战猴皮肤：整图自带金甲与长棍，停用旧英雄的武器／装扮覆盖层避免叠影。
+## 回退旧英雄时改为 false 并从 assets/sprites/_backup_hero_v1/ 还原 hero_* 贴图即可。
+const PIXELLAB_HERO_SKIN := true
+
 const MELEE_RANGE := 2.8
 const MELEE_ARC := deg_to_rad(115.0)
 const MELEE_MULTIPLIER := 1.6
@@ -343,6 +347,8 @@ func _has_atlas(action: String) -> bool:
 
 
 func _atlas_path(action: String, facing: String) -> String:
+	if PIXELLAB_HERO_SKIN:
+		return "res://assets/sprites/hero_%s_%s.png" % [action, facing]
 	## W1：只有裝備了武器(variant 非空)時 body 才用無劍底板 + 武器層；
 	## 無武器/武器層動作(attack_wave)回落原含劍版，避免空手。
 	if _weapon_variant != "" and WEAPON_ACTIONS.has(action):
@@ -390,6 +396,10 @@ func _refresh_weapon_overlay() -> void:
 	## 裝扮層刷新與武器層同步觸發（轉向 / 動作切換 / 換裝 / walk↔idle）。
 	## 即使沒裝武器（提前 return 前）也要刷裝扮，故放在最前。
 	_refresh_gear_overlays()
+	if PIXELLAB_HERO_SKIN:
+		_rig.set_weapon_overlay(null)
+		_weapon_overlay_tex = null
+		return
 	if _weapon_variant == "":
 		_rig.set_weapon_overlay(null)
 		_weapon_overlay_tex = null
@@ -405,6 +415,10 @@ func _refresh_gear_overlays() -> void:
 	## 按 loadout 的 8 槽裝備 + 當前動作/方向 + grade 基底索引，貼上對應覆蓋層。
 	## grade 0 → v1 既有 hero_gear_*_0118.png；grade 1..4 → gear_{slot}_{code}_*.png。
 	## 6 動作全有素材；裝備不存在或動作不在 GEAR_ACTIONS 時清空不疊。
+	if PIXELLAB_HERO_SKIN:
+		for slot_name in GEAR_SLOTS:
+			_rig.set_gear_overlay(slot_name, null, 1)
+		return
 	var action := _action if _action != "" else ("walk" if _was_moving else "idle")
 	for slot_name in GEAR_SLOTS:
 		var item: Dictionary = loadout.get(slot_name, {})

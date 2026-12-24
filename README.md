@@ -78,6 +78,7 @@ Godot 4.7 / GDScript 的 2D 等角（斜角 2.5D）守塔 × 生存肉鴿 demo�
 - 素材四類清單（運行時／來源／備用／可重建、動態路徑與授權缺口）：`design/assets-inventory.md`
 - 像素美術生成工具與交付流程：`design/pixel-art-tooling.md`
 - 主題版本與共用玩法架構：`design/theme-roadmap.md`
+- 每主題一英雄素材總計畫（10 名英雄名冊、規格、工具路由、優先佇列）：`design/theme-hero-asset-plan.md`；舊英雄 v1 與裝扮／武器覆蓋層已退役歸檔於 `_archive/2026-12-24_hero_v1_retire/`
 
 ## 狀態
 

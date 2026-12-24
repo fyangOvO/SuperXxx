@@ -18,6 +18,7 @@
 | [difficulty-curve-acceptance.md](difficulty-curve-acceptance.md) | 48 波理論威脅曲線＋三檔無保底／保底實測承壓（含 `difficulty-curve.json` 與 `difficulty-curve.svg`） |
 | [profiler-acceptance.md](profiler-acceptance.md) | Godot Performance 高波次效能量測與 P2 決策（含離屏／headless 原始 JSON 與 `profiler-curve.svg`） |
 | [theme-roadmap.md](theme-roadmap.md) | 主題版本 1.0–8.0 與共用玩法架構 |
+| [theme-hero-asset-plan.md](theme-hero-asset-plan.md) | **每主題一英雄**素材總計畫：10 名英雄名冊、交付規格、工具路由與優先佇列（2026-12-24 起為英雄素材權威） |
 
 ## 2. 系統設計（對應 `scripts/` 與 `data/`）
 

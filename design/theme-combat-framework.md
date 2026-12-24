@@ -1,5 +1,7 @@
 # 主題戰鬥框架（英雄／怪物／水晶／箭塔／士兵／元素）
 
+> **【已廢止／歷史快照 · 2026-12-24 · 用戶 C21 裁定】** §2 的第二套 7 平行主題（`ember_candle`／`void_cult`／`sunfire_host`／`frost_ice`／`blood_moon`／`venom_forest`）與 7 英雄 slug（`hero_swordswoman`／`hero_ember_knight`／`hero_void_mage`／`hero_sunfire_priest`／`hero_frost_hunter`／`hero_blood_warrior`／`hero_venom_ranger`）**全數作廢**，不得出現在任何美术文件名或清單。僅保留 11 特效槽、7 元素攻擊與 `ThemeCombat.grant_fx_id()` 映射作為 **VFX 相容層**，並對齊十界統一 `theme_id`（`modern_forest`／`modern_street`／`modern_corp`／`ancient`／`xuanhuan`／`magic`／`tech`／`demon`／`divine`／`chaos`）；詳見 [`docs/studio/gdd/theme-pack-contract.md`](../docs/studio/gdd/theme-pack-contract.md) §五／§六與 [`docs/studio/01a-design-decisions.md`](../docs/studio/01a-design-decisions.md) §1.1。
+
 > 狀態：**框架 + 素材 + 接入已完成**（2026-12-22）。先建框架，再生特效，最後接入口。
 > 資料源：`data/themes_combat.json` → `tools/build_theme_combat.mjs` → `data/theme_units.json` → `tools/export_pixelfx_skills.mjs`。
 > 查詢層：`scripts/theme_combat.gd`（autoload `ThemeCombat`）。
@@ -13,7 +15,7 @@
 - `ThemeCombat` 只回答「目前主題的某槽位特效 id」，未註冊回空字串，呼叫端保留舊行為。
 - 目前只有 `modern_forest` 启用（`enabled=true`）；其餘 6 主題為**預先建好的框架**，英雄素材尚未製作（`implemented=false`），但特效已提前生成。
 
-## 二、7 個主題與英雄
+## 二、7 個主題與英雄【已廢止／僅留 VFX 相容層，見頂部橫幅】
 
 | 主題 id | 顯示名 | 主色 / 焦點 | 英雄 | 狀態 |
 |---|---|---|---|---|
@@ -25,7 +27,7 @@
 | `blood_moon` | 血月緋紅 | 緋紅 / 暗紫 | 血月戰士 `hero_blood_warrior` | 框架預置 |
 | `venom_forest` | 毒林秘境 | 毒酸綠 / 毒紫 | 毒林遊俠 `hero_venom_ranger` | 框架預置 |
 
-每個英雄綁 3 條技能線 `lines = [近戰, 彈道, 大招]`，由 `SkillRuntime.hero_line(slot_index)` 讀取；未實作的英雄回退目前已實作的女劍士配置，不會破壞現有玩法。
+**【以下 7 英雄名冊已作廢（C21），不得出現在任何美術文件名／清單】** 每個英雄綁 3 條技能線 `lines = [近戰, 彈道, 大招]`，由 `SkillRuntime.hero_line(slot_index)` 讀取；未實作的英雄回退目前已實作的女劍士配置，不會破壞現有玩法。
 
 ## 三、11 個特效槽位（每主題各一份）
 

@@ -1,5 +1,7 @@
 # 開發計劃
 
+> **【已廢止／歷史快照 · 2026-12-24】** 文首「狀態校正（2026-12-23）」未含 H0 赤瞳戰猴入庫、`PIXELLAB_HERO_SKIN := true` 與 v1 8 槽換裝退役；§72「主線英雄和塔／兵營／升級／裝備規則共用；第一版只保證主線英雄可玩」**已廢止**（U1 每主題一英雄）；§18／§40／§51 的 gear overlay 與「主線英雄」用語待對齊；§157「6 種波間事件」實測 `scripts/events.gd` 為 **8 則**；M7「點水晶 → 5 選單」已由 U4「波間預選單槽快捷鍵」取代。現行設計以 [`docs/studio/01-design-baseline.md`](../docs/studio/01-design-baseline.md)、[`01a-design-decisions.md`](../docs/studio/01a-design-decisions.md) 與 `docs/studio/gdd/` 三份 P0 GDD 為準。
+
 > **狀態校正（2026-12-23，以本地 `route-b-iso2d@94441f6` 為準）** — 詳細審計見 `audit-2026-12-23.md`。
 >
 > - 引擎：Godot 4.7.2，渲染 `gl_compatibility`（`project.godot` 的 `features` 仍寫 Forward Plus，屬待清理的不一致項）。
@@ -69,7 +71,7 @@ Headless smoke check：`godot --headless --path . --quit-after 3` 已啟動並�
 | 專案結構 | `main.gd` 拆出 `main_arena.gd`／`main_panels.gd`／`main_campaign.gd`／`main_input.gd` 四個協作類，欄位與訊號介面不變 |
 | 局外骨架 | `Meta` 精華/天賦點/通關統計存檔；雙天賦星盤 `data/talents/crystal.json`（175 節點）、`hero.json`（58 節點），資料層 `TalentTree`；`CrystalTree`（145 節點）僅服務本地無入口的舊面板，保留相容 |
 
-主題策略：主線英雄和塔/兵營/升級/裝備規則共用；主題版本只新增對應資料、素材與經過驗收的新玩法機制。第一版只保證主線英雄可玩，限定英雄留到所屬主題成熟後開發。
+**【已廢止：U1 每主題一英雄／晶核接力，見 `docs/studio/gdd/theme-pack-contract.md`】** 主題策略：主線英雄和塔/兵營/升級/裝備規則共用；主題版本只新增對應資料、素材與經過驗收的新玩法機制。第一版只保證主線英雄可玩，限定英雄留到所屬主題成熟後開發。
 
 ## 二、目標架構（設計定案後）
 
@@ -154,7 +156,7 @@ Headless smoke check：`godot --headless --path . --quit-after 3` 已啟動並�
 3. 9 個邏輯槽、5 品質、詞條生成、掉落與帶出。
 4. 裝備欄 UI。
 
-### M9 · 金幣、商店與事件（波間事件已接入；金幣/商店未做）
+### M9 · 金幣、商店與事件（波間事件已接入；金幣/商店未做）【已校正：產金已接、商店見 `docs/studio/gdd/economy-shop.md`；事件實測 8 則】
 
 擊殺掉金幣、商人事件開商店、6 種波間事件。
 

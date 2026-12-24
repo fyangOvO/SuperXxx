@@ -32,3 +32,11 @@ _archive/*
 !_archive/cleanup-2026-12-23/
 _archive/cleanup-2026-12-23/*
 !_archive/cleanup-2026-12-23/MANIFEST.md
+
+# 本機工具快取與私人檔案，不進版控（2026-12-24 基線補規則）
+.claude/
+.screenshots/
+node_modules/
+
+# 根目錄散落的 *.miora 會話檔，不進版控（僅根目錄；design/ 內的設計交付 .miora 照常納入）
+/*.miora

@@ -1,6 +1,6 @@
 # 素材四类清单（运行时 / 来源 / 备用 / 可重建）
 
-整理日期：2026-12-23　｜　依据：本地 `cleanup/2026-12` 工作区实测（`tools/audit_project.py` 重跑）+ 目录清点
+整理日期：2026-12-23（2026-12-24 更新退役条目）　｜　依据：本地 `cleanup/2026-12` 工作区实测（`tools/audit_project.py` 重跑）+ 目录清点
 统计口径：**文件数不含 `.import` / `.uid`**；体积为原始文件字节数。授权单点登记表仍是 [art-asset-register.md](art-asset-register.md)，本文只做**分类、来源、动态路径与缺口盘点**。
 
 ## 0. 分类规则与总览
@@ -27,10 +27,10 @@
 
 | 目录 | 文件数 | 体积 | 内容 | 运行时引用方式 | 授权 / 来源状态 |
 |---|---|---|---|---|---|
-| `assets/sprites/` | 2,155 | 74.39 MB | 英雄 8 向整图 480（`hero_*`）、装备 overlay 1,584（`gear_*`）、骨架分件 36（`body_*`）+ 武器 3、敌人表 48（8 kind×5 态 + boss 7 态 + wolf 2 + 占位 3 + 其他 3） | 静态 + **动态路径**（§1.1） | 英雄三包：用户声明「委托生成」，凭据待补；wolf：Pixellab 付费生成；8 kind 40 表：已交付（**未在授权表登记，待补**）；`body_*`/`weapon_*` 来源待补登记 |
+| `assets/sprites/` | 138 | 32.11 MiB | 现行 PixelLab A0 赤瞳战猴 48 表（`hero_<action>_<FACING>.png`）、骨架分件回退 78（`body_*`/`weapon_r_*`）、敌人表与占位 | 静态 + **动态路径**（§1.1） | A0：PixelLab 生成（ID `91079600-...`）；wolf/boar：Pixellab 生成；8 kind 40 表：已交付（**未在授权表登记，待补**）；`body_*`/`weapon_*` 来源待补登记。**2026-12-24 退役**：旧英雄 v1 整图/无剑底板/装备与武器 overlay 共 2,067 PNG（43.20 MiB）已归档 `_archive/2026-12-24_hero_v1_retire/`，见该目录 `MANIFEST.md` |
 | `assets/fonts/` | 4 | 27.47 MB | `NotoSansTC-Variable.ttf`、`NotoSerifTC-Variable.ttf` + 两份 OFL 文本 | `UiTheme.font()` 分层字体，缺席 Fusion/Ark 时回落 Noto | **SIL OFL 1.1**（授权文本随附） |
 | `assets/fx/skills/` | 222 | 23.33 MB | 技能/分级/主题战斗/氛围特效（`skill_*` 40、`tier_*` 39、`unit_*` 77、`amb_*` 35、`boss_*` 10、`mob_*` 10、`element_*` 7、`pickup_*` 2） | `SkillFx` / `Fx` 读 `data/*.json` 按 id 加载 | **MIT**（pixelfx，`tools/pixelfx/LICENSE`、`NOTICE.md`）；**属 B 可重建**，见 §2 |
-| `assets/audio/` | 19 | 19.61 MB | 14 个音效 wav + 4 首音乐（2 首已接线：`crystal_cave.mp3`/`creepy_forest.ogg`；2 首备用：`cave_theme.ogg`/`field_of_dreams.mp3`）+ `music/CREDITS.txt` | `Sfx` / `Music` 按 key 播放 | 音乐：**CC0 1.0**（CREDITS.txt，OpenGameArt）；14 个 wav：**未登记，待补**（疑与 `_standby` 的 CC0 RPG Sound Pack 有关，未逐一比对） |
+| `assets/audio/` | 19 | 19.61 MB | 14 个音效 wav + 4 首音乐（2 首已接线：`crystal_cave.mp3`/`creepy_forest.ogg`；2 首备用：`cave_theme.ogg`/`field_of_dreams.mp3`）+ `music/CREDITS.txt` | `Sfx` / `Music` 按 key 播放 | 音乐：**CC0 1.0**（CREDITS.txt，OpenGameArt）；14 个 wav：**已核实登记**（2026-12-24：14/14 SHA-256 逐字节匹配 `_standby/sfx/rpg_sound_pack`，CC0 1.0，映射见 `design/ludo-toolbox-audit.md`） |
 | `assets/ui/` | 38 | 9.26 MB | 主题像素 UI 套件 22 张 + manifest、点阵标题/字体图集、4 张高张力插画 jpg、2 张透明抠图人物、`hero_promo.miora` | `UiTheme` 读 `assets/ui/manifest.json`；封面/剧情/演出读 jpg 与 cutout | 套件与图集：`tools/gen_pixel_ui.py`、`gen_pixel_font_atlas.py` 原创生成（**属 B**）；插画与抠图：用户以 ChatGPT Images 生成（商用条款待逐条核对） |
 | `assets/ui/talent/` | 129 | 0.13 MB | 星盘节点/分支/徽章/进度条等像素素材 + `manifest.json` | `TalentStyle` / `TalentChart` 读取 | 原创，`tools/gen_talent_assets.py` 生成（**属 B**） |
 | `assets/forest/` | 21 | 0.21 MB | 森林地形装饰、树、崖、围栏、遗迹等 20 张 + 说明 | `ForestBattlefield` / `gen_forest_assets.py` 产物 | 原创，`tools/gen_forest_assets.py` 生成（**属 B**） |
@@ -94,6 +94,8 @@
 
 ## 5. 运行时未引用项（15 文件 / 6.31 MB）与处理建议
 
+> **2026-12-24 已执行退役（归类 E 归档）**：旧英雄 v1 整图 `_backup_hero_v1/`（48）、`_legacy_128/`（3）、无剑底板 `hero_*_nosword_*`（48）、v1 装扮 `hero_gear_*`（384）、装扮/武器层 `gear_*`（1,584）共 **2,067 PNG / 43.20 MiB**（含 `.import` 4,086 档 / 45.12 MiB）已移至 `_archive/2026-12-24_hero_v1_retire/` 并附 `.gdignore` 与 `MANIFEST.md`；`scripts/hero.gd` `PIXELLAB_HERO_SKIN=true` 下无运行时引用，`godot --headless --quit` 导入零错误。英雄素材改按 [theme-hero-asset-plan.md](theme-hero-asset-plan.md)「每主题一英雄」推进。
+
 | 文件 | 大小 | 判定 | 建议 |
 |---|---|---|---|
 | `assets/audio/music/cave_theme.ogg`、`field_of_dreams.mp3` | 6.29 MB | 备用音乐（CREDITS 已注明未接线） | 保留；可选移入 `_standby/music/`（移动前确认没有按目录扫描音乐的代码） |
@@ -110,7 +112,7 @@
 |---|---|---|---|
 | 1 | 8 kind 森林敌人 40 张精灵表 + `enemy_*` 占位、`body_*`/`weapon_*` 骨架分件 | 运行中，授权表**未登记** | 在 `art-asset-register.md` 补行：来源/工具/凭据 |
 | 2 | `assets/terrain/*`、`assets/crystal/*`、`assets/tower/*`、`assets/barracks/*`、`assets/mob/*`、`assets/fx/` 顶层核心/元素/兵营/剑气特效 | 运行中，授权表**未登记**（仅验收记录提到交付包） | 逐包补登记（来源工具/委托声明/凭据） |
-| 3 | 14 个音效 wav | 运行中，授权表**未登记** | 比对 `_standby/sfx/rpg_sound_pack`（CC0）或记录自制/委托来源 |
+| ~~3~~ | ~~14 个音效 wav~~ | **已关闭**（2026-12-24）：14/14 SHA-256 逐字节匹配 `_standby/sfx/rpg_sound_pack`（CC0），已补登记于 `art-asset-register.md` | 映射与技术体检见 `design/ludo-toolbox-audit.md` |
 | 4 | 英雄三包（walk / SE 四动作 / 全 8 向 32 表） | 已登记，**凭据待补** | 把委托/生成声明截图存 `design/reference/asset_licenses/` |
 | 5 | 森林狼 `wolf_idle/walk` | Pixellab 付费输出，**条款原文待存** | 存条款截图，补记录 ID |
 | 6 | 高张力插画（`assets/ui/*.jpg`、cutout） | ChatGPT Images 生成，**商用条款待逐条核对** | 核对条款并留存记录；确认前不进商用发布包 |

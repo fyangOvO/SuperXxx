@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-24",
+  "queue_id": "A0",
+  "name": "ShadowMonkeyKing_A0",
+  "display_name": "赤瞳戰猴／暗影猴王",
+  "theme": "modern_forest (1.0 限定英雄候選)",
+  "character_id": "91079600-206e-472a-a4ce-df09cc9e82c2",
+  "animation_group_id": "af1bd400-51e1-4004-9378-357001618b96",
+  "mode": "v3 + animate_character(pixminimax)",
+  "size": "128x128",
+  "directions": 8,
+  "animations": {"A0_walk_south": "9f (1 reference + 8 animated), all 8 directions; 7 native PixelLab (south, south-east, east, north-east, north, north-west, west) + south-west locally derived from SW rotation with SE motion field (tools/derive_a0_sw_walk.py), pending native regeneration"},
+  "cost": {"create_character": 3, "animate_character": 7, "total": 10},
+  "balance_before": {"generations_today": 20, "generations_remaining": 0, "credits": 0},
+  "balance_after_session_day": {"generations_today": 3, "generations_remaining": 0, "credits": 0, "note": "20 -> 3 includes 7 monster refresh calls; A0 itself charged 10"},
+  "reference_image": "design/reference/hero_concepts/08_shadow_monkey_king.jpg",
+  "reference_rights": "用戶提供，僅內部造型參考，來源／授權未說明；不得裁切描圖或直接入 assets/",
+  "asset_rights": "PixelLab 免費每日額度產出；服務條款原文待存檔",
+  "review": {
+    "status": "已入庫並接入遊戲（2026-12-24 用戶確認）；眼睛／鬃毛仍待精修",
+    "colors_per_direction": 65,
+    "palette_budget": 72,
+    "transparent_ratio": "59.1%–71.5%",
+    "passed": ["真透明 RGBA", "65 色 ≤72", "8 向全原畫且姿态各異", "128×128 1:1 原生像素格", "長棍在手中", "無棋盤／角標水印／大塊橢圓陰影"],
+    "issues": ["128px 下眼睛未達 6 層可辨（D-12 風險）", "黑色尖刺鬃毛較參考圖簡化", "south-west 向 walk 為本地運動場派生暫用幀，待 Pixellab 每日獎勵額度恢復後以原生幀替換", "breathing-idle／attack 專用動畫未生成，目前由靜幀或派生幀替代"]
+  },
+  "integration": {
+    "builder": "tools/build_pixellab_hero_a0.py",
+    "outputs": "assets/sprites/hero_<walk|idle|attack|attack_wave|hurt|dead>_<S|SE|E|NE|N|NW|W|SW>.png (48 sheets, 4096x576, 8 frames, baseline 518)",
+    "backup": "assets/sprites/_backup_hero_v1/",
+    "flag": "scripts/hero.gd PIXELLAB_HERO_SKIN := true (disables legacy weapon/gear overlays)"
+  },
+  "files": ["rotations/*.png", "contact_8dir.png", "anim/A0_walk_*/f0..f8.png", "anim/A0_walk_south/walk_strip.png"]
+}

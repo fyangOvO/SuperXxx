@@ -1,16 +1,26 @@
 # 美術素材總表
 
+> ## ⚠【部分條目已廢止／已改寫 — 2026-12-24】
+> **本表的現行美術基準以 `docs/studio/02-art-bible-v2.md`（美术圣经 v2.1）為唯一權威。** 本表仍為「素材來源／授權登記」的**單點真源**（此職能不變），但下列條目已失效，不得再據以施工：
+> - **「統一角色骨架規格」表 `部件` 行**：「裝備使用 `gear_*` 覆蓋分件」→ **已廢止**。8 槽 gear 覆蓋層已退役歸檔 `_archive/2026-12-24_hero_v1_retire/`；`body_*`／`weapon_r_*` 僅作缺表回落。
+> - **同表 `方向` 行**：「`SW/W/NW` 可由 `SE/E/NE` 翻轉」→ **已廢止：8 向全原畫、禁鏡像補向**（唯一例外：單朝向側視 billboard 敵人用 `flip_h`）。
+> - **同表 `基準圖` 行**：128×128 僅為**原生像素格口徑**；英雄出表為 6 動作 × 8 向 = 48 張 / 名（4096×576，8 幀 @512×576，基線 y=518）。
+> - **英雄素材現行只有一名在役：H0 A0 赤瞳戰猴**（見下方「素材來源與授權登記」新增的 H0 獨立行，G-9）。此前登記於「英雄 8 向 walk 2K / SE 四動作 / 全 8 向 32 表」三包名下的 `assets/sprites/hero_*.png` 已於 2026-12-24 被 H0 的 48 表取代 → 那三行請視為 **【歷史快照】**（對應檔案在 `_archive/`），**不得**再作為現役 `hero_*` 的授權依據。
+> - 眼睛層級、二值 alpha、色數預算、入庫三件套等現行門檻見 v2 §1.3、§3.2.1。
+
 本表是正式素材製作與替換的單一追蹤清單。先補足玩法已使用的素材，再按戰役解鎖順序補內容；新素材完成後在此標記路徑、方向、動畫、規格與授權。
 
 全類別統一美術基準見 [art-direction.md](art-direction.md)；像素工具選型與清稿流程見 [pixel-art-tooling.md](pixel-art-tooling.md)；主題素材方向與版本順序見 [theme-roadmap.md](theme-roadmap.md)。
+
+> **2026-12-24 方向更新**：英雄素材改為「**每個主題一個英雄**」，名冊、規格與優先佇列以 [theme-hero-asset-plan.md](theme-hero-asset-plan.md) 為準。舊主線英雄 v1 與 8 槽裝扮／武器覆蓋層（共 2,067 PNG）已退役歸檔於 `_archive/2026-12-24_hero_v1_retire/`；本表 P1「英雄裝備外觀」列的歷史驗收記錄保留作證據，但已非現行運行時素材。森林 H0 赤瞳戰猴已入庫（`design/pixellab-daily-plan.md` A0）。
 
 ## 統一角色骨架規格
 
 | 規則 | 統一值 |
 |---|---|
 | 人形共用骨架 | `scenes/hero_rig.tscn` + `scripts/hero_rig.gd` 的 Skeleton3D；英雄與守軍共用同一骨架、部件命名、動畫庫和方向錨點 |
-| 部件 | `body_*` 12 個身體分件；裝備使用 `gear_*` 覆蓋分件；武器掛 `wield` |
-| 方向 | 目標 8 向：原畫 `S/SE/E/NE/N`；`SW/W/NW` 可由 `SE/E/NE` 翻轉，逐項檢查裝備/武器方向；目前程式僅有 `S/N/E` 錨點，需補 `SE/NE` |
+| 部件 | `body_*` 12 個身體分件 ~~；裝備使用 `gear_*` 覆蓋分件~~ → **【已廢止 2026-12-24】** 裝備覆蓋層退役歸檔；分件僅作缺表回落（v2 §2.2）；武器掛 `wield` |
+| 方向 | ~~目標 8 向：原畫 `S/SE/E/NE/N`；`SW/W/NW` 可由 `SE/E/NE` 翻轉~~ → **【已廢止 2026-12-24 · 禁鏡像補向】** 8 向全原畫 `S/SE/E/NE/N/NW/W/SW`；唯一例外是單朝向側視 billboard 敵人用引擎 `flip_h`。目前程式僅有 `S/N/E` 錨點，屬回落鏈遺留，不排期補 `SE/NE`（v2 §1.5、§2.2） |
 | 基準圖 | 每個部件 128×128 像素透明 PNG，關節點對齊 `HeroRig.ANCHORS`；禁止裁切掉空白畫布造成錨點漂移 |
 | 畫面呈現 | 高精度像素畫、等角斜角 2.5D、角色 8 向；nearest filter、整數倍率優先，保持全素材相同像素密度 |
 | 動畫 | `idle`、`walk`、`attack_melee`、`attack_wave`、`hurt`、`guard`、`dead`；新增動作需命名一致並補進 Skeleton/AnimationLibrary |
@@ -76,16 +86,19 @@
 
 | 素材組 | 檔案/目錄 | 來源 | 授權類型 | 憑證 | 商用/改作/再分發 | 狀態 |
 |---|---|---|---|---|---|---|
+| **H0 A0 赤瞳戰猴／暗影猴王 48 表（現役唯一英雄）**〔G-9〕 | `assets/sprites/hero_<action>_<DIR>.png` ×48（6 動作 × 8 向，4096×576，8 幀 @512×576，基線 y=518，≤72 色）；產出記錄 `design/reference/pixellab_daily/2026-12-24_shadow_monkey_king_a0/`（`rotations/`、`anim/`、`metadata.json`、`contact_8dir.png`） | PixelLab MCP：`create_character`（mode `v3`，128×128，8 dir）+ `animate_character`（pixminimax）；角色 `91079600-206e-472a-a4ce-df09cc9e82c2`，動畫組 `af1bd400-51e1-4004-9378-357001618b96`；2026-12-24 執行，成本 10 次；SW 向 walk 為本地運動場派生（`tools/derive_a0_sw_walk.py`）待原生覆蓋 | Pixellab 額度產出（**免費額度產出可否商用待核**） | **憑證待補** → 待存 `design/reference/asset_licenses/hero_h0_pixellab_terms.<ext>` | **待條款確認**（metadata 記「輸出可用於遊戲，原始角色依 Pixellab 生成條款」） | **已登記（憑證待補）** · 2026-12-24 補行（原缺 G-9） |
+| **H0 造型錨點（僅內部參考，不發布）**〔G-11〕 | `design/reference/hero_concepts/08_shadow_monkey_king.jpg` | 用戶提供之參考圖 | **未說明**（僅內部造型參考） | 無 | **不得裁切、描圖、直接入 `assets/`** | **已歸檔（僅參考，非遊戲素材）**；自有 `concept.png`／立繪待做 |
 | 森林狼 idle/walk | `assets/sprites/wolf_idle.png`、`wolf_walk.png` | Pixellab MCP `ForestWolf`（v3 參考圖 → `animate_character` pixminimax） | Pixellab 付費生成產出 | 帳號/生成紀錄 `a63d4bb6-7ab4-4e46-a441-9fa7ede44807` | 輸出可用於遊戲；原始角色依 Pixellab 生成條款 | **已登記**（條款原文待存檔） |
 | 森林狼 attack/hurt/death | `assets/sprites/wolf_{attack,hurt,death}.png` | 本地程序化畫師 `tools/wolf_three_states_gen.py`：由 `wolf_idle.png` F0 部位與 26 色鎖色板衍生重繪 | 既有素材衍生（無新增第三方來源） | 生成器 + `design/wolf_three_states_audit.json` | 衍生自已登記的 wolf 素材；無新增授權依賴 | **已登記** |
-| 英雄 8 向 walk 2K | `assets/sprites/hero_walk_<DIR>.png`、`design/reference/hero_8dir_walk/` | 用戶聲明：**委託生成**（取得檔 `hero_swordswoman_8dir_walk_2K_64colors (1).zip`） | **AI 生成服務產出 / 其他**（用戶聲明） | **無憑證檔**（本輪未提供；待補委託/生成紀錄或條款截圖） | **允許商用、改作、再分發**（用戶聲明） | **已登記（依用戶聲明；憑證待補）** |
-| 英雄 SE idle/attack/hurt/dead（含 8 幀版） | `design/reference/hero_se_actions/`、`hero_se_actions_8f/` | 用戶聲明：**委託生成**（取得檔 `hero_se_combat_actions_4pack_64color_512x576.zip`、`...(1).zip`） | **AI 生成服務產出 / 其他**（用戶聲明） | **無憑證檔**（本輪未提供；待補委託/生成紀錄或條款截圖） | **允許商用、改作、再分發**（用戶聲明） | **已登記（依用戶聲明；憑證待補）** |
-| 英雄全 8 向 idle/attack/hurt/dead 32 表 | `assets/sprites/hero_{idle,attack,hurt,dead}_{DIR}.png`、`design/reference/hero_8dir_actions/` | 用戶聲明：**委託生成**（取得檔 `hero_8dir_combat_actions_32sheets_64color_512x576.zip`） | **AI 生成服務產出 / 其他**（用戶聲明） | **無憑證檔**（本輪未提供；待補委託/生成紀錄或條款截圖） | **允許商用、改作、再分發**（用戶聲明） | **已登記（依用戶聲明；憑證待補）** |
+| 【歷史快照·v1 已退役】英雄 8 向 walk 2K | `assets/sprites/hero_walk_<DIR>.png`、`design/reference/hero_8dir_walk/` | 用戶聲明：**委託生成**（取得檔 `hero_swordswoman_8dir_walk_2K_64colors (1).zip`） | **AI 生成服務產出 / 其他**（用戶聲明） | **無憑證檔**（本輪未提供；待補委託/生成紀錄或條款截圖） | **允許商用、改作、再分發**（用戶聲明） | **已登記（依用戶聲明；憑證待補）** |
+| 【歷史快照·v1 已退役】英雄 SE idle/attack/hurt/dead（含 8 幀版） | `design/reference/hero_se_actions/`、`hero_se_actions_8f/` | 用戶聲明：**委託生成**（取得檔 `hero_se_combat_actions_4pack_64color_512x576.zip`、`...(1).zip`） | **AI 生成服務產出 / 其他**（用戶聲明） | **無憑證檔**（本輪未提供；待補委託/生成紀錄或條款截圖） | **允許商用、改作、再分發**（用戶聲明） | **已登記（依用戶聲明；憑證待補）** |
+| 【歷史快照·v1 已退役】英雄全 8 向 idle/attack/hurt/dead 32 表 | `assets/sprites/hero_{idle,attack,hurt,dead}_{DIR}.png`、`design/reference/hero_8dir_actions/` | 用戶聲明：**委託生成**（取得檔 `hero_8dir_combat_actions_32sheets_64color_512x576.zip`） | **AI 生成服務產出 / 其他**（用戶聲明） | **無憑證檔**（本輪未提供；待補委託/生成紀錄或條款截圖） | **允許商用、改作、再分發**（用戶聲明） | **已登記（依用戶聲明；憑證待補）** |
 | 低精度原型佔位 | 見上節 | nb3-pixel-character-craft（GitHub） | CC0 1.0（工具/MIT） | 開源授權頁 | 可商用、無署名 | **已登記** |
 | 怪物風格參考圖（7 張） | `design/reference/monster_style_sets/*.jpg` | 用戶提供（來源/權利人未說明） | 未說明／僅內部造型參考 | 無 | 不得直接複用、改作或商用；只借用造型語言 | **已歸檔（僅參考，非遊戲素材）** |
 | 技能特效 103 張（64 基礎 + 39 分級） | `assets/fx/skills/*.png`、`data/skills.json`、`design/vfx-export/pixelfx-skills.json`、`tiers_contact.png` | patch-gg/pixelfx v0.3.1（本地 `tools/pixelfx/`）＋專案色票重繪 | MIT（含 Hugo Duprez / Hollow Crown 的 MIT 改編） | `tools/pixelfx/LICENSE`、`tools/pixelfx/NOTICE.md` | 可商用、改作、再分發 | **已登記**（2026-12-22，103/103 導出成功；分級 13 線 × 3 級） |
 | 主題戰鬥特效 84 張（7 主題 × 11 槽位 + 7 元素） | `assets/fx/skills/unit_*.png`、`element_attack_*.png`、`data/themes_combat.json`、`design/vfx-export/theme_units_contact.png` | patch-gg/pixelfx v0.3.1＋專案色票重繪 | MIT（同上） | `tools/pixelfx/LICENSE`、`tools/pixelfx/NOTICE.md` | 可商用、改作、再分發 | **已登記**（2026-12-22，84/84 導出成功；6 主題為框架預置、英雄素材未做） |
 | 場景氛圍特效 35 張（7 主題 × 5 槽） | `assets/fx/skills/amb_*.png`、`data/scene_ambient.json`、`design/vfx-export/ambient_contact.png` | patch-gg/pixelfx v0.3.1 weather/fire/spawn/arcane/nature 類＋專案色票重繪 | MIT（同上） | `tools/pixelfx/LICENSE`、`tools/pixelfx/NOTICE.md` | 可商用、改作、再分發 | **已登記**（2026-12-22，35/35 導出成功；天候層 add 混合 0.42 透明度，不遮擋戰鬥） |
+| 運行時音效 14 個 wav | `assets/audio/*.wav` | RPG Sound Pack（Artistic Dude），由 `assets/_standby/sfx/rpg_sound_pack/` 複製並改名 | **CC0 1.0**（免署名） | `assets/_standby/MANIFEST.txt`；14/14 SHA-256 逐字節比對見 `design/ludo-toolbox-audit.md` | 可商用、改作、再分發 | **已登記（憑證齊）**（2026-12-24，關閉 `assets-inventory.md` §6 缺口 3） |
 
 **登记时间**：2026-12-18 18:00（用戶統一回覆三包，來源/授權類型/範圍相同；憑證欄空白）。
 **仍待補**：三包的委託/生成紀錄或服務條款截圖，存到 `design/reference/asset_licenses/`，把對應列憑證欄改成檔名、狀態改為「已登記（憑證齊）」。 wolf 的 Pixellab 條款原文亦待存檔。

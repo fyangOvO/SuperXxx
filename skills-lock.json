@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "sprite-stacking": {
+      "commit": "d375859b6950fd9b33c91dbf69a991bbf1e4a784",
+      "computedHash": "1138a0cdeb44b30162fd5e27aadf738d7f38139ec5847c59093642e3b07ad243",
+      "skillPath": "skills/sprite-stacking/SKILL.md",
+      "source": "danielwh2/ply2d",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

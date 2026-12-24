@@ -31,8 +31,8 @@ const WOLF_DEATH_FPS := 10.0
 const WOLF_ATTACK_TIME := 8.0 / WOLF_ATTACK_FPS  ## 0.667s，完整播放 8 幀
 const WOLF_HURT_TIME := 8.0 / WOLF_HURT_FPS      ## 0.667s，完整播放 8 幀
 const WOLF_DEATH_BUFFER := 0.15
-const WOLF_SCALE := 0.22          ## 768 幀 → 約 169px
-const WOLF_OFFSET_Y := -55.0      ## 腳底對齊（幀高 768，基線 y=660 → 中心偏移 -276×scale）
+const WOLF_SCALE := 0.20          ## 768 幀（新 144×112 5× 像素稿）→ 約 91px 可讀身高
+const WOLF_OFFSET_Y := -55.0      ## 腳底對齊（幀高 768，基線 y=660 → 中心偏移 -276×0.20 ≈ -55）
 const WOLF_ANIM_IDLE := 0
 const WOLF_ANIM_WALK := 1
 const WOLF_ANIM_ATTACK := 2

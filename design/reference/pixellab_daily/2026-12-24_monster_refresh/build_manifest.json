@@ -1,0 +1,90 @@
+{
+  "wolf": {
+    "src_baseline_y": 101,
+    "off_x": 24,
+    "off_y": 155,
+    "states": {
+      "idle": {
+        "frames": 5,
+        "size": [
+          3840,
+          768
+        ]
+      },
+      "move": {
+        "frames": 8,
+        "size": [
+          6144,
+          768
+        ]
+      },
+      "attack": {
+        "frames": 5,
+        "size": [
+          3840,
+          768
+        ]
+      },
+      "hurt": {
+        "frames": 4,
+        "size": [
+          3072,
+          768
+        ],
+        "derived": true
+      },
+      "death": {
+        "frames": 4,
+        "size": [
+          3072,
+          768
+        ],
+        "derived": true
+      }
+    }
+  },
+  "boar": {
+    "src_baseline_y": 104,
+    "off_x": 24,
+    "off_y": 140,
+    "states": {
+      "idle": {
+        "frames": 5,
+        "size": [
+          3840,
+          768
+        ]
+      },
+      "move": {
+        "frames": 8,
+        "size": [
+          6144,
+          768
+        ]
+      },
+      "attack": {
+        "frames": 5,
+        "size": [
+          3840,
+          768
+        ]
+      },
+      "hurt": {
+        "frames": 4,
+        "size": [
+          3072,
+          768
+        ],
+        "derived": true
+      },
+      "death": {
+        "frames": 4,
+        "size": [
+          3072,
+          768
+        ],
+        "derived": true
+      }
+    }
+  }
+}
