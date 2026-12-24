@@ -440,6 +440,10 @@
 | TC-14-07 | 回归 | `probe_boot` 35/0；`ui_probe` 39/0；`acceptance_probe`（先按 §7 R13 更新后）全绿；`audit_project.py` 孤立 ≤1 且只允许 `sprite_stack.gd` | — | Critical |
 | TC-14-08 | 探针自检 | `probe_hud_pointer.gd` headless 退出 0、`fail=0`；含"true 时不挥刀 / false 时正常挥刀"的正反两向断言（只正不反会被写死通过） | 只有正向且无注入 → 伪绿 | Major |
 
+> **落地实况（17:48 终值，`6a82e63`）**：工程没有用我写的 `debug_set_pointer_over_ui(true)`，而是 **`hud.set_pointer_override(pos, enabled)`**（headless 给一个屏幕坐标）+ **`parse_input_event` 真送鼠标左键** —— 比我建议的钩子更硬：不用改 `Input.is_mouse_button_pressed` 的读法，走的是真事件路径。
+> 15 条断言里对应本表的是：`hud.is_pointer_over_ui() 有公開查詢`、`hud.set_pointer_override() 有 headless 驅動入口`、`main 已把 hud 注入 hero（hero.hud != null）`、`F1 鈕 mouse_filter == STOP（真的會吃滑鼠）`、`指針釘在 F1 鈕中心 → true`、`指針在 F1 鈕左上內側 2px → true`、`指針移到畫面角落 (2,2) → false`、`關掉 override → 回到真指標（headless 仍在畫面外 → false）`（= TC-14-01/05）、`hero._pointer_over_ui() == true`（TC-14-02 前置）、`指標在 HUD 上按左鍵 → 不進近戰分支（_attack_cd 仍 0）`（= **TC-14-02**）、`對照組：指標離開 HUD 後按左鍵 → 近戰打出去（_attack_cd > 0）`（= **TC-14-03**，这条是防伪绿的关键，也是**对负载敏感**的那条，见 §7 R20）。
+> TC-14-04（`input_locked` 优先）由读码 + `acceptance_probe`/`probe_modal_gate` 的模态锁路径间接守（`probe_hud_pointer` 不断它）；TC-14-06（autoload 仍 11）由 `probe_boot 35/0` 守。
+
 ---
 
 ## 4. 烟雾测试清单（Smoke Test）
@@ -708,7 +712,7 @@ tasklist | grep -i godot || echo "no godot process"
 | 17:19–17:20 | **第二批独立复跑**（`HEAD=fcddb30`，含 `8caabe1` S0-05、`07230f9` acceptance 修复）：`probe_boot` 35/0、`probe_forest_seed` 5/0、`probe_face_snapshot` **2/0 ✅**、`probe_hero_anim` 16/0、`probe_flash` **29/0 ✅**、`probe_modal_gate` 22/0、`acceptance_probe` **34/0/2 ✅**、`forest_smoke` 64/0、`skill_cast` q/e/r=true、`--quit` 0 错 | **R13/R14 双绿**，见 §10.4 |
 | 17:21–17:23 | 观察工程新提交：`6a82e63`（S0-14 `is_pointer_over_ui` + `probe_hud_pointer`）、`51af9c1`（S0-03 `_reset_run_state` + `probe_reset_run_state`）、`5d0d627`（`tools/probes/README.md`） | 未碰工程文件 |
 | 17:22–17:23 | 中途抽跑一次 12 支探针（`HEAD=6a82e63`，**当时 S0-03 还在工作区未提交**）：全 exit 0、13 支里的 12 支全绿；`probe_hud_pointer` 15/0 | 该次仅作过程记录，正式结论以 17:24 起那次为准 |
-| **17:24–17:27** | **最终全量独立复跑**（`HEAD=5d0d627`）：13 支探针 + `acceptance_probe` + `forest_smoke` + `skill_cast_probe` + `--quit` + `audit_project.py` + `tasklist` → **全绿** | **见 §10.5（最终判定 CONCERNS，1 条非阻塞遗留 C-1）** |
+| **17:24–17:27** | **最终全量独立复跑**（`HEAD=5d0d627`）：13 支探针 + `acceptance_probe` + `forest_smoke` + `skill_cast_probe` + `--quit` + `audit_project.py` + `tasklist` → **全绿** | **见 §10.5（当时判定 CONCERNS，1 条非阻塞遗留 C-1 → 17:46 已关闭，见 §10.6/§10.7）** |
 | 17:26 | `python tools/audit_project.py`：`脚本 64，孤立 1`、`数据 17，孤立 0`、`素材 1844，未命中 1169 (65.4 MB)`、`重复组 48` | `audit_report.json` 未变（不带 `--json`） |
 | 17:27 | `tasklist \| grep -i godot` → 无输出（17:25 曾见 PID 12472 一个 `Godot_v4.7.2-stable_win64`，非本批次，两分钟后消失） | 无残留 |
 | 17:42–17:45 | **`a5c28dc` 上复跑确认**（它动了 `forest_map.json`）：13/13 全绿、逐支同值；`probe_forest_seed` 仍 5/0（黄金 md5 未变） | §10.5.1 |
