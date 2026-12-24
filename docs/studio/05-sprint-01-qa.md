@@ -878,3 +878,8 @@ tasklist | grep -i godot || echo "no godot process"
 
 **我的评审（为什么这两条写得好）**：① `Esc` 做成**复合断言**并**按两次**把 `time_scale` 恢复 `1.0`，不会把"暂停"带进后续断言（正是 §3.8 TC-06-04 写的边界条件）；② 空格那条同时断 `state == 0` 与 `cards.visible`，能抓「空格被当成选卡键把面板收掉」这个更隐蔽的错法；③ 断言带 `cards.visible=%s` 的现场值，红了能直接读出来。
 **判定影响**：C-1 关闭 → §10.6 判定 **CONCERNS → PASS**；§7 R18 标「已关闭（Sprint-1 内）」。
+
+##### 10.7.1 锚点之后到 HEAD 之间的提交（**复跑结论对 HEAD 仍成立**）
+
+17:5x `git status --short` **已无输出（工作区干净）**，`HEAD=2e944ee`。`git diff --stat 3862b0f..HEAD` 我逐行核过：**只动 `docs/studio/*.md` 与 10 个 `.uid`**（`49e43ca` uid、`fbef808`/`300abd6`/`2e944ee` 与我的 `4a661ed`/`12e6cf8` 文档）—— **0 个 `scripts/`、0 个 `data/`、0 个 `assets/`、0 个 `tools/*.gd` 改动**。
+→ 因此 **`HEAD=3862b0f` 上那 194 条断言的复跑结论，对 `HEAD=2e944ee` 同样成立**（探针只看代码/数据，这两类没动）；要复核只需重跑（§8 命令速查，串行、跑前 `tasklist | grep -i godot` 无输出，约 3 分钟）。
