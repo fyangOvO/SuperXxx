@@ -107,7 +107,9 @@
 | `b57a09d` | 设计评审开卷 `06-sprint-02-design-review.md` v1.0：`S1-01`／`S1-03`／terrain manifest 记 **PASS**；BLK-2 记「证据齐·待 QA 复跑」 | 定稿条件写成「**QA 独立复跑通过**」→ BLK-2 的关闭签字在我这边（§6） |
 | `92e9267` | S2-07 `gen_pixel_ui.py` manifest 改**合并式** ＋ boss 血条**已改色则跳过**；`tools/probes/README.md` §5 同步改写；导出图 `design/ui-export/ui_kit_contact.png` 重画为新色 | `git show --stat` = `gen_pixel_ui.py` +116/−…、`README.md` 31 行、`ui_kit_contact.png` 31603→31605（**设计导出图变了 = 我自己复跑时也会重画它 → 复跑前后要看它 diff 是否为空，§3.3 TC-07-11**）；提交信息自报「连跑两次 diff 为空 / manifest md5 `f6a9f27…` / boss `309d57c…` / 36 条键序不变」= **工程自报，未采信**；**我还没读 92e9267 后的 `gen_pixel_ui.py` 正文**（只读 git show 摘要） |
 | `1f357fd` | S7-11 `UiTheme.FONT_FILES` 的 `hud`/`ui` 改指已入库 `NotoSansTC-Variable.ttf`（裁定②：不启像素 UI 文字）＋ 缺档 `push_warning` 不静默降级 | `scripts/ui_theme.gd` **+9/−4（只此一档）**；提交信息自报「`grep -rn 'FusionPixel\|ArkPixel' scripts/` 只剩 `ui_theme.gd:9` 一行注释；`probe_boot 35/0`；`probe_face_snapshot 2/0` 且 `face_snapshot.txt` **无 diff**；`--quit` exit 0、SCRIPT ERROR 0、只剩 W3」= **工程自报，未采信**（复跑时我不只看 grep，还要看 `FONT_FILES` 四个值全指向**存在的**档 + `probe_boot` autoload 仍 11） |
-| **在路上** | `DEBT-det0`／`probe_hud_pointer` 轮询化（工程） | 18:2x `git status` 空；工程还有 2 项未入库 → **仍不启 Godot** |
+| `7cadb59` | art-director：三处重跑顺序注改「顺序无关」（`design/assets-inventory.md`、`docs/studio/04-asset-spec.md`、`design/reference/2026-12-24_elem-icons/README.md`） | **我 18:5x 只读 `grep` 预检**：`grep -cE "整體重寫｜整体重写" tools/probes/README.md` = **0**；三处主口径均已写「顺序无关／重复跑幂等／验收法 `git status --short` 无 diff」，旧说法只以「已作廢／已失效」括注留档 → **TC-07-09 预检过**（正式复跑再引一次） |
+| `f6302ea`＋`67b2e7c` | design-strategist：`06-sprint-02-design-review.md` **v1.1** —— `S2-07`（`92e9267`）、`S7-11`（`1f357fd`）**双 PASS**；U7 记落地 A+B；补记 art 顺序注 | 他**独立实跑**了三支生成器（纯 python，无 Godot）：`gen_pixel_ui.py` ×2 后 `assets/ui`／`design/ui-export` 无 diff；md5 `manifest f6a9f270…`／`bar_fill_boss 309d57ce…`／`ui_kit_contact abb91c80…`；`gen_ui_icons.py`（`files=14 bad=0 manifest_textures=36`）＋`recolor_boss_bar.py`（`alpha identical: True`）。**我 18:5x 只读 `md5sum` 复核三值全中**（未跑生成器）→ 采信为**旁证**，我的独立复跑仍要做（§6） |
+| **在路上** | `DEBT-det0`／`probe_hud_pointer` 轮询化（工程） | 18:5x `git status` **空**（工作区干净）；工程还有 2 项未入库 → **仍不启 Godot** |
 
 ---
 
@@ -168,9 +170,9 @@
 | TC-07-06 | 另外两支也幂等 | `python tools/gen_ui_icons.py` → `git status --short assets/ui` 空；`python tools/recolor_boss_bar.py` → 空 | 任一支改了文件 → 红 | Critical |
 | TC-07-07 | 读码：合并式写入 | `gen_pixel_ui.py` 不再有 `json.dumps(MANIFEST…)` 直接**整体覆盖** `assets/ui/manifest.json`：`grep -n "write_text(json.dumps" tools/gen_pixel_ui.py` 的那处已改为「先读现有 → 只更新/追加自己的 22 条 → 其余原样保留」 | 仍是整写 → 即使两次跑恰好空（因为现场本来就只有 22 条？不，现场 36 条）→ 早红 | Critical |
 | TC-07-08 | docstring | `tools/gen_pixel_ui.py` 首段有重跑提示（「重跑前先读 `design/assets-inventory.md` / `docs/studio/04-asset-spec.md` 的重跑顺序注」或「已顺序无关」——两种写法都接受）；`python -c "import ast,sys;print(ast.get_docstring(ast.parse(open('tools/gen_pixel_ui.py').read())))"` 里能找到 | 无 → Major（不做硬门） | Major |
-| TC-07-09 | 四处顺序注已改「顺序无关」（art-director 做） | `grep -cE "整體重寫\|整体重写" tools/probes/README.md` == **0**（现有 `README.md:139` 的旧说法必须改）；`design/assets-inventory.md` / `docs/studio/04-asset-spec.md` / `design/reference/2026-12-24_elem-icons/README.md` / `_archive/2026-12-25_boss-bar/MANIFEST.md` 四处无「必须先跑 / 不能单跑」式旧文案 | 仍有旧文案 → CONCERNS（非阻断，若代码已幂等则只算文档滞后） | Major |
+| TC-07-09 | 四处顺序注已改「顺序无关」（art-director 做） | `grep -cE "整體重寫\|整体重写" tools/probes/README.md` == **0**；`design/assets-inventory.md` / `docs/studio/04-asset-spec.md` / `design/reference/2026-12-24_elem-icons/README.md` 三处旧文案已标「已作廢／已失效」（**允许保留在「已作废」括注里**，只要主口径写明「顺序无关、重复跑幂等、验收法 `git status --short` 无 diff」） | 仍有「必须先跑 / 不能单跑」式**现行**文案（未标作废）→ CONCERNS（非阻断） | Major |
 | TC-07-10 | 回归 | `audit_project.py` 孤立仍 **1**（仅 `sprite_stack.gd`）、`数据 17 孤立 0`；素材计数不含新增未命中（跑完 `git status` 除 `tools/probes/forest_seed_coverage.json` 外应无改动） | — | Major |
-| TC-07-11 | 导出图确定性 | `design/ui-export/ui_kit_contact.png` 在 `92e9267` 里已被重画（31603→31605 字节，boss 血条新色）；**我连跑两次 `gen_pixel_ui.py` 后 `git status --short design/ui-export` 必须为空**（跑前先记它 md5）。若两次后它又变 → 说明导出非确定（时间戳/顺序），记 **Major（不阻断 assets）** 并上报工程 | 非空 → Major（写入 §7 风险并回报） | Major |
+| TC-07-11 | 导出图确定性 | `design/ui-export/ui_kit_contact.png` 在 `92e9267` 里已被重画（31603→31605 字节，boss 血条新色），**参照 md5 `abb91c80d630c9b75ec63688c7085bdb`**（我在 `67b2e7c` 现场只读 `md5sum` 核过 = 一致；design-strategist 独立实跑也给同值）；**我连跑两次 `gen_pixel_ui.py` 后 `git status --short design/ui-export` 必须为空**、md5 仍 `abb91c80…`。若两次后它又变 → 导出非确定（时间戳/顺序），记 **Major（不阻断 assets）** 并上报工程 | 非空 → Major（写入 §7 风险并回报） | Major |
 
 > ⚠ **风险控制**：TC-07-02 前把 `assets/ui/manifest.json` 与 `bar_fill_boss.png` `cp` 到 `/tmp` 备份；若跑出非空 diff → 立刻 `git checkout -- assets/ui` 还原并**记为红**上报（不要留着污染工作区）。
 
@@ -395,6 +397,7 @@ python -c "import json;d=json.load(open('assets/ui/manifest.json'));print(list(d
 | 18:0x–18:2x | 我读 `06-sprint-02-plan.md`、`04-epics-stories.md`（`S1-01`/`S1-03`/`S2-07`/`S7-11`/`S7-10` 卡）、`05-sprint-01-qa.md` §1.2/§1.2.1/§1.3-5、`tools/probes/README.md` W1~W6、`scripts/hero.gd` `_atlas_path`、`theme_catalog.gd`、`ui_theme.gd` `FONT_FILES`、`data/themes/index.json`、`assets/ui/manifest.json`（36 条 / 14 elem）、`assets/terrain/manifest.json`（21 条 / 12 键 / indent 1）、`probe_hero_anim.gd`、`probe_hud_pointer.gd`、`gen_pixel_ui.py`、`recolor_boss_bar.py` | **只用 Read / grep / python 只读**，未启 Godot、未改任何仓库文件 |
 | 18:2x | 落盘本文（`docs/studio/06-sprint-02-qa.md`）→ 只 `git add` 该文件提交；**然后待命等「工程停手」** | 提交 hash 见回主理人的消息 |
 | 18:4x | `S2-07` 已入库 **`92e9267`**（`gen_pixel_ui.py` 合并式 manifest + boss 血条跳过 + README §5 + `ui_kit_contact.png` 重画）；工作区现 ` M scripts/ui_theme.gd`（工程在做 `S7-11`） | 我只读 `git show --stat`，**未读新 `gen_pixel_ui.py` 正文、未跑**；已加 **TC-07-11**（导出图确定性）、§2.2/§6.2 回填 `92e9267` |
+| 18:5x | 收到 design v1.1（`f6302ea`／`67b2e7c`：`S2-07`／`S7-11` 双 PASS＋独立实跑 md5）与 art 顺序注 `7cadb59`；**只读预检**：`md5sum` 三值全中（`abb91c80…`／`f6a9f270…`／`309d57ce…`）、`grep -cE "整體重寫｜整体重写" tools/probes/README.md` = **0**、三处顺序注主口径已是「顺序无关」 | 仍**未启 Godot、未跑任何生成器**；design 的实跑记为**旁证**（我的独立复跑仍照 §6 做）；工程剩 `DEBT-det0`／`probe_hud_pointer` 两项 |
 
 **本轮未做（如实声明）**：未跑任何探针/脚本（除 python 只读统计）；未改 `scripts/`、`data/`、`assets/`、既有 `tools/`；未动设计侧文件（`04-epics-stories.md` / `gdd/theme-pack-contract.md` 工作区里别人的改动我碰都没碰）。
 
