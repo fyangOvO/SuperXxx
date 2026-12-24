@@ -49,15 +49,15 @@
 
 ## 2. EPIC-1 · 主題與英雄身分契約（ADR-002）
 
-**前置**：`S1-01` 是 **BLK-2** 的關閉者（不落地就不准進 H1 48 表）。`grep -rn "hero_roster"` 目前 0 命中。
+**前置**：`S1-01` 是 **BLK-2** 的關閉者（不落地就不准進 H1 48 表）。**已落地**：`S1-01` `4087580`（`index.json` 頂層 `hero_roster` ＋ `ThemeCatalog.hero_roster()`／`hero_id_for()`／`current_hero_id()`）＋ `S1-03` `187c05b`（`hero.gd::_atlas_path()` 改走 `current_hero_id()`）→ **四項判據工程證據齊，最終關閉待 QA 獨立複跑**（見 §10 BLK-2 列、`06-sprint-02-design-review.md` §2）。
 
 > **本輪新發現（art-director `04-asset-spec` §3.5，我已用 md5 復算確認）**：`hero_attack_<DIR>.png` 與 `hero_attack_wave_<DIR>.png` 的 **8 個方向逐位元組完全相同**（S 兩張的 8 幀 md5 都是 `[ecd26958, 066e23d6, b9c89feb, efa09dc8, b4bf32b6, efa09dc8, 066e23d6, ecd26958]`）→ 所謂「48 表」實際只有 **40 張唯一圖**，普攻與波攻共用同一套動畫；另 `attack` 是**回文 5 幀**（f0=f7、f1=f6、f2=f5，第 1 與第 8 幀＝idle 幀）。**處置待主理人拍板（art 的 R-2）**：(a) 併回 1 套（省 8 檔，`_atlas_texture()` 對 `attack_wave` 回退讀 `attack`，**成本 0.25 人日**）／(b) 重製 `attack_wave`。**在拍板前 `S0-08` 的 48 條路徑斷言照舊（48 條「邏輯路徑」不變），但探針要另出一行 `duplicate_sheets: 8`**，免得下一個人以為是 bug。
 
 | ID | Story | 類型 | 前置 | 驗收證據 | DoD 一句話 |
 |---|---|---|---|---|---|
-| `S1-01` | `hero_roster[theme_id] → hero_id` 落地：`ThemeCatalog.hero_roster()`／`hero_id_for(theme_id)`；`data/themes/index.json` 加 `hero_roster`（H0 = `h0_forest_monkey`） | 數據+代碼 | — | `probe_hero_anim`（含 `hero_id` 解析） | `hero_roster` 有值、10 主題皆可解析、未知主題回落 H0（**BLK-2 關閉判據 1/3**） |
-| `S1-02` | `data/themes/index.json` 升 `format_version: 2`；`ThemeCatalog` 校驗版本與八項入場門檻 G1–G8 | 數據+代碼 | `S1-01` | 探針：舊檔（無 `format_version`）仍可讀，缺門檻時 `enabled` 不得為 true | `ThemeCatalog` 不再把 `enabled` 當「一個布林」直接信（債-12） |
-| `S1-03` | `hero.gd::_atlas_path()` 改走 `hero_id`（`hero_<hero_id>_<action>_<DIR>.png`），H0 別名回落；**刪 `nosword` 死碼**（`:353-357`） | 代碼 | `S0-08`、`S1-01` | `probe_hero_anim` 48 條路徑集合 | H0 用別名、H1 用工單名，行為等價（**BLK-2 關閉判據 2/3**） |
+| `S1-01` | `hero_roster[theme_id] → hero_id` 落地：`ThemeCatalog.hero_roster()`／`hero_id_for(theme_id)`；`data/themes/index.json` 加 `hero_roster`（H0 = `h0_forest_monkey`） | 數據+代碼 | — | `probe_hero_roster`（20 條：index 十對／兩常量表／回副本／十主題解析／未知與空串回落／`current_hero_id`）＋ `probe_boot`／`probe_face_snapshot`（**卡面勘誤 2026-12-24：原寫 `probe_hero_anim`，實際另起 `probe_hero_roster.gd`；`probe_hero_anim` 的 `hero_id` 回落斷言歸 `S1-03`（16→22）**） | `hero_roster` 有值、10 主題皆可解析、未知主題回落 H0（**BLK-2 關閉判據 1/3**） |
+| `S1-02` | ~~`data/themes/index.json` 升 `format_version: 2`~~（**已由 `S1-01` 前置完成，`4087580`**：`format_version=2` ＋ 版本校驗 `CATALOG_FORMAT_SUPPORTED`／D-6 拒載）；`ThemeCatalog` 校驗八項入場門檻 G1–G8（**本卡實際只剩這半**） | 數據+代碼 | `S1-01` | 探針：舊檔（無 `format_version`）仍可讀，缺門檻時 `enabled` 不得為 true | `ThemeCatalog` 不再把 `enabled` 當「一個布林」直接信（債-12） |
+| `S1-03` | `hero.gd::_atlas_path()` 改走 `hero_id`（`hero_<hero_id>_<action>_<DIR>.png`），H0 別名回落；**保留 `nosword` 活碼**（`hero.gd:388-391`；**卡面勘誤 2026-12-24：原寫「刪 `nosword` 死碼（`:353-357`）」已過時 —— 該分支是活碼（裝備武器時的無劍底板＋武器層，`WEAPON_ACTIONS` 依賴），不得刪；今日無 `nosword` 素材檔（`ls assets/sprites ｜ grep -c nosword` = 0）→ 行為不變**） | 代碼 | `S0-08`、`S1-01` | `probe_hero_anim` 48 條路徑集合（16→**22** 條） | H0 用別名、H1 用工單名，行為等價（**BLK-2 關閉判據 2/3**） |
 | `S1-04` | `_atlas_cache`／`_overlay_cache`／`_gear_cache` 上界與清空點（`on_theme_chosen`／`begin_run`） | 代碼 | `S0-03` | 探針：切主題 3 次後快取 size 不增（I-8） | 快取不會隨切主題無限長（G-7 的數字待實測，先設保守上界） |
 | `S1-05` | `LEGACY_THEME_ALIAS`（7 個作廢主題 ID → 10 ID）＋ `data/themes_combat.json`／`scene_ambient.json` 遷移 | 數據+代碼 | `S1-02` | `probe_theme_fx`：7 個舊 ID 都能查到非空 `fx_id` | 舊 VFX 目錄不改檔名也能對到 10 主題（債-02） |
 | `S1-06` | `ThemeCombat.set_current()` 未知字串回落 `DEFAULT_THEME`（不崩、不空轉） | 代碼 | `S1-05` | 探針：`set_current("不存在")` → `current == DEFAULT_THEME` | 任何未知主題字串都不會讓 VFX 靜默全滅（I-9） |
@@ -220,7 +220,7 @@
 | # | BLK | 量化關閉判據（做到才算關） | 誰做 | 目前狀態 |
 |---:|---|---|---|---|
 | **BLK-1** | 零自動化探針 → 41 條驗收跑不了 | ① 6 支探針齊（`probe_boot`／`probe_forest_seed`／`probe_hero_anim`／`probe_enemy_sheets`／`probe_talent_panel`／`probe_perf`）＋ `face_snapshot`；② 全部 `godot --headless --path . -s …` **退出碼 0**；③ `forest_golden.json` 已入庫；④ 一支 `tools/probes/README.md` 寫明每支的跑法與「綠」的定義 | engineering-lead | **進行中**：2／6 已跑通（`probe_boot` `pass=35 fail=0`；`probe_forest_seed` `pass=5 fail=0`） |
-| **BLK-2** | `hero_roster` 缺失 → 阻塞 H1 48 表入库 | ① `data/themes/index.json` 有 `hero_roster` 且 `format_version=2`；② `ThemeCatalog.hero_roster()`／`hero_id_for()` 可用；③ `hero.gd::_atlas_path()` **不再有硬編碼回傳**（`grep` 無 `return "res://assets/sprites/hero_%s_%s.png"`）；④ `probe_hero_anim` 對 H0 別名回落 PASS 且 48 條路徑等於拆前集合 | engineering-lead（程式）＋ art-director（`hero_id` 表確認） | ⬜ 待做（`S1-01`＋`S1-03`） |
+| **BLK-2** | `hero_roster` 缺失 → 阻塞 H1 48 表入库 | ① `data/themes/index.json` 有 `hero_roster` 且 `format_version=2`；② `ThemeCatalog.hero_roster()`／`hero_id_for()` 可用；③ `hero.gd::_atlas_path()` **不再有硬編碼回傳**（`grep` 無 `return "res://assets/sprites/hero_%s_%s.png"`）；④ `probe_hero_anim` 對 H0 別名回落 PASS 且 48 條路徑等於拆前集合 | engineering-lead（程式）＋ art-director（`hero_id` 表確認） | **🟡 工程證據齊（`S1-01` `4087580`＋`S1-03` `187c05b`；四項判據由設計口逐條核過，見 `06-sprint-02-design-review.md`）；關閉條件：QA 獨立複跑通過後落 ✅** |
 | ~~BLK-3~~ | ~~GDD 模態口徑矛盾~~ | **已關閉（2026-12-24 晚，engineering-lead 統一提交）**：① GDD §4.4 R-1／R-2 已落盤；② `04-ux-spec.md`（737 行）§3.1 `panel_shop` 命名裁定、§5.3 模態互斥矩陣、§8.5 U-1~U-9 工程對接清單已落盤；③ 兩份文件由設計口產出、依派工硬約束由工程統一 commit | design-strategist（內容）／engineering-lead（提交） | **✅ 已關**（殘留 1 格不阻斷：`03-accessibility-spec.md` §4 I-09 標題的「20 個」待 art-director 改為 **34**） |
 | ~~BLK-4~~ | ~~「點水晶」手勢~~ | **已關閉（2026-12-24 用戶裁定）**：`C` 鍵 ＋ HUD 水晶技能按鈕（同一 `crystal_active` 入口，`cast_from_click()` 保留但不綁滑鼠；`crystal_hit.gd` 不建） | 已落 ADR-006 §2 D-3／評審 §9.1 | **✅ 已關**（殘留 1 格：`03-accessibility-spec.md` §4 I-09 補 action `crystal_active`，不阻斷開發） |
 

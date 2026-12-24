@@ -215,13 +215,13 @@ Fx.flash_node(self)        # 單條 tween、作用在 CanvasItem 根、modulate 
 | # | 阻斷項 | 內容 | 誰能解 | 放行條件 |
 |---:|---|---|---|---|
 | **BLK-1** | **零自動化探針** | 6 份 ADR 的 41 條驗收**今天一條都跑不了**；`tools/` 只有 `audit_project.py`（靜態可達性）。所有「驗收通過」目前只能是「人工讀碼確認」 | engineering-lead | 6 支探針（ADR-005 步 0）＋ `forest_golden.json` 入庫，`--headless` 退出碼 0 |
-| **BLK-2** | **`hero_roster` 缺失（全專案 0 命中）** | 阻塞 **H1 48 表入库**（art-bible §8.8 E-1 明標 P0 阻斷）；`_atlas_path` 硬編回傳（`hero.gd:351`）→ H1 來了一定覆蓋 H0 | engineering-lead（程式）＋ art-director（表） | ADR-002 S-1 落地：`ThemeCatalog.hero_roster()` 可用、`hero.gd` 走 `hero_id`、H0 別名回落探針通過 |
+| **BLK-2**（🟡 工程證據齊，待 QA 複跑落最終態） | ~~**`hero_roster` 缺失（全專案 0 命中）**~~ | 阻塞 **H1 48 表入库**（art-bible §8.8 E-1 明標 P0 阻斷）；`_atlas_path` 硬編回傳（`hero.gd:351`）→ H1 來了一定覆蓋 H0。**2026-12-24 已落地（Sprint-2 Wave 1）**：`S1-01` `4087580` —— `index.json` 頂層 `hero_roster` 10 對 ＋ `format_version: 2`，`ThemeCatalog.hero_roster()`／`hero_id_for()`／`current_hero_id()`（未知回落 `h0_forest_monkey`）；`S1-03` `187c05b` —— `hero.gd::_atlas_path()` 改走 `current_hero_id()`（`hero_<hero_id>_<action>_<DIR>.png` 存在則用、否則回落 H0 別名；缺表每 `hero_id` 只 `push_warning` 一次；`nosword` 活碼保留）。四項關閉判據由設計口逐條核過（`06-sprint-02-design-review.md` §2） | engineering-lead（程式）＋ art-director（表） | 放行條件已滿足：`ThemeCatalog.hero_roster()` 可用、`hero.gd` 走 `hero_id`、H0 別名回落探針通過（`probe_hero_roster` **20/0**、`probe_hero_anim` **22/0** —— 工程回報，**最終關閉條件：QA 獨立複跑通過**） |
 | ~~BLK-3~~ | ~~GDD 模態口徑矛盾~~ | **✅ 已關閉（2026-12-24 晚）**：`crystal-active-skills.md` §4.4 **R-1／R-2** ＋ `04-ux-spec.md`（737 行）§3.1／§4／§5.3／§8.5 雙雙落盤，並由 engineering-lead 統一 commit（設計口產出、依派工硬約束由工程提交）——**R-1**：強制模態最多 1 個／波（卡片恆開，55% 事件命中即 `return`）；**商店＝PREP 可選覆蓋層**（`panel_shop`／HUD 按鈕，不排隊、不強制、不與事件互斥）；**預選＝非模態輕量控件**。**R-2**：撤回「點水晶」，改 `C` 鍵 ＋ HUD 可點擊技能按鈕 | design-strategist（內容）／engineering-lead（提交） | **關閉判據已全部達成**。R-1 比本文件先前假設的「事件與商店互斥」更寬鬆 → 工程更省：`_on_wave_cleared`／`_on_card_picked` 一字不改（ADR-006 修正 A-4）。殘留 1 格：`03-accessibility-spec.md` §4 I-09 的 action 計數已由 art-director 更新為 **34**（原「20」是 v1.0 粗數），不阻斷 |
 | ~~BLK-4~~ | ~~「點水晶」手勢未定~~ | **已關閉（2026-12-24 用戶裁定）**：`C` 鍵 ＋ HUD 水晶技能按鈕 | — | 關閉判據已達成（裁定落進 ADR-006 §2 D-3／§9.1）；殘留一格：`03-accessibility-spec.md` §4 I-09 補 action `crystal_active`（不阻斷 M7 開發，只在該規格遷 InputMap 時一起做） |
 
 **放行判定**：
 - **可以現在開工**（不依賴任何 BLK）：`EPIC-0`（探針／E-9／E-10／模態 gate 補鎖／`_reset_run_state()`）、`EPIC-2`（素材管線校驗）、`EPIC-3` 的步 0–4。
-- **必須等 BLK**：H1 48 表（等 BLK-2）、`talent_chart` 拆分（等 G-1）。~~M7 結算與商店（等 BLK-3）~~ → BLK-3 已實質收斂，EPIC-4／EPIC-5 解鎖。
+- **必須等 BLK**：H1 48 表（BLK-2 **工程證據齊（`4087580`＋`187c05b`），待 QA 獨立複跑後解禁**）、`talent_chart` 拆分（等 G-1）。~~M7 結算與商店（等 BLK-3）~~ → BLK-3 已實質收斂，EPIC-4／EPIC-5 解鎖。
 - **已解鎖**：BLK-4 已關閉（`C` 鍵 ＋ HUD 按鈕）→ EPIC-4 的 M7 輸入與 HUD 按鈕 Story 不再被擋。
 - **本輪（Phase 3）自評：CONCERNS 而非 FAIL**——因為阻斷項**全部有明確負責人與極低成本解法**，沒有一條是「方向錯」。**現況（Phase 4 預製作完成點）：BLK-4 已關；BLK-3 已實質收斂（待 GDD commit）；BLK-1 已開始解（`probe_boot`、`probe_forest_seed` 已跑通，見 `docs/studio/04-epics-stories.md` §9／§12）；待關：BLK-1 剩 4 支探針／BLK-2（`hero_roster`）／G-1。**
 
