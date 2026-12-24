@@ -525,6 +525,7 @@
   var element
   var fire_rate
   var hp
+  var hud: Hud                       ## main.gd 注入；U-1 指標守衛（點 HUD 控件不吃戰場點擊）
   var input_locked
   var level
   var loadout
@@ -603,12 +604,14 @@
   func hide_end() -> void
   func is_alert_showing() -> bool
   func is_controls_open() -> bool
+  func is_pointer_over_ui() -> bool
   func set_crystal(hp: float, max_hp: float, broken: bool, shield := 0.0) -> void
   func set_element(element_name: String) -> void
   func set_gold(amount: int) -> void
   func set_hero(hp: float, max_hp: float, level: int, xp_ratio: float, alive: bool, respawn_left: float) -> void
   func set_hint(text: String) -> void
   func set_paused(paused: bool) -> void
+  func set_pointer_override(pos: Vector2, enabled := true) -> void
   func set_skills(text: String) -> void
   func set_troops(alive_count: int, capacity: int) -> void
   func set_wave(act_name: String, wave_no: int, total: int, tower_count: int, down_count := 0) -> void

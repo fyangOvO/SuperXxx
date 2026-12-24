@@ -65,6 +65,8 @@ func _ready() -> void:
 	skill_runtime.name = "SkillRuntime"
 	add_child(skill_runtime)
 	hero.skill_runtime = skill_runtime
+	## S0-14／U-1：hero 需要 hud 才能問「指針是不是壓在 HUD 控件上」（點 HUD 不吃戰場點擊）。
+	hero.hud = hud
 	_refresh_hud()
 	_panels.build(self)
 	## S0-06／債-09：技能結算吃模態鎖。唯一判定點在 main_panels.modal_lock_active()，

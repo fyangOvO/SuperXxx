@@ -238,6 +238,49 @@ func is_controls_open() -> bool:
 	return _controls_panel != null and _controls_panel.visible
 
 
+## ---- U-1（S0-14）：指標守衛 ------------------------------------------------
+## 鼠標點在 HUD 的「會吃滑鼠」控件上時（F1 操作說明鈕、S4-11 水晶技能鈕），
+## 不該同時打出戰場近戰。判定放這裡（HUD 自己知道自己的控件擺在哪），
+## 由 hero.gd 的近戰／波刃分支消費；不要在別處再複製一份矩形判斷。
+## `set_pointer_override()` 只給探針用——headless 沒有真指標；正式跑走 Viewport.get_mouse_position()。
+var _pointer_override_enabled := false
+var _pointer_override_pos := Vector2.ZERO
+
+
+## 探針用：把「指標位置」釘在指定座標；enabled=false 還原成真實指標。
+func set_pointer_override(pos: Vector2, enabled := true) -> void:
+	_pointer_override_enabled = enabled
+	_pointer_override_pos = pos
+
+
+func _pointer_position() -> Vector2:
+	if _pointer_override_enabled:
+		return _pointer_override_pos
+	var viewport := get_viewport()
+	return viewport.get_mouse_position() if viewport != null else Vector2.ZERO
+
+
+## 指針是否壓在 HUD 的可見控件上：只算 `mouse_filter != IGNORE` 的 Control
+## （`_root` 本身是 IGNORE —— 它是全屏的，算進去的話整個畫面都會被當成 UI）。
+func is_pointer_over_ui() -> bool:
+	if _root == null:
+		return false
+	return _hits_ui(_root, _pointer_position())
+
+
+func _hits_ui(node: Node, pos: Vector2) -> bool:
+	for child in node.get_children():
+		var control := child as Control
+		if control == null:
+			continue
+		if control.mouse_filter != Control.MOUSE_FILTER_IGNORE and control.is_visible_in_tree() \
+				and control.get_global_rect().has_point(pos):
+			return true
+		if _hits_ui(control, pos):
+			return true
+	return false
+
+
 func set_crystal(hp: float, max_hp: float, broken: bool, shield := 0.0) -> void:
 	_crystal_label.text = "水晶塔 %d / %d" % [int(hp), int(max_hp)]
 	if shield > 0.5:

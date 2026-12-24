@@ -91,6 +91,7 @@ var loadout := {}
 var bag: Array = []
 var element := Elements.NONE
 var skill_runtime: SkillRuntime   ## main.gd 注入；提供技能分级的数量/体积/伤害倍率
+var hud: Hud                       ## main.gd 注入；U-1 指標守衛（點 HUD 控件不吃戰場點擊）
 
 signal loadout_changed
 
@@ -237,11 +238,17 @@ func _physics_process(delta: float) -> void:
 	_attack_cd = maxf(0.0, _attack_cd - delta)
 	_melee_cd = _attack_cd
 	_wave_cd = _attack_cd
-	if not input_locked and _attack_cd <= 0.0:
+	if not input_locked and _attack_cd <= 0.0 and not _pointer_over_ui():
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			_melee()
 		elif Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
 			_wave()
+
+
+## U-1（S0-14／ADR-006 I-33）：指針壓在 HUD 控件上時不吃戰場點擊。
+## 判定本身在 hud.is_pointer_over_ui()（HUD 自己知道控件矩形）；hud 未注入時一律 false。
+func _pointer_over_ui() -> bool:
+	return hud != null and hud.is_pointer_over_ui()
 
 
 func _apply_facing(dir: Vector2) -> void:
