@@ -35,8 +35,8 @@ const GEAR_VARIANT_CODES := {
 const MELEE_RANGE := 2.8
 const MELEE_ARC := deg_to_rad(115.0)
 const MELEE_MULTIPLIER := 1.6
-## 近戰冷卻 = 1 / fire_rate × 本係數（初始約 0.91s，後期約 0.25s，與元素彈同步快慢）
-const MELEE_CD_RATIO := 1.36
+## 左右鍵共用單一攻擊冷卻（1 / fire_rate），初始 2.0 秒一次；
+## 按住不放或連續點擊／左右鍵交替都不能繞過此冷卻。
 
 ## 英雄星盤主動技能：衝鋒 / 戰吼 / 旋風斬（由 grants hero_act_* 解鎖）
 const CHARGE_CD := 6.0
@@ -65,9 +65,9 @@ const SKILL_SHOT := {
 }
 
 var max_hp := 160.0
-var speed := 5.4
-var fire_rate := 3.0
-var base_damage := 22.0
+var speed := 4.0
+var fire_rate := 0.5
+var base_damage := 48.0
 var respawn_time := 6.0
 
 var hp := 160.0
@@ -89,6 +89,8 @@ signal loadout_changed
 var slow_mult := 1.0
 var slow_left := 0.0
 
+## 左右鍵共享冷卻；_melee_cd / _wave_cd 為同步鏡像，供既有探針與自動戰鬥讀取。
+var _attack_cd := 0.0
 var _melee_cd := 0.0
 var _wave_cd := 0.0
 ## 主動技能狀態（衝鋒充能 / 戰吼減傷 / 旋風斬持續）
@@ -124,7 +126,6 @@ var _gear_cache := {}   ## 裝扮層貼圖快取 key = slot_action_facing
 
 func refresh_stats() -> void:
 	var ratio := hp / maxf(max_hp, 1.0)
-	Balance.set_hero_level(level)
 	max_hp = Balance.value("hero_hp")
 	speed = Balance.value("hero_speed")
 	fire_rate = Balance.value("hero_fire_rate")
@@ -225,12 +226,14 @@ func _physics_process(delta: float) -> void:
 
 	_animate(delta)
 	_update_aim()
-	_melee_cd = maxf(0.0, _melee_cd - delta)
-	_wave_cd = maxf(0.0, _wave_cd - delta)
-	if not input_locked and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and _melee_cd <= 0.0:
-		_melee()
-	elif not input_locked and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and _wave_cd <= 0.0:
-		_wave()
+	_attack_cd = maxf(0.0, _attack_cd - delta)
+	_melee_cd = _attack_cd
+	_wave_cd = _attack_cd
+	if not input_locked and _attack_cd <= 0.0:
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			_melee()
+		elif Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+			_wave()
 
 
 func _apply_facing(dir: Vector2) -> void:
@@ -478,8 +481,14 @@ func _update_aim() -> void:
 	_aim = dir.normalized()
 
 
+func _start_attack_cd() -> void:
+	_attack_cd = 1.0 / maxf(fire_rate, 0.1)
+	_melee_cd = _attack_cd
+	_wave_cd = _attack_cd
+
+
 func _melee() -> void:
-	_melee_cd = 1.0 / maxf(fire_rate, 0.1) * MELEE_CD_RATIO
+	_start_attack_cd()
 	if not _play_action("attack"):
 		_rig.play("attack_melee")
 	var dir := _aim
@@ -490,7 +499,7 @@ func _melee() -> void:
 	Sfx.play("shoot", -4.0)
 	Fx.arc(world_pos, dir, MELEE_RANGE, MELEE_ARC)
 
-	var damage := _damage(base_damage * MELEE_MULTIPLIER + (level - 1) * 5.0)
+	var damage := _damage(base_damage * MELEE_MULTIPLIER)
 	var hits := 0
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		var to: Vector2 = enemy.world_pos - world_pos
@@ -525,7 +534,7 @@ func _melee() -> void:
 
 
 func _wave() -> void:
-	_wave_cd = 1.0 / fire_rate
+	_start_attack_cd()
 	## attack_wave 武器層已齊：_atlas_path 自動為有武器者切無劍底板 + 武器層，
 	## 無武器者回落含劍底表；兩者都播專用 attack_wave 表 + 8 槽裝扮層。
 	if not _play_action("attack_wave"):
@@ -544,7 +553,7 @@ func _wave() -> void:
 	if vfx.is_empty() and not element.is_empty() and ThemeCombat.element_attack_registered(element):
 		vfx = ThemeCombat.element_attack_id(element)
 	var hit_id := str(info.get("hit", ""))
-	var dmg := _damage((base_damage + (level - 1) * 4.0) * damage_mul)
+	var dmg := _damage(base_damage * damage_mul)
 	for i in count:
 		var swing := float(i - (count - 1) / 2.0) * spread
 		var shot := Projectile.new()

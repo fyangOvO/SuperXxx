@@ -249,8 +249,8 @@ func run() -> void:
 
 	print("=== 5. 鏡頭 ===")
 	_check(not cam.is_overview, "starts centered on hero")
-	_check(is_equal_approx(cam.overview_zoom, 1.15), "overview zoom", "overview=%.2f" % cam.overview_zoom)
-	_check(is_equal_approx(cam.follow_zoom, 1.65), "follow zoom", "follow=%.2f" % cam.follow_zoom)
+	_check(is_equal_approx(cam.overview_zoom, 1.45), "overview zoom", "overview=%.2f" % cam.overview_zoom)
+	_check(is_equal_approx(cam.follow_zoom, 2.15), "follow zoom", "follow=%.2f" % cam.follow_zoom)
 	_check(cam.camera.get_screen_center_position().distance_to(hero.global_position) < 2.0, "hero centered on start", "cam=%s hero=%s" % [str(cam.camera.get_screen_center_position()), str(hero.global_position)])
 	var focus0 := cam.overview_focus
 	_check(focus0.length() < 600.0, "overview focuses defense line, not full map", "focus=%s map_half_extent=%.0f" % [str(focus0), map.radius * 64.0])

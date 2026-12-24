@@ -48,7 +48,7 @@ func run() -> void:
 
 	## 1. 開局即英雄居中放大
 	_check("開局 follow 模式", not bool(rig.get("is_overview")))
-	_check("開局 follow_zoom=1.65", absf(cam.zoom.x - 1.65) < 0.01, "zoom=%.3f" % cam.zoom.x)
+	_check("開局 follow_zoom=2.15", absf(cam.zoom.x - 2.15) < 0.01, "zoom=%.3f" % cam.zoom.x)
 	_check("英雄正中", cam.get_screen_center_position().distance_to(hero.global_position) < 2.0,
 		"cam=%s hero=%s" % [str(cam.get_screen_center_position()), str(hero.global_position)])
 
@@ -101,10 +101,10 @@ func run() -> void:
 	## 3. 震屏 offset 也計入
 	cam.offset = Vector2(14.0, -9.0)
 	rig.set("global_position", Vector2(1200.0, 700.0))
-	cam.zoom = Vector2(1.65, 1.65)
+	cam.zoom = Vector2(2.15, 2.15)
 	var m_shake := center + Vector2(180.0, -120.0)
 	var w_shake := Iso.mouse_to_world(cam, m_shake)
-	var exp_shake := Vector2(1200.0, 700.0) + cam.offset + Vector2(180.0, -120.0) / 1.65
+	var exp_shake := Vector2(1200.0, 700.0) + cam.offset + Vector2(180.0, -120.0) / 2.15
 	_check("震屏 offset 計入", Iso.to_screen(w_shake).distance_to(exp_shake) < 8.0,
 		"expected=%s got=%s" % [str(exp_shake), str(Iso.to_screen(w_shake))])
 	cam.offset = old_offset

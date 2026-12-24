@@ -3,8 +3,8 @@ extends Node2D
 ## 雙模式鏡頭：進遊戲即追隨英雄居中放大；overview 供截圖/全景覆核時拉遠聚焦水晶與防線。
 ## 路線 B：Camera2D 直接跟隨 target 的 iso 螢幕座標；震屏用 offset。
 
-const FOLLOW_ZOOM := 1.65
-const OVERVIEW_ZOOM := 1.15
+const FOLLOW_ZOOM := 2.15
+const OVERVIEW_ZOOM := 1.45
 
 var camera: Camera2D
 var target: Node2D
@@ -30,8 +30,8 @@ func _ready() -> void:
 
 
 func configure(cam_cfg: Dictionary, focus_screen: Vector2) -> void:
-	overview_zoom = clampf(float(cam_cfg.get("overview_zoom", OVERVIEW_ZOOM)), 0.25, 2.0)
-	follow_zoom = clampf(float(cam_cfg.get("follow_zoom", FOLLOW_ZOOM)), 0.5, 2.0)
+	overview_zoom = clampf(float(cam_cfg.get("overview_zoom", OVERVIEW_ZOOM)), 0.25, 2.5)
+	follow_zoom = clampf(float(cam_cfg.get("follow_zoom", FOLLOW_ZOOM)), 0.5, 2.5)
 	overview_focus = focus_screen
 
 

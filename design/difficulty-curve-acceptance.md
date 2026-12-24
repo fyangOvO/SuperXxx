@@ -75,6 +75,18 @@
 
 同一組參數下 `active` 另有 3 次抽樣（2 次通關 58% / 76%、1 次 R3W12 崩），合計 **2/4 通關**；`assisted` 與 `full_campaign_probe` 穩定閉合。理論曲線不變（200 → 31,663 HP，158.3×），`enemy_stat_sync=true`。**目前交付的 `difficulty-curve.json`／SVG 為調參後資料**，§3 的逐波表保留作調參前對照。
 
+### 3c. 2 秒一擊＋雙通道成長復測（2026-12-24，詳見 [pace-tuning-acceptance.md](pace-tuning-acceptance.md)）
+
+改為「初始 2.0s 一擊、左右鍵共享冷卻、等級不直接給屬性、局內卡片／局外天賦雙通道升速」後重跑三檔並重建 `difficulty-curve.json`／`difficulty-curve.svg`；本輪閉合目標為「前 12 波＋第 2 局第 6 波精英突襲」（已通過，水晶 76%、精英擊倒），48 波結果僅作資料刷新：
+
+| 模式 | 實測波數 | 結果 | 終局水晶 HP |
+|---|---:|---|---:|
+| `passive` | 35 | 失敗（R3W11） | 0.0% |
+| `active` | 48 | 通關 | 82.0% |
+| `assisted` | 48 | 通關 | 97.0% |
+
+理論曲線不變，`enemy_stat_sync=true`。**目前交付的 `difficulty-curve.json`／SVG 為 2026-12-24 資料**；§3、§3b 逐波表保留作歷史對照。
+
 ## 4. 重現命令
 
 ```bash

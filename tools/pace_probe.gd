@@ -1,9 +1,17 @@
 extends Node
-## 節奏調校驗收：英雄移速／初始攻速／等級攻速曲線／近戰與元素彈冷卻／全怪種移速。
+## 節奏調校驗收：放大視角／英雄略快於最快小怪／移速硬上限（1s 不衝出半屏）／
+## 左右鍵共用 2.0s 單一冷卻／等級只給天賦點不給屬性／局內卡片與局外天賦雙通道升速。
 ## 以 --headless 執行即可；跑完即 quit，不開除錯埠。
 
 const MAIN_SCENE := "res://scenes/main.tscn"
 const SPEED_SCALE := 0.68
+const FOLLOW_ZOOM := 2.15
+const OVERVIEW_ZOOM := 1.45
+const HERO_SPEED := 4.0
+const HERO_SPEED_MAX := 5.2
+const HERO_FIRE_RATE := 0.5
+const HERO_FIRE_RATE_MAX := 3.0
+const HERO_DAMAGE := 48.0
 const EXPECTED_ENEMY_SPEED := {
 	Enemy.WOLF: 4.4, Enemy.BOAR: 2.9, Enemy.BISON: 1.9, Enemy.SWARM: 5.6,
 	Enemy.SPIDER: 3.0, Enemy.CENTIPEDE: 2.6, Enemy.FLOWER: 0.0,
@@ -54,53 +62,110 @@ func run() -> void:
 	if hero == null:
 		_finish()
 		return
+	var rig = _main.get("cam_rig")
+	var cam: Camera2D = rig.get("camera") as Camera2D
+	_check("開局跟隨縮放 %.2f" % FOLLOW_ZOOM,
+		cam != null and _approx(cam.zoom.x, FOLLOW_ZOOM, 0.02), "zoom=%.3f" % (cam.zoom.x if cam != null else -1.0))
+	_check("全景縮放 %.2f" % OVERVIEW_ZOOM,
+		rig != null and _approx(float(rig.get("overview_zoom")), OVERVIEW_ZOOM),
+		"overview=%.3f" % float(rig.get("overview_zoom")))
 
 	## 1. 初始移動與攻擊節奏
-	_check("英雄初始移速 5.4", _approx(float(hero.get("speed")), 5.4), "speed=%.3f" % float(hero.get("speed")))
-	_check("Balance 初始移速一致", _approx(Balance.value("hero_speed"), 5.4), "value=%.3f" % Balance.value("hero_speed"))
-	_check("英雄初始攻速 3.2/s", _approx(float(hero.get("fire_rate")), 3.2), "fire_rate=%.3f" % float(hero.get("fire_rate")))
-	_check("Balance 初始攻速一致", _approx(Balance.value("hero_fire_rate"), 3.2), "value=%.3f" % Balance.value("hero_fire_rate"))
-	_check("英雄初始傷害 22.0（補償低頻）", _approx(float(hero.get("base_damage")), 22.0), "base_damage=%.3f" % float(hero.get("base_damage")))
+	_check("英雄初始移速 %.1f" % HERO_SPEED, _approx(float(hero.get("speed")), HERO_SPEED),
+		"speed=%.3f" % float(hero.get("speed")))
+	_check("Balance 初始移速一致", _approx(Balance.value("hero_speed"), HERO_SPEED),
+		"value=%.3f" % Balance.value("hero_speed"))
+	_check("英雄初始攻速 %.1f/s（2 秒一擊）", _approx(float(hero.get("fire_rate")), HERO_FIRE_RATE),
+		"fire_rate=%.3f" % float(hero.get("fire_rate")))
+	_check("Balance 初始攻速一致", _approx(Balance.value("hero_fire_rate"), HERO_FIRE_RATE),
+		"value=%.3f" % Balance.value("hero_fire_rate"))
+	_check("英雄初始傷害 %.1f（低頻補償）" % HERO_DAMAGE,
+		_approx(float(hero.get("base_damage")), HERO_DAMAGE),
+		"base_damage=%.3f" % float(hero.get("base_damage")))
 
+	## 2. 左右鍵共用單一冷卻：按住、連點、左右交替都不能繞過
 	hero.set("_aim", Vector2(1.0, 0.0))
 	hero.call("_wave")
 	var wave_cd := float(hero.get("_wave_cd"))
-	_check("元素彈初始冷卻 0.313s", _approx(wave_cd, 1.0 / 3.2), "_wave_cd=%.3f" % wave_cd)
-	hero.set("_melee_cd", 0.0)
+	_check("右鍵元素彈冷卻 2.000s", _approx(wave_cd, 2.0), "_wave_cd=%.3f" % wave_cd)
+	_check("右鍵同步鎖住左鍵近戰", _approx(float(hero.get("_melee_cd")), 2.0)
+		and _approx(float(hero.get("_attack_cd")), 2.0),
+		"_melee_cd=%.3f _attack_cd=%.3f" % [float(hero.get("_melee_cd")), float(hero.get("_attack_cd"))])
 	hero.call("_melee")
-	var melee_cd := float(hero.get("_melee_cd"))
-	_check("近戰初始冷卻 0.425s", _approx(melee_cd, 1.0 / 3.2 * 1.36), "_melee_cd=%.3f" % melee_cd)
+	_check("左鍵近戰不受連點加速", _approx(float(hero.get("_attack_cd")), 2.0)
+		and _approx(float(hero.get("_wave_cd")), 2.0),
+		"_attack_cd=%.3f _wave_cd=%.3f" % [float(hero.get("_attack_cd")), float(hero.get("_wave_cd"))])
 
-	## 2. 等級攻速曲線：3.2 + 0.30*(lv-1)，封頂 6.0
-	var curve := {1: 3.2, 5: 4.4, 10: 5.9, 11: 6.0, 20: 6.0, 60: 6.0}
-	var prev := 0.0
-	for lv in [1, 5, 10, 11, 20, 60]:
+	## 3. 等級只給天賦點，不直接給攻速／移速／傷害
+	for lv in [1, 5, 10, 20, 60]:
 		hero.set("level", int(lv))
 		hero.call("refresh_stats")
-		var rate := float(hero.get("fire_rate"))
-		var expected := float(curve[int(lv)])
-		_check("Lv%d 攻速 %.2f/s" % [int(lv), expected], _approx(rate, expected) and rate >= prev,
-			"fire_rate=%.3f, Balance=%.3f" % [rate, Balance.value("hero_fire_rate")])
-		prev = rate
-	_check("等級不影響移速", _approx(float(hero.get("speed")), 5.4), "speed=%.3f" % float(hero.get("speed")))
-
-	## 3. 真實升級入口同步刷新攻速
+		_check("Lv%d 不自動加攻速／移速／傷害" % int(lv),
+			_approx(float(hero.get("fire_rate")), HERO_FIRE_RATE)
+			and _approx(float(hero.get("speed")), HERO_SPEED)
+			and _approx(float(hero.get("base_damage")), HERO_DAMAGE),
+			"rate=%.3f speed=%.3f dmg=%.1f" % [float(hero.get("fire_rate")),
+				float(hero.get("speed")), float(hero.get("base_damage"))])
 	hero.set("level", 1)
 	hero.set("xp", 0.0)
 	hero.set("xp_need", 10.0)
 	hero.call("add_xp", 10.0)
-	_check("add_xp 升級即刷新攻速", int(hero.get("level")) == 2 and _approx(float(hero.get("fire_rate")), 3.5),
+	_check("add_xp 升級仍不自動改節奏", int(hero.get("level")) == 2
+		and _approx(float(hero.get("fire_rate")), HERO_FIRE_RATE),
 		"level=%d fire_rate=%.3f" % [int(hero.get("level")), float(hero.get("fire_rate"))])
 
-	## 4. 卡片／天賦百分比仍疊在等級基底上
-	Balance.run_bonus["hero_fire_rate"] = 0.2
+	## 4. 局內卡片升移速／攻速，且移速硬上限不破「1s 不衝出半屏」
+	Balance.run_bonus["hero_speed"] = 0.10
+	Balance.run_bonus["hero_fire_rate"] = 0.20
 	hero.call("refresh_stats")
-	_check("百分比加成疊加等級基底", _approx(float(hero.get("fire_rate")), 3.5 * 1.2),
-		"fire_rate=%.3f (3.5*1.2=4.200)" % float(hero.get("fire_rate")))
+	_check("局內卡片升移速 +10%", _approx(float(hero.get("speed")), HERO_SPEED * 1.10),
+		"speed=%.3f" % float(hero.get("speed")))
+	_check("局內卡片升攻速 +20%", _approx(float(hero.get("fire_rate")), HERO_FIRE_RATE * 1.20),
+		"fire_rate=%.3f" % float(hero.get("fire_rate")))
+	Balance.run_bonus["hero_speed"] = 3.0
+	Balance.run_bonus["hero_fire_rate"] = 20.0
+	hero.call("refresh_stats")
+	_check("移速硬上限 %.1f" % HERO_SPEED_MAX, _approx(float(hero.get("speed")), HERO_SPEED_MAX),
+		"speed=%.3f" % float(hero.get("speed")))
+	_check("攻速硬上限 %.1f/s" % HERO_FIRE_RATE_MAX,
+		_approx(float(hero.get("fire_rate")), HERO_FIRE_RATE_MAX),
+		"fire_rate=%.3f" % float(hero.get("fire_rate")))
+	var px_per_world := absf(Iso.to_screen(Iso.wasd_to_world(false, false, false, true).normalized()).x)
+	var half_screen_1024 := 512.0 / FOLLOW_ZOOM
+	var half_screen_1280 := 640.0 / FOLLOW_ZOOM
+	_check("1s 水平位移不超 1024 視口半屏", HERO_SPEED_MAX * px_per_world < half_screen_1024,
+		"move=%.1fpx half(1024)=%.1fpx ratio=%.1f%%" % [HERO_SPEED_MAX * px_per_world,
+			half_screen_1024, 100.0 * HERO_SPEED_MAX * px_per_world / half_screen_1024])
+	_check("1s 水平位移不超 1280 視口半屏", HERO_SPEED_MAX * px_per_world < half_screen_1280,
+		"move=%.1fpx half(1280)=%.1fpx ratio=%.1f%%" % [HERO_SPEED_MAX * px_per_world,
+			half_screen_1280, 100.0 * HERO_SPEED_MAX * px_per_world / half_screen_1280])
 	Balance.run_bonus.clear()
 	hero.call("refresh_stats")
 
-	## 5. 全怪種移速統一 0.68×，保留相對快慢
+	## 5. 局外天賦樹升移速／攻速
+	var saved_ranks: Dictionary = Meta.talent_ranks["hero"].duplicate(true)
+	Meta.talent_ranks["hero"]["pass_swift_1"] = 1
+	Meta.talent_ranks["hero"]["pass_swift_2"] = 1
+	Meta.talent_ranks["hero"]["pass_fury_1"] = 1
+	Meta.invalidate_cache()
+	hero.call("refresh_stats")
+	_check("局外天賦升移速 +12%", _approx(float(hero.get("speed")), HERO_SPEED * 1.12),
+		"speed=%.3f" % float(hero.get("speed")))
+	_check("局外天賦升攻速 +8%", _approx(float(hero.get("fire_rate")), HERO_FIRE_RATE * 1.08),
+		"fire_rate=%.3f" % float(hero.get("fire_rate")))
+	Meta.talent_ranks["hero"] = saved_ranks
+	Meta.invalidate_cache()
+	hero.call("refresh_stats")
+
+	## 6. 卡片池包含局內移速與攻速升級
+	var card_ids := []
+	for c in Cards.POOL:
+		card_ids.append(String(c["id"]))
+	_check("局內移速卡 fleet/gale 就緒", card_ids.has("fleet") and card_ids.has("gale"), str(card_ids))
+	_check("局內攻速卡 swift/storm 就緒", card_ids.has("swift") and card_ids.has("storm"), str(card_ids))
+
+	## 7. 全怪種移速統一 0.68×，英雄只比最快小怪快一點點
+	var fastest_enemy := 0.0
 	for kind in EXPECTED_ENEMY_SPEED:
 		var e := Enemy.new()
 		get_tree().root.add_child(e)
@@ -108,16 +173,20 @@ func run() -> void:
 		var expected_speed := float(EXPECTED_ENEMY_SPEED[int(kind)]) * SPEED_SCALE
 		_check("怪種 %d 移速 %.3f" % [int(kind), expected_speed], _approx(e.speed, expected_speed),
 			"speed=%.3f" % e.speed)
+		fastest_enemy = maxf(fastest_enemy, e.speed)
 		e.free()
-
 	var ewolf := Enemy.new()
 	get_tree().root.add_child(ewolf)
 	ewolf.setup(Enemy.WOLF, 1.0)
 	var eswarm := Enemy.new()
 	get_tree().root.add_child(eswarm)
 	eswarm.setup(Enemy.SWARM, 1.0)
-	_check("英雄 > 蜂群 > 狼 的相對速度", 5.4 > eswarm.speed and eswarm.speed > ewolf.speed,
-		"hero=5.400 swarm=%.3f wolf=%.3f" % [eswarm.speed, ewolf.speed])
+	_check("英雄略快於最快小怪（5%~10%）",
+		HERO_SPEED > fastest_enemy and HERO_SPEED / fastest_enemy - 1.0 <= 0.10,
+		"hero=%.3f fastest=%.3f diff=+%.1f%%" % [HERO_SPEED, fastest_enemy,
+			100.0 * (HERO_SPEED / fastest_enemy - 1.0)])
+	_check("蜂群 > 狼 的相對速度", eswarm.speed > ewolf.speed,
+		"swarm=%.3f wolf=%.3f" % [eswarm.speed, ewolf.speed])
 	ewolf.free()
 	eswarm.free()
 

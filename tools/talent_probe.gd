@@ -253,7 +253,7 @@ func run(had_save: bool) -> void:
 	# 質變「熟練極意」：天賦效果 ×1.1、英雄屬性 +5%
 	(Meta.talent_ranks["hero"] as Dictionary)["mast_mastery"] = 1
 	_check("熟練極意：天賦效果 +10%", is_equal_approx(Balance.total_pct("lifesteal"), 0.06 * 1.1), str(Balance.total_pct("lifesteal")))
-	_check("熟練極意：英雄屬性 +5%", is_equal_approx(Balance.value("hero_damage"), 22.0 * 1.05), str(Balance.value("hero_damage")))
+	_check("熟練極意：英雄屬性 +5%", is_equal_approx(Balance.value("hero_damage"), 48.0 * 1.05), str(Balance.value("hero_damage")))
 	enemy.queue_free()
 	# 守晶護佑：英雄靠近水晶時水晶也減傷 20%
 	var crystal_node := Crystal.new()

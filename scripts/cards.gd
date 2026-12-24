@@ -13,6 +13,7 @@ const POOL := [
 	{"id": "brutal", "name": "殘酷", "tier": 0, "effects": [{"key": "crit_damage", "value": 0.30}], "desc": "暴擊傷害 +30%"},
 	{"id": "vigor", "name": "銳氣", "tier": 1, "effects": [{"key": "hero_damage", "value": 0.25}], "desc": "傷害 +25%"},
 	{"id": "storm", "name": "疾影", "tier": 1, "effects": [{"key": "hero_fire_rate", "value": 0.20}], "desc": "攻速 +20%"},
+	{"id": "gale", "name": "疾馳", "tier": 1, "effects": [{"key": "hero_speed", "value": 0.15}], "desc": "移速 +15%（上限 5.2）"},
 	{"id": "wall", "name": "鐵壁", "tier": 1, "effects": [{"key": "hero_hp", "value": 0.30}], "desc": "生命 +30%"},
 	{"id": "affinity", "name": "元素親和", "tier": 1, "effects": [{"key": "element_damage", "value": 0.25}], "desc": "元素傷害 +25%"},
 	{"id": "berserk", "name": "狂戰", "tier": 2, "effects": [{"key": "hero_damage", "value": 0.45}, {"key": "hero_hp", "value": -0.15}], "desc": "傷害 +45%　生命 -15%"},

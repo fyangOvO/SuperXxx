@@ -1,6 +1,7 @@
 extends Node
 ## 難度曲線量測：48 波理論威脅曲線 + 真實戰鬥承壓採樣。
 ## 參數：--mode=passive|active|assisted（默認 active），--out=res://design/difficulty-curve-<mode>.json
+## --max-wave=N：只跑到第 N 波為止（配合前期＋精英驗收，不要求 48 波全通關）
 ## passive  = 無保底、不驅動英雄主動攻擊（純塔＋水晶＋自動選卡）
 ## active   = 無保底、英雄自動瞄準最近敵人並按原冷卻近戰／元素彈（不走位）
 ## assisted = 半血保底（對照 full_campaign_probe 的流程閉環口徑）
@@ -28,6 +29,12 @@ const KIND_NAMES := ["wolf", "boar", "bison", "swarm", "spider", "centipede", "f
 
 var _mode := "active"
 var _out := "res://design/difficulty-curve-active.json"
+var _max_wave := 0
+var _ambush_seen := 0
+var _elite_cleared := false
+var _ambush_frame := -1
+var _ambush_game_time := -1.0
+var _goal_reached := false
 var _started := false
 var _done := false
 var _frames := 0
@@ -62,6 +69,8 @@ func _ready() -> void:
 			_mode = a.substr(7)
 		elif a.begins_with("--out="):
 			_out = a.substr(6)
+		elif a.begins_with("--max-wave="):
+			_max_wave = maxi(0, int(a.substr(11)))
 	if not ["passive", "active", "assisted"].has(_mode):
 		_mode = "active"
 	_theory = _build_theory()
@@ -154,9 +163,19 @@ func _start() -> void:
 
 	_waves.wave_started.connect(_on_wave_started)
 	_waves.wave_cleared.connect(_on_wave_cleared)
+	if _waves.has_signal("ambush_requested"):
+		_waves.ambush_requested.connect(_on_ambush)
 	Engine.time_scale = SPEED
 	_started = true
 	set_process(true)
+
+
+func _on_ambush() -> void:
+	_ambush_seen += 1
+	_ambush_frame = _frames
+	_ambush_game_time = _game_time
+	print("[DCURVE] ambush #%d at R%dW%02d" % [_ambush_seen, int(_waves.get("run")) + 1,
+		int(_waves.get("current_wave")) + 1])
 
 
 func _on_wave_started(index: int, _act: int, _total: int) -> void:
@@ -190,6 +209,8 @@ func _on_wave_cleared(_index: int, _act: int) -> void:
 	_cur["cleared"] = true
 	_measured.append(_cur.duplicate(true))
 	_cur.clear()
+	if _max_wave > 0 and _measured.size() >= _max_wave:
+		_goal_reached = true
 
 
 func _press_key(code: Key) -> void:
@@ -213,7 +234,11 @@ func _drive_hero() -> void:
 	var best: Node = null
 	var best_dist := INF
 	for e in enemies:
-		if not bool(e.get("counted")) or not is_instance_valid(e):
+		if not is_instance_valid(e):
+			continue
+		var counted := bool(e.get("counted"))
+		var is_boss := int(e.get("kind")) == Enemy.BOSS
+		if not counted and not is_boss:
 			continue
 		var d: float = hpos.distance_to(e.get("world_pos"))
 		if d < best_dist:
@@ -222,10 +247,12 @@ func _drive_hero() -> void:
 	if best == null:
 		return
 	_hero.set("_aim", (best.get("world_pos") - hpos).normalized())
-	if float(_hero.get("_wave_cd")) <= 0.0:
-		_hero.call("_wave")
-	if best_dist <= 3.0 and float(_hero.get("_melee_cd")) <= 0.0:
-		_hero.call("_melee")
+	## 左右鍵共享單一冷卻：近身用近戰，其餘用元素彈
+	if float(_hero.get("_attack_cd")) <= 0.0:
+		if best_dist <= 3.0:
+			_hero.call("_melee")
+		else:
+			_hero.call("_wave")
 
 
 func _process(delta: float) -> void:
@@ -314,6 +341,20 @@ func _process(delta: float) -> void:
 	else:
 		_stale = 0
 
+	if _ambush_seen > 0 and not _elite_cleared and _ambush_frame >= 0 and _frames > _ambush_frame + 20:
+		var boss_alive := false
+		for e in get_tree().get_nodes_in_group("enemies"):
+			if is_instance_valid(e) and int(e.get("kind")) == Enemy.BOSS and bool(e.get("alive")):
+				boss_alive = true
+				break
+		if not boss_alive:
+			_elite_cleared = true
+
+	if _goal_reached:
+		var waiting_elite := _ambush_seen > 0 and not _elite_cleared and _game_time - _ambush_game_time < 90.0
+		if not waiting_elite:
+			_finish(true, "early goal reached after %d waves" % _measured.size())
+
 
 func _finish(ok: bool, reason: String) -> void:
 	if not _cur.is_empty() and _crystal != null and _hero != null:
@@ -349,6 +390,12 @@ func _finish(ok: bool, reason: String) -> void:
 			"victory": _victory,
 			"final_crystal_hp_pct": snappedf(100.0 * float(_crystal.get("hp")) / float(_crystal.get("max_hp")), 0.1) if _crystal != null else -1.0,
 			"final_hero_hp_pct": snappedf(100.0 * float(_hero.get("hp")) / float(_hero.get("max_hp")), 0.1) if _hero != null else -1.0,
+			"max_wave": _max_wave,
+			"ambush_seen": _ambush_seen,
+			"elite_cleared": _elite_cleared,
+			"hero_fire_rate": snappedf(float(_hero.get("fire_rate")), 0.001) if _hero != null else -1.0,
+			"hero_speed": snappedf(float(_hero.get("speed")), 0.001) if _hero != null else -1.0,
+			"hero_damage": snappedf(float(_hero.get("base_damage")), 0.001) if _hero != null else -1.0,
 		},
 	}
 	var text := JSON.stringify(result, "\t")

@@ -2,11 +2,18 @@ extends Node
 ## 數值層（autoload）：最終值 = (基底 + 局外固定) × (1 + 局外百分比 + 局內百分比)。
 ## 戰鬥程式碼只問 Balance.value("hero_hp")，不直接寫死數字。
 
+## 移速硬上限（卡片／天賦／裝備全疊也不突破）：
+## 等角水平 1 world ≈ 45.25 場景 px；視口 1280 / zoom 2.15 → 半屏 ≈ 6.58 world，
+## 1024 / zoom 2.15 → 半屏 ≈ 5.26 world；取 5.2 為保守上限，1 秒不會衝出半屏。
+const HERO_SPEED_MAX := 5.2
+## 攻速硬上限：最快 0.333s 一次（需局內卡片＋局外天賦疊加才達得到）
+const HERO_FIRE_RATE_MAX := 3.0
+
 const BASE := {
 	"hero_hp": 160.0,
-	"hero_damage": 22.0,   ## 低頻起手補償：3.2×22=70.4 DPS > 原 4.0×16=64，後期 6.0×22=132
-	"hero_fire_rate": 3.0,
-	"hero_speed": 5.4,
+	"hero_damage": 48.0,   ## 2 秒一擊：0.5×48=24 DPS；火力下限，靠局內卡片／局外天賦成長
+	"hero_fire_rate": 0.5, ## 初始 2.0 秒攻擊一次（左右鍵共用此冷卻）
+	"hero_speed": 4.0,     ## 比最快小怪蜂群 3.808 快約 5%（「快一點點」）
 	"hero_respawn": 6.0,
 	"crystal_hp": 1200.0,
 	"crystal_repair_per_sec": 0.13,
@@ -24,15 +31,9 @@ const BASE := {
 	"start_gold": 0.0,
 }
 
-## 英雄攻速隨等級成長：初始慢、後期快，封頂避免後段過載
-const HERO_FIRE_RATE_MIN := 3.2
-const HERO_FIRE_RATE_PER_LEVEL := 0.30
-const HERO_FIRE_RATE_MAX := 6.0
-
-## 局內卡片加成，開新局時清空
+## 局內卡片加成，開新局時清空；等級本身不直接給任何攻速／移速屬性，
+## 只透過局外天賦點（Meta.award_hero_xp）與局內卡片／裝備間接成長。
 var run_bonus := {}
-## 英雄等級（由 Hero.refresh_stats 同步，驅動攻速成長）
-var hero_level := 1
 
 ## 裝備詞條加成：固定值與百分比分開放，最後才在 value() 合併
 var equipment_flat := {}
@@ -56,24 +57,20 @@ func _talent_scale() -> float:
 	return 1.1 if Meta.has_feature("hero_mast_mastery") else 1.0
 
 
-func set_hero_level(level: int) -> void:
-	hero_level = maxi(level, 1)
-
-
-func hero_fire_rate_base() -> float:
-	return clampf(HERO_FIRE_RATE_MIN + HERO_FIRE_RATE_PER_LEVEL * float(hero_level - 1),
-		HERO_FIRE_RATE_MIN, HERO_FIRE_RATE_MAX)
-
-
 func value(key: String) -> float:
-	var base := hero_fire_rate_base() if key == "hero_fire_rate" else float(BASE.get(key, 0.0))
+	var base := float(BASE.get(key, 0.0))
 	var scale := _talent_scale()
 	var flat := Meta.bonus_flat(key) * scale + float(equipment_flat.get(key, 0.0))
 	var pct := Meta.bonus_pct(key) * scale + float(run_bonus.get(key, 0.0)) + float(equipment_pct.get(key, 0.0))
 	## 英雄質變「熟練極意」：全屬性 +5%
 	if Meta.has_feature("hero_mast_mastery") and (key == "hero_hp" or key == "hero_damage" or key == "hero_fire_rate" or key == "hero_speed"):
 		pct += 0.05
-	return (base + flat) * (1.0 + pct)
+	var result := (base + flat) * (1.0 + pct)
+	if key == "hero_speed":
+		return minf(result, HERO_SPEED_MAX)
+	if key == "hero_fire_rate":
+		return clampf(result, 0.1, HERO_FIRE_RATE_MAX)
+	return result
 
 
 func total_pct(key: String) -> float:
@@ -136,7 +133,6 @@ func preview(slots: Dictionary, keys: Array) -> Dictionary:
 
 
 func reset_run() -> void:
-	hero_level = 1
 	run_bonus.clear()
 	equipment_flat.clear()
 	equipment_pct.clear()
