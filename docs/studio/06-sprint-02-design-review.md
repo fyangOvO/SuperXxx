@@ -173,4 +173,7 @@
 
 `DEBT-det0`（`det == 0` ×16 歸零或最小白名單）、`probe_hud_pointer` 對照組輪詢化（仍 15/0、單跑 3 次穩定）—— 工程 hash 到手即按卡面 DoD 逐條核，結論補進 §1 表與新章節。
 
-**待辦（非本文件，掛在別人身上）**：~~四處「重跑順序注」→「順序無關」~~ **已完成（art-director `7cadb59`）**：`design/assets-inventory.md` §2 注／`docs/studio/04-asset-spec.md` §5.3 注／`design/reference/2026-12-24_elem-icons/README.md` 已改「順序無關＋冪等」並附驗收法（`git status --short` 不應多出 `assets/ui`／`design/ui-export` 改動）；第 4 處 `_archive/2026-12-25_boss-bar/MANIFEST.md` 同步改但被 `.gitignore:31` 忽略（未入提交）。**仍未做**：`I-05` 現況注補 `S7-11` 已落一句（見 V-7）。全部審完後本文件升 **v2.0** 並寫總結判定。
+**待辦（非本文件，掛在別人身上）**：~~四處「重跑順序注」→「順序無關」~~ **已完成（art-director `7cadb59`，3 檔 `11+/6−`）**：`design/assets-inventory.md` §2 注／`docs/studio/04-asset-spec.md` §5.3 注／`design/reference/2026-12-24_elem-icons/README.md` 統一改「**重跑（順序無關 · S2-07 `92e9267` 後）**」，含三支腳本職責 ＋ 驗收法（`git status --short assets/ui design/ui-export` 不應有改動），舊順序注保留為「**已作廢（S2-07 前）**」；art 自驗兩套順序（A：`pixel_ui→ui_icons→recolor`；B：`ui_icons→recolor→pixel_ui`）**278 檔 md5 全等、36 條 manifest 鍵序不變**（與我 §5 的獨立實跑一致）。
+- **第 4 處 `_archive/2026-12-25_boss-bar/MANIFEST.md`**：同步改了，但依倉庫 `.gitignore`（`:31`）**不入版本庫**——**主理人裁定①：保持 ignored、不 `git add -f`、不改 `.gitignore`**，僅本地盤更新。記在此免得下一個人對帳時以為漏提交。
+
+**仍未做**：`I-05` 現況注補 `S7-11` 已落一句（見 V-7）。全部審完後本文件升 **v2.0** 並寫總結判定。
