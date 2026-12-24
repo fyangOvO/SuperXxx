@@ -40,6 +40,11 @@ func handle(event: InputEvent) -> void:
 		return
 	if host.theme_select != null and host.theme_select.is_showing():
 		return
+	## R-UX-3（04-ux-spec §1.5／v1.1）：L4 強制模態（卡片／事件／結算）期間戰鬥輸入全封，
+	## 只放行模態自己的鍵：1/2/3/4（選項）、空格（繼續）、Esc（上面已處理）。
+	## 白名單是 6 鍵——`=`（星盤放大）屬 L3，與 L4 不可能同場，v1.0 把它列進來是誤植（設計評審 D-03）。
+	if (host.cards.visible or host.event_panel.visible or host.summary.is_showing()) 			and key != KEY_1 and key != KEY_2 and key != KEY_3 and key != KEY_4 			and key != KEY_SPACE and key != KEY_ESCAPE:
+		return
 	## 模態面板開啟時，只允許切換／關閉面板的按鍵
 	var side_open: bool = host._panels.is_side_panel_open()
 	if side_open and key != KEY_I and key != KEY_K and key != KEY_H:

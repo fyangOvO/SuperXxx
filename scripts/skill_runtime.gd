@@ -41,6 +41,9 @@ const E_BY_ELEMENT := {
 signal level_changed(line: String, tier: int)
 
 var charges := MAX_CHARGES
+## 模態閘（S0-06／債-09）：由 main.gd 注入 Callable(_panels, "modal_lock_active")。
+## 未注入時（單元測試／早期啟動）視為「沒鎖」→ 行為與改動前一致。
+var modal_gate: Callable = Callable()
 var cd_q := 0.0
 var cd_e := 0.0
 var cd_r := 0.0
@@ -185,6 +188,11 @@ func e_id(hero: Hero) -> String:
 	return id if not id.is_empty() else String(E_BY_ELEMENT.get(key, E_BY_ELEMENT[Elements.NONE]))
 
 
+## 模態鎖是否生效（公開查詢，探針直接呼叫；S4-02 的 crystal_active.cast() 也吃同一道閘）。
+func is_modal_locked() -> bool:
+	return modal_gate.is_valid() and bool(modal_gate.call())
+
+
 func can_cast(slot: String, hero: Hero) -> bool:
 	if hero == null or not hero.alive:
 		return false
@@ -199,6 +207,10 @@ func can_cast(slot: String, hero: Hero) -> bool:
 
 
 func cast(slot: String, hero: Hero) -> bool:
+	## 債-09：任何覆蓋層（卡片／事件／結算／側邊面板／商店）開啟時，技能一律不結算、不扣充能。
+	## 這裡是技能結算的唯一入口，所以 gate 放這裡；呼叫端（main_input）不再各自判斷。
+	if is_modal_locked():
+		return false
 	if not can_cast(slot, hero):
 		return false
 	## 冷卻縮減：天賦 cooldown_pct（負值）＋冷卻共鳴 grant

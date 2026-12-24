@@ -67,6 +67,9 @@ func _ready() -> void:
 	hero.skill_runtime = skill_runtime
 	_refresh_hud()
 	_panels.build(self)
+	## S0-06／債-09：技能結算吃模態鎖。唯一判定點在 main_panels.modal_lock_active()，
+	## 這裡只注入 Callable——不要在別處再複製一份「卡片開著就別放技能」的判斷（C-14）。
+	skill_runtime.modal_gate = Callable(_panels, "modal_lock_active")
 	inventory.reset_reforges()
 	if Meta.has_feature("second_weapon"):
 		hero.bag.append(Equipment.roll("weapon", Meta.grade_cap(), _rng, Meta.affix_scale()))

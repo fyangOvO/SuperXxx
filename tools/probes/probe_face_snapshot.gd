@@ -117,7 +117,12 @@ func _block_for(rel: String) -> Dictionary:
 	var pending_export := false
 
 	for raw in lines:
+		## 只看「檔頂層」的成員（縮排為 0）——函式內的區域 `var`／`const` 不是公開面，
+		## 把它們收進快照會讓「改個區域變數名」也觸發快照不符，拆檔時會變成假警報。
 		var line: String = raw.strip_edges()
+		## 只看縮排為 0 的行（檔案 CRLF／LF 混雜，所以不能拿 raw != strip(raw) 來判——尾端的 \r 會被剝掉）
+		if raw.lstrip(" \t").length() != raw.length():
+			continue
 		if line.is_empty() or line.begins_with("#"):
 			continue
 		if line.begins_with("@export"):
