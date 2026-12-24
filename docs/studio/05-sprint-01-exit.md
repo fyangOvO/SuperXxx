@@ -3,7 +3,7 @@
 - 日期：2026-12-24　·　主理人（team-lead）汇编　·　冲刺周期：1 天（原估 1 周，12 支 Story ≈ 5.0 人日）
 - 范围：`05-sprint-01-plan.md` §2 的 12 支 Story（`S0-03`~`S0-14`）＋ 并行美术 P0 卡 A-1／A-2
 - 本文件是 Sprint-1 的**唯一关闭记录**：门控判定、交付清单、遗留、过程回顾、Sprint-2 派发建议。
-- 证据源：`05-sprint-01-qa.md`（QA 独立复跑，判定 PASS）、`05-sprint-01-design-review.md` v2.1（设计评审，终值 PASS）、`tools/probes/README.md`（跑法与「绿」的定义）。
+- 证据源：`05-sprint-01-qa.md`（QA 独立复跑，判定 PASS）、`05-sprint-01-design-review.md` v2.2（设计评审，终值 PASS）、`tools/probes/README.md`（跑法与「绿」的定义）。
 
 ---
 
@@ -17,7 +17,7 @@
 | 13 支探针 | **全绿**：exit 0 ＋ `RESULT fail=0`，合计 **194 条断言** | QA §10.5（`HEAD=5d0d627`）＋ §10.7（`e0d9330` 后 `probe_modal_gate` 24/0）；主理人独立串行复跑 13/13 一致 |
 | 回归链 | `acceptance_probe` 34/0/2、`forest_smoke` 64/0、`skill_cast_probe` q/e/r=true、`--quit` exit 0 且 `SCRIPT ERROR` 0 | QA §10.5；主理人 `--quit` 复跑 0 错 |
 | 静态审计 | `audit_project.py`：脚本 64，**孤立 1（仅 `scripts/sprite_stack.gd`，既有裁定保留）** | 主理人实跑；QA §10.5 #18 |
-| 双签 | QA = **PASS（C-1 已关闭）**；设计 = **PASS（终值，无条件）** | `05-sprint-01-qa.md` §10.6／§10.7（锚点 `HEAD=3862b0f`，`ceb4651`→`3862b0f`→`12e6cf8`）；`05-sprint-01-design-review.md` v2.1 §1／§6 |
+| 双签 | QA = **PASS（C-1 已关闭）**；设计 = **PASS（终值，无条件）** | `05-sprint-01-qa.md` §10.6／§10.7（锚点 `HEAD=3862b0f`，`ceb4651`→`3862b0f`→`12e6cf8`）；`05-sprint-01-design-review.md` v2.2 §1／§6 |
 
 > **QA 独立复跑结论（原文口径）**：13 支探针 194 条断言 ＋ 回归链 `acceptance_probe 34/0/2`、`forest_smoke 64/0`、`skill_cast q/e/r=true`、`--quit` 0 错，全绿；判定 **PASS**，`C-1` 已关闭；锚点 `HEAD=3862b0f`。
 
@@ -29,7 +29,7 @@
 |---:|---|---|---|
 | 1 | `S0-01`~`S0-13` 探针全绿、`forest_golden.json`／`face_snapshot.txt` 入库、`tools/probes/README.md` 写明跑法与「绿」的定义 → **BLK-1 关闭** | ✅ | 13 支探针；`forest_golden.json`（5 seed×6 数组 SHA-256）、`face_snapshot.txt`（64 档 · 1308 行）、`talent_panel_golden.json`、`probe_perf.json`；README `5d0d627`（速查表、绿 5 条、W1~W5 噪声白名单、`--write` 注意、§5 素材重跑顺序、禁止并发跑） |
 | 2 | `S0-03`／`S0-04`／`S0-05`／`S0-06`／`S0-14` 五个代码 Story 各有探针守门且绿 | ✅ 5/5 | `probe_reset_run_state` 32/0（`51af9c1`）、`probe_hero_anim` 16/0（`f54a7d2`）、`probe_flash` 29/0（`8caabe1`）、`probe_modal_gate` 24/0（`194e60b`＋`e0d9330`）、`probe_hud_pointer` 15/0（`6a82e63`） |
-| 3 | quality-lead 独立复跑 PASS ＋ design-strategist 设计评审 PASS | ✅ | QA §10.6「PASS（C-1 已关闭，最终）」；设计评审 v2.1 §6.1「PASS（最终）· 无遗留」；唯一 CONCERNS `C-1` 已由 `e0d9330` 在 Sprint-1 内关闭 |
+| 3 | quality-lead 独立复跑 PASS ＋ design-strategist 设计评审 PASS | ✅ | QA §10.6「PASS（C-1 已关闭，最终）」；设计评审 v2.2 §6.1「PASS（最终）· 无遗留」；唯一 CONCERNS `C-1` 已由 `e0d9330` 在 Sprint-1 内关闭 |
 | 4 | `godot --headless --path . --quit` 无新增 `SCRIPT ERROR`；`audit_project.py` 无新增孤立脚本 | ✅ | `--quit` exit 0、`SCRIPT ERROR` 0、连 `det == 0` 也为 0；审计孤立恒为 1（`scripts/sprite_stack.gd`，`fc27ebc` 恢复后的既有裁定） |
 | 5 | Git 工作区干净（除明确标注的未纳入项） | ✅ | 最终 HEAD 下工作区无未提交改动；边界外批次（美术 P0 `ac32ea9`、pixel-grove `a5c28dc`）均已登记并单独提交；10 个 `.uid` 随 `49e43ca` 入库 |
 
@@ -64,7 +64,7 @@
 | `ac32ea9` | **美术 P0（A-1／A-2）**：元素图标 14 档（底板 7 ＋ `_glyph` 7，72×72、alpha 二值、≤3 色）、`bar_fill_boss.png` 改色（`#9A78B8`／`#5B466F`／保留 `#E89E7C`）、`tools/gen_ui_icons.py`／`recolor_boss_bar.py` |
 | `a5c28dc` | **边界外批次**：pixel-grove 补充道具 15 件（CC0 1.0，15/15 已接线；`stone_bridge` 安全边 = 主理人裁定①书面例外）＋ `tools/pixel_grove_props/` 可重建管线（`--verify` 15/15 byte-identical）＋ 登记／清单 |
 | `de55e47`／`fcddb30`／`31ae6ab`／`ceb4651`／`3862b0f`／`12e6cf8` | `05-sprint-01-qa.md`（QA 计划、92 条用例、第一批复跑、最终复跑 PASS、C-1 核验、S0-14 落地实况 §3.12） |
-| `120f8e8`／`fbef808` | 设计／美术／架构文档定稿；EXIT 双签通过（QA PASS、设计 PASS v2.1、新卡 S7-10／S7-11／S2-07）；G-1 写入 `ADR-005` §8 与 `03-architecture.md` §10／§13 |
+| `120f8e8`／`fbef808` | 设计／美术／架构文档定稿；EXIT 双签通过（QA PASS、设计 PASS、新卡 S7-10／S7-11／S2-07）；`300abd6` 设计评审 v2.2（引 QA §10.6／§10.7 锚点 `3862b0f`）＋ 本 EXIT 记录；G-1 写入 `ADR-005` §8 与 `03-architecture.md` §10／§13 |
 | `49e43ca` | 10 个脚本 `.uid`（3 新探针 ＋ 7 旧工具） |
 
 ---
