@@ -889,9 +889,639 @@
     "inner_colours": 15,
     "inner_same_adj": 0.718
    }
+  },
+  {
+   "name": "barrel",
+   "cls": "barrel",
+   "cls_cn": "木桶",
+   "file": "objects/barrel.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (barrel base)",
+   "bbox": [
+    39,
+    59,
+    89,
+    122
+   ],
+   "content_px": [
+    51,
+    64
+   ],
+   "metrics": {
+    "colours": 13,
+    "adj_diff": 19.2,
+    "big_jump": 0.2611,
+    "same_adj": 0.582,
+    "isolated": 0.0458,
+    "fill": 0.169,
+    "inner_adj_diff": 19.2,
+    "inner_big_jump": 0.2611,
+    "inner_colours": 13,
+    "inner_same_adj": 0.582
+   }
+  },
+  {
+   "name": "campfire",
+   "cls": "campfire",
+   "cls_cn": "營火",
+   "file": "objects/campfire.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (hearth base)",
+   "bbox": [
+    33,
+    59,
+    94,
+    122
+   ],
+   "content_px": [
+    62,
+    64
+   ],
+   "metrics": {
+    "colours": 18,
+    "adj_diff": 12.73,
+    "big_jump": 0.1212,
+    "same_adj": 0.521,
+    "isolated": 0.0921,
+    "fill": 0.146,
+    "inner_adj_diff": 12.73,
+    "inner_big_jump": 0.1212,
+    "inner_colours": 18,
+    "inner_same_adj": 0.521
+   }
+  },
+  {
+   "name": "crate",
+   "cls": "crate",
+   "cls_cn": "木箱",
+   "file": "objects/crate.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (crate base)",
+   "bbox": [
+    35,
+    64,
+    93,
+    122
+   ],
+   "content_px": [
+    59,
+    59
+   ],
+   "metrics": {
+    "colours": 10,
+    "adj_diff": 18.18,
+    "big_jump": 0.1642,
+    "same_adj": 0.527,
+    "isolated": 0.0436,
+    "fill": 0.164,
+    "inner_adj_diff": 18.18,
+    "inner_big_jump": 0.1642,
+    "inner_colours": 10,
+    "inner_same_adj": 0.527
+   }
+  },
+  {
+   "name": "glowing_mushroom",
+   "cls": "glow_mushroom",
+   "cls_cn": "發光菇",
+   "file": "objects/glowing_mushroom.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (stem cluster foot)",
+   "bbox": [
+    33,
+    66,
+    95,
+    122
+   ],
+   "content_px": [
+    63,
+    57
+   ],
+   "metrics": {
+    "colours": 7,
+    "adj_diff": 19.52,
+    "big_jump": 0.2356,
+    "same_adj": 0.646,
+    "isolated": 0.0546,
+    "fill": 0.095,
+    "inner_adj_diff": 19.52,
+    "inner_big_jump": 0.2356,
+    "inner_colours": 7,
+    "inner_same_adj": 0.646
+   }
+  },
+  {
+   "name": "gravestone",
+   "cls": "gravestone",
+   "cls_cn": "墓碑",
+   "file": "objects/gravestone.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (headstone foot)",
+   "bbox": [
+    39,
+    62,
+    89,
+    122
+   ],
+   "content_px": [
+    51,
+    61
+   ],
+   "metrics": {
+    "colours": 6,
+    "adj_diff": 9.37,
+    "big_jump": 0.1088,
+    "same_adj": 0.785,
+    "isolated": 0.0131,
+    "fill": 0.149,
+    "inner_adj_diff": 9.37,
+    "inner_big_jump": 0.1088,
+    "inner_colours": 6,
+    "inner_same_adj": 0.785
+   }
+  },
+  {
+   "name": "mossy_wall",
+   "cls": "wall",
+   "cls_cn": "苔石牆",
+   "file": "objects/mossy_wall.png",
+   "size": [
+    192,
+    192
+   ],
+   "canvas": [
+    192,
+    192
+   ],
+   "anchor": [
+    96,
+    184
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (wall footing)",
+   "bbox": [
+    45,
+    63,
+    146,
+    186
+   ],
+   "content_px": [
+    102,
+    124
+   ],
+   "metrics": {
+    "colours": 13,
+    "adj_diff": 9.56,
+    "big_jump": 0.1212,
+    "same_adj": 0.736,
+    "isolated": 0.0,
+    "fill": 0.268,
+    "inner_adj_diff": 9.56,
+    "inner_big_jump": 0.1212,
+    "inner_colours": 13,
+    "inner_same_adj": 0.736
+   }
+  },
+  {
+   "name": "rock",
+   "cls": "rock",
+   "cls_cn": "岩石",
+   "file": "objects/rock.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (rock base)",
+   "bbox": [
+    32,
+    72,
+    95,
+    122
+   ],
+   "content_px": [
+    64,
+    51
+   ],
+   "metrics": {
+    "colours": 7,
+    "adj_diff": 10.59,
+    "big_jump": 0.0944,
+    "same_adj": 0.733,
+    "isolated": 0.0544,
+    "fill": 0.143,
+    "inner_adj_diff": 10.59,
+    "inner_big_jump": 0.0944,
+    "inner_colours": 7,
+    "inner_same_adj": 0.733
+   }
+  },
+  {
+   "name": "signpost",
+   "cls": "signpost",
+   "cls_cn": "路標",
+   "file": "objects/signpost.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (post foot)",
+   "bbox": [
+    35,
+    62,
+    92,
+    122
+   ],
+   "content_px": [
+    58,
+    61
+   ],
+   "metrics": {
+    "colours": 11,
+    "adj_diff": 11.79,
+    "big_jump": 0.1252,
+    "same_adj": 0.659,
+    "isolated": 0.0198,
+    "fill": 0.13,
+    "inner_adj_diff": 11.79,
+    "inner_big_jump": 0.1252,
+    "inner_colours": 11,
+    "inner_same_adj": 0.659
+   }
+  },
+  {
+   "name": "stone_arch",
+   "cls": "arch",
+   "cls_cn": "石拱門",
+   "file": "objects/stone_arch.png",
+   "size": [
+    192,
+    192
+   ],
+   "canvas": [
+    192,
+    192
+   ],
+   "anchor": [
+    96,
+    184
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (arch footing)",
+   "bbox": [
+    37,
+    45,
+    154,
+    186
+   ],
+   "content_px": [
+    118,
+    142
+   ],
+   "metrics": {
+    "colours": 10,
+    "adj_diff": 6.8,
+    "big_jump": 0.0898,
+    "same_adj": 0.874,
+    "isolated": 0.0,
+    "fill": 0.297,
+    "inner_adj_diff": 6.8,
+    "inner_big_jump": 0.0898,
+    "inner_colours": 10,
+    "inner_same_adj": 0.874
+   }
+  },
+  {
+   "name": "stone_bridge",
+   "cls": "bridge",
+   "cls_cn": "石橋",
+   "file": "objects/stone_bridge.png",
+   "size": [
+    340,
+    206
+   ],
+   "canvas": [
+    340,
+    206
+   ],
+   "anchor": [
+    170,
+    100
+   ],
+   "anchor_space": "px from top-left of canvas; bridge-axis centre (not ground contact)",
+   "anchor_hint": "bridge centre (spans creek along +x; not ground contact)",
+   "bbox": [
+    0,
+    0,
+    339,
+    205
+   ],
+   "content_px": [
+    340,
+    206
+   ],
+   "metrics": {
+    "colours": 10,
+    "adj_diff": 5.89,
+    "big_jump": 0.0571,
+    "same_adj": 0.806,
+    "isolated": 0.0,
+    "fill": 0.361,
+    "inner_adj_diff": 5.89,
+    "inner_big_jump": 0.0571,
+    "inner_colours": 10,
+    "inner_same_adj": 0.806
+   }
+  },
+  {
+   "name": "stone_column",
+   "cls": "column",
+   "cls_cn": "殘柱",
+   "file": "objects/stone_column.png",
+   "size": [
+    192,
+    192
+   ],
+   "canvas": [
+    192,
+    192
+   ],
+   "anchor": [
+    96,
+    184
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (column plinth)",
+   "bbox": [
+    53,
+    57,
+    138,
+    186
+   ],
+   "content_px": [
+    86,
+    130
+   ],
+   "metrics": {
+    "colours": 6,
+    "adj_diff": 4.51,
+    "big_jump": 0.0526,
+    "same_adj": 0.833,
+    "isolated": 0.0,
+    "fill": 0.212,
+    "inner_adj_diff": 4.51,
+    "inner_big_jump": 0.0526,
+    "inner_colours": 6,
+    "inner_same_adj": 0.833
+   }
+  },
+  {
+   "name": "stonelantern",
+   "cls": "lantern",
+   "cls_cn": "石燈",
+   "file": "objects/stonelantern.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (lantern base)",
+   "bbox": [
+    35,
+    59,
+    93,
+    122
+   ],
+   "content_px": [
+    59,
+    64
+   ],
+   "metrics": {
+    "colours": 11,
+    "adj_diff": 14.68,
+    "big_jump": 0.1525,
+    "same_adj": 0.697,
+    "isolated": 0.0363,
+    "fill": 0.126,
+    "inner_adj_diff": 14.68,
+    "inner_big_jump": 0.1525,
+    "inner_colours": 11,
+    "inner_same_adj": 0.697
+   }
+  },
+  {
+   "name": "stump",
+   "cls": "stump",
+   "cls_cn": "樹樁",
+   "file": "objects/stump.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (stump root flare)",
+   "bbox": [
+    33,
+    68,
+    95,
+    122
+   ],
+   "content_px": [
+    63,
+    55
+   ],
+   "metrics": {
+    "colours": 8,
+    "adj_diff": 14.68,
+    "big_jump": 0.2064,
+    "same_adj": 0.611,
+    "isolated": 0.0295,
+    "fill": 0.147,
+    "inner_adj_diff": 14.68,
+    "inner_big_jump": 0.2064,
+    "inner_colours": 8,
+    "inner_same_adj": 0.611
+   }
+  },
+  {
+   "name": "torch",
+   "cls": "torch",
+   "cls_cn": "火把",
+   "file": "objects/torch.png",
+   "size": [
+    128,
+    128
+   ],
+   "canvas": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    120
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (torch foot)",
+   "bbox": [
+    44,
+    60,
+    84,
+    122
+   ],
+   "content_px": [
+    41,
+    63
+   ],
+   "metrics": {
+    "colours": 14,
+    "adj_diff": 11.21,
+    "big_jump": 0.0764,
+    "same_adj": 0.571,
+    "isolated": 0.0767,
+    "fill": 0.086,
+    "inner_adj_diff": 11.21,
+    "inner_big_jump": 0.0764,
+    "inner_colours": 14,
+    "inner_same_adj": 0.571
+   }
+  },
+  {
+   "name": "well",
+   "cls": "well",
+   "cls_cn": "水井",
+   "file": "objects/well.png",
+   "size": [
+    192,
+    192
+   ],
+   "canvas": [
+    192,
+    192
+   ],
+   "anchor": [
+    96,
+    184
+   ],
+   "anchor_space": "px from top-left of canvas; bottom-center base contact",
+   "anchor_hint": "bottom-center (well kerb)",
+   "bbox": [
+    35,
+    47,
+    156,
+    186
+   ],
+   "content_px": [
+    122,
+    140
+   ],
+   "metrics": {
+    "colours": 20,
+    "adj_diff": 9.16,
+    "big_jump": 0.1227,
+    "same_adj": 0.799,
+    "isolated": 0.0,
+    "fill": 0.339,
+    "inner_adj_diff": 9.16,
+    "inner_big_jump": 0.1227,
+    "inner_colours": 20,
+    "inner_same_adj": 0.799
+   }
   }
  ],
- "object_count": 21,
+ "object_count": 36,
  "variants": {
   "grass": 3,
   "bush": 3,
