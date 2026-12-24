@@ -370,7 +370,20 @@
   "ground_scatter": {
     "status": "final",
     "files": "res://assets/terrain/objects/{grass,bush,flower,mushroom,fern}_*.png",
-    "note": "以 MultiMeshInstance2D 批次繪製，只做視覺，不阻擋移動"
+    "added_files": {
+      "wood": "stump.png, glowing_mushroom.png",
+      "any": "rock.png, signpost.png",
+      "ruin": "stonelantern.png, torch.png, crate.png, barrel.png, gravestone.png"
+    },
+ "landmark_props": {
+  "grove": "campfire.png, stonelantern.png",
+  "plateau": "signpost.png",
+  "ruin": "stone_arch.png, mossy_wall.png, stone_column.png",
+  "settlement": "well.png（聚落 [4,14]，anchor 96,184）",
+  "bridge": "stone_bridge.png（溪流出 [48,2]，沿 +x 接長至 340×206，anchor 170,100）"
+ },
+    "added_source": "pixel-grove（CC0 1.0）等角精靈調色：降飽和 0.50–0.62、亮度 0.82–0.86、冷青偏移 0.14–0.16、暗部統一 #17212B、限色 ≤24、硬邊 alpha 0/255；128×128 為 1x 小物（ground y=123、anchor 64,120），192×192 為 2x 遺跡結構（ground y=187、anchor 96,184）；stone_bridge.png 由 2x 原件沿橋軸接長為 340×206 以跨過 5 格木橋（anchor 170,100）",
+    "note": "以 MultiMeshInstance2D 批次繪製，只做視覺，不阻擋移動；tag ruin 僅生成於 kind=ruins 分區"
   },
   "portraits": {
     "direction": "A 硬邊限色（硬邊 alpha 0/255、限色 ≤24、1px 夜幕描邊、最近鄰顯示）",

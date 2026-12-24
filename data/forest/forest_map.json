@@ -54,7 +54,8 @@
     {"id": "plateau_crown", "kind": "plateau", "pos": [-36, 32]},
     {"id": "creek_bridge", "kind": "bridge", "pos": [48, 2]},
     {"id": "fallen_giant", "kind": "grove", "pos": [26, 44]},
-    {"id": "north_beacon", "kind": "plateau", "pos": [-12, -58]}
+    {"id": "north_beacon", "kind": "plateau", "pos": [-12, -58]},
+    {"id": "settlement_well", "kind": "settlement", "pos": [4, 14]}
   ],
   "start_pos": [0, 6],
   "camera": {"overview_zoom": 1.45, "follow_zoom": 2.15, "overview_focus": "defense"},

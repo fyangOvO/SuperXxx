@@ -1,0 +1,999 @@
+{
+  "version": 1,
+  "source": "https://github.com/goemon-labs/pixel-grove",
+  "license": "CC0 1.0 Universal",
+  "style": "hi (Hi-Bit)",
+  "count": 50,
+  "gdignore": "assets/_standby/.gdignore 使本目錄不進入 Godot 匯入／不影響 1.0 森林效能",
+  "usage_gate": [
+    "Hi-Bit 為正面 3/4 視角、約 160–174px 畫布，與現行 64×32 等角／8 向英雄的像素密度不同，禁止直接混入森林 1.0 运行时素材。",
+    "啟用某主題前：先決定該主題視角（等角或正面）→ 依 design/art-direction.md 調色至主題色盤 → 統一像素密度／尺寸與錨點 → 單件小樣驗收後再批量。",
+    "調色可沿用 .tmp_eval/pixel_grove/recolor_lib.py 的通道分級＋限色＋硬邊 alpha 配方（需依主題色票替換目標色）。"
+  ],
+  "items": [
+    {
+      "id": "0036",
+      "key": "bakery",
+      "jp": "焼きたてパン屋",
+      "source_category": "建物",
+      "batch": 31,
+      "file": "sprites/bakery_hi.png",
+      "size": [
+        168,
+        168
+      ],
+      "role": "building",
+      "theme_fit": [
+        "1.1",
+        "2.0"
+      ],
+      "suggested_use": "街角麵包店／城鎮補給點",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0012",
+      "key": "bat",
+      "jp": "夜空コウモリ",
+      "source_category": "魔物",
+      "batch": 11,
+      "file": "sprites/bat_hi.png",
+      "size": [
+        172,
+        172
+      ],
+      "role": "enemy",
+      "theme_fit": [
+        "2.0",
+        "4.0",
+        "6.0"
+      ],
+      "suggested_use": "蝙蝠／飛行敵人",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "1845",
+      "key": "benchvise",
+      "jp": "万力",
+      "source_category": "道具",
+      "batch": 1841,
+      "file": "sprites/benchvise_hi.png",
+      "size": [
+        170,
+        170
+      ],
+      "role": "prop",
+      "theme_fit": [
+        "1.1",
+        "5.0"
+      ],
+      "suggested_use": "工作台萬力／工坊道具",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "2444",
+      "key": "bonedragon",
+      "jp": "ボーンドラゴン",
+      "source_category": "魔物",
+      "batch": 2441,
+      "file": "sprites/bonedragon_hi.png",
+      "size": [
+        168,
+        168
+      ],
+      "role": "boss",
+      "theme_fit": [
+        "6.0",
+        "8.0"
+      ],
+      "suggested_use": "骨龍／首領候選",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0013",
+      "key": "calico",
+      "jp": "三毛猫",
+      "source_category": "動物",
+      "batch": 11,
+      "file": "sprites/calico_hi.png",
+      "size": [
+        168,
+        168
+      ],
+      "role": "animal",
+      "theme_fit": [
+        "1.1",
+        "3.0"
+      ],
+      "suggested_use": "三花貓／聚落寵物",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "2450",
+      "key": "carnivorousplant",
+      "jp": "人食い花",
+      "source_category": "魔物",
+      "batch": 2441,
+      "file": "sprites/carnivorousplant_hi.png",
+      "size": [
+        164,
+        164
+      ],
+      "role": "enemy",
+      "theme_fit": [
+        "3.0",
+        "4.0",
+        "6.0"
+      ],
+      "suggested_use": "食人花／定點敵人",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "1841",
+      "key": "chainsaw",
+      "jp": "チェーンソー",
+      "source_category": "道具",
+      "batch": 1841,
+      "file": "sprites/chainsaw_hi.png",
+      "size": [
+        172,
+        172
+      ],
+      "role": "equipment",
+      "theme_fit": [
+        "1.1",
+        "5.0",
+        "6.0"
+      ],
+      "suggested_use": "電鋸武器／街道改裝",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0020",
+      "key": "chat",
+      "jp": "入力中の吹き出し",
+      "source_category": "Web UI",
+      "batch": 11,
+      "file": "sprites/chat_hi.png",
+      "size": [
+        160,
+        160
+      ],
+      "role": "ui",
+      "theme_fit": [
+        "1.2",
+        "5.0"
+      ],
+      "suggested_use": "對話氣泡／公司主題 UI 圖標",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0040",
+      "key": "cloudsync",
+      "jp": "クラウドに保存",
+      "source_category": "Web UI",
+      "batch": 31,
+      "file": "sprites/cloudsync_hi.png",
+      "size": [
+        168,
+        168
+      ],
+      "role": "ui",
+      "theme_fit": [
+        "1.2",
+        "5.0"
+      ],
+      "suggested_use": "雲端同步／公司主題 UI 圖標",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0015",
+      "key": "croissant",
+      "jp": "焼きたてクロワッサン",
+      "source_category": "食べ物",
+      "batch": 11,
+      "file": "sprites/croissant_hi.png",
+      "size": [
+        168,
+        168
+      ],
+      "role": "item",
+      "theme_fit": [
+        "1.1",
+        "2.0"
+      ],
+      "suggested_use": "可頌／食物掉落物",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0018",
+      "key": "crystal",
+      "jp": "アメジストの晶洞",
+      "source_category": "自然",
+      "batch": 11,
+      "file": "sprites/crystal_hi.png",
+      "size": [
+        166,
+        166
+      ],
+      "role": "crystal",
+      "theme_fit": [
+        "3.0",
+        "4.0",
+        "8.0"
+      ],
+      "suggested_use": "紫晶洞／水晶造型備選",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "2446",
+      "key": "crystalgolem",
+      "jp": "水晶ゴーレム",
+      "source_category": "魔物",
+      "batch": 2441,
+      "file": "sprites/crystalgolem_hi.png",
+      "size": [
+        164,
+        164
+      ],
+      "role": "enemy",
+      "theme_fit": [
+        "3.0",
+        "4.0",
+        "8.0"
+      ],
+      "suggested_use": "水晶魔像／精英",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "2442",
+      "key": "darkmage",
+      "jp": "闇魔導士",
+      "source_category": "魔物",
+      "batch": 2441,
+      "file": "sprites/darkmage_hi.png",
+      "size": [
+        164,
+        164
+      ],
+      "role": "enemy",
+      "theme_fit": [
+        "4.0",
+        "6.0",
+        "8.0"
+      ],
+      "suggested_use": "闇法師／遠程敵人",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0836",
+      "key": "dragon",
+      "jp": "ドラゴン",
+      "source_category": "魔物",
+      "batch": 831,
+      "file": "sprites/dragon_hi.png",
+      "size": [
+        170,
+        170
+      ],
+      "role": "boss",
+      "theme_fit": [
+        "2.0",
+        "3.0",
+        "7.0"
+      ],
+      "suggested_use": "龍／首領候選",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0019",
+      "key": "folder",
+      "jp": "開くフォルダー",
+      "source_category": "Web UI",
+      "batch": 11,
+      "file": "sprites/folder_hi.png",
+      "size": [
+        166,
+        166
+      ],
+      "role": "ui",
+      "theme_fit": [
+        "1.2",
+        "5.0"
+      ],
+      "suggested_use": "資料夾／公司主題 UI 圖標",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "2449",
+      "key": "giantspider",
+      "jp": "大クモ",
+      "source_category": "魔物",
+      "batch": 2441,
+      "file": "sprites/giantspider_hi.png",
+      "size": [
+        168,
+        168
+      ],
+      "role": "enemy",
+      "theme_fit": [
+        "2.0",
+        "6.0",
+        "8.0"
+      ],
+      "suggested_use": "巨蛛／Cluster 敵人",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0039",
+      "key": "gift",
+      "jp": "贈り物の箱",
+      "source_category": "装飾",
+      "batch": 31,
+      "file": "sprites/gift_hi.png",
+      "size": [
+        168,
+        168
+      ],
+      "role": "item",
+      "theme_fit": [
+        "1.1",
+        "2.0",
+        "3.0"
+      ],
+      "suggested_use": "禮盒／獎勵寶箱",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0832",
+      "key": "goblin",
+      "jp": "ゴブリン",
+      "source_category": "魔物",
+      "batch": 831,
+      "file": "sprites/goblin_hi.png",
+      "size": [
+        168,
+        168
+      ],
+      "role": "enemy",
+      "theme_fit": [
+        "2.0",
+        "3.0",
+        "8.0"
+      ],
+      "suggested_use": "哥布林／雜兵",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0032",
+      "key": "golem",
+      "jp": "苔岩のゴーレム",
+      "source_category": "魔物",
+      "batch": 31,
+      "file": "sprites/golem_hi.png",
+      "size": [
+        172,
+        172
+      ],
+      "role": "enemy",
+      "theme_fit": [
+        "4.0",
+        "3.0"
+      ],
+      "suggested_use": "苔岩魔像／重裝敵人",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0838",
+      "key": "healthpotion",
+      "jp": "回復薬",
+      "source_category": "道具",
+      "batch": 831,
+      "file": "sprites/healthpotion_hi.png",
+      "size": [
+        170,
+        170
+      ],
+      "role": "item",
+      "theme_fit": [
+        "1.1",
+        "3.0",
+        "4.0",
+        "6.0"
+      ],
+      "suggested_use": "回復藥／掉落物",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "2443",
+      "key": "hellhound",
+      "jp": "ヘルハウンド",
+      "source_category": "魔物",
+      "batch": 2441,
+      "file": "sprites/hellhound_hi.png",
+      "size": [
+        164,
+        164
+      ],
+      "role": "enemy",
+      "theme_fit": [
+        "6.0",
+        "8.0"
+      ],
+      "suggested_use": "地獄犬／高速敵人",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0840",
+      "key": "herb",
+      "jp": "薬草",
+      "source_category": "自然",
+      "batch": 831,
+      "file": "sprites/herb_hi.png",
+      "size": [
+        174,
+        174
+      ],
+      "role": "item",
+      "theme_fit": [
+        "2.0",
+        "3.0",
+        "4.0"
+      ],
+      "suggested_use": "藥草／材料掉落",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "1846",
+      "key": "hotel",
+      "jp": "ホテル",
+      "source_category": "建物",
+      "batch": 1841,
+      "file": "sprites/hotel_hi.png",
+      "size": [
+        172,
+        172
+      ],
+      "role": "building",
+      "theme_fit": [
+        "1.1"
+      ],
+      "suggested_use": "街區旅館／據點建築",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "2445",
+      "key": "irongolem",
+      "jp": "鉄のゴーレム",
+      "source_category": "魔物",
+      "batch": 2441,
+      "file": "sprites/irongolem_hi.png",
+      "size": [
+        164,
+        164
+      ],
+      "role": "enemy",
+      "theme_fit": [
+        "4.0",
+        "5.0",
+        "6.0"
+      ],
+      "suggested_use": "鐵魔像／機甲敵人",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0017",
+      "key": "lantern",
+      "jp": "旅人のランタン",
+      "source_category": "道具",
+      "batch": 11,
+      "file": "sprites/lantern_hi.png",
+      "size": [
+        166,
+        166
+      ],
+      "role": "prop",
+      "theme_fit": [
+        "1.1",
+        "2.0",
+        "3.0",
+        "4.0"
+      ],
+      "suggested_use": "旅人提燈／場景光源",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "1844",
+      "key": "lawnmower",
+      "jp": "芝刈り機",
+      "source_category": "道具",
+      "batch": 1841,
+      "file": "sprites/lawnmower_hi.png",
+      "size": [
+        172,
+        172
+      ],
+      "role": "prop",
+      "theme_fit": [
+        "1.1"
+      ],
+      "suggested_use": "割草機／街道道具",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0038",
+      "key": "lifebar",
+      "jp": "ハートの体力計",
+      "source_category": "ゲームUI",
+      "batch": 31,
+      "file": "sprites/lifebar_hi.png",
+      "size": [
+        168,
+        168
+      ],
+      "role": "ui",
+      "theme_fit": [
+        "1.1",
+        "1.2",
+        "4.0"
+      ],
+      "suggested_use": "愛心血條／HUD 參考",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "2447",
+      "key": "livingarmor",
+      "jp": "動く鎧",
+      "source_category": "魔物",
+      "batch": 2441,
+      "file": "sprites/livingarmor_hi.png",
+      "size": [
+        164,
+        164
+      ],
+      "role": "enemy",
+      "theme_fit": [
+        "4.0",
+        "5.0",
+        "6.0"
+      ],
+      "suggested_use": "動甲／不死衛兵",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0839",
+      "key": "manapotion",
+      "jp": "魔力回復薬",
+      "source_category": "道具",
+      "batch": 831,
+      "file": "sprites/manapotion_hi.png",
+      "size": [
+        170,
+        170
+      ],
+      "role": "item",
+      "theme_fit": [
+        "3.0",
+        "4.0",
+        "6.0"
+      ],
+      "suggested_use": "魔力藥／掉落物",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0035",
+      "key": "maproll",
+      "jp": "開いた宝の地図",
+      "source_category": "道具",
+      "batch": 31,
+      "file": "sprites/maproll_hi.png",
+      "size": [
+        168,
+        168
+      ],
+      "role": "item",
+      "theme_fit": [
+        "1.1",
+        "2.0",
+        "3.0",
+        "4.0"
+      ],
+      "suggested_use": "藏寶圖／事件道具",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0014",
+      "key": "moonshield",
+      "jp": "月の盾",
+      "source_category": "装備",
+      "batch": 11,
+      "file": "sprites/moonshield_hi.png",
+      "size": [
+        164,
+        164
+      ],
+      "role": "equipment",
+      "theme_fit": [
+        "2.0",
+        "3.0",
+        "4.0",
+        "7.0"
+      ],
+      "suggested_use": "月盾／裝備圖標",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0833",
+      "key": "orc",
+      "jp": "オーク",
+      "source_category": "魔物",
+      "batch": 831,
+      "file": "sprites/orc_hi.png",
+      "size": [
+        172,
+        172
+      ],
+      "role": "enemy",
+      "theme_fit": [
+        "2.0",
+        "6.0",
+        "8.0"
+      ],
+      "suggested_use": "獸人／雜兵",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "2441",
+      "key": "orcwarrior",
+      "jp": "オーク戦士",
+      "source_category": "魔物",
+      "batch": 2441,
+      "file": "sprites/orcwarrior_hi.png",
+      "size": [
+        164,
+        164
+      ],
+      "role": "enemy",
+      "theme_fit": [
+        "2.0",
+        "6.0",
+        "8.0"
+      ],
+      "suggested_use": "獸人戰士／精英",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0033",
+      "key": "penguin",
+      "jp": "皇帝ペンギンのひな",
+      "source_category": "動物",
+      "batch": 31,
+      "file": "sprites/penguin_hi.png",
+      "size": [
+        168,
+        168
+      ],
+      "role": "animal",
+      "theme_fit": [
+        "1.1"
+      ],
+      "suggested_use": "企鵝雛／裝飾寵物",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "1848",
+      "key": "pharmacy",
+      "jp": "薬局",
+      "source_category": "建物",
+      "batch": 1841,
+      "file": "sprites/pharmacy_hi.png",
+      "size": [
+        172,
+        172
+      ],
+      "role": "building",
+      "theme_fit": [
+        "1.1",
+        "1.2"
+      ],
+      "suggested_use": "街角藥局／補給站",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "1847",
+      "key": "postoffice",
+      "jp": "郵便局",
+      "source_category": "建物",
+      "batch": 1841,
+      "file": "sprites/postoffice_hi.png",
+      "size": [
+        172,
+        172
+      ],
+      "role": "building",
+      "theme_fit": [
+        "1.1",
+        "1.2"
+      ],
+      "suggested_use": "郵局／物流站",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0031",
+      "key": "ranger",
+      "jp": "森の弓使い",
+      "source_category": "人物",
+      "batch": 31,
+      "file": "sprites/ranger_hi.png",
+      "size": [
+        168,
+        168
+      ],
+      "role": "hero",
+      "theme_fit": [
+        "2.0",
+        "3.0"
+      ],
+      "suggested_use": "弓手／主題限定英雄候選",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0034",
+      "key": "rubyblade",
+      "jp": "紅玉の剣",
+      "source_category": "装備",
+      "batch": 31,
+      "file": "sprites/rubyblade_hi.png",
+      "size": [
+        168,
+        168
+      ],
+      "role": "equipment",
+      "theme_fit": [
+        "2.0",
+        "3.0",
+        "4.0",
+        "7.0"
+      ],
+      "suggested_use": "紅玉劍／武器外觀",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "1842",
+      "key": "scissorjack",
+      "jp": "ジャッキ",
+      "source_category": "道具",
+      "batch": 1841,
+      "file": "sprites/scissorjack_hi.png",
+      "size": [
+        172,
+        172
+      ],
+      "role": "prop",
+      "theme_fit": [
+        "1.1",
+        "5.0"
+      ],
+      "suggested_use": "千斤頂／維修道具",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "2448",
+      "key": "shadowstalker",
+      "jp": "影の魔物",
+      "source_category": "魔物",
+      "batch": 2441,
+      "file": "sprites/shadowstalker_hi.png",
+      "size": [
+        160,
+        160
+      ],
+      "role": "enemy",
+      "theme_fit": [
+        "4.0",
+        "6.0",
+        "8.0"
+      ],
+      "suggested_use": "影魔／潜行敵人",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "1849",
+      "key": "silo",
+      "jp": "サイロ",
+      "source_category": "建物",
+      "batch": 1841,
+      "file": "sprites/silo_hi.png",
+      "size": [
+        172,
+        172
+      ],
+      "role": "building",
+      "theme_fit": [
+        "1.1",
+        "1.2",
+        "5.0"
+      ],
+      "suggested_use": "筒倉／工業設施",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0834",
+      "key": "skeleton",
+      "jp": "スケルトン",
+      "source_category": "魔物",
+      "batch": 831,
+      "file": "sprites/skeleton_hi.png",
+      "size": [
+        170,
+        170
+      ],
+      "role": "enemy",
+      "theme_fit": [
+        "2.0",
+        "4.0",
+        "6.0"
+      ],
+      "suggested_use": "骷髏／不死雜兵",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0831",
+      "key": "slime",
+      "jp": "スライム",
+      "source_category": "魔物",
+      "batch": 831,
+      "file": "sprites/slime_hi.png",
+      "size": [
+        172,
+        172
+      ],
+      "role": "enemy",
+      "theme_fit": [
+        "3.0",
+        "4.0",
+        "8.0"
+      ],
+      "suggested_use": "史萊姆／基礎敵人",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0037",
+      "key": "sunflower",
+      "jp": "ひまわり",
+      "source_category": "自然",
+      "batch": 31,
+      "file": "sprites/sunflower_hi.png",
+      "size": [
+        168,
+        168
+      ],
+      "role": "nature",
+      "theme_fit": [
+        "1.1",
+        "2.0",
+        "3.0"
+      ],
+      "suggested_use": "向日葵／自然裝飾",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0837",
+      "key": "treasurechest",
+      "jp": "宝箱",
+      "source_category": "道具",
+      "batch": 831,
+      "file": "sprites/treasurechest_hi.png",
+      "size": [
+        170,
+        170
+      ],
+      "role": "item",
+      "theme_fit": [
+        "2.0",
+        "3.0",
+        "4.0",
+        "6.0"
+      ],
+      "suggested_use": "寶箱／戰利品",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "1843",
+      "key": "unicycle",
+      "jp": "一輪車",
+      "source_category": "スポーツ",
+      "batch": 1841,
+      "file": "sprites/unicycle_hi.png",
+      "size": [
+        172,
+        172
+      ],
+      "role": "prop",
+      "theme_fit": [
+        "1.1"
+      ],
+      "suggested_use": "獨輪車／街頭裝飾",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "1850",
+      "key": "watchtower",
+      "jp": "見張り塔",
+      "source_category": "建物",
+      "batch": 1841,
+      "file": "sprites/watchtower_hi.png",
+      "size": [
+        172,
+        172
+      ],
+      "role": "building",
+      "theme_fit": [
+        "1.1",
+        "2.0",
+        "4.0",
+        "5.0"
+      ],
+      "suggested_use": "哨塔／防禦塔外觀參考",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0016",
+      "key": "windmill",
+      "jp": "丘の風車小屋",
+      "source_category": "建物",
+      "batch": 11,
+      "file": "sprites/windmill_hi.png",
+      "size": [
+        170,
+        170
+      ],
+      "role": "building",
+      "theme_fit": [
+        "1.1",
+        "2.0",
+        "3.0"
+      ],
+      "suggested_use": "風車小屋／聚落地標",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0011",
+      "key": "witch",
+      "jp": "星杖の魔女",
+      "source_category": "人物",
+      "batch": 11,
+      "file": "sprites/witch_hi.png",
+      "size": [
+        174,
+        174
+      ],
+      "role": "hero",
+      "theme_fit": [
+        "3.0",
+        "4.0"
+      ],
+      "suggested_use": "魔女／主題限定英雄候選",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    },
+    {
+      "id": "0835",
+      "key": "zombie",
+      "jp": "ゾンビ",
+      "source_category": "魔物",
+      "batch": 831,
+      "file": "sprites/zombie_hi.png",
+      "size": [
+        172,
+        172
+      ],
+      "role": "enemy",
+      "theme_fit": [
+        "1.1",
+        "6.0",
+        "8.0"
+      ],
+      "suggested_use": "殭屍／不死雜兵",
+      "license": "CC0 1.0 Universal (goemon-labs/pixel-grove)"
+    }
+  ]
+}

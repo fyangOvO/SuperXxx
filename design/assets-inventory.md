@@ -1,6 +1,6 @@
 # 素材四类清单（运行时 / 来源 / 备用 / 可重建）
 
-整理日期：2026-12-23（2026-12-24 更新退役条目）　｜　依据：本地 `cleanup/2026-12` 工作区实测（`tools/audit_project.py` 重跑）+ 目录清点
+整理日期：2026-12-23（2026-12-24 更新退役条目；**2026-12-24 補 pixel-grove 15 件並全量重算 §0 總量**）　｜　依据：本地 `cleanup/2026-12` 工作区实测（`tools/audit_project.py` 重跑）+ 目录清点
 统计口径：**文件数不含 `.import` / `.uid`**；体积为原始文件字节数。授权单点登记表仍是 [art-asset-register.md](art-asset-register.md)，本文只做**分类、来源、动态路径与缺口盘点**。
 
 ## 0. 分类规则与总览
@@ -15,11 +15,14 @@
 
 | 类别 | 文件数 | 体积 |
 |---|---|---|
-| A 运行时必要（含 B） | 2,676 | 154.80 MB |
-| ├ 其中 B 可重建产物 | 407 | 23.88 MB |
-| C 来源素材 `assets/_source` | 965 | 19.36 MB |
-| D 备用素材 `assets/_standby` | 121 | 39.00 MB |
-| E 归档 `_archive` | 11 | 0.17 MB |
+| A 运行时必要（含 B） | 690 | 112.55 MB |
+| ├ 其中 B 可重建产物 | 436 | 23.91 MB |
+| ├ 其中 A 纯运行时（不可重建） | 254 | 88.64 MB |
+| C 来源素材 `assets/_source` | 980 | 19.39 MB |
+| D 备用素材 `assets/_standby` | 174 | 39.71 MB |
+| E 归档 `_archive` | 2,142 | 43.74 MB |
+
+> **2026-12-24 全量重算**（口径：不含 `.import`/`.uid`；体积为 MiB 的原始字节）。较 2026-12-23 基线：C **+15**（`assets/_source/pixel_grove_iso/`，0.02 MB）；D **+53**（`assets/_standby/pixel_grove_hi_bit/`，0.70 MB，Sprint-2 主题备料）；B **+29**（14 檔元素圖標 ＋ 15 件 pixel-grove 補充道具）；A 纯运行时由 2,269 降至 254，**主因是 2,067 張英雄 v1 PNG 退役進 E 類**（`_archive/2026-12-24_hero_v1_retire/`），E 由 11 條升至 2,142。重算脚本口径同 §1/§2 逐目录清点，非沿用舊數。
 
 > `design/` 下的参考图、提示词汇总、导出联系表（约 138 MB：`reference/` 44.7 MB、`ui-export/` 29.7 MB、`forest/` 23.0 MB、`hero-key-visual/` 17.7 MB）属于**离线制作资料**，不属于上述四类，也不进发布包。
 
@@ -34,7 +37,7 @@
 | `assets/ui/` | 52 | 9.26 MiB | 主题像素 UI 套件 22 张 + manifest、**元素图标 14 档**（`icon_elem_{wind,fire,ice,thunder,poison,light,dark}[_glyph].png`，2026-12-24）、点阵标题/字体图集、4 张高张力插画 jpg、2 张透明抠图人物、`hero_promo.miora` | `UiTheme` 读 `assets/ui/manifest.json`；封面/剧情/演出读 jpg 与 cutout；图标 → `hud.gd:126` / `loadout_panel.gd:120`（**挂载待工程，见 §2 注**） | 套件与图集：`tools/gen_pixel_ui.py`、`gen_pixel_font_atlas.py` 原创生成（**属 B**）；**元素图标：`tools/gen_ui_icons.py` 原创生成（属 B，2026-12-24 新增）**；`bar_fill_boss.png` 改色：`tools/recolor_boss_bar.py`；插画与抠图：用户以 ChatGPT Images 生成（商用条款待逐条核对） |
 | `assets/ui/talent/` | 129 | 0.13 MB | 星盘节点/分支/徽章/进度条等像素素材 + `manifest.json` | `TalentStyle` / `TalentChart` 读取 | 原创，`tools/gen_talent_assets.py` 生成（**属 B**） |
 | `assets/forest/` | 21 | 0.21 MB | 森林地形装饰、树、崖、围栏、遗迹等 20 张 + 说明 | `ForestBattlefield` / `gen_forest_assets.py` 产物 | 原创，`tools/gen_forest_assets.py` 生成（**属 B**） |
-| `assets/terrain/` | 27 | 0.16 MB | 等角地形图集、21 件地表物件、符文圈、出生点、`manifest.json`、`README.md` | `ForestBattlefield` / `IsoTerrain` 按 `manifest.json` 的 `file` 动态加载 | 用户以 Doubao `seedream_5.0_flash` 生成 + 离线 `build/obj3.py` 后处理（**该脚本不在仓库，不可在仓库内重建**）；授权**未登记，待补** |
+| `assets/terrain/` | 42 | 0.19 MB | 等角地形图集（`tileset_atlas.png`、`seam_check.png`）、**36 件地表物件**（原 21 ＋ **pixel-grove 補充 15**，2026-12-24）、符文圈、出生点、`manifest.json`、`README.md` | `ForestBattlefield` / `IsoTerrain` 按 `manifest.json` 的 `file` 动态加载；**新增 15 件以 `forest_battlefield.gd` 的 `SCATTER_OBJECTS`／`LANDMARK_PROPS` 手写路径载入**（`manifest.json` 的 `objects` 仍只列 21 件，`object_count: 21`，运行无影响） | **原 21 件**：用户以 Doubao `seedream_5.0_flash` 生成 + 离线 `build/obj3.py` 后处理（**该脚本不在仓库，不可在仓库内重建**）；授权**未登记，待补**。<br>**新增 15 件**：上游 <https://github.com/goemon-labs/pixel-grove>，**CC0 1.0（已清，可商用、免署名）**；导出/调色管线 `tools/pixel_grove_props/`，可重建（B 类，见 §2）；已登记 `art-asset-register.md`「2026-12-24 · pixel-grove 補充道具 15 件」 |
 | `assets/anim/` | 8 | 0.01 MB | 3D 骨架动画 `.tres`（`hero_{idle,walk,attack,...}`） | 不被运行时读取，仅作 `tools/rig_converter.gd` 的输入 | 项目自制；**工具链源文件，保留**（审计记为「未引用」，非垃圾） |
 | `assets/anim_iso/` | 8 | 0.02 MB | 2D Skeleton VALUE 轨道动画 `.tres` | `HeroRig` 动态加载 `res://assets/anim_iso/hero_%s.tres` | 项目自制，由 `tools/rig_converter.gd` 从 `assets/anim/` 转换（**属 B**） |
 | `assets/barracks/` | 3 | 0.01 MB | `barracks_body/damaged/banner.png` | `barracks.gd` 读 body/damaged；**`barracks_banner.png` 未被引用**（实际用 `assets/fx/barracks_banner.png`） | 交付素材，登记待补；未引用项见 §5 |
@@ -67,26 +70,30 @@
 | `assets/ui/pixel_font_atlas.*`、`pixel_title_atlas.*` | 4 / 0.17 MB | `tools/gen_pixel_font_atlas.py` | 脚本内字形表 | 原创；可重跑 |
 | `assets/ui/talent/*` | 129 / 0.13 MB | `tools/gen_talent_assets.py` | `data/talents/*.json` + 脚本内绘制 | 原创；可重跑 |
 | `assets/forest/*`（含 `ramps/ramps.json`） | 21 / 0.21 MB | `tools/gen_forest_assets.py` | 脚本内程序绘制 | 原创；可重跑 |
+| **`assets/terrain/objects/{glowing_mushroom,stump,rock,stonelantern,torch,campfire,crate,barrel,gravestone,signpost,mossy_wall,stone_arch,stone_column,well,stone_bridge}.png`（pixel-grove 补充 15 件）** | 15 / 0.026 MB | `tools/pixel_grove_props/build_props.py`（+ `recolor_lib.py`） | `assets/_source/pixel_grove_iso/*_iso.png`（15 张上游导出，**已在仓**） | **可重建（有边界）**：`python tools/pixel_grove_props/build_props.py --verify` → **15/15 byte-identical**（只需 Pillow + numpy，不需要 node）。上游导出步骤（`runner.js`，需 node + `@napi-rs/canvas` + 上游 `collection/`，**上游 collection 不在仓**）不可跑 → 边界见 `tools/pixel_grove_props/README.md`。**原地重写必须加 `--skip-import`**（live `.import` 的 uid 由 Godot 首汇指派）；`stone_bridge` 为 2x 原件沿桥轴接长 340×206（非标准画布，见 `design/reference/pixel_grove_props/QA.json`） |
 | `assets/anim_iso/*.tres` | 8 / 0.02 MB | `tools/rig_converter.gd`（headless） | `assets/anim/*.tres`（由 `tools/build_hero_anims.gd` 生成） | 可重跑；需 Godot headless |
 | `design/vfx-export/*`、`design/ui-export/*` 联系表 | — | `tools/make_*_contact.py`、`make_ambient_contact.py` 等 | 上述产物 | 仅离线预览，不进发布包 |
 
 > 本次**没有重跑任何生成器**（避免无意改写已验收画面）。移出发布包前建议逐个在独立副本重跑并比对哈希；`assets/terrain/*` 因离线后处理脚本未入库，**不算可重建**，仍在 A 类。
+> 　**例外（2026-12-24）**：`assets/terrain/objects/` 的 **15 件 pixel-grove 补充道具属 B 类可重建**（输入 `assets/_source/pixel_grove_iso/` 已入仓，`--verify` 15/15 逐字节一致）；同目录**原 21 件 Doubao 物件仍在 A 类**，不因同目录而改变。
 >
 > **⚠ 重跑顺序（2026-12-24 补）**：`tools/gen_pixel_ui.py` 会**整体重写** `assets/ui/manifest.json`（只含它自己的 22 条），并把 `bar_fill_boss.png` 还原成旧色 `#7E6098`／`#46345C`。正确顺序 ＝ `gen_pixel_ui.py` → **`gen_ui_icons.py`**（补回 14 条 manifest）→ **`recolor_boss_bar.py`**（把 boss 条改回 `#9A78B8`／`#5B466F`，它从 `_archive/2026-12-25_boss-bar/` 读原版、幂等）。
 
-## 3. C 来源素材 `assets/_source/`（965 文件 / 19.36 MB，`.gdignore`）
+## 3. C 来源素材 `assets/_source/`（980 文件 / 19.39 MB，`.gdignore`）
 
 | 内容 | 体积参考 | 来源 / 授权 | 说明 |
 |---|---|---|---|
+| **`pixel_grove_iso/*_iso.png`（15 张，2026-12-24 新增）** | 0.02 MB | 上游 <https://github.com/goemon-labs/pixel-grove>，**CC0 1.0** | 上游 `collection/*.js` 经 `tools/pixel_grove_props/runner.js` 导出的等角原图（15 件）；**是 B 类 15 件道具的构建输入**，故必须随仓（缺它则 §2 那行重建失效） |
 | `kenney-td-topdown/` + zip、`kenney-tinybattle/` + zip、`kenney-tinydungeon/` + zip | 约 12 MB | **Kenney CC0**（目录内附 `License.txt`；`assets/sprites/LICENSE-kenney-tinybattle.txt` 亦保留） | 早期占位素材原包；当前运行时不引用（Kenney 占位已由正式像素素材替换），仅作对照/重导出 |
 | `rpg_sound_pack.zip` | 约 12 MB | CC0（Artistic Dude，见 `_standby/MANIFEST.txt`） | 音效原包，与 `_standby/sfx/` 同内容（审计报 40 组重复多为本包与 `_standby` 同文件） |
 | `_contact-battle.png`、`_contact-terrain.png`、`_contact-units.png`、`_zoom-tinybattle.png` | 很小 | 项目自制预览 | 可随时删，不影响运行 |
 
 **运行时不引用、但保留**：按基准「`_source`/`_standby` 可能供离线制作或重新导出使用，不能只凭运行时无引用判为垃圾」。
 
-## 4. D 备用素材（121 文件 / 39.00 MB，`.gdignore`）
+## 4. D 备用素材（174 文件 / 39.71 MB，`.gdignore`）
 
-`assets/_standby/`（121 / 39.00 MB）：
+`assets/_standby/`（174 / 39.71 MB）：
+- `pixel_grove_hi_bit/`（53 / 0.70 MB，**2026-12-24 新增**）：pixel-grove Hi-Bit 主题包备料——`sprites/` 50 张原图 + `catalog.json`（逐件对应 `theme-roadmap.md` 主题）+ `hi_bit_sheet.png`；**正面 3/4 视角、像素密度与森林 1.0 不同 → 不混入 1.0 运行时**；其打包脚本 `build_hi_pack.py` 仍在 `.tmp_eval/pixel_grove/`（gitignored，**未搬入 `tools/`**）
 - `fonts/`：Silkscreen、Press Start 2P、Cinzel、Noto Sans TC 等像素/奇幻字体（**SIL OFL 1.1**）
 - `sfx/rpg_sound_pack/`（解压目录）+ zip：RPG Sound Pack（**CC0**，MANIFEST 记 220 个 wav，按 magic/swing/interface/items/monsters/misc 分类）
 - `MANIFEST.txt`：分类、许可、建议对应表与待补项
@@ -119,7 +126,7 @@
 | 4 | 英雄三包（walk / SE 四动作 / 全 8 向 32 表） | 已登记，**凭据待补** | 把委托/生成声明截图存 `design/reference/asset_licenses/` |
 | 5 | 森林狼 `wolf_idle/walk` | Pixellab 付费输出，**条款原文待存** | 存条款截图，补记录 ID |
 | 6 | 高张力插画（`assets/ui/*.jpg`、cutout） | ChatGPT Images 生成，**商用条款待逐条核对** | 核对条款并留存记录；确认前不进商用发布包 |
-| 7 | `assets/terrain`（Doubao `seedream_5.0_flash` + `build/obj3.py`） | 来源已记于 README，未进授权表 | 补行并附提示词/生成记录 |
+| 7 | `assets/terrain/objects/` **原 21 件**（Doubao `seedream_5.0_flash` + `build/obj3.py`） | 来源已记于 README，未进授权表 | 补行并附提示词/生成记录。**（同目录新增 15 件 pixel-grove 已 CC0 1.0 清除，已登记 `art-asset-register.md`，不在此缺口内 —— 缺口只对原 21 件成立）** |
 | 8 | 字体 | Noto OFL 已随附文本；README 首选的 Fusion Pixel / Ark Pixel **未入库**（当前静默降级 Noto） | 要么入库并附 OFL，要么 README 改为「目前仅 Noto」 |
 
 ## 7. 移除发布包的判定流程（按此执行）

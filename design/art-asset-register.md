@@ -303,3 +303,47 @@
 | 掛載點（工程，未接） | `hud.gd:126`（元素列）、`hud.gd:274`（元素字色改 `COLOR["text"]`）、`loadout_panel.gd:120`、`inventory_panel.gd:190-191`（品級）、`card_panel.gd:88-93`（tier）、`enemy.gd:132-135`+`:197-201`（危險度）、`hud.gd` 新增 `_boss_bar`（`make_bar("boss", 720, 22)` ＋ `StyleBoxFlat` 1px `#E4ECEF` 亮邊）→ 見 `04-asset-spec.md` §1.7／§2.3 |
 | 三件套 | ① 量化 QA：`design/reference/2026-12-24_elem-icons/QA.json`（14 檔逐項）、`design/reference/2026-12-25_boss-bar/QA.json`；② 對照圖：`design/ui-export/icon_elem_contact.png`（底板／符號／三背景疊合）、`design/reference/2026-12-25_boss-bar/palette_before_after.png`；③ **實機合成圖：待工程掛載後補**（`inengine_*.png`，1600×900） |
 | 狀態 | **圖標 14 檔已入庫、量化 QA 全過；`bar_fill_boss.png` 已改色。實機合成圖與引擎掛載待工程（S2／S3／S12）** |
+
+### 2026-12-24 · pixel-grove 補充道具 15 件（CC0 1.0，調色版）
+
+> 規格：`docs/studio/02-art-bible-v2.md` §3.2.1（地表物件：二值 alpha／≤24 色／最外 1px 安全邊／地面線）；畫布與錨點沿用 `assets/terrain/manifest.json` 既有兩檔（128 小物／192 遺跡結構）。
+> 目的：補足森林地圖散佈物與 7 個地標的專屬道具（原本只有 21 件通用地表物）。
+
+| 項目 | 內容 |
+|---|---|
+| 上游來源 | <https://github.com/goemon-labs/pixel-grove>（**CC0 1.0** — 可商用、免署名、可再分發） |
+| 生成 ID | **無**（非生成式工具；是上游手繪等角精靈的**程式調色衍生**） |
+| 授權／憑證 | **CC0 1.0**，來源與許可記於 `design/reference/pixel_grove_props/README.md`；15 張上游匯出中間檔隨倉入庫於 `assets/_source/pixel_grove_iso/`（C 類，`.gdignore` 下）→ 授權鏈可自倉內追溯至上游 repo 名與檔名。**⚠ 與 `assets/terrain/objects/` 其餘 21 件（Doubao `seedream_5.0_flash` ＋ 離線 `build/obj3.py`）來源不同，兩者授權狀態必須分開讀**：本 15 件＝**CC0 已清**；原 21 件＝**未登記待補**（`design/assets-inventory.md` §6 第 7 項維持不變、`02-art-bible-v2.md` §5.3 亦不改） |
+| 匯出方式 | ① 上游 `collection/*.js` → `tools/pixel_grove_props/runner.js`（Node + `@napi-rs/canvas`）→ `*_iso.png`（440 張，其中 15 張入倉）；② `tools/pixel_grove_props/build_props.py`（Pillow + numpy）：裁 bbox → 調色 → `MEDIANCUT` ≤24 色無抖色 → 2x 最近鄰 → 貼畫布 → `alpha>127→255` 硬邊 |
+| 調色參數 | `tools/pixel_grove_props/recolor_lib.py`：降飽和 `sat 0.34–0.52`、亮度 `val 0.80–0.86`、冷青偏移 `tint_a 0.12–0.22`（`tint (52,80,90)` 石系／`(40,56,66)` 木系）、暖色保留 `warm_keep 0.40–0.78`、近黑像素（lum<42）統一 `#17212B`、限色 24、全程無 RNG（可重現）。四組預設 `STONE_RUIN / STONE / WOOD / FIRE` 見 `build_props.py` |
+| 尺寸與錨點 | **小物 10 件**：128×128、1x、地面線 y=123（最低不透明列 122）、anchor `(64,120)`；**遺跡結構 4 件**：192×192、2x 最近鄰、地面線 y=187（最低不透明列 186）、anchor `(96,184)`；**`stone_bridge.png`：340×206**（2x sprite bbox 120×94 沿橋軸 `stretch_along_axis(c0=60, band=4, k=56)` 接長，覆蓋 5 格木橋地磚）、anchor `(170,100)` |
+| 產出 | `assets/terrain/objects/` 新增 **15 PNG**（0.026 MiB）＋ **15 `.import`**（uid 由 Godot 首次匯入指派，**勿用腳本覆寫**：`build_props.py` 原地重寫時須加 `--skip-import`） |
+| 接入（實測 **15/15 已接線**） | `scripts/forest_battlefield.gd`：`SCATTER_OBJECTS`（:25 起）＋ `LANDMARK_PROPS`（:49 起）；地標資料 `data/forest/forest_map.json` 的 `settlement_well`／`creek_bridge`；規格 `data/forest/asset_specs.json` `ground_scatter.{added_files,landmark_props,added_source}`。**逐檔見下表**。原先回報的「13 接入／2 備用（well、stone_bridge）」**已更正為 15/15 已接**：`LANDMARK_PROPS.settlement` 與 `.bridge` 均已存在、兩筆地標都在 `forest_map.json`，且 `probe_perf` 的 `landmarks: 16` ＝ 7 個地標 × 各類道具數之和（grove 3×2＋ruin 4＋plateau 2×2＋settlement 1＋bridge 1＝16，全數落位） |
+| 可重建性 | **B（有邊界）**：步驟 ② `python tools/pixel_grove_props/build_props.py --verify` → **15/15 byte-identical**（只需 Pillow + numpy，輸入 15 張 `*_iso.png` 已在倉）；步驟 ①（上游匯出）需自備上游 `collection/` + node，**不在倉內可跑**。邊界與用法見 `tools/pixel_grove_props/README.md` |
+| 三件套 | ① 量化 QA：`design/reference/pixel_grove_props/QA.json`（**14/15 pass**，逐档明细见下）② 對照圖：`design/reference/pixel_grove_props/{props_sheet.png, diorama_preview.png, well_placement.png, bridge_placement.png}` ③ 實機：`probe_perf` PASS（`scatter: 629, landmarks: 16`；median 6.90ms vs golden 6.89ms）、`probe_boot` 35/0；**實機截圖待工程補** |
+| 對發布紅線影響 | **不新增紅線**（CC0 已清，可直接進商用發布包）。7 條紅線（`02-art-bible-v2.md` §5.3）不因本批變動；§6 授權缺口第 7 項（`assets/terrain` Doubao 21 件）**仍待補**，不因本批 15 件已清而消失 |
+| 已知不達標（如實列） | **`stone_bridge.png` 唯一不合規項**：`border_clear=false`（340×206 恰為 sprite bbox，四邊無 1px 透明留白）＋ `ground_sits=null`（非標準 128/192 畫布，不落地）。其餘（二值 alpha、10 色、`.import`、重建一致）全過。技術評估：`default_texture_filter=0`（最近鄰）＋ `.import` `mipmaps/generate=false` ＋ 不進 tile atlas → 無取樣溢色風險；屬「統一規格」合規項而非可見缺陷。**主理人裁定（2026-12-24）= ① 接受為書面例外（不重生）**：`stone_bridge` 是疊在 5 格橋面地磚上的 overlay，bbox 貼邊是設計使然；最近鄰 + 無 mipmap + 不進 atlas → 無溢色風險，屬規格統一項而非可見缺陷。改 342×208 需連動 `forest_battlefield.gd`／`asset_specs.json`／anchor，收益為零。本例外僅限此 1 檔，其餘 14 檔仍按「最外 1px 透明」規格執行；若日後該圖進入 atlas 或改用線性過濾，再按 ② 重生 |
+| 狀態 | **15 檔已入庫、已接線、引擎探針 PASS；可重建性 = B（有邊界）；1 項例外（`stone_bridge` 安全邊）已由主理人裁定接受（書面例外，見「已知不達標」列）** |
+
+**15 檔清單與接線**
+
+| 檔案（`assets/terrain/objects/`） | 畫布 / anchor | 調色組 | 接線位置 | 狀態 |
+|---|---|---|---|---|
+| `glowing_mushroom.png` | 128 / (64,120) | WOOD | `SCATTER_OBJECTS` tag `wood` w5 | 已接線 |
+| `stump.png` | 128 / (64,120) | WOOD | `SCATTER_OBJECTS` tag `wood` w4 | 已接線 |
+| `rock.png` | 128 / (64,120) | STONE | `SCATTER_OBJECTS` tag `any` w4 | 已接線 |
+| `signpost.png` | 128 / (64,120) | WOOD | `SCATTER_OBJECTS` tag `any` w2 ＋ `LANDMARK_PROPS.plateau` | 已接線 |
+| `stonelantern.png` | 128 / (64,120) | STONE | `SCATTER_OBJECTS` tag `ruin` w2 ＋ `LANDMARK_PROPS.grove` | 已接線 |
+| `torch.png` | 128 / (64,120) | FIRE | `SCATTER_OBJECTS` tag `ruin` w2 | 已接線 |
+| `crate.png` | 128 / (64,120) | WOOD | `SCATTER_OBJECTS` tag `ruin` w3 | 已接線 |
+| `barrel.png` | 128 / (64,120) | WOOD | `SCATTER_OBJECTS` tag `ruin` w3 | 已接線 |
+| `gravestone.png` | 128 / (64,120) | STONE | `SCATTER_OBJECTS` tag `ruin` w2 | 已接線 |
+| `campfire.png` | 128 / (64,120) | FIRE | `LANDMARK_PROPS.grove` | 已接線 |
+| `mossy_wall.png` | 192 / (96,184) | STONE_RUIN | `LANDMARK_PROPS.ruin` | 已接線 |
+| `stone_arch.png` | 192 / (96,184) | STONE_RUIN | `LANDMARK_PROPS.ruin` | 已接線 |
+| `stone_column.png` | 192 / (96,184) | STONE_RUIN | `LANDMARK_PROPS.ruin` | 已接線 |
+| `well.png` | 192 / (96,184) | WOOD | `LANDMARK_PROPS.settlement` ＋ 地標 `settlement_well`（`[4,14]`） | 已接線 |
+| `stone_bridge.png` | **340×206** / (170,100) | STONE_RUIN | `LANDMARK_PROPS.bridge` ＋ 地標 `creek_bridge`（`[48,2]`） | 已接線（QA 一項例外） |
+
+> 附註（不在本批、未混入）：`assets/_standby/pixel_grove_hi_bit/`（53 檔 / 0.70 MiB，50 張 Hi-Bit 原圖 + `catalog.json` + `hi_bit_sheet.png`）屬 Sprint-2+ 主題備料，受 `_standby/.gdignore` 保護、不進匯入、不計入 A/B 類；其產生腳本 `build_hi_pack.py` 仍在 `.tmp_eval/pixel_grove/`（gitignored），**未搬入 `tools/`**，如要保留可重建性須另立卡。
+> 另一已知小缺口（本輪不動）：`assets/terrain/manifest.json` 的 `objects` 仍只列原 21 件（`object_count: 21`），新增 15 件只靠 `forest_battlefield.gd` 的兩張表 ＋ `asset_specs.json` 登記；`iso_terrain.gd:95` 雖讀該 manifest 但只用 palette/tile_ref/light/outline/shadow/variants，**運行時無影響**。要補須同步 `object_count` 與 `variants`，屬工程側改動。

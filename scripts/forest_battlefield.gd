@@ -32,12 +32,44 @@ const SCATTER_OBJECTS := [
 	{"file": "objects/flower_b.png", "anchor": Vector2(62, 120), "weight": 5, "tag": "any"},
 	{"file": "objects/mushroom_a.png", "anchor": Vector2(78, 120), "weight": 7, "tag": "wood"},
 	{"file": "objects/mushroom_b.png", "anchor": Vector2(63, 120), "weight": 5, "tag": "wood"},
+	# 補充林間小物（pixel-grove 調色版）：枯木樁、散石、發光菇
+	{"file": "objects/stump.png", "anchor": Vector2(64, 120), "weight": 4, "tag": "wood"},
+	{"file": "objects/rock.png", "anchor": Vector2(64, 120), "weight": 4, "tag": "any"},
+	{"file": "objects/glowing_mushroom.png", "anchor": Vector2(64, 120), "weight": 5, "tag": "wood"},
+	# 遺跡區專屬堆置物：石燈、火把、木箱、木桶、墓碑；tag "ruin" 只生成在 ruins 分區
+	{"file": "objects/stonelantern.png", "anchor": Vector2(64, 120), "weight": 2, "tag": "ruin"},
+	{"file": "objects/torch.png", "anchor": Vector2(64, 120), "weight": 2, "tag": "ruin"},
+	{"file": "objects/crate.png", "anchor": Vector2(64, 120), "weight": 3, "tag": "ruin"},
+	{"file": "objects/barrel.png", "anchor": Vector2(64, 120), "weight": 3, "tag": "ruin"},
+	{"file": "objects/gravestone.png", "anchor": Vector2(64, 120), "weight": 2, "tag": "ruin"},
+	# 路標沿道路與荒野出現
+	{"file": "objects/signpost.png", "anchor": Vector2(64, 120), "weight": 2, "tag": "any"},
 ]
 
 const LANDMARK_PROPS := {
-	"grove": [{"file": "objects/pillar_b.png", "anchor": Vector2(96, 184), "offset": Vector2(1.6, 0.4)}],
-	"plateau": [{"file": "objects/pillar_c.png", "anchor": Vector2(96, 184), "offset": Vector2(0.0, 0.0)}],
-	"ruin": [{"file": "objects/pillar_b.png", "anchor": Vector2(96, 184), "offset": Vector2(-1.0, 1.2)}],
+	"grove": [
+		{"file": "objects/pillar_b.png", "anchor": Vector2(96, 184), "offset": Vector2(1.6, 0.4)},
+		{"file": "objects/campfire.png", "anchor": Vector2(64, 120), "offset": Vector2(-1.8, 1.4)},
+		{"file": "objects/stonelantern.png", "anchor": Vector2(64, 120), "offset": Vector2(2.6, -1.4)},
+	],
+	"plateau": [
+		{"file": "objects/pillar_c.png", "anchor": Vector2(96, 184), "offset": Vector2(0.0, 0.0)},
+		{"file": "objects/signpost.png", "anchor": Vector2(64, 120), "offset": Vector2(1.8, 0.9)},
+	],
+	"ruin": [
+		{"file": "objects/pillar_b.png", "anchor": Vector2(96, 184), "offset": Vector2(-1.0, 1.2)},
+		{"file": "objects/stone_arch.png", "anchor": Vector2(96, 184), "offset": Vector2(2.4, -0.6)},
+		{"file": "objects/mossy_wall.png", "anchor": Vector2(96, 184), "offset": Vector2(-2.8, -0.8)},
+		{"file": "objects/stone_column.png", "anchor": Vector2(96, 184), "offset": Vector2(3.4, 1.8)},
+	],
+	# 聚落水井（聖域廣場邊緣，介於兵營與木棚之間）
+	"settlement": [
+		{"file": "objects/well.png", "anchor": Vector2(96, 184), "offset": Vector2(0.0, 0.0)},
+	],
+	# 溪流渡口：沿 +x 接長至 340×206 的石橋，覆蓋 5 格木橋地磚
+	"bridge": [
+		{"file": "objects/stone_bridge.png", "anchor": Vector2(170, 100), "offset": Vector2(0.0, 0.0)},
+	],
 }
 
 var map: ForestMap
@@ -61,6 +93,8 @@ var _rng := RandomNumberGenerator.new()
 var _tree_positions: Array[Vector2i] = []
 var _tree_occupy: Dictionary = {}
 var _zone_density: Dictionary = {}
+## tag "ruin" 的散佈物只允許出現在 kind == "ruins" 的分區（分區索引 + 1）。
+var _ruin_zones: Array[int] = []
 ## 每條坡道是否有可用的精確方向條帶素材（false 時退回舊石階地磚）。
 var _ramp_ok: Array[bool] = []
 var _ramp_assets: Dictionary = {}
@@ -106,9 +140,12 @@ func _load_specs() -> Dictionary:
 
 func _cache_zone_density() -> void:
 	_zone_density = {ForestMap.ZONE_WILDS: 0.32, ForestMap.ZONE_SANCTUM: 0.0}
+	_ruin_zones.clear()
 	var regions: Array = map.config.get("regions", [])
 	for i in regions.size():
 		_zone_density[i + 1] = float(regions[i].get("density", 0.4))
+		if String(regions[i].get("kind", "")) == "ruins":
+			_ruin_zones.append(i + 1)
 
 
 func _build_tileset() -> TileSet:
@@ -473,6 +510,8 @@ func _build_scatter() -> void:
 		if tag == "wood" and zn == ForestMap.ZONE_SANCTUM:
 			continue
 		if tag == "wood" and dens < 0.3:
+			continue
+		if tag == "ruin" and not _ruin_zones.has(zn):
 			continue
 		if not placed.has(pick):
 			placed[pick] = []
