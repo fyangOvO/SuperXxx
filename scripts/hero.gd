@@ -14,6 +14,10 @@ const HIRES_MIN_HEIGHT := 512
 const HIRES_BASELINE_Y := 518.0
 const HIRES_CONTENT_PX := 456.0
 const ACTION_FPS := {"attack": 18.0, "attack_wave": 18.0, "hurt": 12.0, "dead": 10.0}
+## E-9（ADR-006 D-6）：`hero_dead_*.png` 是 8 幀圖集，但**後 4 幀與前 4 幀完全相同**（實測逐幀 md5），
+## 所以「可播幀數」只有 4。**不動 `hframes`**（設成 4 會把 512px 的幀寬切成 1024 → 整張錯位），
+## 只把動畫夾在 `ACTION_PLAY_FRAMES[action]` 內。沒列到的動作＝播滿 hframes。
+const ACTION_PLAY_FRAMES := {"dead": 4}
 ## W1 武器外型 variant_code（與 equipment.gd WEAPON_VARIANTS / 武器層檔名一致）
 const WEAPON_VARIANTS := ["shortsword", "tachi", "rapier", "waraxe", "mace", "scimitar"]
 const WEAPON_ACTIONS := ["walk", "idle", "attack", "attack_wave", "hurt", "dead"]  ## 武器層覆蓋的 6 動作
@@ -256,7 +260,7 @@ func _animate(delta: float) -> void:
 		_advance_action()
 		if _action == "dead":
 			return
-		var frames := float(_sprite.hframes) if _sprite != null else 1.0
+		var frames := float(_play_frames(_action))
 		if _action_time < frames / maxf(_action_fps, 1.0):
 			return
 		_action = ""
@@ -306,7 +310,15 @@ func _play_action(action: String) -> bool:
 func _advance_action() -> void:
 	if _sprite == null or _sprite.hframes <= 1:
 		return
-	_set_frame(mini(int(_action_time * _action_fps), _sprite.hframes - 1))
+	_set_frame(mini(int(_action_time * _action_fps), _play_frames(_action) - 1))
+
+
+## 這個動作「實際可播」的幀數（E-9）：有登記就夾在登記值內，否則等於 hframes。
+func _play_frames(action: String) -> int:
+	if _sprite == null:
+		return 1
+	var n: int = int(ACTION_PLAY_FRAMES.get(action, _sprite.hframes))
+	return clampi(n, 1, _sprite.hframes)
 
 
 func _tick_dead(delta: float) -> void:

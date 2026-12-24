@@ -473,6 +473,7 @@
   class_name Hero
   signal loadout_changed
   const ACTION_FPS
+  const ACTION_PLAY_FRAMES
   const CHARGE_CD
   const CHARGE_DIST
   const CHARGE_HIT_RADIUS

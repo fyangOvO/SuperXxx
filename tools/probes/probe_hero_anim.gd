@@ -113,6 +113,23 @@ func _run() -> void:
 			dup += 1
 	print("[HERO] INFO duplicate_sheets: %d / 8 向（attack ≡ attack_wave；R-2 = a 併回前為 8）" % dup)
 
+	# --- E-9（S0-04）：可播幀數 = 4，hframes 仍是 8 ---
+	var play: Variant = hero.get("ACTION_PLAY_FRAMES")
+	_check("ACTION_PLAY_FRAMES 存在且 dead == 4",
+		play != null and typeof(play) == TYPE_DICTIONARY and int((play as Dictionary).get("dead", -1)) == 4,
+		str(play))
+	var probe_sprite := Sprite2D.new()
+	probe_sprite.hframes = EXPECT_FRAMES
+	hero.set("_sprite", probe_sprite)
+	_check("_play_frames(\"dead\") == 4（hframes 仍 8）", hero._play_frames("dead") == 4,
+		"實得 %d" % hero._play_frames("dead"))
+	_check("_play_frames(\"idle\") == 8（沒登記的動作播滿 hframes）", hero._play_frames("idle") == 8,
+		"實得 %d" % hero._play_frames("idle"))
+	_check("死亡總時長 = 4 幀 / 10 fps = 0.4 s（±1 幀）",
+		is_equal_approx(4.0 / float(action_fps.get("dead", 1.0)), 0.4),
+		"實得 %.3f s" % (4.0 / float(action_fps.get("dead", 1.0))))
+	probe_sprite.free()
+
 	hero.free()
 	print("[HERO] RESULT pass=%d fail=%d" % [_pass, _fail])
 	print("[HERO] %s" % ("PASS" if _fail == 0 else "FAIL"))
