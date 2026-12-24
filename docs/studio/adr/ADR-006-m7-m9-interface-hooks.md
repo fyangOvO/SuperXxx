@@ -138,22 +138,19 @@ extends RefCounted
 | `shop_logic.gd` | `RefCounted`，`class_name ShopLogic` | 白名單 6 類；`price_final = round(price_base × run_factor[run] × (1 − discount))`；`discount = max(0.25 shop_discount_2, 0.15 shop_discount_1, 0)`（**取最大不疊加**）；`stock_slots() = 4 + (1 若 shop_stock)`；`roll(wave, seed, meta_features, crystal_broken, has_barracks, inventory_count) -> Array[Dictionary]`（**用種子 RNG，同波同結果**；`crystal_heal`／`reinforce` 各保底 1 位）；`can_buy(item, run_gold, wave_counts) -> {ok, reason}`（`reason` 是文字不是顏色 → 三重編碼）；`buy()` 原子扣款 |
 | `shop_panel.gd` | `Control`，`class_name ShopPanel` | 形狀照 `event_panel.gd`（既有模態範式）；`show_shop(items)`／`is_showing()`／`closed` 訊號；沿用 `UiTheme` 字體分層；**不持有 `run_gold`**（讀 `host.run_gold`，寫入只透過 `ShopLogic.buy()` → `host.run_gold` 單一出口） |
 
-**排程（改 `main.gd::_on_wave_cleared`）**：
+**排程（依 GDD v1.1 §4.4 裁定 R-1 修正 —— 商店不再進強制隊列）**
+
+> **修正說明（2026-12-24，GDD `crystal-active-skills.md` §4.4 R-1 落定後）**：本 ADR 初版把商店寫成「事件未命中時的自動排隊模態」（`_on_card_picked` 第二個 `return`）。GDD 收斂後的裁定是：**強制模態最多 1 個／波（卡片恆開；55% 事件命中即 `return`）**，**商店是 PREP 狀態下玩家主動開啟的可選覆蓋層**（`B` 鍵或 HUD「商店」按鈕），**不排隊、不強制、不與事件互斥**。本節據此改寫；`_on_wave_cleared`／`_on_card_picked` 的既有結構**完全不動**（比初版更省）。
+
 ```
-_on_wave_cleared():
-    ...既有（Music / add_xp(15) / state = PREP / inventory.reset_reforges / _drop_equipment ×2）
-    if not waves.has_next(): return
-    cards.show_cards(...)                          # 既有，不動
-_on_card_picked(card):
-    既有：套用效果
-    if waves.current_wave > 0 and _rng.randf() < 0.55:
-        event_panel.show_event(Events.draw(_rng)); return     # 既有 55%
-    # ↓ 新增：無事件時開商店
-    if run_gold > 0 or 有可買項:
-        shop_panel.show_shop(ShopLogic.roll(...)); return
-    # 否則直接回波間（等同現況）
+_on_wave_cleared():   # 既有，一字不改
+_on_card_picked():    # 既有，一字不改（55% 事件 → return）
+# 新增（只在 PREP 生效，且不插入上面兩支）：
+main_input: KEY_B → if state == PREP and not modal_lock_active(): shop_panel.open()
+hud:        商店按鈕 → 同一入口（可訪問性：按鈕 + 可重映射 action `open_shop`）
+shop_panel.open():  items = ShopLogic.roll(current_wave, seed, ...)；顯示；Esc/繼續 → close()
 ```
-**同波最多 1 個模態（I-30）在實作上就等於這三個 `return`**：卡片 → （55%）事件 **或** 商店 → 水波預選（`CrystalActive` 的波間預選，M7 之後再加，排在商店之後）。
+**I-30 的精確表述因此改為**：「同波最多 1 個**強制**模態（卡片／事件）；商店與水晶技能預選是**可選／非模態**控件，但**開啟期間必須計入 `modal_lock_active()`**（否則玩家能在商店開著時讓英雄到處走）」。
 
 ### D-5（M9）`tower.gd` 增 `run_boost`
 
@@ -216,6 +213,7 @@ func flash_node(node: CanvasItem, duration := 0.16) -> void:
 | **A-1** | **接受第 12 個 autoload `Access`**（`scripts/access.gd`，唯讀 `user://ui.cfg`，零下游依賴）；`Fx.flash_scale` 的寫入方是它；`03-architecture.md` §1.2 已補述、§7.1 補記 `user://ui.cfg`　→　**已由用戶裁定採納（2026-12-24）：`Access` autoload ＋ `user://ui.cfg[access]`，控制清單 C-19 生效** | `03-accessibility-spec.md` §3.3 C-3／C-4、§4 I-01（art-director 指出 engineering-lead 需補記） | D-7 尾段改為「設定來源 = `ui.cfg[access]`」；`ADR-005` I-23 的「不新增 autoload」限定為**拆分範圍內**的約束（見 `03-architecture.md` §1.2 末註）；控制清單 C-04 改寫 |
 | **A-2** | **M7 的 `C` 鍵必須在 InputMap 遷移中成為一個 action**（例：`crystal_active`），否則 `03-accessibility-spec.md` §4 I-09 的「20 個 action 全部可重映射」會漏掉它 | 該規格的 action 清單有 `skill_q/e/r`／`act_charge/act_warcry/act_whirl`／`element_1..7`／`panel_*`，**沒有水晶主動技** —— 兩份文件在這一格對不上 | D-3 的落點不變（`main_input.gd`），但**實作時要與 I-09 的 7 個改點一起做**（`match key_event.keycode` → `event.is_action_pressed(...)`），否則會多一次改動 |
 | **A-3** | **`03-accessibility-spec.md` 未覆蓋「點水晶」手勢** —— 該規格的 20 個 action 與 §4 全部條目均無此項 | 本 ADR §7 的 B-1 仍然成立（BLK-4 未解） | §7 B-1 不變；但**裁定對象**明確了：不是「UX 另寫一份表」，而是 `03-accessibility-spec.md` §4 I-09 的 action 清單要不要加一格（`crystal_active` 已覆蓋鍵盤，滑鼠手勢則需新 action `crystal_active_mouse`） |
+| **A-4** | **按 GDD §4.4 R-1／R-2 改寫排程與手勢**：商店從「自動排隊模態」改為「PREP 可選覆蓋層（`B`／HUD 按鈕，不排隊、不與事件互斥）」；`_on_wave_cleared`／`_on_card_picked` **完全不動**；I-30 改為「最多 1 個**強制**模態 ＋ 商店開啟期間仍計入 `modal_lock_active()`」；「點水晶」正式撤回（`C` 鍵 ＋ HUD 按鈕） | GDD `crystal-active-skills.md` §4.4 R-1／R-2（design-strategist，2026-12-24，工作區已落盤未提交）；用戶對 BLK-4 的裁定與之相同 | D-3、D-4、I-30、§7 BLK-3 註；`04-epics-stories.md` 的 `S4-12`／`S5-03` 已同步 |
 
 ---
 
@@ -226,7 +224,7 @@ func flash_node(node: CanvasItem, duration := 0.16) -> void:
 | **I-27** | M7 施放**原子判定**：同幀雙觸發（`C` 鍵 ＋ HUD 水晶技能按鈕 ＋ `cast_from_click()`，三者同一入口）只結算一次；第二次直接忽略——**不排隊、不扣冷卻、不開模態**（GDD §五 E-1） | 探針 `probe_crystal_active`：連續兩幀各呼叫 `cast()`，第 2 次回 `false` 且 `cd_left` 只被扣一次 |
 | **I-28** | M7 **不寫存檔**：`cd_left`／`gcd_left`／`active_effect`／`selected`／`plans` 皆為局內狀態；`begin_run()` 全量重置；技能結算只讀 `Balance.total_pct`／`Meta.has_feature`，**不寫 `Meta`**（GDD §五 E-6） | `git diff` 不得出現 `Meta.set`／`Meta.save`；`begin_run()` 後 5 個 `cd_left == 0` |
 | **I-29** | M9 **金幣封閉**：`run_gold` 只允許三處寫入——`begin_run()`（= `start_gold()`）、`_on_enemy_died()`（`:177` 公式**一字不改**）、商店扣款（且只在 `ShopLogic.buy()` 內）；**不寫 `Meta`**，失敗局丟棄（GDD §四） | `grep -n "run_gold" scripts/` 的寫入行數 = 3 |
-| **I-30** | **同波最多 1 個模態**：所有新模態（商店、水晶預選）必須先過 `main_panels.modal_lock_active()`（唯一判定點）；且 `skill_runtime.cast()`（Q/E/R）與 `crystal_active.cast()` 都要吃這道 gate（順帶修債-09） | 探針：卡片開啟時 `cast()` 回 `false`、`skill_runtime.cast()` 回 `false` |
+| **I-30** | **同波最多 1 個「強制」模態**（卡片恆開；55% 事件命中即 `return`——GDD R-1）；**商店與水晶技能預選是可選／非模態控件**，但**兩者開啟期間都必須計入 `main_panels.modal_lock_active()`**（唯一判定點）；`skill_runtime.cast()`（Q/E/R）與 `crystal_active.cast()` 都要吃這道 gate（順帶修債-09） | 探針：卡片開啟時 `cast()` 回 `false`；商店開啟時英雄不能走位／攻擊、`cast()` 回 `false` |
 | **I-31** | E-9 **只截可播幀數，不動 `hframes`、不改 `ACTION_FPS`**：`hframes` 由 `_frame_count()`＝`width/frame_px` 決定（8），`ACTION_FPS["dead"]` 保持 10.0 | `probe_hero_anim`：`_sprite.hframes == 8`、`_play_frames("dead") == 4`、死亡總時長 0.4 s ± 1 幀 |
 | **I-32** | 受擊閃光**唯一入口** `Fx.flash_node()`；新程式碼不得再 `create_tween()` 直接對 `modulate` 做閃光；峰值唯一來源 `Fx.flash_scale`（預設 1.0 → Color(2.4,2.4,2.4)） | `grep -rn "modulate" scripts/` 不得出現新的閃光 tween；探針測 `flash_scale = 0` 時 `modulate` 不變 |
 
@@ -287,7 +285,10 @@ func flash_node(node: CanvasItem, duration := 0.16) -> void:
 |---|---|---|---|
 | **B-1** | **「點水晶」的手勢** | **`C` 鍵 ＋ HUD 水晶技能按鈕**。理由：`main_input.handle()` 只吃 `InputEventKey`（`:18`），滑鼠左右鍵在 hero 是攻擊（共用攻擊冷卻）→ 任何自創滑鼠手勢都會踩到攻擊。HUD 按鈕觸發**同一個** `crystal_active` 入口，不開第二條路徑 | 見 §2 D-3（三重編碼／禁用態／`badge_act.png` 通用徽章／`crystal_hit.gd` 不建）。`03-accessibility-spec.md` §4 I-09 需補 action `crystal_active`（修正 A-2） |
 
-另：`crystal-active-skills.md` §四「…商店→水晶技能預選」與同節「同波最多 1 個模態（卡片／事件／商店／預選）」**互相矛盾**（若事件與商店都開，就是 2 個模態）。**工程裁定採嚴的那條**：同波最多 1 個模態，事件與商店互斥（55% 事件觸發則本波不開商店）——寫在 D-4 的 `return` 結構裡。**BLK-3 狀態（用戶 2026-12-24 指示）**：待 `design-strategist` 按較嚴口徑收斂 GDD（事件與商店互斥、同波最多 1 個模態）；工程側不再改動，只等 GDD 對齊。
+另：`crystal-active-skills.md` §四 初版「…商店→水晶技能預選」與同節「同波最多 1 個模態（卡片／事件／商店／預選）」**互相矛盾**（若事件與商店都開，就是 2 個模態）。工程一度自行採嚴的那條（事件與商店互斥），**但該暫行裁定已被 GDD §4.4 R-1 取代（工程側更省：不動排程）**。**BLK-3 狀態（2026-12-24 晚）：GDD 已收斂**——`crystal-active-skills.md` §4.4 新增 **R-1／R-2 兩條裁定**（工作區已落盤，`design-strategist` 尚未 commit）：
+- **R-1**：波間**強制模態最多 1 個**（卡片恆開；55% 事件命中即 `return`）；**商店＝PREP 可選覆蓋層**（`B` 鍵／HUD 按鈕，不排隊、不強制、不與事件互斥）；**水晶技能預選＝輕量控件（非模態）**。GDD 並明寫「與 `economy-shop.md` 的同波單模態口徑統一為『同波最多 1 個強制模態；商店為可選覆蓋層』」。
+- **R-2**：**撤回「點水晶」手勢**，改 `C` 鍵（可重映射）＋ HUD 可點擊技能按鈕（Control 吃掉滑鼠事件不落到戰場）；不新增滑鼠點戰場管線。
+→ 本 ADR D-3／D-4 已按 R-1／R-2 改寫（見 §2 與下方修正 A-4）。**工程側不再需要改動排程**；殘留：`04-ux-spec.md`（Task #11）落盤後，`B` 鍵／HUD 商店按鈕的鍵位與幾何以它 §3／§4 為準。
 
 ---
 

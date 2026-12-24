@@ -92,7 +92,7 @@
 | 主要取捨 | ① 選「結算放新物件、不塞回 `crystal.gd`」⇒ 可單獨探針、`crystal.gd` 維持 246 行，代價是新增一個 1 級協作者（但 **不新增 autoload**，維持 11 個）；② 選「先 C 鍵、點水晶待 UX 裁定」⇒ 不踩 hero 攻擊鍵，代價是 GDD §3.4 的「雙觸發」暫時只有一條；③ 選「idle 的重複半幅不動」⇒ 不引體感改動，代價是留一條名為 `debt-idle-cycle` 的債；④ 選「`flash_scale` 是執行期變數、不建 settings 檔」⇒ 不撞 ADR-003 的 v2 凍結，代價是 E-6 的「閃光關」開關**目前無處儲存**（§7 缺口） |
 | 被否替代 | 7 條：A 結算塞 `crystal.gd`；B 擴充 `skill_runtime.gd`（那是英雄 13 progression／64 skills，冷卻歸屬完全不同）；C 商店邏輯寫進 UI（違反「ui 不持有遊戲狀態」，且 GDD B2 物價可複算驗不了）；D E-9 用 `hframes=4`（**直接錯圖**：4096/4=1024 會把兩幀併一幀）；E E-9 改 `ACTION_FPS = 20`（站起再倒還在，只是變快）；F E-10 用 shader（為 0.16 s 閃光加材質與批次，不划算）；G 建 `settings.gd` autoload（違反 I-23） |
 | 剩餘風險 | ① `modulate > 1` 在 `gl_compatibility` 的實際過曝程度未實測（G-1）；② `Tween.kill()` 後立刻 `create_tween()` 是否 1 幀殘留（G-3）；③ 5 個技能目前只有 2 個特效 id（`debt-vfx-skill-distinct`），視覺上分不出技能；④ M7 改動與 ADR-005 拆檔撞期 → 靠 I-26「一提交一檔」錯開 |
-| 評審意見 | **有條件通過**。原 3 個條件現況：BLK-4（點水晶手勢）**已由用戶裁定**為 `C` 鍵 ＋ HUD 按鈕（見 §9.1）；BLK-3（GDD 模態口徑）待 `design-strategist` 按較嚴口徑收斂；G-1（`_draw` 探針）仍待跑。**本 ADR 的最大貢獻其實是 E-9 的重複半幅實測**：它把 art-bible 的「按 4 幀播（或 hframes=4）」修正為「只能截可播幀數」，並解釋清為什麼 `hframes=4` 會切錯圖 |
+| 評審意見 | **有條件通過**。原 3 個條件現況：BLK-4（點水晶手勢）**已由用戶裁定**為 `C` 鍵 ＋ HUD 按鈕（見 §9.1）；BLK-3（GDD 模態口徑）**已由 design-strategist 以 §4.4 R-1／R-2 收斂**（商店改為可選覆蓋層，工程更省）；G-1（`_draw` 探針）仍待跑。**本 ADR 的最大貢獻其實是 E-9 的重複半幅實測**：它把 art-bible 的「按 4 幀播（或 hframes=4）」修正為「只能截可播幀數」，並解釋清為什麼 `hframes=4` 會切錯圖 |
 
 ---
 
@@ -182,7 +182,7 @@ Fx.flash_node(self)        # 單條 tween、作用在 CanvasItem 根、modulate 
 | # | 風險 | 證據 | 處置 |
 |---:|---|---|---|
 | **R13** | **閃光實作三份、峰值三個值、每次受擊 8 條 tween 不 kill** | `hero_rig.gd:378-386`（2.4）／`fx.gd:270`（2.2）／`guard_soldier.gd:124`（1.7-2.0）；`hero.gd:650` | ADR-006 D-7（C-16） |
-| **R14** | **GDD 內部矛盾**：`crystal-active-skills.md` §四 同時寫「卡片→事件／商店→預選」與「同波最多 1 個模態（含事件與商店）」 | GDD §四 兩段並列 | 工程採嚴的那條（事件與商店互斥）；**待 `design-strategist` 按較嚴口徑收斂 GDD**（BLK-3，用戶指示） |
+| **R14** | **GDD 內部矛盾**：`crystal-active-skills.md` §四 同時寫「卡片→事件／商店→預選」與「同波最多 1 個模態（含事件與商店）」 | GDD §四 兩段並列 | **已由 design-strategist 以 §4.4 R-1 收斂**：強制模態最多 1 個／波，商店移到「可選覆蓋層」不排隊；本文件與 ADR-006 已同步（修正 A-4） |
 | **R15** | ~~全專案沒有 settings 儲存介面~~ **已更正（見 §3 X-9）**：`user://ui.cfg` 存在（`cover_screen.gd:7`、`cover_info_panel.gd:9`；section `audio`／`story`），設定頁 `cover_info_panel.gd:176-194` 已有一顆靜音鈕。真正的問題不是「沒有」，而是「**本文件 §7 與 ADR-006 初版都漏了它**」與「**沒有 `[access]` section 與無障礙項**」 | `cover_info_panel.gd:176-194`；`03-accessibility-spec.md` §3.3（C-4 指出本團隊漏記） | 已在 `03-architecture.md` §7.1 補記；`[access]` 由 `03-accessibility-spec.md` §3.4 定義；`Fx.flash_scale` 由 `Access` 驅動（ADR-006 修正 A-1） |
 | **R16** | **「點水晶」與 hero 攻擊鍵衝突**：`main_input.handle()` 只吃鍵盤事件（`:18`），滑鼠左右鍵都被 hero 攻擊佔用（共用冷卻） | `main_input.gd:18`、`crystal.gd` 零輸入處理 | **已裁定（§9.1）**：`C` 鍵 ＋ HUD 水晶技能按鈕（同一 `crystal_active` 入口）；不綁滑鼠手勢 |
 
@@ -216,14 +216,14 @@ Fx.flash_node(self)        # 單條 tween、作用在 CanvasItem 根、modulate 
 |---:|---|---|---|---|
 | **BLK-1** | **零自動化探針** | 6 份 ADR 的 41 條驗收**今天一條都跑不了**；`tools/` 只有 `audit_project.py`（靜態可達性）。所有「驗收通過」目前只能是「人工讀碼確認」 | engineering-lead | 6 支探針（ADR-005 步 0）＋ `forest_golden.json` 入庫，`--headless` 退出碼 0 |
 | **BLK-2** | **`hero_roster` 缺失（全專案 0 命中）** | 阻塞 **H1 48 表入库**（art-bible §8.8 E-1 明標 P0 阻斷）；`_atlas_path` 硬編回傳（`hero.gd:351`）→ H1 來了一定覆蓋 H0 | engineering-lead（程式）＋ art-director（表） | ADR-002 S-1 落地：`ThemeCatalog.hero_roster()` 可用、`hero.gd` 走 `hero_id`、H0 別名回落探針通過 |
-| **BLK-3** | **GDD 模態口徑矛盾** | `crystal-active-skills.md` §四 兩段互相矛盾（R14）；工程暫採「事件與商店互斥」 | **design-strategist**（用戶已指示按較嚴口徑收斂） | GDD §四 兩句對齊成「事件與商店互斥、同波最多 1 個模態」；工程側代碼結構已是這個形狀（`return`），不需動 |
+| **BLK-3** | ~~GDD 模態口徑矛盾~~ | **🟡 實質已收斂（2026-12-24 晚）**：`crystal-active-skills.md` 新增 **§4.4 R-1／R-2**（工作區已落盤、`design-strategist` 尚未 commit）——**R-1**：強制模態最多 1 個／波（卡片恆開，55% 事件命中即 `return`）；**商店＝PREP 可選覆蓋層**（`B`／HUD 按鈕，不排隊、不強制、不與事件互斥）；**預選＝非模態輕量控件**。**R-2**：撤回「點水晶」，改 `C` 鍵 ＋ HUD 可點擊技能按鈕 | **design-strategist**（提交 ＋ `04-ux-spec.md` §3／§4／§5 落盤） | 關閉判據：GDD §4.4 進 commit、`04-ux-spec.md` 落盤。**注意：R-1 的結論比本文件先前假設的「事件與商店互斥」更寬鬆（商店不排隊）——工程側反而更省：`_on_wave_cleared`／`_on_card_picked` 一字不改**（ADR-006 修正 A-4 已改寫 D-4／I-30） |
 | ~~BLK-4~~ | ~~「點水晶」手勢未定~~ | **已關閉（2026-12-24 用戶裁定）**：`C` 鍵 ＋ HUD 水晶技能按鈕 | — | 關閉判據已達成（裁定落進 ADR-006 §2 D-3／§9.1）；殘留一格：`03-accessibility-spec.md` §4 I-09 補 action `crystal_active`（不阻斷 M7 開發，只在該規格遷 InputMap 時一起做） |
 
 **放行判定**：
 - **可以現在開工**（不依賴任何 BLK）：`EPIC-0`（探針／E-9／E-10／模態 gate 補鎖／`_reset_run_state()`）、`EPIC-2`（素材管線校驗）、`EPIC-3` 的步 0–4。
-- **必須等 BLK**：H1 48 表（等 BLK-2）、`talent_chart` 拆分（等 G-1）、M7 結算與商店（等 BLK-3）。
+- **必須等 BLK**：H1 48 表（等 BLK-2）、`talent_chart` 拆分（等 G-1）。~~M7 結算與商店（等 BLK-3）~~ → BLK-3 已實質收斂，EPIC-4／EPIC-5 解鎖。
 - **已解鎖**：BLK-4 已關閉（`C` 鍵 ＋ HUD 按鈕）→ EPIC-4 的 M7 輸入與 HUD 按鈕 Story 不再被擋。
-- **本輪（Phase 3）自評：CONCERNS 而非 FAIL**——因為阻斷項**全部有明確負責人與極低成本解法**，沒有一條是「方向錯」。**現況（Phase 4 預製作起點）：BLK-1 已開始解（`probe_boot` ＋ `probe_forest_seed` 已跑通，見 `docs/studio/04-epics-stories.md` §6）；BLK-4 已關閉；BLK-2／BLK-3／G-1 待關。**
+- **本輪（Phase 3）自評：CONCERNS 而非 FAIL**——因為阻斷項**全部有明確負責人與極低成本解法**，沒有一條是「方向錯」。**現況（Phase 4 預製作完成點）：BLK-4 已關；BLK-3 已實質收斂（待 GDD commit）；BLK-1 已開始解（`probe_boot`、`probe_forest_seed` 已跑通，見 `docs/studio/04-epics-stories.md` §9／§12）；待關：BLK-1 剩 4 支探針／BLK-2（`hero_roster`）／G-1。**
 
 ---
 
@@ -235,8 +235,8 @@ Fx.flash_node(self)        # 單條 tween、作用在 CanvasItem 根、modulate 
 | **EPIC-1 主題英雄身分** | `hero_roster` + `hero_id` + H0 別名；`index.json` `format_version=2`；`ThemeCatalog` 校驗八項門檻；`LEGACY_THEME_ALIAS` 7→10；VFX 目錄遷 10 ID | ADR-002 | **BLK-2 解除**（即本 Epic 第一個 Story） | 與 EPIC-2 並行 | `data/themes/index.json`（v2）、`probe_hero_anim`、`tools/verify_asset_manifest.py` 的 `hero_atlases` 組 |
 | **EPIC-2 素材管線校驗** | `verify_asset_manifest.py`（7 組展開）＋L2 `MISSING_SHEETS`/`MISSING_ATLASES`/`MISSING_OBJECTS`＋L3 探針；`duplicate_halves` 檢查 | ADR-004 | EPIC-0（探針框架） | 與 EPIC-1 並行 | `data/asset_manifest.json`（不進執行期）、`audit_project.py --strict-assets` |
 | **EPIC-3 巨型腳本拆分** | 9 步（enemy_anim → enemy_status → enemy_ai → hero_anim → talent_panel_detail → talent_panel_build → forest_map_flow/validate → forest_map_gen → talent_chart ×3） | ADR-005 | EPIC-0；**步 9 另需 G-1 探針** | 步 1–4 與 EPIC-1/2 並行 | 每步一支探針＋`forest_golden.json` 全等＋`wc -l` |
-| **EPIC-4 M7 水晶主動技** | `crystal_active.gd`＋`data/skills/crystal_active.json`＋補 4 個 `grant_fx_id`＋`C` 鍵＋**HUD 水晶技能按鈕**＋5 技能的結算與冷卻＋波間預選 | ADR-006 S-3~S-6 | EPIC-3 步 1–4（不想與拆檔同提交，I-26）；**BLK-3**；EPIC-2（`grant` 校驗）　·　~~BLK-4~~ 已關 | — | `probe_crystal_active`（V-4~V-6 黃金值） |
-| **EPIC-5 商店與經濟** | `shop_logic.gd`＋`shop_panel.gd`＋`_on_wave_cleared` 排程＋`tower.run_boost`＋`hud.set_gold` 接口 | ADR-006 S-7~S-8 | EPIC-4 的排程位（三模態順序一次排定）；**BLK-3** | — | `probe_shop_logic`（V-7~V-9 定價／保底／封閉） |
+| **EPIC-4 M7 水晶主動技** | `crystal_active.gd`＋`data/skills/crystal_active.json`＋補 4 個 `grant_fx_id`＋`C` 鍵＋**HUD 水晶技能按鈕**＋5 技能的結算與冷卻＋波間預選（非模態控件） | ADR-006 S-3~S-6 | EPIC-3 步 1–4（不想與拆檔同提交，I-26）；EPIC-2（`grant` 校驗）　·　~~BLK-4~~ 已關　·　~~BLK-3~~ 已收斂 | — | `probe_crystal_active`（V-4~V-6 黃金值） |
+| **EPIC-5 商店與經濟** | `shop_logic.gd`＋`shop_panel.gd`＋**`B` 鍵／HUD 商店按鈕入口（不排隊）**＋`tower.run_boost`＋`hud.set_gold` 接口 | ADR-006 S-7~S-8 | ~~BLK-3~~ 已收斂；`S5-01` 可獨立開 | — | `probe_shop_logic`（V-7~V-9 定價／保底／封閉） |
 | **EPIC-6 舊星盤退役** | S1 移除 `CrystalPanel.new()`（`main_panels.gd:19-21`）→ S2 遷 `is_open()` → S3 凍結 `crystal_tree.gd` → S4 刪檔 | ADR-003 | EPIC-3（`talent_panel` 相關拆分先落，免得在 1948 行裡搬引用） | — | 存檔 key 集合比對探針（I-11）＋`audit_report.json` `dead_scripts` 不新增 |
 | **EPIC-7 可訪問性實現**（`03-accessibility-spec.md`） | 閃光開關／震動滑桿／特效強度 3 檔／文本縮放 3 檔／色盲 LUT＋`Access`（第 12 autoload）＋InputMap 遷移 | `03-accessibility-spec.md` §4（I-01…I-12）、ADR-006 D-7、ADR-001 I-2 | **`Access` 落地**（X-9 ①，已核可）；InputMap 遷移（I-09，與 M7 的 `C` 鍵同一改點） | 與 EPIC-4 共用 `main_input.gd` 改點 | 依 art-director 規格；程式側 choke point 已預留（`Fx.flash_scale`） |
 
@@ -257,8 +257,8 @@ Fx.flash_node(self)        # 單條 tween、作用在 CanvasItem 根、modulate 
 |---|---|
 | H1 48 表入库 | BLK-2（`hero_roster`，ADR-002 S-1） |
 | `talent_chart` 三檔拆分 | G-1（headless `_draw` 探針） |
-| M7 任何結算 Story | **BLK-3（模型口徑）**；BLK-4 已關（`C` 鍵 ＋ HUD 按鈕） |
-| 商店 UI | BLK-3 |
+| ~~M7 任何結算 Story~~ **已解鎖** | —（BLK-3 已收斂、BLK-4 已關） |
+| ~~商店 UI~~ **已解鎖** | —（GDD R-1：商店＝可選覆蓋層，不排隊） |
 | 可訪問性 UI（設定頁） | 不再被裁定阻塞（`Access` ＋ `[access]` 已由用戶裁定採納）；但它是 EPIC-7 的 Story 1，須先於其他可訪問性 Story |
 | `_atlas_cache` 上界調參 | G-7（實測數字） |
 
@@ -272,14 +272,14 @@ Fx.flash_node(self)        # 單條 tween、作用在 CanvasItem 根、modulate 
 |---:|---|---|---|
 | **A-2 → BLK-4** | 「點水晶」手勢 | **`C` 鍵 ＋ HUD 水晶技能按鈕**（新增 HUD 控件按鈕，觸發同一個 `crystal_active` 入口；`cast_from_click()` 保留但不綁滑鼠手勢；`crystal_hit.gd` 不建） | ADR-006 §2 D-3 已改寫：三重編碼＝徽章圖標（暫用既有 `assets/ui/talent/badge_act.png`）＋技能名文字＋冷卻環／數字；禁用態需 `disabled` **且**文字明示原因（不只變灰）。⚠ 已記實測：5 個技能節點的 `icon` 都是通用 key `skill` 而 `assets/ui/talent/skill.png` **不存在** → 技能之間目前靠文字區分，不靠圖標。**BLK-4 關閉**；殘留一格：`03-accessibility-spec.md` §4 I-09 需補 action `crystal_active` |
 | **G-6／C-3／C-4** | 設定存哪裡、要不要新增 autoload | **採納 `Access` autoload ＋ `user://ui.cfg` 的 `[access]` section** | **C-19 生效**（設定一律寫 `ui.cfg`，不得進 `meta.cfg`）；`03-architecture.md` §1.2／§7.1 已補述；ADR-006 D-7 的峰值來源改為 `Access`→`Fx.flash_scale`。**G-6 關閉**；C-3／C-4 由我方核可，C-04 已改寫 |
-| **C-5**（`03-accessibility-spec.md` 附錄 C） | 像素字完美 vs 工作量（92 處字號收斂） | **路線 A**：縮放只放大非像素字（Noto），像素字標籤在 125%／150% 檔**跳到最近的 12 倍數**（16→24、24→36），不追求等比例；路線 B（92 處收斂到 12/24/36）列 P2 不做 | 對工程的影響：`Access.fs()`／`fs_pixel()` 的實作按「兩套字各自縮放、像素字跳級」寫；`ui_theme.gd` 的 92 處字號**本輪不動**（routes A 不改動既有字號）。此條屬 EPIC-7 的實作前提，不改任何既有 ADR |
+| **C-5**（`03-accessibility-spec.md` 附錄 C） | 像素字完美 vs 工作量（92 處字號收斂） | **路線 A**：縮放只放大非像素字（Noto），像素字標籤在 125%／150% 檔**跳到最近的 12 倍數**（16→24、24→36），不追求等比例；路線 B（92 處收斂到 12/24/36）列 P2 不做 | 對工程的影響：`Access.fs()`／`fs_pixel()` 的實作按「兩套字各自縮放、像素字跳級」寫；`ui_theme.gd` 的 92 處字號**本輪不動**（路線 A 不改動既有字號）。此條屬 EPIC-7 的實作前提，不改任何既有 ADR |
 | **A-3**（待 art-director 點頭，非用戶裁定） | `idle` 重複半幅要不要修 | **未裁定，工程不動**（現況 idle 週期 1.33 s；截 4 幀會變 0.67 s ＝ 2 倍速，是體感改動） | 記債 `debt-idle-cycle`；EPIC-0 的 E-9 Story **只截 dead，不碰 idle** |
 
 ### 9.2 未裁定（1 項，不阻斷 Phase 4 開工）
 
 | # | 待裁定 | 現況 | 影響 |
 |---:|---|---|---|
-| **BLK-3** | GDD 模態口徑矛盾（`crystal-active-skills.md` §四） | **待 `design-strategist` 按較嚴口徑收斂 GDD（事件與商店互斥、同波最多 1 個模態）**；工程側不再改動，只等 GDD 對齊 | 只阻斷 **M7 結算 Story 之後的排程**與**商店 UI**（EPIC-4 後段／EPIC-5）；不阻斷 Sprint-1（EPIC-0） |
+| ~~BLK-3~~ | GDD 模態口徑矛盾（`crystal-active-skills.md` §四） | **🟡 已實質收斂**（GDD §4.4 R-1／R-2 已落盤，待 commit ＋ `04-ux-spec.md`）；口徑為「強制模態最多 1 個／波；商店＝可選覆蓋層；預選＝非模態」 | **已解鎖 EPIC-4／EPIC-5**：ADR-006 D-4／I-30 已按 R-1 改寫（修正 A-4）——`_on_wave_cleared`／`_on_card_picked` 完全不動，商店改由 `B` 鍵／HUD 按鈕開。不阻斷 Sprint-1 |
 
 **另：Phase 3 的 8 份文件在本輪（Phase 4 預製作）以顯式路徑提交**（不含 art-director 的 `03-accessibility-spec.md` —— 她仍在改，不代她提交）。**沒有執行任何 `scripts/`／`data/`／`project.godot`／`export_presets.cfg` 的改動**。
 
@@ -302,7 +302,7 @@ Fx.flash_node(self)        # 單條 tween、作用在 CanvasItem 根、modulate 
 |---|---|
 | 判定 | **CONCERNS（有條件通過）** |
 | 通過的 | 03-architecture 13 章；ADR-001／003／004（無條件）；ADR-002／005／006（有條件） |
-| 條件 | 原 4 條阻斷：**BLK-4 已關閉**（用戶裁定 `C` 鍵 ＋ HUD 按鈕）；**BLK-1 已開始解**（`probe_boot`、`probe_forest_seed` 跑通）；BLK-2（`hero_roster`）、BLK-3（模態口徑，等 `design-strategist`）待關 |
+| 條件 | 原 4 條阻斷現況：**BLK-4 已關**（`C` 鍵 ＋ HUD 按鈕）；**BLK-3 實質已收斂**（GDD §4.4 R-1／R-2，待 commit）；**BLK-1 已開始解**（`probe_boot`、`probe_forest_seed` 跑通，4／6 待做）；**BLK-2（`hero_roster`）仍待關** |
 | 已落裁定 | A-2/BLK-4（`C` 鍵＋HUD 按鈕）、G-6/C-3/C-4（`Access` ＋ `ui.cfg[access]`，C-19 生效）、C-5（路線 A）—— 見 §9.1 |
 | 下一次評審 | `EPIC-0` 完成後（探針跑綠）→ 重評 ADR-005 的 G-1、ADR-006 的 G-2/G-3 |
 | 簽署 | 程基岩（engineering-lead）· 2026-12-24 |

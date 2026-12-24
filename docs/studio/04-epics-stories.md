@@ -98,7 +98,7 @@
 
 ## 5. EPIC-4 · M7 水晶主動技（ADR-006 S-3 ~ S-6）
 
-**前置**：`S0-06`（模態鎖）、`S0-03`（`_reset_run_state`）；**`S4-04` 之後全部等 BLK-3**（模態口徑）。**BLK-4 已關**（`C` 鍵 ＋ HUD 按鈕）。
+**前置**：`S0-06`（模態鎖）、`S0-03`（`_reset_run_state`）。**BLK-4 已關**（`C` 鍵 ＋ HUD 按鈕）；**BLK-3 已收斂**（GDD §4.4 R-1／R-2：強制模態最多 1 個／波、商店為可選覆蓋層、預選為非模態輕量控件、撤回點水晶）——只等 `design-strategist` commit 與 `04-ux-spec.md` 落盤。
 
 | ID | Story | 類型 | 前置 | 驗收證據 | DoD 一句話 |
 |---|---|---|---|---|---|
@@ -112,21 +112,21 @@
 | `S4-08` | 結算 `skill_frenzy`（`fire_rate × 1.5` 受 `HERO_FIRE_RATE_MAX=3.0` 約束、吸血 15%、精通 +30% 傷害） | 代碼 | `S4-04` | 探針：上限被 clamp | 英雄死亡時狂熱立即中止（GDD E-4） |
 | `S4-09` | `theme_combat.gd::grant_fx_id()` 補 `skill_guard*`／`skill_frenzy*` 4 個映射；特效缺失不影響結算 | 代碼 | `S1-06` | `probe_crystal_active`：10 個 grant 全回非空 id | GDD E-5：結算照常、特效缺失不讓技能失效 |
 | `S4-10` | `C` 鍵 ＋ `crystal_active` InputMap action（與 `03-accessibility-spec.md` I-09 同批） | 代碼 | `S4-03` | 探針：`C` 按下 → `cast` 被呼叫一次 | 鍵位可重映射（S10 不漏格） |
-| `S4-11` | **HUD 水晶技能按鈕**（徽章 `badge_act.png` ＋ 技能名文字 ＋ 冷卻環；禁用態需理由文字） | 代碼 | `S4-03` | 探針：`disabled` 與文字；headless 建控件不崩 | 三重編碼、不只靠顏色（ADR-006 D-3） |
-| `S4-12` | 波間預選 UI（`selected`／`plans`；`skill_slot_2/3/extra` 重釋義為方案數，上限 4） | 代碼 | `S4-11`、**BLK-3** | 探針：方案數 1→4 | 排在商店之後、可跳過（同波單模態） |
+| `S4-11` | **HUD 水晶技能按鈕**（徽章 `badge_act.png` ＋ 技能名文字 ＋ 冷卻環；禁用態需理由文字；**按鈕是 `Control`，吃掉滑鼠事件不落到戰場** —— GDD R-2） | 代碼 | `S4-03` | 探針：`disabled` 與文字；headless 建控件不崩；點按鈕不會觸發 `attack_melee` | 三重編碼、不只靠顏色、不與左右鍵攻擊衝突（ADR-006 D-3／GDD R-2） |
+| `S4-12` | 波間預選控件（`selected`／`plans`；`skill_slot_2/3/extra` 重釋義為方案數，上限 4）——**GDD R-1 定為「輕量控件（非模態）」，可跳過** | 代碼 | `S4-11` | 探針：方案數 1→4；跳過時沿用上次武裝 | 非模態、不進強制隊列、不與商店互斥（GDD R-1） |
 | `S4-13` | 冷卻顯示與提示文案（就緒／冷卻 Ns／互斥中／先關閉面板） | 代碼 | `S4-11` | `probe_talent_panel` 風格快照 | 4 種拒絕原因都有文字，不只灰階 |
 
 ---
 
 ## 6. EPIC-5 · M9 商店與經濟（ADR-006 S-7 ~ S-8）
 
-**前置**：全部等 **BLK-3**（同波單模態的順序要與 M7 預選一次排定）；`S5-02` 起需 `S4-12` 的排程位。
+**前置**：~~BLK-3~~ **已收斂**（GDD R-1：商店＝PREP 可選覆蓋層，`B` 鍵／HUD 按鈕，不排隊、不與事件互斥）→ EPIC-5 **解鎖**。`S5-01` 可獨立開；`S5-03` 需 `S5-02`。
 
 | ID | Story | 類型 | 前置 | 驗收證據 | DoD 一句話 |
 |---|---|---|---|---|---|
-| `S5-01` | `shop_logic.gd`（純邏輯）：白名單 6 類、`price_final`、折扣取 max、`4(+1)` 位、保底 2 位、每波次數上限、種子 RNG | 代碼 | **BLK-3** | `probe_shop_logic`（20 seed 復算，V-7~V-9） | 不需 UI 就能複算 GDD B2／B3 |
+| `S5-01` | `shop_logic.gd`（純邏輯）：白名單 6 類、`price_final`、折扣取 max、`4(+1)` 位、保底 2 位、每波次數上限、種子 RNG | 代碼 | — | `probe_shop_logic`（20 seed 復算，V-7~V-9） | 不需 UI 就能複算 GDD B2／B3 |
 | `S5-02` | `shop_panel.gd`（UI，形狀照 `event_panel`） | 代碼 | `S5-01` | 探針：`show_shop` → `is_showing()` | UI 不持有 `run_gold`（只讀 `host.run_gold`） |
-| `S5-03` | `_on_wave_cleared`／`_on_card_picked` 排程（卡片 → 55% 事件 **或** 商店 → 預選） | 代碼 | `S5-02`、`S4-12` | 探針：同波不出現 2 個模態（I-30） | 三個 `return` 就是優先序，不改其他流程 |
+| `S5-03` | **商店入口**：`B` 鍵（可重映射 `open_shop`）＋ HUD 商店按鈕 → 只在 `state == PREP` 且 `not modal_lock_active()` 時 `shop_panel.open()`；`Esc`／繼續關閉（**`_on_wave_cleared`／`_on_card_picked` 一字不改** —— GDD R-1） | 代碼 | `S5-02` | 探針：`[BATTLE]` 按 `B` 無反應；商店開著時英雄不能走位／攻擊、技能 `cast()` 回 `false`（I-30） | 商店是「可選覆蓋層」而非排隊模態，且開啟期間計入 `modal_lock_active()` |
 | `S5-04` | `tower.run_boost` ＋ `apply_run_boost()` ＋ `reset()` 清空 | 代碼 | `S0-03` | 探針：`begin_run()` 後全塔 `run_boost == {}` | 塔增幅不跨局、不寫 `Meta`（I-29） |
 | `S5-05` | `shop_mercenary`（需 `Meta.has_feature("mercenary")`；援軍 1 波） | 代碼 | `S5-01` | 探針：無 feature 時不入池 | 商品池依 feature 正確篩選 |
 | `S5-06` | 日誌事件 `shop_offer`／`shop_buy`／`shop_skip` ＋ `run_gold` 三處寫入斷言 | 代碼+探針 | `S5-03` | `grep -n "run_gold" scripts/` 寫入行 = 3（V-8） | 金幣封閉：只有開局／產金／扣款（C-15） |
@@ -194,7 +194,7 @@
 |---:|---|---|---|---|
 | **BLK-1** | 零自動化探針 → 41 條驗收跑不了 | ① 6 支探針齊（`probe_boot`／`probe_forest_seed`／`probe_hero_anim`／`probe_enemy_sheets`／`probe_talent_panel`／`probe_perf`）＋ `face_snapshot`；② 全部 `godot --headless --path . -s …` **退出碼 0**；③ `forest_golden.json` 已入庫；④ 一支 `tools/probes/README.md` 寫明每支的跑法與「綠」的定義 | engineering-lead | **進行中**：2／6 已跑通（`probe_boot` `pass=35 fail=0`；`probe_forest_seed` `pass=5 fail=0`） |
 | **BLK-2** | `hero_roster` 缺失 → 阻塞 H1 48 表入库 | ① `data/themes/index.json` 有 `hero_roster` 且 `format_version=2`；② `ThemeCatalog.hero_roster()`／`hero_id_for()` 可用；③ `hero.gd::_atlas_path()` **不再有硬編碼回傳**（`grep` 無 `return "res://assets/sprites/hero_%s_%s.png"`）；④ `probe_hero_anim` 對 H0 別名回落 PASS 且 48 條路徑等於拆前集合 | engineering-lead（程式）＋ art-director（`hero_id` 表確認） | ⬜ 待做（`S1-01`＋`S1-03`） |
-| **BLK-3** | GDD 模態口徑矛盾 | ① `crystal-active-skills.md` §四 兩處口徑一致（「事件與商店互斥、同波最多 1 個模態」）；② `economy-shop.md` §四 與 §7.1 同口徑；③ `design-strategist` 書面確認 | **design-strategist** | ⬜ 待做（已發問，對方在改 `crystal-active-skills.md`：工作區現為 `M`） |
+| **BLK-3** | GDD 模態口徑矛盾 | ① `crystal-active-skills.md` §4.4 **R-1 已落定**：強制模態最多 1 個／波、商店＝可選覆蓋層、預選＝非模態輕量控件；GDD 自述「與 `economy-shop.md` 同波單模態口徑統一」；② `design-strategist` commit（工作區現為 `M`）；③ `04-ux-spec.md` §3／§4／§5 落盤（Task #11） | **design-strategist** | **🟡 實質已收斂（待 commit）**：GDD §4.4 R-1／R-2 已寫在工作區且與本文件一致；剩「提交 + UX 規格落盤」兩個形式動作 |
 | ~~BLK-4~~ | ~~「點水晶」手勢~~ | **已關閉（2026-12-24 用戶裁定）**：`C` 鍵 ＋ HUD 水晶技能按鈕（同一 `crystal_active` 入口，`cast_from_click()` 保留但不綁滑鼠；`crystal_hit.gd` 不建） | 已落 ADR-006 §2 D-3／評審 §9.1 | **✅ 已關**（殘留 1 格：`03-accessibility-spec.md` §4 I-09 補 action `crystal_active`，不阻斷開發） |
 
 ### 10.1 另 1 個「非 BLK 但會擋特定 Story」的技術前置
@@ -211,8 +211,8 @@
 |---|---|---|
 | H1 48 表入库（任何相關 Story） | **BLK-2** | `_atlas_path` 硬編回傳（`hero.gd:351`）→ H1 來了一定覆蓋 H0；且沒有 `hero_id` 就沒有合法檔名 |
 | `S3-09`（`talent_chart` 三檔拆分） | **G-1**（`S0-12`） | 方案未定就開工，可能整份重做（方案 A vs B 工作量差 ~50%） |
-| `S4-04` ~ `S4-08`（M7 任何結算） | **BLK-3** | 結算要寫進 `_on_wave_cleared` 的排程；口徑沒收斂就會改兩次 |
-| `S4-12`（波間預選 UI）、EPIC-5 全部 | **BLK-3** | 同波單模態的順序要與商店一次排定（改兩次會出現「商店在卡片前」的中間態） |
+| ~~`S4-04` ~ `S4-08`（M7 任何結算）~~ **已解鎖** | — | GDD §4.4 R-1 已收斂：結算寫在 `CrystalActive`，不碰排程，口徑不再變 |
+| ~~`S4-12`（波間預選）、EPIC-5 全部~~ **已解鎖** | — | 同上（R-1 把商店移出強制隊列後，順序問題消失） |
 | EPIC-6（舊星盤退役） | EPIC-3 的 `talent_panel` 拆分 | 在 1948 行的 `talent_chart.gd` 與 1327 行的 `talent_panel.gd` 裡搬引用容易誤傷 |
 | `S7-02` ~ `S7-08` | `S7-01`（`Access` 落地） | 所有可訪問性開關的讀寫都掛在 `Access` |
 | `S2-03`（`duplicate_halves`） | `S0-04`（E-9 的表） | 那條檢查是「表 ↔ 素材」的對帳，兩邊都得先存在 |
