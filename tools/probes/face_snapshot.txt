@@ -1,0 +1,3487 @@
+# face_snapshot · scripts/*.gd 的公開面快照 · 由 tools/probes/probe_face_snapshot.gd 自動生成
+# format_version: 1
+# 為 ADR-005 I-22「公開面只增不改」的 diff 基準；手改這張檔等於改驗收口徑。
+
+## res://scripts/art.gd
+  extends RefCounted
+  class_name Art
+  const ELITE
+  const GRASS
+  const GRUNT
+  const HERO
+  const HERO_WALK
+  const SAPPER
+  const TOWER
+  const WOLF_IDLE
+  const WOLF_WALK
+
+## res://scripts/aura.gd
+  extends RefCounted
+  class_name Aura
+  const BASE_RADIUS
+  const FEATURES
+  const MIN_RADIUS
+  var base: float
+  var count: int
+  var crystal
+  var out: Array
+  var penalty: float
+  var pos: Vector2
+  var r: float
+  var slow: float
+  var tree
+  var tree
+  func active_features() -> Array
+  func break_mult(pos: Vector2, kind := -1) -> float
+  func center() -> Vector2
+  func crystal_taken_mult(pos: Vector2) -> float
+  func focus_mult(pos: Vector2, for_troop := false) -> float
+  func frost_mult(pos: Vector2) -> float
+  func guard_taken_mult(pos: Vector2) -> float
+  func has(feature: String) -> bool
+  func heal_per_sec(pos: Vector2) -> float
+  func in_range(pos: Vector2) -> bool
+  func might_boss_bonus(pos: Vector2) -> float
+  func might_mult(pos: Vector2) -> float
+  func power() -> float
+  func radius() -> float
+
+## res://scripts/balance.gd
+  extends Node
+  const AFFIX_FLAT
+  const AFFIX_KEY
+  const BASE
+  const HERO_FIRE_RATE_MAX
+  const HERO_SPEED_MAX
+  var affixes: Dictionary
+  var amount
+  var base
+  var counts
+  var element
+  var equipment_flat
+  var equipment_pct
+  var flat
+  var item: Dictionary
+  var item: Dictionary
+  var key: String
+  var needed
+  var pct
+  var result
+  var result
+  var run_bonus
+  var saved_flat
+  var saved_pct
+  var scale
+  var signed_amount
+  func apply_equipment(slots: Dictionary) -> void
+  func preview(slots: Dictionary, keys: Array) -> Dictionary
+  func reset_run() -> void
+  func total_pct(key: String) -> float
+  func value(key: String) -> float
+
+## res://scripts/barracks.gd
+  extends Node2D
+  class_name Barracks
+  signal troop_count_changed
+  const ANCHOR_BANNER
+  const ANCHOR_BODY
+  const BANNER_MOUNT
+  const GUARD_TINT
+  const TEX_BANNER
+  const TEX_BODY
+  const TEX_DAMAGED
+  var angle
+  var at
+  var banner_frames
+  var banner_tex
+  var hp_training_1
+  var hp_training_2
+  var respawn_seconds
+  var slot
+  var spawn_world
+  var sword_mastery
+  var sword_training
+  var troop
+  var troop_capacity
+  var world_pos
+  func alive_count() -> int
+  func reset() -> void
+  func set_damaged(value: bool) -> void
+  func set_index(index: int) -> void
+  func set_world_pos(p: Vector2) -> void
+
+## res://scripts/camera_rig.gd
+  extends Node2D
+  class_name CameraRig
+  const FOLLOW_ZOOM
+  const OVERVIEW_ZOOM
+  var bounds_enabled
+  var camera: Camera2D
+  var falloff
+  var follow_zoom
+  var half
+  var is_overview
+  var overview_focus
+  var overview_zoom
+  var p
+  var target: Node2D
+  var target_zoom
+  var view
+  var world_bounds
+  var z
+  var zoom
+  func configure(cam_cfg: Dictionary, focus_screen: Vector2) -> void
+  func set_overview(value: bool, instant := false) -> void
+  func set_world_bounds(min_corner: Vector2, max_corner: Vector2) -> void
+  func shake(power: float, duration := 0.22) -> void
+
+## res://scripts/card_panel.gd
+  extends CanvasLayer
+  class_name CardPanel
+  signal picked(card: Dictionary)
+  var body
+  var center
+  var color: Color
+  var column
+  var column
+  var dim
+  var index: int
+  var margin
+  var panel
+  var tier: int
+  var title
+  func show_cards(offers: Array, wave_no: int) -> void
+
+## res://scripts/cards.gd
+  extends RefCounted
+  class_name Cards
+  const POOL
+  const TIER_COLORS
+  var bonus
+  var chance
+  var current
+  var fallback: Array
+  var from_tier
+  var next_one
+  var picked: Dictionary
+  var pool
+  var result: Array
+  var result: Array
+  var tier: int
+  var to_tier
+  var upgrades
+  func draw(count: int, rng: RandomNumberGenerator, wave: int, runtime: SkillRuntime = null) -> Array
+
+## res://scripts/cover_info_panel.gd
+  extends CanvasLayer
+  class_name CoverInfoPanel
+  signal closed
+  signal open_talents(tree_id: String)
+  const HERO_ART_PATH
+  const SETTINGS_PATH
+  var art
+  var bases: Array
+  var center
+  var cfg
+  var close_btn
+  var col
+  var crystal_btn
+  var dim
+  var div
+  var foot
+  var half_art
+  var info
+  var label
+  var label
+  var mute_btn
+  var muted
+  var row
+  var slots
+  var talent_btn
+  var unlocked
+  func close() -> void
+  func is_showing() -> bool
+  func show_page(page: String) -> void
+
+## res://scripts/cover_screen.gd
+  extends Node2D
+  const COVER_KEY_ART_PATH
+  const HERO_ART_PATH
+  const MAIN_SCENE
+  const SETTINGS_PATH
+  var art_pulse
+  var art_pulse
+  var band
+  var bg
+  var button
+  var cfg
+  var cfg
+  var column
+  var div
+  var emblem
+  var footer
+  var head
+  var icon
+  var pulse
+  var root
+  var seam
+  var story_btn
+  var title
+  var title_col
+  var veil
+
+## res://scripts/crystal.gd
+  extends Node2D
+  class_name Crystal
+  signal broken
+  signal collapse_failed
+  signal repaired
+  const AURA_INTERVAL
+  const REPAIR_RADIUS
+  const SHATTER_BASE
+  const SHATTER_KNOCKBACK
+  const SHATTER_RADIUS
+  const TEX_BASE
+  const TEX_BROKEN
+  const TEX_IDLE
+  const TEX_PULSE
+  const TEX_REPAIR
+  const TEX_RING
+  var absorbed
+  var at
+  var aura_id
+  var collapse_left
+  var dmg: float
+  var dmg: float
+  var enemy
+  var frames
+  var fx_id
+  var fx_id
+  var hero
+  var hero_pos: Vector2
+  var hit
+  var hp
+  var is_broken
+  var max_hp
+  var max_shield
+  var repair_progress
+  var shield
+  var sprite
+  var tex
+  var world_pos
+  func play_active(grant := "") -> void
+  func play_attack() -> void
+  func repair_tick(delta: float) -> void
+  func reset() -> void
+  func set_world_pos(p: Vector2) -> void
+  func take_damage(amount: float) -> void
+
+## res://scripts/crystal_panel.gd
+  extends CanvasLayer
+  class_name CrystalPanel
+  const TRUNKS
+  var available
+  var button
+  var center
+  var color
+  var cost
+  var count
+  var hero: Hero
+  var id
+  var implemented
+  var node
+  var scroll
+  var status
+  var unlocked
+  func close() -> void
+  func is_open() -> bool
+  func refresh() -> void
+  func setup(target: Hero) -> void
+  func toggle() -> void
+
+## res://scripts/crystal_tree.gd
+  extends RefCounted
+  class_name CrystalTree
+  const NODES
+  func node_data(id: String) -> Dictionary
+
+## res://scripts/elements.gd
+  extends RefCounted
+  class_name Elements
+  const COLORS
+  const KEY
+  const LIST
+  const MULTIPLIERS
+  const NONE
+  const STATUS
+  var index
+  func color(element_name: String) -> Color
+  func key(element_name: String) -> String
+  func multiplier(resistance: String) -> float
+  func next(current: String) -> String
+
+## res://scripts/enemy.gd
+  extends Node2D
+  class_name Enemy
+  signal died(enemy: Enemy)
+  signal summon_requested(kind: int, position: Vector2, hp_mult: float)
+  const BISON
+  const BOAR
+  const BOSS
+  const BOSS_SKILLS
+  const CENTIPEDE
+  const CHARGE_SPEED
+  const FLOWER
+  const KIND_NAMES
+  const REACTION_BASE
+  const REACTION_LOCK
+  const SHEET_FPS
+  const SHEET_INFO
+  const SPEED_SCALE
+  const SPIDER
+  const SWARM
+  const VINE
+  const WEB_SLOW
+  const WEB_SLOW_TIME
+  const WOLF
+  const WOLF_ANIM_ATTACK
+  const WOLF_ANIM_DEATH
+  const WOLF_ANIM_HURT
+  const WOLF_ANIM_IDLE
+  const WOLF_ANIM_WALK
+  const WOLF_ATTACK_FPS
+  const WOLF_ATTACK_PATH
+  const WOLF_ATTACK_TIME
+  const WOLF_DEATH_BUFFER
+  const WOLF_DEATH_FPS
+  const WOLF_DEATH_PATH
+  const WOLF_HURT_FPS
+  const WOLF_HURT_PATH
+  const WOLF_HURT_TIME
+  const WOLF_IDLE_FPS
+  const WOLF_OFFSET_Y
+  const WOLF_SCALE
+  const WOLF_WALK_FPS
+  var angle
+  var attack_interval
+  var attack_range
+  var before
+  var best
+  var best: Node2D
+  var best: Node2D
+  var best_dist
+  var best_distance
+  var bonus: float
+  var charge_fx
+  var counted
+  var crystal
+  var crystal
+  var d
+  var damage
+  var death_fx
+  var death_scale
+  var dir
+  var dir
+  var dir
+  var dist
+  var distance
+  var dmg: float
+  var dur: float
+  var final_damage
+  var flow
+  var flow
+  var fw
+  var guard
+  var guard_radius
+  var has_hurt
+  var hero
+  var hero
+  var hero
+  var hero
+  var hold
+  var hold
+  var hp
+  var ia
+  var ib
+  var info: Dictionary
+  var kind
+  var left: float
+  var max_hp
+  var move_speed
+  var mult
+  var next
+  var offset
+  var other_name
+  var pair
+  var partner
+  var pen: float
+  var probe
+  var resistances
+  var rig
+  var scale
+  var sdir
+  var sheet_name
+  var shot
+  var skill_id: String
+  var slot
+  var speed
+  var spider_speed
+  var step
+  var target
+  var target
+  var target
+  var tex: Texture2D
+  var tex: Texture2D
+  var to
+  var to: Vector2
+  var to: Vector2
+  var to: Vector2
+  var to: Vector2
+  var tower
+  var visual
+  var walking
+  var walking
+  var world_pos
+  var xp_reward
+  func apply_element(element_name: String) -> void
+  func knockback(distance: float, from: Vector2) -> void
+  func set_world_pos(p: Vector2) -> void
+  func setup(enemy_kind: int, hp_mult: float) -> void
+  func take_damage(amount: float, element_name := "") -> void
+  func taunt(target: Node2D, duration: float) -> void
+
+## res://scripts/enemy_shot.gd
+  extends Node2D
+  class_name EnemyShot
+  const HOMING
+  var damage
+  var frames: SpriteFrames
+  var fx
+  var life
+  var slow_mult
+  var slow_time
+  var speed
+  var target: Node2D
+  var tint
+  var to: Vector2
+  var to: Vector2
+  var visual_effect
+  var world_pos
+
+## res://scripts/equipment.gd
+  extends RefCounted
+  class_name Equipment
+  const AFFIXES
+  const AFFIX_COUNT
+  const BASES
+  const GRADE_COLORS
+  const GRADE_NAMES
+  const MYTHIC_AFFIXES
+  const PREFIX_OF
+  const SETS
+  const SUFFIXES
+  const WEAPON_DAMAGE
+  const WEAPON_VARIANTS
+  var affixes: Dictionary
+  var base_name: String
+  var bases: Array
+  var best_key
+  var best_value
+  var codes
+  var count: int
+  var drop_key
+  var drop_value
+  var g
+  var grade: int
+  var high: int
+  var key: String
+  var keys: Array
+  var low: int
+  var old: Dictionary
+  var picked
+  var picked
+  var picked
+  var prefix
+  var result
+  var result
+  var table: Dictionary
+  var text
+  var variant_code
+  func damage(base: float, general_pct: float, type_pct: float, crit: float, weakness: float) -> float
+  func full_name(item: Dictionary, rng: RandomNumberGenerator) -> String
+  func roll(slot_name: String, grade: int, rng: RandomNumberGenerator, affix_scale := 1.0) -> Dictionary
+
+## res://scripts/event_panel.gd
+  extends CanvasLayer
+  class_name EventPanel
+  signal chosen(option: Dictionary)
+  var button
+  var center
+  var column
+  var dim
+  var panel
+  func show_event(event: Dictionary) -> void
+
+## res://scripts/events.gd
+  extends RefCounted
+  class_name Events
+  const POOL
+  func draw(rng: RandomNumberGenerator) -> Dictionary
+
+## res://scripts/forest_battlefield.gd
+  extends Node2D
+  class_name ForestBattlefield
+  signal building_destroyed(building: ForestBuilding)
+  const BUILDING_SCENE
+  const LANDMARK_PROPS
+  const RAMP_DIR
+  const RAMP_MANIFEST
+  const RUNE_PATH
+  const SCATTER_OBJECTS
+  const SPAWN_MARKER_PATH
+  const SPECS_PATH
+  const TILE_H
+  const TILE_W
+  const TREE_ANCHORS
+  const TREE_FILES
+  var a: Array
+  var anchor: Vector2
+  var anchor_raw: Array
+  var any
+  var arrays
+  var asset: Dictionary
+  var attempts
+  var b: Array
+  var b: ForestBuilding
+  var base_spec: Dictionary
+  var blocked_near
+  var bounds
+  var bounds: Rect2
+  var building: ForestBuilding
+  var building_by_id: Dictionary
+  var buildings: Array[ForestBuilding]
+  var cam
+  var cell
+  var center
+  var center
+  var chunk
+  var chunk
+  var chunk
+  var chunk2
+  var cid
+  var cid
+  var cols
+  var count
+  var count_target
+  var cx
+  var cx
+  var cz
+  var cz
+  var dens
+  var dens
+  var dens
+  var dist
+  var entries: Dictionary
+  var entry: Dictionary
+  var extra_spec: Dictionary
+  var f: int
+  var files
+  var from_raw: Array
+  var gutter
+  var h
+  var h: int
+  var hits
+  var idx
+  var idx
+  var idx
+  var idx
+  var is_ramp_cell
+  var ix
+  var ix
+  var iz
+  var iz
+  var key
+  var key
+  var key2
+  var kind
+  var layer
+  var layer
+  var layers: Dictionary
+  var level: int
+  var list: Array
+  var map: ForestMap
+  var margin
+  var marker
+  var marker_tex
+  var match_ok
+  var max_attempts
+  var mesh
+  var mm
+  var mmi
+  var nh2: int
+  var nh: int
+  var nidx
+  var nidx2
+  var node
+  var node
+  var node
+  var noise
+  var noise
+  var obj: Dictionary
+  var obj: Dictionary
+  var p
+  var p
+  var parsed: Variant
+  var parsed: Variant
+  var path
+  var path
+  var per_axis
+  var per_axis
+  var pick
+  var placed
+  var placed
+  var placed
+  var placed: Dictionary
+  var positions: Array
+  var props: Array
+  var ramp: Dictionary
+  var ramps: Array
+  var regions: Array
+  var ri
+  var ri
+  var rid
+  var roll
+  var rows
+  var rune
+  var s
+  var scene: PackedScene
+  var screen
+  var sig: Dictionary
+  var sig_raw: Variant
+  var source
+  var span
+  var span
+  var specs: Dictionary
+  var spr
+  var spr
+  var spr
+  var spr
+  var spr2
+  var stats: Dictionary
+  var t0
+  var t: int
+  var t: int
+  var t: int
+  var tag
+  var target
+  var tex
+  var tex
+  var tex_cache
+  var tex_path
+  var textures: Array[Texture2D]
+  var ti
+  var tile
+  var tile_size: Array
+  var tint
+  var to
+  var to_raw: Array
+  var total_weight
+  var ts
+  var unit_layer: Node2D
+  var units: Variant
+  var v
+  var view_rect
+  var vis
+  var visible_count
+  var vp
+  var want
+  var weights: Array[int]
+  var world_screen
+  var wp: Vector2
+  var wp: Vector2
+  var x0
+  var x1
+  var xf
+  var z0
+  var z1
+  var zn: int
+  func build(active_map: ForestMap, actors_container: Node2D) -> void
+  func building_state(id: String) -> String
+  func force_cull_now() -> int
+  func hit_buildings(origin: Vector2, reach: float, damage_amount: float, facing_dir: Vector2 = Vector2.ZERO) -> int
+  func reset_destructibles() -> void
+
+## res://scripts/forest_building.gd
+  extends Node2D
+  class_name ForestBuilding
+  signal damaged(building: ForestBuilding, hp_left: float)
+  signal destroyed(building: ForestBuilding)
+  const DEBRIS_LIMIT
+  var anchor_raw: Variant
+  var category
+  var cell_raw: Variant
+  var cells
+  var contact_radius
+  var count: int
+  var dest
+  var destructible
+  var hp
+  var id
+  var k
+  var label
+  var layer
+  var map: ForestMap
+  var max_hp
+  var passable_after_destroy
+  var path
+  var pos_raw: Variant
+  var rng
+  var shard
+  var size
+  var spec: Dictionary
+  var state
+  var states: Dictionary
+  var tw
+  var type_id
+  var world_pos
+  func damage(amount: float, _from_world: Vector2 = Vector2.INF) -> bool
+  func is_destroyed() -> bool
+  func is_destructible() -> bool
+  func reset_state() -> void
+  func setup(target_map: ForestMap, data: Dictionary) -> void
+  func state_name() -> String
+
+## res://scripts/forest_map.gd
+  extends RefCounted
+  class_name ForestMap
+  const BUILDINGS_PATH
+  const DX
+  const DZ
+  const F_BLOCK
+  const F_BRIDGE
+  const F_RAMP
+  const F_ROAD
+  const F_SANCTUM
+  const F_SPAWN
+  const F_WALK
+  const F_WATER
+  const MAP_PATH
+  const RAMP_NONE
+  const RAMP_SHOULDER
+  const RAMP_VIS_BLEND
+  const ZONE_SANCTUM
+  const ZONE_WILDS
+  var a
+  var a
+  var a
+  var a
+  var a
+  var a
+  var a
+  var a
+  var a
+  var a
+  var a0: Vector2
+  var a: Vector2
+  var a: Vector2
+  var a: Vector2
+  var ab
+  var ab
+  var ab
+  var ab
+  var angle
+  var angle
+  var angles: Array
+  var attempt
+  var b
+  var b
+  var b
+  var b
+  var b0: Vector2
+  var b: Vector2
+  var b: Vector2
+  var b_ring
+  var barracks_ok
+  var barracks_slots: Array[Vector2]
+  var base
+  var base_r
+  var best
+  var best
+  var best
+  var best_d
+  var best_d
+  var best_excess
+  var best_h
+  var best_s
+  var bg: Dictionary
+  var blend
+  var blocked: PackedByteArray
+  var bounds
+  var bounds
+  var bounds
+  var buildings: Array[Dictionary]
+  var bx
+  var bx0
+  var bx1
+  var bz
+  var bz0
+  var bz1
+  var c
+  var c
+  var c
+  var c
+  var c
+  var c
+  var c
+  var c
+  var c
+  var c
+  var c
+  var cand
+  var cand
+  var cand
+  var cand
+  var cells
+  var center
+  var center: Array
+  var closest
+  var closest
+  var closest
+  var closest: Vector2
+  var config: Dictionary
+  var count
+  var counts
+  var creek: Dictionary
+  var critical
+  var crystal_cell
+  var crystal_ok
+  var cx
+  var cx
+  var cx0
+  var cz
+  var cz
+  var cz0
+  var d
+  var d
+  var d
+  var d
+  var d
+  var d: Vector2
+  var d: Vector2
+  var density
+  var dh
+  var dir
+  var dirs
+  var dist
+  var dist
+  var dist
+  var dist
+  var elevation_px
+  var excess
+  var f
+  var fh
+  var fixed: Array[Vector2]
+  var flags: PackedByteArray
+  var flow: PackedInt32Array
+  var fp: Array
+  var from_h
+  var from_raw: Array
+  var from_raw: Array
+  var fx
+  var fz
+  var g: Dictionary
+  var g: Dictionary
+  var ground
+  var gx
+  var gz
+  var h: int
+  var half_w
+  var half_w
+  var head
+  var height: PackedByteArray
+  var i0
+  var i1
+  var idx
+  var idx
+  var idx
+  var idx
+  var idx
+  var idx
+  var idx
+  var idx
+  var idx
+  var idx
+  var idx
+  var idx
+  var idx
+  var idx
+  var inner
+  var issues
+  var issues: Array
+  var kind
+  var landmarks: Array[Dictionary]
+  var last_reject
+  var len2
+  var len2
+  var len2
+  var length
+  var length
+  var levels: Array
+  var lobes
+  var lv
+  var max_x
+  var max_x
+  var max_z
+  var max_z
+  var min_x
+  var min_x
+  var min_z
+  var min_z
+  var n
+  var n: Vector2
+  var new_h
+  var next_d
+  var nidx
+  var nidx
+  var nidx
+  var nx
+  var nx
+  var nx: int
+  var nx: int
+  var nx: int
+  var nx: int
+  var nz
+  var nz
+  var nz: int
+  var nz: int
+  var nz: int
+  var nz: int
+  var out: Array[Vector2]
+  var p
+  var p
+  var p
+  var p
+  var p0: Vector2
+  var p1: Vector2
+  var p2: Vector2
+  var p3: Vector2
+  var p: Vector2
+  var parsed: Variant
+  var parsed: Variant
+  var patch
+  var phase
+  var placed
+  var placements: Array
+  var pos: Array
+  var pos_raw: Array
+  var pt
+  var pts: Array[Vector2]
+  var pts: Array[Vector2]
+  var qc
+  var queue
+  var r
+  var r: int
+  var radius
+  var ramp: Dictionary
+  var ramp: Dictionary
+  var ramp_id_of: PackedByteArray
+  var ramps: Array
+  var ramps: Array
+  var raw: Array
+  var raw: Array
+  var raw: Variant
+  var raw: Variant
+  var raw_pts: Array
+  var reach
+  var region: Dictionary
+  var regions: Array
+  var regions: Array
+  var rel: Vector2
+  var rel: Vector2
+  var rel: Vector2
+  var rim
+  var ring_pts: Array[Vector2]
+  var road_mask: PackedByteArray
+  var roads: Array
+  var rx
+  var rz
+  var s
+  var samples
+  var sanctum: Dictionary
+  var sanctum: Dictionary
+  var sanctum: Dictionary
+  var sc
+  var sc
+  var seed_phase
+  var seed_value
+  var shore
+  var sidx
+  var spawn_points: Array[Vector2]
+  var spec: Dictionary
+  var speck
+  var spot
+  var sr
+  var sr
+  var sr
+  var start_pos
+  var step: Vector2
+  var steps
+  var sx
+  var sx
+  var sxz
+  var sz
+  var sz
+  var t
+  var t
+  var t
+  var t
+  var t
+  var t
+  var t
+  var t
+  var t2
+  var t3
+  var tail
+  var tangent_x
+  var tangent_z
+  var target
+  var temp_road
+  var terrain: PackedByteArray
+  var th
+  var to_h
+  var to_raw: Array
+  var to_raw: Array
+  var tower_count
+  var tower_ok
+  var tower_ring
+  var tower_slots: Array[Vector2]
+  var type_id
+  var types: Dictionary
+  var validation: Dictionary
+  var w
+  var width
+  var width
+  var wobble
+  var x0
+  var x0
+  var x0
+  var x0
+  var x1
+  var x1
+  var z0
+  var z0
+  var z0
+  var z0
+  var z1
+  var z1
+  var zid
+  var zone: PackedByteArray
+  func can_step_cells(cx0: int, cz0: int, cx1: int, cz1: int) -> bool
+  func cell_dist_at(w: Vector2) -> int
+  func cell_of(w: Vector2) -> Vector2i
+  func find_free_near(origin: Vector2, spread: float, rng: RandomNumberGenerator, r: float = 0.4) -> Vector2
+  func flow_dir(w: Vector2) -> Vector2
+  func height_at(w: Vector2) -> int
+  func in_bounds(cx: int, cz: int) -> bool
+  func index_of(cx: int, cz: int) -> int
+  func is_circle_free(w: Vector2, r: float) -> bool
+  func is_ramp_at(w: Vector2) -> bool
+  func is_reachable(w: Vector2) -> bool
+  func is_walkable(w: Vector2) -> bool
+  func is_walkable_cell(cx: int, cz: int) -> bool
+  func is_water_at(w: Vector2) -> bool
+  func load_config() -> Dictionary
+  func move_circle(pos: Vector2, delta: Vector2, r: float = 0.32) -> Vector2
+  func ramp_continuous_height(ri: int, w: Vector2) -> float
+  func ramp_index_at(w: Vector2) -> int
+  func ramp_index_at_cell(cx: int, cz: int) -> int
+  func rebuild_flow() -> void
+  func set_cells_blocked(cell_indices: PackedInt32Array, is_blocked: bool) -> void
+  func terrain_at(w: Vector2) -> int
+  func visual_height_px(w: Vector2) -> float
+  func world_of(cx: int, cz: int) -> Vector2
+  func x1_of(x0: int, w: int) -> int
+  func z1_of(z0: int, d: int) -> int
+  func zone_at(w: Vector2) -> int
+
+## res://scripts/forest_terrain.gd
+  extends RefCounted
+  class_name ForestTerrain
+  func clear() -> void
+  func find_free_near(origin: Vector2, spread: float, rng: RandomNumberGenerator) -> Vector2
+  func flow_dir(w: Vector2) -> Vector2
+  func has_map() -> bool
+  func height_at(w: Vector2) -> int
+  func height_px(w: Vector2) -> float
+  func is_walkable(w: Vector2) -> bool
+  func move(pos: Vector2, delta: Vector2, radius: float = 0.32) -> Vector2
+  func set_map(active: ForestMap) -> void
+
+## res://scripts/fx.gd
+  extends Node
+  const ARC_SHADER
+  const FLASH_SHADER
+  const RING_SHADER
+  const SPRITE_EFFECT_MANIFEST
+  var a
+  var anchor_data: Variant
+  var center
+  var columns
+  var d
+  var data: Dictionary
+  var data: Dictionary
+  var data: Dictionary
+  var data: Dictionary
+  var definition: Variant
+  var definitions: Variant
+  var effect_name
+  var flat
+  var fps
+  var frame
+  var frame_count
+  var frame_size
+  var frame_size: Vector2
+  var frame_size_data: Variant
+  var frames
+  var glow
+  var img
+  var loaded_count
+  var loop
+  var material
+  var material
+  var parsed: Variant
+  var particles
+  var pivot
+  var pivot
+  var pixel_size
+  var position
+  var projected_angle
+  var px
+  var quad
+  var quad
+  var rows
+  var screen_dir
+  var shader
+  var shader
+  var shift
+  var sprite
+  var tex
+  var texture
+  var texture_path
+  var tween
+  var tween
+  var tween
+  var tween
+  var world_node
+  var world_node
+  var world_node
+  func arc(origin: Vector2, dir: Vector2, radius: float, spread: float) -> void
+  func flash(sprite: Sprite2D) -> void
+  func get_effect_anchor(effect_name: String) -> Vector2
+  func get_effect_frame_size(effect_name: String) -> Vector2
+  func get_effect_frames(effect_name: String) -> SpriteFrames
+  func has_effect(effect_name: String) -> bool
+  func impact(world: Vector2, color := Color(1.0, 0.85, 0.5), strength := 1.0) -> void
+  func load_sprite_effect_manifest(path: String) -> int
+  func muzzle(origin: Vector2, dir: Vector2, color := Color(1.0, 0.92, 0.62)) -> void
+  func spark(world: Vector2, color := Color(1.0, 0.85, 0.5), amount := 8) -> void
+
+## res://scripts/guard_soldier.gd
+  extends Node2D
+  class_name GuardSoldier
+  signal died(soldier: GuardSoldier)
+  const ATTACK_RANGE
+  const DAMAGE
+  const GUARD_RADIUS
+  const MAX_HP
+  const MOVE_SPEED
+  var alive
+  var attack_id
+  var best: Enemy
+  var best_distance
+  var crystal
+  var damage
+  var distance
+  var elite_id
+  var enemy
+  var home_delta
+  var home_position
+  var hp
+  var hp_bonus
+  var hp_ratio
+  var max_hp
+  var move_dir
+  var next
+  var skin_tint
+  var spawn_slot
+  var talent_dmg: float
+  var talent_hp: float
+  var target
+  var taunt_radius
+  var to: Vector2
+  var world_pos
+  func apply_upgrade(sword_training: bool, sword_mastery: bool, hp_training_1: bool, hp_training_2: bool) -> void
+  func set_world_pos(p: Vector2) -> void
+  func take_damage(amount: float, _element := "") -> void
+
+## res://scripts/hero.gd
+  extends Node2D
+  class_name Hero
+  signal loadout_changed
+  const ACTION_FPS
+  const CHARGE_CD
+  const CHARGE_DIST
+  const CHARGE_HIT_RADIUS
+  const FACINGS_8
+  const FRAME_PX
+  const FRAME_PX_HIRES
+  const GEAR_ACTIONS
+  const GEAR_SLOTS
+  const GEAR_VARIANT_CODES
+  const GUARD_RADIUS
+  const GUARD_TAKEN_MULT
+  const HIRES_BASELINE_Y
+  const HIRES_CONTENT_PX
+  const HIRES_MIN_HEIGHT
+  const IDLE_FPS
+  const MELEE_ARC
+  const MELEE_CHAIN_WINDOW
+  const MELEE_MULTIPLIER
+  const MELEE_RANGE
+  const PARRY_CHANCE
+  const PARRY_COOLDOWN
+  const PARRY_RADIUS
+  const PIXELLAB_HERO_SKIN
+  const PROJECTILE_SPEED
+  const SKILL_SHOT
+  const WALK_FPS
+  const WARCRY_CD
+  const WARCRY_RADIUS
+  const WARCRY_TAKEN_MULT
+  const WARCRY_TIME
+  const WEAPON_ACTIONS
+  const WEAPON_VARIANTS
+  const WHIRL_CD
+  const WHIRL_RADIUS
+  const WHIRL_TICK
+  const WHIRL_TIME
+  var action
+  var action
+  var alive
+  var arena_half
+  var aura_heal: float
+  var bag: Array
+  var base_damage
+  var battlefield
+  var best: Node2D
+  var best_dist
+  var bi
+  var bpos: Vector2
+  var camera: Camera2D
+  var cap
+  var closest
+  var code: String
+  var codes: Array
+  var count
+  var cp: Vector2
+  var crystal
+  var cur_action
+  var d
+  var d
+  var d
+  var damage
+  var damage_mul
+  var dir
+  var dir
+  var dir
+  var dir
+  var dir
+  var dmg
+  var dmg
+  var dmg
+  var dmg: float
+  var dur: float
+  var ehp
+  var element
+  var emax
+  var enemy
+  var enemy
+  var enemy
+  var enemy
+  var enemy
+  var ep: Vector2
+  var ep: Vector2
+  var ep: Vector2
+  var ep: Vector2
+  var ep: Vector2
+  var epos: Vector2
+  var fire_rate
+  var frame_px
+  var frames
+  var hit_id
+  var hits
+  var hp
+  var index
+  var info: Dictionary
+  var input_locked
+  var item: Dictionary
+  var key
+  var key
+  var key: String
+  var level
+  var limit
+  var limit
+  var loadout
+  var max_hp
+  var mouse_world
+  var moving
+  var next
+  var next
+  var nosword
+  var parts: Array[String]
+  var path
+  var path
+  var path
+  var previous: Dictionary
+  var pull
+  var ratio
+  var reach
+  var respawn_left
+  var respawn_time
+  var rig
+  var rig: HeroRig
+  var shot
+  var skill_runtime: SkillRuntime   ## main.gd 注入；提供技能分级的数量/体积/伤害倍率
+  var slot_name: String
+  var slot_name: String
+  var slow_left
+  var slow_mult
+  var speed
+  var spread
+  var start
+  var step_len
+  var steps
+  var storm
+  var swing
+  var texture
+  var texture
+  var texture
+  var texture: Texture2D
+  var texture: Texture2D
+  var tint
+  var tint
+  var tint
+  var to: Vector2
+  var v
+  var value
+  var vfx
+  var visual_scale
+  var weapon: Dictionary
+  var world_pos
+  var xp
+  var xp_need
+  func actives_text() -> String
+  func add_xp(amount: float) -> void
+  func apply_slow(mult: float, duration: float) -> void
+  func cast_charge() -> bool
+  func cast_warcry() -> bool
+  func cast_whirl() -> bool
+  func equip(item: Dictionary) -> void
+  func has_charge() -> bool
+  func has_warcry() -> bool
+  func has_whirl() -> bool
+  func pick_up(item: Dictionary) -> void
+  func push(direction: Vector2, distance: float) -> void
+  func refresh_stats() -> void
+  func replace_item(old: Dictionary, item: Dictionary) -> void
+  func reset_actives() -> void
+  func revive() -> void
+  func set_world_pos(p: Vector2) -> void
+  func take_damage(amount: float) -> void
+
+## res://scripts/hero_rig.gd
+  extends Node2D
+  class_name HeroRig
+  const ANCHORS
+  const ANIMS
+  const BODY_PARTS
+  const BONES
+  const BONE_PART
+  const DIR8_FALLBACK
+  const DIR8_FLIP
+  const FRAME_PX
+  const GEAR_OVERLAYS
+  const GEAR_PARTS
+  const HIRES_BASELINE_Y
+  const HIRES_CONTENT_PX
+  const HIRES_MIN_HEIGHT
+  const LO_RES_BASELINE_Y
+  const LO_RES_CONTENT_PX
+  const PARTS
+  const PIXEL_SIZE
+  const TARGET_HEIGHT
+  var anchor
+  var anchor: Vector2
+  var anim
+  var baseline
+  var body
+  var body_sprite: Sprite2D
+  var bone
+  var bone: Bone2D
+  var bone: Bone2D
+  var bone: String
+  var bone_name: String
+  var chain: Array
+  var content
+  var entry: Array
+  var entry: Array
+  var frame_h
+  var frame_w
+  var gear_layer
+  var hires
+  var lib
+  var order
+  var parent: String
+  var parents: Dictionary
+  var part_name: String
+  var path
+  var path
+  var real_dir
+  var resolved
+  var rest: Vector2
+  var scale
+  var spr
+  var spr: Sprite2D
+  var spr: Sprite2D
+  var spr: Sprite2D
+  var spr: Sprite2D
+  var spr: Sprite2D
+  var sprite
+  var sprite
+  var sprite
+  var sprite
+  var sprite: Sprite2D
+  var table: Dictionary
+  var table: Dictionary
+  var tween
+  var weapon_layer
+  var weapon_path
+  func anchor_of(direction: String, part_name: String) -> Vector2
+  func apply_character_skin(direction: String, tint := Color.WHITE, show_weapon := true) -> bool
+  func flash(peak := Color(2.4, 2.4, 2.4), duration := 0.16) -> void
+  func hide_character_parts() -> void
+  func part(part_name: String) -> Sprite2D
+  func play(action: String) -> void
+  func resolve_direction(direction: String) -> Dictionary
+  func set_character_tint(tint: Color) -> void
+  func set_direction(direction: String) -> void
+  func set_flip(flip: bool) -> void
+  func set_gear_overlay(slot_name: String, texture: Texture2D, hframes := 1) -> void
+  func set_part(part_name: String, texture: Texture2D, hframes := 1) -> Sprite2D
+  func set_weapon_overlay(texture: Texture2D, hframes := 1) -> void
+  func sync_gear_frame(frame: int) -> void
+  func sync_weapon_frame(frame: int) -> void
+
+## res://scripts/hud.gd
+  extends CanvasLayer
+  class_name Hud
+  const ALERT_DEFAULT_TIME
+  var alert_box
+  var alert_center
+  var bottom
+  var column
+  var end_box
+  var end_center
+  var hero_col
+  var left
+  var margin
+  var middle
+  var panel
+  var pause_box
+  var pause_center
+  var pause_divider
+  var pause_text
+  var pause_title
+  var right
+  var spacer
+  var top
+  func flash_alert(title: String, body: String, duration: float = ALERT_DEFAULT_TIME) -> void
+  func hide_alert() -> void
+  func hide_end() -> void
+  func is_alert_showing() -> bool
+  func is_controls_open() -> bool
+  func set_crystal(hp: float, max_hp: float, broken: bool, shield := 0.0) -> void
+  func set_element(element_name: String) -> void
+  func set_gold(amount: int) -> void
+  func set_hero(hp: float, max_hp: float, level: int, xp_ratio: float, alive: bool, respawn_left: float) -> void
+  func set_hint(text: String) -> void
+  func set_paused(paused: bool) -> void
+  func set_skills(text: String) -> void
+  func set_troops(alive_count: int, capacity: int) -> void
+  func set_wave(act_name: String, wave_no: int, total: int, tower_count: int, down_count := 0) -> void
+  func show_alert(title: String, body: String, sticky: bool = false, duration: float = ALERT_DEFAULT_TIME) -> void
+  func show_end(title: String, body: String) -> void
+  func toggle_controls() -> void
+
+## res://scripts/inventory_panel.gd
+  extends CanvasLayer
+  class_name InventoryPanel
+  const COMPARE_KEYS
+  const COMPARE_NAMES
+  const SLOT_NAMES
+  const SLOT_ORDER
+  var after: Dictionary
+  var amount
+  var before: Dictionary
+  var button
+  var button
+  var center
+  var color
+  var color
+  var column
+  var delta
+  var diff
+  var head_color: String
+  var hero: Hero
+  var item
+  var item: Dictionary
+  var lines: Array[String]
+  var lines: Array[String]
+  var mark
+  var new_value
+  var next
+  var next_loadout: Dictionary
+  var old_value
+  var row
+  var suffix
+  var table: Dictionary
+  var text
+  var view
+  func close() -> void
+  func describe(item: Dictionary, compare := false) -> String
+  func hide_tip() -> void
+  func is_open() -> bool
+  func refresh() -> void
+  func reset_reforges() -> void
+  func setup(target: Hero) -> void
+  func show_tip(item: Dictionary, compare := false) -> void
+  func toggle() -> void
+
+## res://scripts/iso.gd
+  extends RefCounted
+  class_name Iso
+  const FACINGS_8
+  const HALF_H
+  const HALF_W
+  var a
+  var angle
+  var b
+  var index
+  var p
+  var screen
+  var viewport_center
+  var w
+  var w
+  func depth(w: Vector2) -> float
+  func facing(dir: Vector2) -> String
+  func mouse_to_world(camera: Camera2D, mouse_viewport: Vector2) -> Vector2
+  func to_screen(w: Vector2) -> Vector2
+  func to_world(s: Vector2) -> Vector2
+  func view_pos(w: Vector2) -> Vector2
+  func wasd_to_world(up: bool, down: bool, left: bool, right: bool) -> Vector2
+
+## res://scripts/iso_terrain.gd
+  extends RefCounted
+  class_name IsoTerrain
+  const ATLAS_PATH
+  const COLS
+  const GUTTER
+  const MARGIN
+  const ROWS
+  const RUNE_PATH
+  const SPAWN_PATH
+  const TILE_H
+  const TILE_W
+  var alt
+  var anchor: Array
+  var atlas_tex
+  var base_col
+  var base_row
+  var cell
+  var count
+  var dist
+  var h
+  var obj: Dictionary
+  var objects: Array
+  var parsed: Variant
+  var path
+  var placed
+  var region_r
+  var region_x
+  var region_z
+  var rng
+  var rng
+  var rune
+  var screen
+  var screen
+  var sid
+  var source
+  var spawn
+  var spr
+  var tex_path
+  var tries
+  var ts
+  var wx
+  var wz
+  func build_focus(parent: Node2D) -> void
+  func build_tile_set() -> TileSet
+  func fill_arena(layer: TileMapLayer, half: int, source_id := 0) -> int
+  func scatter_decor(parent: Node2D, half: int) -> int
+
+## res://scripts/loadout_panel.gd
+  extends CanvasLayer
+  class_name LoadoutPanel
+  const ELEMENTS
+  const ENHANCES
+  var button
+  var centered
+  var column
+  var current_element
+  var current_enhance
+  var element_button
+  var element_name
+  var enhance_button
+  var holder
+  var next_element: String
+  var next_enhance: String
+  var panel
+  var root
+  var row
+  var tag
+  var title
+  var tower
+  var tower
+  func setup(towers: Array[ArrowTower]) -> void
+
+## res://scripts/main.gd
+  extends Node2D
+  const ARENA_BUILDER
+  const CAMPAIGN
+  const INPUT_MAP
+  const PANELS
+  var actor_layer: Node2D
+  var angle
+  var barracks: Array[Barracks]
+  var battlefield: ForestBattlefield
+  var bonus: float
+  var bonus: float
+  var bonus_value: float
+  var cam_rig: CameraRig
+  var cards: CardPanel
+  var cinematic: UiCinematic
+  var crystal: Crystal
+  var delta: float
+  var down
+  var enemy
+  var event_panel: EventPanel
+  var first_wave_started
+  var forest_active
+  var forest_map: ForestMap
+  var fx_layer: Node2D
+  var grade
+  var grade_weight: float
+  var ground_layer: TileMapLayer
+  var hero: Hero
+  var hud: Hud
+  var inventory: InventoryPanel
+  var item
+  var key: String
+  var key: String
+  var limit
+  var line
+  var loadout: LoadoutPanel
+  var pct_value: float
+  var pickup
+  var reward_mult
+  var run_gold
+  var scene_ambient: SceneAmbient
+  var skill_runtime: SkillRuntime
+  var slots: Array
+  var spot
+  var state
+  var steal: float
+  var story: StoryDialogue
+  var summary: RunSummaryPanel
+  var talent_panel: TalentPanel
+  var theme_select: ThemeSelectPanel
+  var towers: Array[ArrowTower]
+  var tree_panel: CrystalPanel
+  var troop_capacity
+  var troop_count
+  var waves: WaveManager
+  var whole
+
+## res://scripts/main_arena.gd
+  extends RefCounted
+  const ARENA_HALF
+  const TOWER_RING_RADIUS
+  var amb_count: int
+  var angle
+  var angle
+  var barrack
+  var barracks_slots
+  var bounds
+  var capacity
+  var center
+  var cfg
+  var count
+  var crystal_node
+  var crystal_pos
+  var decor
+  var desired
+  var focus
+  var host
+  var index: int
+  var max_h
+  var mid
+  var r
+  var respawn
+  var ring: Array
+  var ring: Array
+  var seed_override
+  var slots
+  var slots: Array[Vector2]
+  var slots: Array[Vector2]
+  var tower
+  var x_max
+  var y_bottom
+  var y_top: float
+  func build_actors(p_host = null) -> void
+  func build_arena(p_host) -> void
+  func hero_start_pos() -> Vector2
+  func overview_focus() -> Vector2
+  func sync_barracks() -> void
+
+## res://scripts/main_campaign.gd
+  extends RefCounted
+  var finished_name: String
+  var flawless: bool
+  var gain: int
+  var host
+  var parts: Dictionary
+  var path: String
+  var rewards
+  var stats
+  var total
+  func begin_run(gain: int) -> void
+  func end_game(title: String, won: bool, gain: int = -1) -> void
+  func on_all_cleared() -> void
+  func on_collapse_failed() -> void
+  func on_summary_continue() -> void
+  func on_theme_chosen(theme_id: String) -> void
+  func setup(p_host) -> void
+  func start_gold() -> int
+
+## res://scripts/main_input.gd
+  extends RefCounted
+  var host
+  var index: int
+  var key: int
+  var key_event
+  var ok
+  var side_open: bool
+  func handle(event: InputEvent) -> void
+  func hero_active(which: String) -> void
+  func setup(p_host) -> void
+
+## res://scripts/main_panels.gd
+  extends RefCounted
+  var host
+  func build(p_host) -> void
+  func close_other_side_panels(_keep: String) -> void
+  func close_side_panels() -> void
+  func close_top_modal() -> bool
+  func is_side_panel_open() -> bool
+  func modal_lock_active() -> bool
+  func toggle_side_panel(which: String) -> void
+
+## res://scripts/meta.gd
+  extends Node
+  const BASE_GEAR_SLOTS
+  const ESSENCE_FLAWLESS_BONUS
+  const ESSENCE_WIN_BONUS
+  const HERO_XP_BASE
+  const HERO_XP_STEP
+  const LOCKABLE_GEAR_SLOTS
+  const SAVE_PATH
+  const SAVE_VERSION
+  var backup
+  var best_wave
+  var bought
+  var cap
+  var cfg
+  var cfg
+  var clear
+  var cost
+  var count
+  var current
+  var dst
+  var dst
+  var eff
+  var essence
+  var gain
+  var has_ranks
+  var hero_level
+  var hero_points
+  var hero_xp
+  var id
+  var id
+  var last_gain
+  var legacy: Variant
+  var leveled
+  var node
+  var perfect
+  var rank
+  var rank
+  var rank
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var refund
+  var refund
+  var rid
+  var rid
+  var rid
+  var save_ok
+  var saved_ranks: Variant
+  var sig
+  var slots
+  var src
+  var src: Dictionary
+  var stamp
+  var suffix
+  var talent_ranks
+  var text
+  var total
+  var unlocked
+  var version
+  var win
+  var wins
+  func affix_scale() -> float
+  func award_hero_xp(amount: int) -> void
+  func bonus_flat(key: String) -> float
+  func bonus_pct(key: String) -> float
+  func buy_affordable(tree_id: String, id: String) -> int
+  func can_lock_affix() -> bool
+  func can_rank_up(tree_id: String, id: String) -> bool
+  func can_unlock(id: String) -> bool
+  func finish_run(waves_cleared: int, victory: bool, flawless: bool) -> int
+  func gear_slots() -> Array
+  func grade_cap() -> int
+  func has_feature(feature: String) -> bool
+  func has_gear_slot(slot_name: String) -> bool
+  func hero_xp_need() -> int
+  func invalidate_cache() -> void
+  func is_unlocked(id: String) -> bool
+  func load_save() -> void
+  func rank_of(tree_id: String, id: String) -> int
+  func rank_up(tree_id: String, id: String) -> bool
+  func rank_up_many(tree_id: String, id: String, count: int) -> int
+  func reforge_count() -> int
+  func reset_refund(tree_id: String) -> int
+  func reset_tree(tree_id: String) -> int
+  func run_gain(waves_cleared: int, victory: bool, flawless: bool) -> Dictionary
+  func save_now() -> void
+  func talent_points(tree_id: String) -> int
+  func total_invested(tree_id: String) -> int
+  func unlock(id: String) -> bool
+  func unlock_count(tree_id: String) -> int
+
+## res://scripts/music.gd
+  extends Node
+  const BATTLE_DB
+  const CALM_DB
+  const FADE_SPEED
+  const SILENT_DB
+  var player
+  func set_battle(on: bool) -> void
+
+## res://scripts/pickup.gd
+  extends Node2D
+  class_name Pickup
+  const PICK_RANGE
+  var color: Color
+  var item
+  var label
+  var panel
+  var screen
+  var world_pos
+  func set_world_pos(p: Vector2) -> void
+  func setup(data: Dictionary) -> void
+
+## res://scripts/pixel_label.gd
+  extends Control
+  class_name PixelLabel
+  const ATLAS_PATHS
+  const MAP_PATHS
+  @export var _atlas: Texture2D
+  var col
+  var dst
+  var entry: Variant
+  var file
+  var glow
+  var lines
+  var pad
+  var pad
+  var parsed: Variant
+  var row
+  var src
+  var widest
+  var width
+  var x
+  var y
+  func set_title(value: String) -> void
+
+## res://scripts/projectile.gd
+  extends Node2D
+  class_name Projectile
+  const ELEMENT_KEY
+  const HOMING
+  const SKILL_HIT
+  const TOWER_ARROW_EFFECT
+  var anchor
+  var color: Color
+  var crystal
+  var damage
+  var element
+  var frames: SpriteFrames
+  var fx
+  var hit_visual
+  var hits_enemies
+  var key: String
+  var key: String
+  var knockback
+  var life
+  var pierce
+  var played
+  var screen_dir
+  var skill_id: String
+  var skill_visual
+  var speed
+  var target: Node2D
+  var to: Vector2
+  var velocity
+  var visual_effect
+  var visual_scale
+  var world_pos
+
+## res://scripts/run_summary_panel.gd
+  extends CanvasLayer
+  class_name RunSummaryPanel
+  signal continue_requested
+  var center
+  var root
+  func close() -> void
+  func is_showing() -> bool
+  func show_summary(finished_name: String, parts: Dictionary, gain: int) -> void
+
+## res://scripts/scene_ambient.gd
+  extends Node2D
+  class_name SceneAmbient
+  const SLOT_POS
+  var anchor
+  var frame: Vector2
+  var frame: Vector2
+  var frames
+  var fx_id
+  var mat
+  var placed
+  var spec
+  var sprite
+  var sprite
+  var vp
+  var world: Vector2
+  func build(theme_id: String) -> int
+  func refresh_current() -> int
+
+## res://scripts/sfx.gd
+  extends Node
+  const BASE_DB
+  const MIN_GAP
+  const STREAMS
+  const VOICES
+  var gap
+  var now
+  var player
+  var player
+  func play(sound: String, volume_db := 0.0, pitch := 1.0) -> void
+
+## res://scripts/skill_fx.gd
+  extends Node
+  const CATALOG_PATH
+  var candidates: Array
+  var entries: Array
+  var entry: Dictionary
+  var group
+  var id
+  var id
+  var index
+  var list: Variant
+  var owner
+  var parsed: Variant
+  var progressions: Variant
+  var resolved
+  var source: Array
+  var tiers: Variant
+  func has(id: String) -> bool
+  func ids(group := "", owner := "") -> Array
+  func info(id: String) -> Dictionary
+  func load_catalog() -> int
+  func pick(group := "", owner := "", element := "", rng: RandomNumberGenerator = null) -> String
+
+## res://scripts/skill_runtime.gd
+  extends Node
+  class_name SkillRuntime
+  signal level_changed(line: String, tier: int)
+  const CATALOG_PATH
+  const E_BY_ELEMENT
+  const E_CD
+  const E_COST
+  const MAX_CHARGES
+  const MAX_TIER
+  const Q_ARC
+  const Q_CD
+  const Q_COST
+  const Q_RANGE
+  const REGEN_SECONDS
+  const R_CD
+  const R_COST
+  const R_RANGE
+  const SHOT_LINE
+  const SHOT_SPEED
+  const ULTIMATE_LINE
+  var arc
+  var arc_dir
+  var cd_e
+  var cd_q
+  var cd_r
+  var cd_scale
+  var charges
+  var count
+  var count
+  var damage
+  var damage
+  var damage
+  var damage_mul
+  var damage_mul
+  var damage_mul
+  var dir: Vector2
+  var dir: Vector2
+  var dir: Vector2
+  var e_label
+  var e_line
+  var element
+  var element
+  var ep: Variant
+  var ep: Variant
+  var hit_id
+  var hits
+  var hits
+  var id
+  var id
+  var id
+  var id
+  var info
+  var info
+  var info
+  var key
+  var line
+  var line
+  var line
+  var line
+  var lines: Array
+  var list: Variant
+  var next_tier
+  var offset
+  var parent
+  var parsed: Variant
+  var q_name
+  var r_line
+  var reduction: float
+  var shot
+  var spread
+  var spread
+  var spread
+  var swing
+  var swing
+  var swing
+  var tiers: Array
+  var title
+  var to: Vector2
+  var visual_scale
+  var visual_scale
+  var visual_scale
+  var wanted
+  var waves_count
+  func can_cast(slot: String, hero: Hero) -> bool
+  func cast(slot: String, hero: Hero) -> bool
+  func display(line: String) -> String
+  func e_id(hero: Hero) -> String
+  func effect_id(line: String) -> String
+  func has(line: String) -> bool
+  func hero_line(slot_index: int) -> String
+  func hud_text(hero: Hero) -> String
+  func level(line: String) -> int
+  func lines() -> Array
+  func load_catalog() -> int
+  func maxed(line: String) -> bool
+  func reset() -> void
+  func set_level(line: String, tier: int) -> bool
+  func shot_info(element: String) -> Dictionary
+  func shot_line(element: String) -> String
+  func tick(delta: float) -> void
+  func tier_info(line: String, at_tier := -1) -> Dictionary
+  func ultimate_line(element: String) -> String
+  func upgrade(line: String) -> bool
+
+## res://scripts/sprite_stack.gd
+  extends Node2D
+  class_name SpriteStack
+  var h
+  var lift
+  var rect
+  var scale_m
+  var spin
+  var w
+  func load_strip(path: String, slice_count: int) -> bool
+
+## res://scripts/story_dialogue.gd
+  extends CanvasLayer
+  class_name StoryDialogue
+  signal action_selected(action: String)
+  signal finished(script_id: String)
+  const CHAR_PER_SEC
+  const DIALOGUE_PATH
+  const HERO_ART_PATH
+  var action
+  var align
+  var button
+  var code: int
+  var column
+  var dim
+  var div
+  var file
+  var half_art
+  var holder
+  var idx: int
+  var line: Dictionary
+  var line: Dictionary
+  var line: Dictionary
+  var line: Dictionary
+  var next_idx
+  var opt: Dictionary
+  var opt: Dictionary
+  var options: Array
+  var options: Array
+  var options: Array
+  var parsed: Variant
+  var portrait_key
+  var row
+  var use_art
+  func close() -> void
+  func has_script(script_id: String) -> bool
+  func is_showing() -> bool
+  func play(script_id: String) -> bool
+
+## res://scripts/talent_branch_item.gd
+  extends Control
+  class_name TalentBranchItem
+  signal pressed(branch_id: String)
+  var accent_only
+  var active
+  var badge
+  var bar_h
+  var border
+  var branch_id
+  var bright
+  var cells
+  var ch
+  var color
+  var cw
+  var cx
+  var display_name
+  var fh
+  var fill
+  var focused
+  var font
+  var gap
+  var h
+  var icon_name
+  var key
+  var lit
+  var mb
+  var ratio
+  var tagline
+  var title_col
+  var total
+  var tw
+  var txt
+  var unlocked
+  var w
+  var x0
+  var y0
+  func configure(def: Dictionary) -> void
+  func set_active(v: bool) -> void
+  func set_progress(p_unlocked: int, p_total: int) -> void
+
+## res://scripts/talent_chart.gd
+  extends Control
+  class_name TalentChart
+  signal focus_cleared
+  signal selection_changed(id: String)
+  signal upgrade_all_requested(id: String)
+  signal upgrade_requested(id: String)
+  const AUTO_EXPAND_ZOOM
+  const BADGE_ZOOM
+  const FAR_LOD_ZOOM
+  const FIT_PAD
+  const HUB_LABEL_ZOOM
+  const LABEL_ZOOM
+  const MAX_ZOOM
+  const MIN_ZOOM
+  const NORMAL_LABEL_ZOOM
+  const PIP_GAP
+  const PIP_W
+  const PIVOT_PAD
+  var a
+  var a
+  var a
+  var a
+  var a
+  var a
+  var a
+  var a
+  var a
+  var a
+  var a0
+  var a0
+  var a1
+  var a1
+  var above
+  var ac
+  var acol
+  var active
+  var active
+  var active
+  var active_ids
+  var ady
+  var along
+  var alpha
+  var alpha
+  var alpha
+  var alpha
+  var ang
+  var ang
+  var ang
+  var ang
+  var ang2
+  var ang2
+  var ang3
+  var angle
+  var ap
+  var asize
+  var av
+  var available: bool
+  var available: bool
+  var ax
+  var ax
+  var ay
+  var ay
+  var b
+  var b
+  var badge_hit
+  var badge_id
+  var base_y
+  var best
+  var best
+  var best_d
+  var best_score
+  var bg
+  var bg
+  var bh
+  var bh
+  var bid
+  var bid
+  var branch
+  var branch
+  var branch
+  var branch
+  var branch
+  var branch_col
+  var branch_nodes
+  var branch_nodes: Dictionary
+  var bright
+  var bright
+  var bright
+  var bright
+  var bw
+  var bw
+  var c
+  var c
+  var c
+  var c
+  var c
+  var c
+  var c
+  var c
+  var cam_center
+  var cam_zoom
+  var can_buy
+  var cands
+  var cc
+  var cdata
+  var cdata
+  var cdata
+  var center
+  var center
+  var changed
+  var child_owned
+  var cid
+  var cid
+  var clamped
+  var clamped_cam
+  var col
+  var col
+  var col
+  var col
+  var col
+  var col
+  var col
+  var col
+  var col
+  var col: Color
+  var collides
+  var color
+  var cool
+  var cost
+  var count
+  var ctx
+  var cur: Dictionary
+  var cur: String
+  var cur: String
+  var currency: int
+  var cut
+  var d
+  var d
+  var d
+  var d0
+  var d1
+  var d: Dictionary
+  var d: Vector2
+  var da
+  var da
+  var def: Dictionary
+  var def: Dictionary
+  var def: Dictionary
+  var def: Dictionary
+  var def: Dictionary
+  var def: Dictionary
+  var def: Dictionary
+  var deg
+  var delta
+  var diff: int
+  var dimmed
+  var dir
+  var dir: Vector2
+  var dirty
+  var draw_size
+  var draw_size
+  var dur
+  var dvec
+  var ea
+  var ec
+  var edge
+  var edge_key
+  var end
+  var expanded: Dictionary
+  var extra_below
+  var factor
+  var factor
+  var factor
+  var fill
+  var focus_branch
+  var focus_id
+  var focus_id
+  var focus_id
+  var fog
+  var fog
+  var font
+  var font
+  var font
+  var font
+  var font
+  var font
+  var font
+  var forced
+  var forced: bool
+  var from
+  var from: Vector2
+  var fs
+  var fs
+  var fs_s
+  var fs_t
+  var fx: Dictionary
+  var fx: Dictionary
+  var gap
+  var gc
+  var glow_col
+  var glow_col
+  var gold
+  var guard
+  var guard
+  var h
+  var h
+  var half
+  var half
+  var half
+  var has_focus
+  var has_focus: bool
+  var has_focus: bool
+  var has_focus: bool
+  var has_polar
+  var hh
+  var hi
+  var highlighted
+  var hit
+  var hover_id
+  var hovered
+  var hovered
+  var hw
+  var ic
+  var icon
+  var id
+  var id
+  var id
+  var id
+  var id
+  var id
+  var id
+  var id
+  var id
+  var idx
+  var implemented
+  var in_path
+  var inner
+  var is_hero
+  var is_incr
+  var is_incr
+  var is_major
+  var isz
+  var ja
+  var jr
+  var k
+  var kept: Array
+  var kind
+  var kind
+  var kind
+  var kind
+  var kind
+  var kind
+  var kind
+  var l
+  var l2_col
+  var layout
+  var lc
+  var len
+  var lim_x
+  var lim_y
+  var line1
+  var line2
+  var line3
+  var lines
+  var ln
+  var lock
+  var locked: bool
+  var ls
+  var lx
+  var ly
+  var m
+  var major
+  var manual_closed: Dictionary
+  var max_rank
+  var max_rank: int
+  var max_v
+  var maxed
+  var maxed
+  var maxed: bool
+  var maxed: bool
+  var maxed: bool
+  var maxx
+  var maxy
+  var mid
+  var mid
+  var mid_a
+  var min_v
+  var minx
+  var miny
+  var missing
+  var mod
+  var mod_a
+  var muted
+  var muted
+  var n
+  var n
+  var n2
+  var name
+  var nc
+  var new_hover
+  var node: Dictionary
+  var node_rects: Array
+  var node_rects: Array
+  var nr: Rect2
+  var nr_item: Dictionary
+  var nw
+  var nz
+  var off
+  var order: Array[Dictionary]
+  var osize
+  var ot
+  var out
+  var out: Array
+  var out: Array
+  var out: Array[Dictionary]
+  var out_dir
+  var outer
+  var overflow: Array
+  var overlay_max
+  var owned: bool
+  var owned: bool
+  var p
+  var p
+  var p
+  var p
+  var p0
+  var p0
+  var p1
+  var p1
+  var p1
+  var p: Vector2
+  var p_arc
+  var p_out: Vector2
+  var pa
+  var pad_x
+  var parent_owned
+  var parent_rec: Dictionary
+  var parents: Array
+  var path_edges
+  var path_edges: Dictionary
+  var path_nodes
+  var path_nodes: Dictionary
+  var pb
+  var pc
+  var perp
+  var ph
+  var pid
+  var pid
+  var pid
+  var placed: Array[Rect2]
+  var pnode
+  var pos
+  var pos
+  var pr: Dictionary
+  var prio
+  var pt
+  var pts
+  var pts
+  var pts
+  var pts
+  var pw
+  var px
+  var px
+  var px2
+  var py
+  var py
+  var py2
+  var r
+  var r
+  var r
+  var r
+  var r
+  var r
+  var r0
+  var r0
+  var r1
+  var r1
+  var r2
+  var rad
+  var rad
+  var rad
+  var rad2
+  var radius
+  var radius
+  var rank
+  var rank: int
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ray_col
+  var ray_col
+  var rc
+  var rec
+  var rec: Dictionary
+  var rec: Dictionary
+  var rec: Dictionary
+  var rec: Dictionary
+  var rec: Dictionary
+  var rec: Dictionary
+  var rec: Dictionary
+  var rec_b: Dictionary
+  var rec_branch
+  var rec_def: Dictionary
+  var rect
+  var rect
+  var rect_info
+  var rect_w
+  var reqs_ok
+  var ring_count
+  var ring_r
+  var rmid
+  var rng
+  var root_id
+  var root_rec: Dictionary
+  var rp
+  var rr
+  var s
+  var s
+  var s
+  var s
+  var s
+  var s: Dictionary
+  var sa: Dictionary
+  var safe
+  var same_cluster
+  var sb: Dictionary
+  var score
+  var sector: Array
+  var sector: Array
+  var sector: Array
+  var sector: Array
+  var sel
+  var selected
+  var selected
+  var selected_id
+  var shadow
+  var show
+  var show_all
+  var sp
+  var sp
+  var sp
+  var sp
+  var sp
+  var sp
+  var sp2
+  var spark_a
+  var spark_b
+  var ssize
+  var st: Dictionary
+  var st: Dictionary
+  var st: Dictionary
+  var st: Dictionary
+  var st: Dictionary
+  var st: Dictionary
+  var stack: Array[String]
+  var stack: Array[String]
+  var start
+  var start_world
+  var state
+  var states
+  var states: Dictionary
+  var states: Dictionary
+  var states: Dictionary
+  var step
+  var sz
+  var sz
+  var sz2
+  var t
+  var t0
+  var tag
+  var target
+  var target_center
+  var target_zoom
+  var tcol
+  var test_rect
+  var tex
+  var text
+  var text_col
+  var th
+  var tick_r
+  var tint
+  var tip
+  var title
+  var title_r
+  var tname
+  var to
+  var top
+  var total
+  var tree_id
+  var trimmed
+  var tw
+  var tw
+  var tw
+  var tw
+  var tw
+  var tx
+  var tx
+  var txt
+  var txt
+  var txt
+  var ty
+  var unit
+  var vis
+  var vis: Dictionary
+  var vis: Dictionary
+  var vis: Dictionary
+  var vis: Dictionary
+  var w
+  var w
+  var w
+  var w
+  var w
+  var w1
+  var w2
+  var w3
+  var w4
+  var width
+  var width_mul
+  var world
+  var world
+  var world_before
+  var x0
+  var x0
+  var y
+  var y0
+  var y0
+  var z
+  var z
+  var z
+  var z
+  var z: float
+  var z: float
+  var z: float
+  var z: float
+  var z: float
+  var z: float
+  var z: float
+  func debug_label_rects() -> Array
+  func debug_visible_rects() -> Array
+  func ensure_visible_on_screen(rec: Dictionary) -> void
+  func fit_view(animate: bool = true, clear_focus: bool = true) -> void
+  func focus_branch_view(branch_id: String) -> void
+  func focus_node(id: String, p_zoom: float = -1.0, open_cluster: bool = true) -> void
+  func is_cluster_open(cid: String) -> bool
+  func move_selection(dir: Vector2i) -> void
+  func open_cluster(cid: String) -> void
+  func play_error_fx(id: String) -> void
+  func play_upgrade_fx(id: String) -> void
+  func polar_mid(a0: float, a1: float, r: float) -> Vector2
+  func reset_view() -> void
+  func select_and_focus(id: String) -> void
+  func select_node(id: String, emit: bool = true) -> void
+  func set_selected_external(id: String) -> void
+  func set_show_all(v: bool) -> void
+  func set_tree(p_tree: String) -> void
+  func toggle_cluster(cid: String) -> void
+  func visible_records() -> Array[Dictionary]
+  func zoom_step(dir: int) -> void
+
+## res://scripts/talent_panel.gd
+  extends CanvasLayer
+  class_name TalentPanel
+  const BOTTOM_H
+  const NAV_W
+  const SIDE_W
+  const TOP_H
+  var a
+  var active_branch
+  var amount
+  var b
+  var b
+  var bar
+  var bid
+  var bottom
+  var bought
+  var box
+  var box
+  var box
+  var box
+  var branch
+  var branch
+  var bright
+  var btn
+  var btn_color
+  var btn_text
+  var btns
+  var can_buy
+  var cat_text
+  var cbtn
+  var cdata
+  var cdata
+  var center
+  var cid
+  var ck
+  var close_btn
+  var col
+  var col
+  var col
+  var color
+  var cost
+  var cost_lbl
+  var cost_row
+  var count
+  var crow
+  var cur_block
+  var currency
+  var current_total
+  var current_tree
+  var def
+  var defs
+  var desc
+  var eff
+  var eff_keys: Array
+  var emblem
+  var ess
+  var fbtn
+  var has_incr
+  var head
+  var head
+  var head_col
+  var head_sub
+  var head_text
+  var icon
+  var icon_frame
+  var id
+  var id
+  var id
+  var idx: int
+  var implemented
+  var inset
+  var inset_cur
+  var inset_next
+  var inv_block
+  var is_crystal
+  var item
+  var item: TalentBranchItem
+  var key
+  var key
+  var kind
+  var kind
+  var lbl
+  var lbl
+  var line
+  var many_btn
+  var many_text
+  var margin
+  var margin
+  var max_rank
+  var max_rank
+  var max_rank
+  var max_row
+  var maxed
+  var n
+  var n_branch
+  var n_sectors
+  var name
+  var name_lbl
+  var name_lbl
+  var nav
+  var new_max
+  var new_rank
+  var next_total
+  var nm
+  var node
+  var node
+  var node
+  var ok
+  var once: Dictionary
+  var open
+  var owned
+  var p_max
+  var p_ni
+  var p_reason
+  var pc
+  var per_rank: Dictionary
+  var prog_block
+  var prog_cap
+  var prog_head
+  var pts
+  var r
+  var r: Dictionary
+  var rank
+  var rank
+  var rank
+  var rank_row
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ranks: Dictionary
+  var ratio
+  var reason
+  var reason
+  var reason_lbl
+  var refund
+  var refund
+  var req_box
+  var req_btn
+  var reqs: Array
+  var reqs_ok
+  var rid
+  var rid
+  var rmax
+  var rnode
+  var role
+  var row
+  var row
+  var row
+  var row
+  var row
+  var row
+  var row: Control
+  var rrank
+  var sample
+  var scroll
+  var sel
+  var sep
+  var sep
+  var show_all
+  var side
+  var sp
+  var spacer
+  var st_text
+  var stat_toggle
+  var status_col
+  var status_text
+  var steps
+  var sub_lbl
+  var sz
+  var text
+  var ticks
+  var title_box
+  var title_col
+  var title_lbl
+  var top
+  var total_cost
+  var total_nodes
+  var totals
+  var tr
+  var tr: TextureRect
+  var tree_name
+  var trunk
+  var unit
+  var unit
+  var unit
+  var unl_block
+  var unlocked
+  var unlocked
+  var up_btn
+  var val
+  var val_lbl
+  var veil
+  var z: float
+  func close() -> void
+  func debug_chart() -> TalentChart
+  func debug_clear_selection() -> void
+  func debug_close_modal() -> void
+  func debug_fit(instant: bool = true) -> void
+  func debug_focus_node(id: String, p_zoom: float = 1.0, instant: bool = true) -> void
+  func debug_label_rects() -> Array
+  func debug_refresh() -> void
+  func debug_reset_confirm() -> void
+  func debug_select(id: String) -> void
+  func debug_set_show_all(v: bool) -> void
+  func debug_upgrade(id: String) -> void
+  func debug_visible_rects() -> Array
+  func open(tree_id: String = "") -> void
+  func set_tree(tree_id: String) -> void
+  func toggle(tree_id: String = "") -> void
+
+## res://scripts/talent_progress_bar.gd
+  extends Control
+  class_name TalentProgressBar
+  var cell_h
+  var cell_w
+  var cells
+  var color
+  var fill
+  var gap
+  var h
+  var lit
+  var ratio
+  var total
+  var value
+  var x
+  func set_values(v: int, t: int, redraw: bool = true) -> void
+
+## res://scripts/talent_rank_ticks.gd
+  extends Control
+  class_name TalentRankTicks
+  const PIP_GAP
+  const PIP_H
+  const PIP_W
+  var color
+  var dst
+  var empty
+  var full
+  var gold
+  var is_increment
+  var max_rank
+  var maxed
+  var next
+  var rank
+  var t
+  func setup(p_max_rank: int, p_rank: int, p_color: Color, p_increment: bool = false) -> void
+
+## res://scripts/talent_style.gd
+  extends RefCounted
+  class_name TalentStyle
+  const C
+  const CORE_TEX
+  const DIR
+  const HERO_KIND_NAMES
+  const KIND_NAMES
+  const KNOWN_FAMILIES
+  const NODE_SIZES
+  const OVERLAY_SIZES
+  const SPRITE_FAMILY
+  var empty
+  var family
+  var key
+  var loaded: Texture2D
+  var path
+  var sb
+  var sb
+  var size
+  func apply_button(button: Button, font_color: Color = C["gold_pale"], font_size: int = 18, height: float = 44.0) -> void
+  func box(file_name: String, margins: Array) -> StyleBoxTexture
+  func button_box(state: String) -> StyleBoxTexture
+  func clear_cache() -> void
+  func core_tex(tree_id: String) -> Texture2D
+  func has_branch_sprites(branch_id: String) -> bool
+  func kind_name(kind: String, tree_id: String = "crystal") -> String
+  func node_size(kind: String) -> float
+  func node_tex(kind: String, branch_id: String, state: String, tree_id: String = "crystal") -> Texture2D
+  func overlay_tex(kind: String, overlay: String) -> Texture2D
+  func panel() -> StyleBoxTexture
+  func panel_inset() -> StyleBoxTexture
+  func sprite_family(branch_id: String) -> String
+  func tex(file_name: String) -> Texture2D
+
+## res://scripts/talent_tree.gd
+  extends RefCounted
+  class_name TalentTree
+  const EFFECT_META
+  const HERO_BRANCHES
+  const INDEX_PATH
+  const LAYOUT_PATHS
+  var arr: Array
+  var b
+  var base
+  var bought
+  var branch_for
+  var branches: Array[Dictionary]
+  var c
+  var c
+  var c
+  var canvas: Array
+  var center: Array
+  var cid
+  var ck
+  var clist: Array[Dictionary]
+  var clusters: Array[Dictionary]
+  var cmap
+  var cmap2
+  var cmap: Dictionary
+  var copy: Dictionary
+  var cost
+  var decimals
+  var eff
+  var entry
+  var fallback_branches: Array[Dictionary]
+  var flags
+  var id
+  var id
+  var id
+  var idx: Variant
+  var info_colors: Dictionary
+  var key
+  var keys
+  var layout
+  var layout_data
+  var layout_data
+  var left
+  var leg
+  var lines
+  var list: Array[Dictionary]
+  var ln: Dictionary
+  var lnode: Dictionary
+  var lookup
+  var lookup: Dictionary
+  var max_rank
+  var meta: Array
+  var nd
+  var nid
+  var node
+  var node
+  var node
+  var node
+  var node
+  var node
+  var node
+  var node
+  var once: Dictionary
+  var once: Dictionary
+  var parsed: Variant
+  var parsed: Variant
+  var parts
+  var path
+  var per_rank: Dictionary
+  var per_rank: Dictionary
+  var pos: Array
+  var pos: Array
+  var rank
+  var rank
+  var rank
+  var rank
+  var reqs: Array
+  var result
+  var sector: Array
+  var step
+  var text
+  var total
+  var total
+  var total
+  var tree_id
+  var unit
+  var unit
+  var value
+  func active_grants(tree_id: String, ranks: Dictionary) -> Dictionary
+  func affordable_ranks(tree_id: String, id: String, ranks: Dictionary, currency: int) -> int
+  func block_reason(tree_id: String, id: String, ranks: Dictionary, currency: int) -> String
+  func branch_def(tree_id: String, branch_id: String) -> Dictionary
+  func can_rank_up(tree_id: String, id: String, ranks: Dictionary, currency: int) -> bool
+  func canvas_size(tree_id: String) -> Vector2
+  func center_of(tree_id: String) -> Vector2
+  func cluster_data(tree_id: String, cluster_id: String) -> Dictionary
+  func clusters(tree_id: String) -> Array[Dictionary]
+  func cost_of(node: Dictionary, current_rank: int) -> int
+  func cost_to_rank(node: Dictionary, current_rank: int, target_rank: int) -> int
+  func currency_of(tree_id: String, node: Dictionary = {}) -> String
+  func effect_label(key: String) -> String
+  func effect_line(key: String, amount: float, signed: bool = true) -> String
+  func effect_lines(node: Dictionary, next_rank: int) -> PackedStringArray
+  func effect_sum(tree_id: String, ranks: Dictionary) -> Dictionary
+  func ensure_loaded() -> void
+  func format_effect_amount(key: String, amount: float, signed: bool = true) -> String
+  func is_visible(tree_id: String, id: String, ranks: Dictionary, show_all: bool = false) -> bool
+  func kind_of(tree_id: String, id: String) -> String
+  func layout(tree_id: String) -> Dictionary
+  func node_data(tree_id: String, id: String) -> Dictionary
+  func node_effects(node: Dictionary, rank: int) -> Dictionary
+  func nodes(tree_id: String) -> Array[Dictionary]
+  func position_of(tree_id: String, id: String) -> Vector2
+  func requirements_met(tree_id: String, id: String, ranks: Dictionary) -> bool
+  func root_id(tree_id: String) -> String
+  func sector_of_angle(tree_id: String, angle_deg: float) -> String
+  func total_cost(node: Dictionary, rank: int) -> int
+  func tree_ids() -> Array
+  func tree_info(tree_id: String) -> Dictionary
+  func visual_branch(tree_id: String, id: String) -> String
+  func visual_branches(tree_id: String) -> Array[Dictionary]
+
+## res://scripts/theme_catalog.gd
+  extends Node
+  const CATALOG_PATH
+  var campaign_path
+  var catalog: Dictionary
+  var default_theme_id
+  var file
+  var raw_catalog: Variant
+  var raw_themes: Variant
+  var result: Array[String]
+  var selected_theme_id
+  var theme_id
+  func available_theme_ids() -> Array[String]
+  func campaign_path_for(theme_id: String) -> String
+  func select_theme(theme_id: String) -> bool
+  func selected_campaign_path() -> String
+  func theme_count() -> int
+  func theme_display_name(theme_id: String) -> String
+
+## res://scripts/theme_combat.gd
+  extends Node
+  const CATALOG_PATH
+  const DEFAULT_THEME
+  var amb: Variant
+  var ambient_path
+  var current_theme_id: String
+  var id
+  var id
+  var id
+  var id
+  var list: Array
+  var parsed: Variant
+  var result: Array
+  var result: Array
+  var tid
+  func ambient_id(theme_id: String, slot: String) -> String
+  func ambient_registered(theme_id: String, slot: String) -> bool
+  func ambient_slots() -> Array
+  func ambient_spec(slot: String) -> Dictionary
+  func current_ambient(slot: String) -> String
+  func current_fx(slot: String) -> String
+  func current_registered(slot: String) -> bool
+  func display_name(theme_id: String) -> String
+  func element_attack_id(element: String) -> String
+  func element_attack_registered(element: String) -> bool
+  func fx_id(theme_id: String, slot: String) -> String
+  func fx_registered(theme_id: String, slot: String) -> bool
+  func grant_fx_id(grant: String) -> String
+  func has_theme(theme_id: String) -> bool
+  func hero_implemented(theme_id: String) -> bool
+  func hero_info(theme_id: String) -> Dictionary
+  func hero_lines(theme_id: String) -> Array
+  func hero_name(theme_id: String) -> String
+  func load_catalog() -> int
+  func set_current(theme_id: String) -> void
+  func slot_spec(slot: String) -> Dictionary
+  func summary() -> String
+  func theme_ids(enabled_only := false) -> Array
+  func theme_info(theme_id: String) -> Dictionary
+
+## res://scripts/theme_select_panel.gd
+  extends CanvasLayer
+  class_name ThemeSelectPanel
+  signal theme_chosen(theme_id: String)
+  var button
+  var center
+  var ids: Array[String]
+  var root
+  func close() -> void
+  func is_showing() -> bool
+  func show_if_multiple() -> bool
+
+## res://scripts/tower.gd
+  extends Node2D
+  class_name ArrowTower
+  signal destroyed(tower: ArrowTower)
+  signal revived(tower: ArrowTower)
+  const ARROW_EFFECT
+  const CRIT_MULT
+  const PROJECTILE_SPEED
+  const TEX_ARROW
+  const TEX_BODY
+  const TEX_DISABLED
+  const TEX_TOP
+  var at
+  var best: Node2D
+  var best_dist: float
+  var crit_chance: float
+  var d
+  var dir: Vector2
+  var disable_left
+  var disabled
+  var dmg: float
+  var element
+  var enhance
+  var hp
+  var max_hp
+  var origin
+  var rate: float
+  var revive_id
+  var shot
+  var shot_dir
+  var shots: int
+  var spread
+  var target
+  var theme_visual
+  var top_frames
+  var top_tex
+  var world_pos
+  func reset() -> void
+  func set_world_pos(p: Vector2) -> void
+  func setup(element_name: String, enhance_name: String) -> void
+  func take_damage(amount: float) -> void
+
+## res://scripts/ui_cinematic.gd
+  extends CanvasLayer
+  class_name UiCinematic
+  signal continue_requested
+  signal restart_requested
+  const BOSS_ART_PATH
+  const HERO_ART_PATH
+  var a_track
+  var actions
+  var again
+  var anim
+  var btn
+  var card
+  var center
+  var col
+  var column
+  var div
+  var div
+  var emblem
+  var full_art
+  var head
+  var head_row
+  var holder
+  var lbl
+  var lib
+  var rlabel
+  var row
+  var text
+  var title_row
+  var tw
+  var tw
+  var victory_center
+  func is_busy() -> bool
+  func is_victory_showing() -> bool
+  func play_boss_intro(boss_name: String, subtitle: String, cam_rig: CameraRig) -> void
+  func play_chapter_intro(title: String, subtitle: String, cam_rig: CameraRig) -> void
+  func play_victory(title: String, stats: Array, rewards: Array) -> void
+
+## res://scripts/ui_theme.gd
+  extends Node
+  const COLOR
+  const FONT_FALLBACK
+  const FONT_FILES
+  const HERO_FULL_ART
+  const HERO_HALF_ART
+  const MANIFEST_PATH
+  const UI_DIR
+  var bar
+  var button
+  var chain: Array
+  var chain: Array
+  var entry: Dictionary
+  var file
+  var key
+  var label
+  var label
+  var loaded
+  var m
+  var m: Variant
+  var parsed: Variant
+  var path
+  var path
+  var sb
+  var sb
+  var t
+  var tex: Texture2D
+  var tex: Texture2D
+  var ui_font: Font
+  func bar_fill(kind: String = "crystal") -> StyleBoxTexture
+  func bar_frame() -> StyleBoxTexture
+  func button_disabled() -> StyleBoxTexture
+  func button_hover() -> StyleBoxTexture
+  func button_normal() -> StyleBoxTexture
+  func button_pressed() -> StyleBoxTexture
+  func card() -> StyleBoxTexture
+  func centered_label(text: String, size: int, color: Color) -> Label
+  func dialogue() -> StyleBoxTexture
+  func divider() -> StyleBoxTexture
+  func font(kind: String = "ui") -> Font
+  func hero_art(half_body: bool) -> Texture2D
+  func hero_art_path(half_body: bool) -> String
+  func make_bar(kind: String, width: float, height: float = 18.0) -> ProgressBar
+  func panel() -> StyleBoxTexture
+  func panel_inset() -> StyleBoxTexture
+  func panel_label(text: String, size: int, color: Color, centered: bool = false) -> Label
+  func style_button(button: Button, font_color: Color = COLOR["gold_hi"], kind: String = "ui") -> void
+  func texture(name: String) -> Texture2D
+  func theme() -> Theme
+
+## res://scripts/ui_transition.gd
+  extends CanvasLayer
+  const SHADER
+  var err
+  var shader
+  var tw
+  var tw
+  func cover(kind := "dissolve", duration := 0.42) -> void
+  func is_busy() -> bool
+  func transition_to(scene_path: String, kind := "dissolve") -> void
+  func uncover(kind := "dissolve", duration := 0.42) -> void
+
+## res://scripts/wave_manager.gd
+  extends Node
+  class_name WaveManager
+  signal all_cleared()
+  signal ambush_requested()
+  signal spawn_requested(kind: int, position: Vector2, hp_mult: float)
+  signal wave_cleared(index: int, act: int)
+  signal wave_started(index: int, act: int, total: int)
+  const DEFAULT_CAMPAIGN_PATH
+  const ENEMY_KIND_BY_ID
+  @export var theme_id
+  var act
+  var alive
+  var ambush_enemy_id
+  var angle
+  var arena_half
+  var base: Vector2
+  var cand
+  var count
+  var count: int
+  var current_wave
+  var data: Dictionary
+  var enemy_id
+  var file
+  var hp_mult
+  var index
+  var kind: int
+  var map
+  var normalized_run: Array
+  var normalized_wave: Array
+  var previous_path
+  var radius
+  var raw_act_names: Variant
+  var raw_ambush: Variant
+  var raw_data: Variant
+  var raw_multipliers: Variant
+  var raw_run_names: Variant
+  var raw_runs: Variant
+  var run
+  var spawn_points: Array[Vector2]
+  var spawning
+  func act_name() -> String
+  func boss_ambush_kind() -> int
+  func boss_ambush_label() -> String
+  func campaign_display_name() -> String
+  func edge_position() -> Vector2
+  func has_next() -> bool
+  func is_last_run() -> bool
+  func next_run() -> bool
+  func on_enemy_died() -> void
+  func reload_campaign(path: String) -> bool
+  func run_hp_multiplier(run_index := -1) -> float
+  func run_name() -> String
+  func start_next_wave() -> bool
+  func total_waves() -> int
+
+## res://scripts/window_parker.gd
+  extends Node
+  const PARK_MARGIN
+  var mode: int
+  var screen: Vector2i
+  var target
