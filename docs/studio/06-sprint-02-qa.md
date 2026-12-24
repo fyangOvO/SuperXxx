@@ -33,14 +33,15 @@
 
 | # | Sprint-1 | **Sprint-2 Wave 1** | 复跑时怎么判 |
 |---|---|---|---|
-| **W1** `det == 0` ×16 | 豁免（每次载 `main.tscn` 固定 16 条） | **计划删除** —— `DEBT-det0` 要把它归零 | `DEBT-det0` 落地后：**任何 `det == 0` 都算红**。若工程走「不可消除 → 最小白名单」备案：`det == 0` 条数必须 **≤ 16 且给出根因 + 来源行**、`tools/probes/README.md` W1 条已同步改写 → 记 **CONCERNS（非阻断）**、不留 PASS；**既不归零又没说明 = FAIL** |
-| **W2** `No Bone2D children` | 豁免（`skeleton_2d.cpp:451`，实测 11 条） | 不变 | 仍逐条计数；出处必须是 `skeleton_2d.cpp:451` |
+| **W1** `det == 0` ×16 | 豁免（每次载 `main.tscn` 固定 16 条） | **已删除**（既成事实：`DEBT-det0` = **`f13c132`** 真归零、**未走备案**） | **任何探针／回归链／`--quit` 出现 `det == 0` = 红**（不再豁免）。原「不可消除 → 最小白名单」备案条款**作废**（工程没走） |
+| **W2** `No Bone2D children` | 豁免（`skeleton_2d.cpp:451`，实测 11 条） | **已删除**（`f13c132` 一并归零：`Skeleton2D` 离树建好再 `add_child`） | **出现即红**（0 容忍）。这两个根因都写在 `tools/probes/README.md:71-72`（W1 = `Bone2D.rest` 零矩阵；W2 = 边建边入树） |
 | **W3** 退出期 `ObjectDB leaked` / `resources still in use` | 豁免 | 不变 | 计数记录即可 |
 | **W4** 退出期 `RID allocations` / `PagedAllocator` | 豁免 | 不变 | 计数记录即可 |
 | **W5** Thread destroy | 不豁免（挂死仍红） | 不变 | 出现 = 红 |
 | **W6** `hero 專屬圖集缺表 → 回落 H0 相容別名` | —（Sprint-1 无） | **新增，窄豁免**：**只允许 `probe_hero_anim` 出现、且恰 1 行**（证明「每个 `hero_id` 只 warn 一次」） | 我逐支 `grep -c "專屬圖集缺表"`：`probe_hero_anim` == **1**，**其他 13 支 + 回归链 == 0**；别的探针出现 W6 → **红**（那是真 warn，不是豁免） |
 
-> W1 的删除要同步落到 `tools/probes/README.md` §2.1（我复跑时会 `grep -c '固定 16 條' tools/probes/README.md` 期望 **0**；除非走「最小白名单」备案）。
+> **白名单现状（`f13c132` 之后）**：残余噪声只应有 **W3／W4（退出期）+ `probe_hero_anim` 的 W6 ×1**。W1／W2／W5 出现 = 红。
+> **W1 文档同步怎么判**：`grep -c "固定 16 條" tools/probes/README.md` 现在 **= 1**（`README.md:71` 的「修前每次載入 `main.tscn` 固定 16 條」是**修前历史值**，合法）→ 判据改为「**该 16 只是历史叙述、不是现行豁免**」：报出「固定 16 條」的行必须同时含「已清零／修前／不再豁免」之一；若它仍以现行豁免形式出现 → CONCERNS。
 
 ### 1.3 重录规则（引 `05-sprint-01-qa.md` §1.3-5，`0a186dd`，不重抄）
 
@@ -109,7 +110,8 @@
 | `1f357fd` | S7-11 `UiTheme.FONT_FILES` 的 `hud`/`ui` 改指已入库 `NotoSansTC-Variable.ttf`（裁定②：不启像素 UI 文字）＋ 缺档 `push_warning` 不静默降级 | `scripts/ui_theme.gd` **+9/−4（只此一档）**；提交信息自报「`grep -rn 'FusionPixel\|ArkPixel' scripts/` 只剩 `ui_theme.gd:9` 一行注释；`probe_boot 35/0`；`probe_face_snapshot 2/0` 且 `face_snapshot.txt` **无 diff**；`--quit` exit 0、SCRIPT ERROR 0、只剩 W3」= **工程自报，未采信**（复跑时我不只看 grep，还要看 `FONT_FILES` 四个值全指向**存在的**档 + `probe_boot` autoload 仍 11） |
 | `7cadb59` | art-director：三处重跑顺序注改「顺序无关」（`design/assets-inventory.md`、`docs/studio/04-asset-spec.md`、`design/reference/2026-12-24_elem-icons/README.md`） | **我 18:5x 只读 `grep` 预检**：`grep -cE "整體重寫｜整体重写" tools/probes/README.md` = **0**；三处主口径均已写「顺序无关／重复跑幂等／验收法 `git status --short` 无 diff」，旧说法只以「已作廢／已失效」括注留档 → **TC-07-09 预检过**（正式复跑再引一次） |
 | `f6302ea`＋`67b2e7c` | design-strategist：`06-sprint-02-design-review.md` **v1.1** —— `S2-07`（`92e9267`）、`S7-11`（`1f357fd`）**双 PASS**；U7 记落地 A+B；补记 art 顺序注 | 他**独立实跑**了三支生成器（纯 python，无 Godot）：`gen_pixel_ui.py` ×2 后 `assets/ui`／`design/ui-export` 无 diff；md5 `manifest f6a9f270…`／`bar_fill_boss 309d57ce…`／`ui_kit_contact abb91c80…`；`gen_ui_icons.py`（`files=14 bad=0 manifest_textures=36`）＋`recolor_boss_bar.py`（`alpha identical: True`）。**我 18:5x 只读 `md5sum` 复核三值全中**（未跑生成器）→ 采信为**旁证**，我的独立复跑仍要做（§6） |
-| **在路上** | `DEBT-det0`／`probe_hud_pointer` 轮询化（工程） | 18:5x `git status` **空**（工作区干净）；工程还有 2 项未入库 → **仍不启 Godot** |
+| `f13c132` | `DEBT-det0`：`scripts/hero_rig.gd` 每根骨 `set_rest(Transform2D(0.0, bone.position))` ＋ `Skeleton2D` 离树建好最后 `add_child` → **`det == 0` ×16 与 W2 ×11 双清零**；`tools/probes/README.md` W1/W2 改「已清零·再出现即红」 | **我 18:5x 只读复核**：`README.md:71-72` 两条已写「已清零／不再豁免」＋根因（`hero_rig.gd::_build_skeleton`）；`:45`/`:85` 复述；`grep -c "固定 16 條"` = **1**（仅 `:71` 修前历史值 → 合法，判据已按此放宽）；工程自报 `probe_boot 35/0`／`probe_hero_roster 20/0`／`probe_hero_anim 22/0`／`probe_face_snapshot 2/0`／`acceptance_probe 34/0/2`／`forest_smoke 64/0`／`skill_cast q=e=r=true`／`--quit` 只剩 W3 两行 = **工程自报，未采信**（真要我自己逐支 grep 计数，§3.5 TC-D01/D07） |
+| **在路上** | `probe_hud_pointer` 轮询化（engineering 最后一支） | 18:5x `git status` 空 → **仍不启 Godot**，等「停手」信号 |
 
 ---
 
@@ -198,10 +200,12 @@
 |---|---|---|---|---|
 | TC-D01 | 逐支计数 | 我逐支 `grep -c 'det == 0'`：**4 支载 `main.tscn` 的探针 + `acceptance_probe` + `forest_smoke` + `skill_cast_probe` 全部 == 0**（Sprint-1 是 16） | 任一支仍 >0 → 按 §1.2 的 W1 新规则判**红** | Critical |
 | TC-D02 | `--quit` | `det == 0` == 0（本来就 0）；`SCRIPT ERROR` == 0 | — | Critical |
-| TC-D03 | 白名单文档同步 | `grep -c "固定 16 條" tools/probes/README.md` == **0**；W1 条已改成「已消除（`DEBT-det0`）」或（走备案时）「最小条数 N + 根因 + 来源行」；同理 `05-sprint-01-qa.md` §1.2.1 由我在本文 §1.2 记「W1 失效」 | 代码归零但 README 还写「固定 16 條」→ CONCERNS（文档滞后，不阻断） | Major |
-| TC-D04 | 走「不可消除」备案时的下限 | 若工程写明**引擎内部不可消除**：① 根因（哪个节点/哪个 `Transform2D` 零缩放 + 来源文件行）② 最小白名单条数 **≤16** ③ README W1 条同步 ④ 提交信息里写明「DEBT-det0 → 部分消除」 | 四条缺任一条 → **FAIL**（这是「没做完」不是「做不完」）；四条齐 → **CONCERNS（非阻断）**、留 Sprint-3 | Critical |
+| TC-D03 | 白名单文档同步 | `tools/probes/README.md:71-72` W1／W2 两条已写「**已清零／不再豁免／再出現即紅**」＋根因；全文 `grep -c "固定 16 條"` == **1**（仅 `:71` 的修前历史值，合法）；`README.md:45`/`:85` 也复述「W1／W2 已清零」；`05-sprint-01-qa.md` §1.2.1 由我在本文 §1.2 记「W1／W2 失效」 | 代码归零但 README 仍当现行豁免 → CONCERNS（文档滞后，不阻断） | Major |
+| TC-D04 | 「不可消除」备案下限 | **本条作废**：`f13c132` 未走备案（det 真归零）→ 仅当复跑发现 det 仍 >0 时才回看本条（那时 = FAIL） | — | — |
 | TC-D05 | 行为回归（零缩放改动可能改渲染/命中） | `probe_modal_gate 24/0`、`probe_hud_pointer 15/0`、`probe_reset_run_state 32/0`、`probe_perf 6/0`（median 对 golden 6.89 的偏离 ≤50%）、`probe_draw 3/0`（`DRAW_CALLED · HELPER_OK`，`_draw calls=2 · helper calls=2`）、`acceptance_probe 34/0/2`、`forest_smoke 64/0` | 任一支掉 → 红；特别看 `_draw calls` 是否变了（把某个 `scale=0` 的节点改掉可能又触发 `_draw`） | Critical |
 | TC-D06 | 只动必要的 `scripts/` | `git show --stat <DEBT-det0 commit>`：应只 1~2 个脚本（给零缩放节点兜底的）＋探针/README；`git show` 里不出现玩法数值改动 | 夹带行为改动 → 审（I-26） | Major |
+| TC-D07 | **W2 一并归零** | 逐支 `grep -c "No Bone2D children"`：**全部探针 + 回归链 + `--quit` == 0**（Sprint-1 是 11 条，`skeleton_2d.cpp:451`） | 任一支 >0 → **红**（W2 已不在白名单） | Critical |
+| TC-D08 | 骨架修复无副作用 | `probe_hero_anim 22/0`（W6 恰 1 行）、`probe_face_snapshot 2/0`、`probe_draw 3/0`、`probe_perf 6/0`、「`_draw calls`」与 Sprint-1 相同 → 说明 `set_rest` / 离树建骨架**没改渲染与命中** | 任一掉 → 红（`rest` 影响骨长计算 → 可能挪骨架） | Critical |
 
 ### 3.6 `probe_hud_pointer` 对照组断言轮询化（探针，无产品代码）
 
@@ -333,8 +337,9 @@
 | `audit_project.py` | — | ⬜（脚本 64 / 孤立 1） | |
 | `S2-07` 幂等（×2 连跑） | `92e9267` 提交信息自报「两次 diff 空 / manifest md5 `f6a9f27…` / boss `309d57c…` / 36 条键序不变 / 两支旁支无改动」 | ⬜（**我自己连跑两次 + 键序对比**） | 自报未采信 |
 | `S2-07` 导出图确定性 | 提交信息称重画后为新色 | ⬜（`design/ui-export/ui_kit_contact.png` 跑后 diff 空） | TC-07-11 |
-| `S7-11` grep 只剩注释 | 待工程报 | ⬜ | |
-| `DEBT-det0` `det == 0` 16→0 | 待工程报 | ⬜ | |
+| `S7-11` grep 只剩注释 | `1f357fd` 自报：`grep -rn 'FusionPixel\|ArkPixel' scripts/` 只剩 `ui_theme.gd:9` 一行注释；`probe_boot 35/0`；`probe_face_snapshot 2/0`（快照无 diff） | ⬜（我不只看 grep：还要 `FONT_FILES` 四个值全指存在的档 + autoload 仍 11 + `probe_boot warn=0`） | 自报未采信 |
+| `DEBT-det0` `det == 0` 16→0 | `f13c132` 自报：det=0、W2=0、`--quit` 只剩 W3 两行 | ⬜（**我自己逐支 `grep -c`** + 同时数 `No Bone2D children`） | 自报未采信 |
+| `DEBT-det0` W2 `No Bone2D` 11→0 | 同上（**顺带清零**，W2 也退出白名单） | ⬜（逐支 == 0） | TC-D07 |
 | `probe_hud_pointer` 串行 3 次 | 待工程报 | ⬜ | |
 | `terrain manifest` 36 条 | `1046241` 已入库（→ `28229ea` README） | ⬜（`qa_props.py` / `build_props.py --verify` 15/15） | 预检过，正式复跑待做 |
 
@@ -397,7 +402,8 @@ python -c "import json;d=json.load(open('assets/ui/manifest.json'));print(list(d
 | 18:0x–18:2x | 我读 `06-sprint-02-plan.md`、`04-epics-stories.md`（`S1-01`/`S1-03`/`S2-07`/`S7-11`/`S7-10` 卡）、`05-sprint-01-qa.md` §1.2/§1.2.1/§1.3-5、`tools/probes/README.md` W1~W6、`scripts/hero.gd` `_atlas_path`、`theme_catalog.gd`、`ui_theme.gd` `FONT_FILES`、`data/themes/index.json`、`assets/ui/manifest.json`（36 条 / 14 elem）、`assets/terrain/manifest.json`（21 条 / 12 键 / indent 1）、`probe_hero_anim.gd`、`probe_hud_pointer.gd`、`gen_pixel_ui.py`、`recolor_boss_bar.py` | **只用 Read / grep / python 只读**，未启 Godot、未改任何仓库文件 |
 | 18:2x | 落盘本文（`docs/studio/06-sprint-02-qa.md`）→ 只 `git add` 该文件提交；**然后待命等「工程停手」** | 提交 hash 见回主理人的消息 |
 | 18:4x | `S2-07` 已入库 **`92e9267`**（`gen_pixel_ui.py` 合并式 manifest + boss 血条跳过 + README §5 + `ui_kit_contact.png` 重画）；工作区现 ` M scripts/ui_theme.gd`（工程在做 `S7-11`） | 我只读 `git show --stat`，**未读新 `gen_pixel_ui.py` 正文、未跑**；已加 **TC-07-11**（导出图确定性）、§2.2/§6.2 回填 `92e9267` |
-| 18:5x | 收到 design v1.1（`f6302ea`／`67b2e7c`：`S2-07`／`S7-11` 双 PASS＋独立实跑 md5）与 art 顺序注 `7cadb59`；**只读预检**：`md5sum` 三值全中（`abb91c80…`／`f6a9f270…`／`309d57ce…`）、`grep -cE "整體重寫｜整体重写" tools/probes/README.md` = **0**、三处顺序注主口径已是「顺序无关」 | 仍**未启 Godot、未跑任何生成器**；design 的实跑记为**旁证**（我的独立复跑仍照 §6 做）；工程剩 `DEBT-det0`／`probe_hud_pointer` 两项 |
+| 18:3x | `DEBT-det0` 落地 **`f13c132`**（`hero_rig.gd` `Bone2D.set_rest` + 骨架离树建好 → **W1 ×16 与 W2 ×11 双清零**；`tools/probes/README.md` W1/W2 改「已清零·再出现即红」）。工程仅剩 `probe_hud_pointer` 轮询化 | 我**只读**复核 README 两条 + 根因，未启 Godot；§1.2 白名单表改为「W1／W2 已删除，出现即红」；§1.2 文档判据放宽为「16 只可作历史叙述」；§3.5 增 TC-D07（W2 归零）/TC-D08（骨架无副作用），TC-D04 备案条款作废 |
+| 18:5x | 收到 design v1.1（`f6302ea`／`67b2e7c`：`S2-07`／`S7-11` 双 PASS＋独立实跑 md5）与 art 顺序注 `7cadb59`；**只读预检**：`md5sum` 三值全中（`abb91c80…`／`f6a9f270…`／`309d57ce…`）、`grep -cE "整體重寫｜整体重写" tools/probes/README.md` = **0**、三处顺序注主口径已是「顺序无关」 | 仍**未启 Godot、未跑任何生成器**；design 的实跑记为**旁证**（我的独立复跑仍照 §6 做）；工程剩 `DEBT-det0`／`probe_hud_pointer` 两项→现已只剩 `probe_hud_pointer` |
 
 **本轮未做（如实声明）**：未跑任何探针/脚本（除 python 只读统计）；未改 `scripts/`、`data/`、`assets/`、既有 `tools/`；未动设计侧文件（`04-epics-stories.md` / `gdd/theme-pack-contract.md` 工作区里别人的改动我碰都没碰）。
 
