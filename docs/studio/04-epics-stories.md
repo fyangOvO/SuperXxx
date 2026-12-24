@@ -16,7 +16,7 @@
 | Story | **72**（EPIC-0 14／EPIC-1 7／EPIC-2 **7**／EPIC-3 9／EPIC-4 13／EPIC-5 7／EPIC-6 5／EPIC-7 **11**）—— 比 v1 多 5 支：`S0-14`（U-1 指標守衛）、`S5-07`（商店可發現性）、`S7-09`（Boss 血條），來自 `04-ux-spec.md` §8.5；**`S7-10`（I-06 字號清理）／`S7-11`（字體檔對齊．決策）／`S2-07`（`gen_pixel_ui.py` 合併式 manifest）為 2026-12-24 夜追加的三張 Sprint-2 卡**（設計口提出，主理人批准，見 §3／§8 的卡內註） |
 | 已完成（本輪 Phase 4 預製作） | **2**（`S0-01` `probe_boot`、`S0-02` `probe_forest_seed` ＋ `forest_golden.json`） |
 | Sprint-1 候選 | **12**（全部屬 EPIC-0，零 BLK 依賴；v1.1 新增 `S0-14`） |
-| Phase 5 開工前必關 BLK | **4**（BLK-1／BLK-2／BLK-3／BLK-4；其中 BLK-4 已關） |
+| Phase 5 開工前必關 BLK | **4 條全關**（BLK-1 Sprint-1 關／BLK-2 Sprint-2 Wave 1 關／BLK-3 關／BLK-4 關；逐條見 §10） |
 | 類型分布（含複合標記） | 含代碼 55（其中純代碼 48）／含探針 15（純探針 11）／含數據 5／含工具 5／含美術 1 |
 
 > **一句話**：EPIC-0（治理地基）可以立刻開；EPIC-1／2 可並行；EPIC-3 的步 1–4 在 Sprint-1 之後就可以動；**EPIC-4／EPIC-5 已解鎖**（BLK-3 已關，見 §10）；EPIC-6 在 EPIC-3 之後；EPIC-7 由 `Access` 起頭。
@@ -219,7 +219,7 @@
 
 | # | BLK | 量化關閉判據（做到才算關） | 誰做 | 目前狀態 |
 |---:|---|---|---|---|
-| **BLK-1** | 零自動化探針 → 41 條驗收跑不了 | ① 6 支探針齊（`probe_boot`／`probe_forest_seed`／`probe_hero_anim`／`probe_enemy_sheets`／`probe_talent_panel`／`probe_perf`）＋ `face_snapshot`；② 全部 `godot --headless --path . -s …` **退出碼 0**；③ `forest_golden.json` 已入庫；④ 一支 `tools/probes/README.md` 寫明每支的跑法與「綠」的定義 | engineering-lead | **進行中**：2／6 已跑通（`probe_boot` `pass=35 fail=0`；`probe_forest_seed` `pass=5 fail=0`） |
+| **BLK-1**（✅ **已關閉 · Sprint-1 EXIT**） | ~~零自動化探針 → 41 條驗收跑不了~~ | ① 6 支探針齊（`probe_boot`／`probe_forest_seed`／`probe_hero_anim`／`probe_enemy_sheets`／`probe_talent_panel`／`probe_perf`）＋ `face_snapshot`；② 全部 `godot --headless --path . -s …` **退出碼 0**；③ `forest_golden.json` 已入庫；④ 一支 `tools/probes/README.md` 寫明每支的跑法與「綠」的定義 | engineering-lead | **✅ 已關閉（`05-sprint-01-exit.md`：Sprint-1 EXIT PASS、無條件）**：13 支探針全綠、`forest_golden.json`（5 seed×6 陣列 SHA-256）／`face_snapshot.txt`（64 檔·1308 行）／`talent_panel_golden.json`／`probe_perf.json` 入庫、README `5d0d627`（速查表、綠 5 條、W1~W5 白名單、跑法）。**Sprint-2 Wave 1 後**：14 支探針 **222 條**全過（`06-sprint-02-qa.md` §6.3，錨點 `0b7741d`）；`W1`／`W2` 已由 `DEBT-det0` 清零並退出白名單 |
 | **BLK-2**（✅ **已關閉 2026-12-24／25**） | ~~`hero_roster` 缺失 → 阻塞 H1 48 表入库~~ | ① `data/themes/index.json` 有 `hero_roster` 且 `format_version=2`；② `ThemeCatalog.hero_roster()`／`hero_id_for()` 可用；③ `hero.gd::_atlas_path()` **不再有硬編碼回傳**（`grep` 無 `return "res://assets/sprites/hero_%s_%s.png"`）；④ `probe_hero_anim` 對 H0 別名回落 PASS 且 48 條路徑等於拆前集合 | engineering-lead（程式）＋ art-director（`hero_id` 表確認） | **✅ 已關閉**：四項判據**設計口逐條核過**（`06-sprint-02-design-review.md` §2／§3／§7）＋ **QA 獨立複跑 PASS（錨點 `0b7741d`，`06-sprint-02-qa.md` §6.3）**：① `format_version 2`＋`hero_roster` 10 對；② **`probe_hero_roster` 20/0**；③ **`grep -c` 硬編 `return` == 0**；④ **`probe_hero_anim` 22/0** 且 48 條路徑＝拆前同一集合（`ls assets/sprites ｜ grep -c '^hero_h0'` == 0）；＋ 主理人簽字。**→ H1 48 表解禁（本波不入庫）** |
 | ~~BLK-3~~ | ~~GDD 模態口徑矛盾~~ | **已關閉（2026-12-24 晚，engineering-lead 統一提交）**：① GDD §4.4 R-1／R-2 已落盤；② `04-ux-spec.md`（737 行）§3.1 `panel_shop` 命名裁定、§5.3 模態互斥矩陣、§8.5 U-1~U-9 工程對接清單已落盤；③ 兩份文件由設計口產出、依派工硬約束由工程統一 commit | design-strategist（內容）／engineering-lead（提交） | **✅ 已關**（殘留 1 格不阻斷：`03-accessibility-spec.md` §4 I-09 標題的「20 個」待 art-director 改為 **34**） |
 | ~~BLK-4~~ | ~~「點水晶」手勢~~ | **已關閉（2026-12-24 用戶裁定）**：`C` 鍵 ＋ HUD 水晶技能按鈕（同一 `crystal_active` 入口，`cast_from_click()` 保留但不綁滑鼠；`crystal_hit.gd` 不建） | 已落 ADR-006 §2 D-3／評審 §9.1 | **✅ 已關**（殘留 1 格：`03-accessibility-spec.md` §4 I-09 補 action `crystal_active`，不阻斷開發） |
