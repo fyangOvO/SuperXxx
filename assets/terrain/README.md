@@ -8,9 +8,9 @@
 | --- | --- | --- |
 | `tileset_atlas.png` | 440×168 | 地磚圖集：6 列×4 行、每格 64×32、格間距 gutter=8 px（含四邊 8 px 邊距）、共 24 格 |
 | `seam_check.png` | 256×128 | 4×4 平鋪接縫檢查（16 格 64×32 草磚混鋪、原生 1:1、無透明破洞）；`seam_check@4x.png`（1024×512）為最近鄰 4× 檢視版 |
-| `objects/*.png` | 128×128 / 192×192 | 21 張地表物件（7 類×3 變體）、透明底、不裁切畫布 |
-| `manifest.json` | — | 物件清單：名稱/尺寸/bbox/掛點/變體數/指標 + 調色板/光向/輪廓約定 |
-| `objects_on_tiles.png`（= `scale_contact.png`） | 940×620 | 21 件物件按 manifest 掛點落在 12×12 地磚場上的 1:1 合成圖（另有 `@2x` 放大檢視） |
+| `objects/*.png` | 128×128 / 192×192（+ 1 張 340×206） | **36 張地表物件**＝**原 21 件**（Doubao 包，7 類×3 變體）＋**pixel-grove 補充 15 件**（2026-12-24：`barrel`／`campfire`／`crate`／`glowing_mushroom`／`gravestone`／`mossy_wall`／`rock`／`signpost`／`stone_arch`／`stone_bridge`／`stone_column`／`stonelantern`／`stump`／`torch`／`well`，見 `design/reference/pixel_grove_props/`）；透明底、不裁切畫布（`stone_bridge` 為沿橋軸接長的 340×206） |
+| `manifest.json` | — | 物件清單（**`objects` 36 條＝原 21＋補充 15**，`object_count: 36`）：名稱/尺寸/bbox/掛點/變體數/指標 + 調色板/光向/輪廓約定 |
+| `objects_on_tiles.png`（= `scale_contact.png`） | 940×620 | **原 21 件**物件按 manifest 掛點落在 12×12 地磚場上的 1:1 合成圖（另有 `@2x` 放大檢視）。⚠ **合成圖仍只含原 21 件**：生成腳本 `build/render_composites.py` 不在倉庫，pixel-grove 補充 15 件未重製進圖（其視覺預覽另見 `design/reference/pixel_grove_props/{props_sheet,diorama_preview}.png`） |
 | `rune_ring.png` | 256×128 | 水晶基座符文石圈（透明疊加層，貼合 2:1 等角，中心透空可透見基座） |
 | `spawn_marker.png` | 128×64 | 出生口提示：等角冰藍箭頭 + 放射地裂 + 舊金符文 |
 | `focus_overlay_composite.png` | 960×640 | `rune_ring` + `spawn_marker` + 6 件小物件疊在 12×12 地磚場上的 1:1 合成圖（另有 `@2x`） |
@@ -114,7 +114,9 @@ atlas 尺寸 = 8 + 6*64 + 5*8 = 440 ；8 + 4*32 + 3*8 = 168
 
 ## 4. 地表物件 `objects/` + `manifest.json`
 
-7 類 × 3 變體 = 21 張透明 PNG（alpha 0/255），畫布 128×128（草、灌木、flower_*、mushroom_*、vine_b）或 192×192（vine_a、vine_c、pillar_*、log_*），**不裁切**，物件內容按 anchor 貼合；外形差異見 manifest `anchor_hint` 與 `bbox`。
+> **本節（§4 主表）只描述原 21 件（Doubao 包）**；pixel-grove 補充 15 件見 **§4.1**，兩批的共同注意事項見 **§4.2**。
+
+原 21 件：7 類 × 3 變體 = 21 張透明 PNG（alpha 0/255），畫布 128×128（草、灌木、flower_*、mushroom_*、vine_b）或 192×192（vine_a、vine_c、pillar_*、log_*），**不裁切**，物件內容按 anchor 貼合；外形差異見 manifest `anchor_hint` 與 `bbox`。
 
 - 掛點 `anchor`：絕大多數 = bottom-center（物件底行中點），落位時把 anchor 對到地磚中心 + (0, +8)（見 `objects_on_tiles.png`）；`vine_a` 為垂掛變體，anchor = top-center（掛在樹枝/岩壁下緣）。
 - 輪廓：以 lit/shade 側往外畫 night[2] 1–2 px（草/藤 0–1 px、其餘 1–2 px）；貼地影 = 2 px 扁橢圓（night[1] / night[2]）。
@@ -144,6 +146,39 @@ atlas 尺寸 = 8 + 6*64 + 5*8 = 440 ；8 + 4*32 + 3*8 = 168
 | `flower_b` | flower | 128×128 | 45,28,82,122 | 19 | 12.08 | 17.2% | 66% | 1.21% | (62,120) bottom-center (stem foot) | 點綴花卉 |
 | `flower_c` | flower | 128×128 | 8,51,120,122 | 16 | 10.79 | 14.5% | 68% | 1.30% | (64,120) bottom-center (patch centre) | 點綴花卉 |
 
+### 4.1 pixel-grove 補充 15 件（2026-12-24，CC0 1.0）
+
+上游 <https://github.com/goemon-labs/pixel-grove>（**CC0 1.0**，可商用、免署名）的等角精靈，經 `tools/pixel_grove_props/build_props.py` 離線處理：裁 bbox → 調色（降飽和 0.34–0.52／亮度 0.80–0.86／冷青偏移／近黑統一 `#17212B`）→ `MEDIANCUT` ≤24 色 → 二值 alpha → 貼畫布（128×128 錨點 (64,120)、192×192 錨點 (96,184)，2x 者為最近鄰×2）→ `stone_bridge` 再沿橋軸接長為 **340×206**（錨點 (170,100)）。調色與接線細節見 `design/reference/pixel_grove_props/`、`tools/pixel_grove_props/README.md`、`design/art-asset-register.md`。
+
+**驗收口徑與原 21 件不同**：本批按 **art-bible §3.2.1**（二值 alpha／≤24 色／最外 1 px 安全邊），實測 **14/15 過**；`stone_bridge` 因 340×206 恰為 sprite bbox、四邊無 1 px 留白，由主理人**裁定為書面例外**（不重生；理由：nearest filter＋mipmaps off＋不進 tile atlas，無取樣溢色風險）。
+
+| 物件 | 類別 | 畫布 | 內容 bbox (x0,y0,x1,y1) | 色數 | 相鄰色差 | 劇變>30 | 同色相鄰率 | 孤立像素率 | 掛點 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `barrel` | barrel | 128×128 | 39,59,89,122 | 13 | 19.20 | 26.1% | 58% | 4.58% | (64,120) bottom-center (barrel base) |
+| `campfire` | campfire | 128×128 | 33,59,94,122 | 18 | 12.73 | 12.1% | 52% | 9.21% | (64,120) bottom-center (hearth base) |
+| `crate` | crate | 128×128 | 35,64,93,122 | 10 | 18.18 | 16.4% | 53% | 4.36% | (64,120) bottom-center (crate base) |
+| `glowing_mushroom` | glow_mushroom | 128×128 | 33,66,95,122 | 7 | 19.52 | 23.6% | 65% | 5.46% | (64,120) bottom-center (stem cluster foot) |
+| `gravestone` | gravestone | 128×128 | 39,62,89,122 | 6 | 9.37 | 10.9% | 78% | 1.31% | (64,120) bottom-center (headstone foot) |
+| `mossy_wall` | wall | 192×192 | 45,63,146,186 | 13 | 9.56 | 12.1% | 74% | 0.00% | (96,184) bottom-center (wall footing) |
+| `rock` | rock | 128×128 | 32,72,95,122 | 7 | 10.59 | 9.4% | 73% | 5.44% | (64,120) bottom-center (rock base) |
+| `signpost` | signpost | 128×128 | 35,62,92,122 | 11 | 11.79 | 12.5% | 66% | 1.98% | (64,120) bottom-center (post foot) |
+| `stone_arch` | arch | 192×192 | 37,45,154,186 | 10 | 6.80 | 9.0% | 87% | 0.00% | (96,184) bottom-center (arch footing) |
+| `stone_bridge` | bridge | 340×206 | 0,0,339,205 | 10 | 5.89 | 5.7% | 81% | 0.00% | (170,100) bridge centre (spans creek along +x; not ground contact) |
+| `stone_column` | column | 192×192 | 53,57,138,186 | 6 | 4.51 | 5.3% | 83% | 0.00% | (96,184) bottom-center (column plinth) |
+| `stonelantern` | lantern | 128×128 | 35,59,93,122 | 11 | 14.68 | 15.2% | 70% | 3.63% | (64,120) bottom-center (lantern base) |
+| `stump` | stump | 128×128 | 33,68,95,122 | 8 | 14.68 | 20.6% | 61% | 2.95% | (64,120) bottom-center (stump root flare) |
+| `torch` | torch | 128×128 | 44,60,84,122 | 14 | 11.21 | 7.6% | 57% | 7.67% | (64,120) bottom-center (torch foot) |
+| `well` | well | 192×192 | 35,47,156,186 | 20 | 9.16 | 12.3% | 80% | 0.00% | (96,184) bottom-center (well kerb) |
+
+指標口徑同 §3.2/§4：相鄰色差＝4 鄰域不透明對 RGB 絕對差均值；劇變＝差 >30 的對佔比；同色相鄰率＝差 0 的對佔比；孤立像素率＝無同色 4 鄰的不透明像素佔比（`manifest.json` 另有 `fill`＝不透明像素/畫布面積、`inner_*`＝剔除輪廓色 `#17212B` 後同組指標）。
+
+### 4.2 注意（2026-12-24：`objects` 由 21 → 36 後的連帶）
+
+- **`scripts/iso_terrain.gd:94` 的 `scatter_decor()` 會消費 `objects` 全表**（隨機挑一條，用 `file`／`anchor` 落位）。它**只在非森林主題分支**被呼叫（`scripts/main_arena.gd:57 _build_flat_decor()`），而 `data/themes/index.json` 目前僅 `modern_forest` enabled → **現時運行零影響**（森林走 `ForestBattlefield`，用自身 `SCATTER_OBJECTS`／`LANDMARK_PROPS`）。**⚠ 啟用任何非森林主題之前**必須先給它加過濾（`cls` 或 `size` 白名單，或另加欄位），否則會把 192×192 遺跡件與 340×206 石橋當一般裝飾隨機落在平場上。
+- **`manifest.variants` 不列新 15 件**：仍是原 7 類 × 3（`grass`／`bush`／`vine`／`mushroom`／`pillar`／`log`／`flower`）；補充 15 件各立一類、每類 1 件（`glowing_mushroom` 用獨立類 `glow_mushroom`，不併入 `mushroom`），故不進 `variants`。
+- **指標不可跨批直接比較**：補充件 `isolated` 為 0.00%–9.21%，高於原 21 件的 0.05%–3.36%（pixel-grove 原件有較多 1 px 細節亮點）。`tools/verify_map_assets.py` 的 L1 閘門（如 `isolated ≤ 5%`）是 **Doubao 包**的門檻，**不適用於**本批（本批看 §4.1 的 art-bible §3.2.1 口徑）。
+- **本 README 為手動補寫**：§0 兩列與 §4.1／§4.2 是 2026-12-24 手改；`build/write_readme.py`（不在倉庫）若被重跑會整篇覆寫、沖掉本節，重跑前先合併。補充 15 件不在 §7 的來源流程（非 Doubao、無 `build/obj3.py`）也不在 §8 的重跑範圍，重跑指令只重建原 21 件。
+
 ## 5. 焦點區 `rune_ring.png` / `spawn_marker.png`
 
 | 檔案 | 尺寸 | 色數 | 相鄰色差 | 同色相鄰率 | 孤立像素率 | 非透明佔比 | 說明 |
@@ -156,7 +191,7 @@ atlas 尺寸 = 8 + 6*64 + 5*8 = 440 ；8 + 4*32 + 3*8 = 168
 
 ## 6. 合成圖（疊放驗證）
 
-- `objects_on_tiles.png` / `scale_contact.png`（940×620，1:1）：12×12 地磚場（濕石廣場在 tile(6,5) 周圍、泥土小徑通向右角、落葉/碎石/草叢明暗斑），21 件物件全部按 manifest 掛點落位、按掛點 y 排序遮擋；`objects_on_tiles@2x.png` 為最近鄰 2× 檢視版。比例參考：草叢約 80–100 px 高、石柱 170–175 px、倒木 140–170 px 寬，對 64×32 地磚（約 2–5 倍磚高）。
+- `objects_on_tiles.png` / `scale_contact.png`（940×620，1:1）：12×12 地磚場（濕石廣場在 tile(6,5) 周圍、泥土小徑通向右角、落葉/碎石/草叢明暗斑），**原 21 件**物件全部按 manifest 掛點落位、按掛點 y 排序遮擋（**補充 15 件不在本合成圖**，見 §0 註與 §4.1）；`objects_on_tiles@2x.png` 為最近鄰 2× 檢視版。比例參考：草叢約 80–100 px 高、石柱 170–175 px、倒木 140–170 px 寬，對 64×32 地磚（約 2–5 倍磚高）。
 - `focus_overlay_composite.png`（960×640，1:1）：同一地形場，`rune_ring` 置中於濕石廣場、`spawn_marker` 置於左前方草地，另疊 6 件小物件（花、灌木、草叢、蘑菇）作比例參照；`focus_overlay_composite@2x.png` 為最近鄰 2× 檢視版。
 
 ## 7. 來源、工具與流程
@@ -181,7 +216,7 @@ dithering noise, photorealistic, vector art, cel-shaded anime, voxel, text, wate
 
 ```
 python -X utf8 build/render_tiles3.py   # 重出 24 格圖集 + seam_check，打印每格指標與 PASS/FAIL
-python -X utf8 build/render_objects.py  # 重出 21 件物件 + manifest.json
+python -X utf8 build/render_objects.py  # 重出 21 件物件 + manifest.json  ⚠ 會把 manifest 覆寫回 21 條（pixel-grove 補充 15 條會丟），見 §4.2
 python -X utf8 build/render_focus.py    # 重出 rune_ring.png / spawn_marker.png
 python -X utf8 build/render_composites.py  # 重出三張合成圖
 python -X utf8 build/write_readme.py    # 用最新實測數據重寫本 README
