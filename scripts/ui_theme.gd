@@ -5,10 +5,14 @@ extends Node
 
 const UI_DIR := "res://assets/ui/"
 const MANIFEST_PATH := "res://assets/ui/manifest.json"
-## 字體層級：首選 Fusion Pixel / Ark Pixel（OFL）；缺席時自動降級到已附授權的 Noto。
+## 字體層級：四個 key 目前全走已入庫的 Noto（OFL）。
+## 像素 UI 文字暫不啟用（上游 FusionPixel / ArkPixel 12px 產物為 .otf、啟用會與
+## docs/studio/03-accessibility-spec.md §4 I-05「像素字只 12/24/36」衝突，
+## 見 S7-11 決策記錄 ②）；hud / ui 兩層改走像素字屬 P3 再議項——
+## 屆時要先對齊 assets/fonts/ 的落盤檔名與本表兩端，再動這裡。
 const FONT_FILES := {
-	"hud": "res://assets/fonts/FusionPixel-12px-proportional.ttf",
-	"ui": "res://assets/fonts/ArkPixel-12px-proportional.ttf",
+	"hud": "res://assets/fonts/NotoSansTC-Variable.ttf",
+	"ui": "res://assets/fonts/NotoSansTC-Variable.ttf",
 	"body": "res://assets/fonts/NotoSansTC-Variable.ttf",
 	"title": "res://assets/fonts/NotoSerifTC-Variable.ttf",
 }
@@ -194,12 +198,13 @@ func centered_label(text: String, size: int, color: Color) -> Label:
 	return panel_label(text, size, color, true)
 
 
-## 取得分層字體；檔案不存在時靜默降級，保證沒有 Fusion/Ark 也能執行。
+## 取得分層字體；指定檔缺席時降級到 FONT_FALLBACK 並 push_warning（缺檔要看得見，不再靜默）。
 func font(kind: String = "ui") -> Font:
 	if _fonts.has(kind):
 		return _fonts[kind]
 	var path := String(FONT_FILES.get(kind, FONT_FALLBACK))
 	if not FileAccess.file_exists(path):
+		push_warning("[UiTheme] 字體檔缺檔：%s（kind=%s）→ 降級 %s" % [path, kind, FONT_FALLBACK])
 		path = FONT_FALLBACK
 	var loaded := load(path) as Font
 	if loaded is FontFile:
