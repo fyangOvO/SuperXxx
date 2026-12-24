@@ -354,7 +354,8 @@ total_pct(key) = Meta.bonus_pct(key)×s + run_bonus[key] + equipment_pct[key]
 2. **呼叫口徑**：`<Godot 4.7> --headless --path . res://tools/acceptance_probe.tscn --quit-after 600`（`tools/README.md:84-87`）。
 3. **可注入的命令列**：`--forest-seed=N`（`main_arena.gd:78-82`）；`--park`（`window_parker.gd:17-18`）；`--mode=passive|active|assisted`、`--max-wave=N`（`difficulty_curve_probe.gd`）。
 4. **離線稽核**：`tools/audit_project.py`（§6.3）＋ `verify_talent_data.py`（145/175/58）、`validate_talents.py` 等（`tools/README.md` 第 1 節）。
-5. **本輪實跑**：`godot.cmd --headless --path "D:/超級混亂" --quit` 退出碼 0，輸出僅啟動橫幅與退出清理告警（`WARNING: 6 ObjectDB instances were leaked at exit`、`ERROR: 3 resources still in use at exit`），無 `SCRIPT ERROR`。
+5. **Sprint-1 探針基線（2026-12-24）**：`tools/probes/` 下 12 支 headless 探針（`probe_boot` 35、`probe_forest_seed` 5、`probe_hero_anim`、`probe_enemy_sheets`、`probe_talent_panel`、`probe_perf`、`probe_draw`、`probe_forest_seed_coverage`（50 seed）、`probe_modal_gate`、`probe_flash`、`probe_reset_run_state`、`probe_hud_pointer`）＋ 公開面快照 `face_snapshot.txt`；跑法與「綠」的判定見 `tools/probes/README.md`，逐條結果見 `05-sprint-01-qa.md`。**`probe_draw` 已證 G-1**：headless 下 `Control._draw()` 被呼叫、helper 可在宿主 `_draw()` 期內呼叫 `host.draw_*`（`DRAW_CALLED · HELPER_OK`）→ ADR-005 方案 A 成立（見 `adr/ADR-005` §8 G-1）。
+6. **本輪實跑**：`godot.cmd --headless --path "D:/超級混亂" --quit` 退出碼 0，輸出僅啟動橫幅與退出清理告警（`WARNING: 6 ObjectDB instances were leaked at exit`、`ERROR: 3 resources still in use at exit`），無 `SCRIPT ERROR`。
 
 **測試缺口（ADR-005 前置）**：`talent_chart.gd`、`talent_panel.gd`、`forest_map.gd`、`hero.gd`、`enemy.gd` 這五個巨型檔中，`hero.gd`／`enemy.gd` 有專屬探針（`hero_probe`、`wolf_probe` 等），但 **`talent_chart.gd`／`talent_panel.gd` 的行為探針只覆蓋資料與開關**（`talent_probe` 測 `TalentTree`+升級；`acceptance_probe` 測面板開關），**繪製／鏡頭／點擊命中沒有獨立探針**；`forest_map.gd` 有 `terrain_probe`／`forest_smoke_probe` 覆蓋生成與通行，但**坡道連續高度、流場**只有間接覆蓋。
 
@@ -418,6 +419,7 @@ total_pct(key) = Meta.bonus_pct(key)×s + run_bonus[key] + equipment_pct[key]
 | 動態路徑 15 行 | `tools/audit_report.json` `dynamic_lines` |
 | 審計總量 64/17/1747/1101/48 | `tools/audit_report.json` |
 | 英雄 48 表尺寸 | `art-bible-v2.md` §2.1.1／§2.9；`hero.gd:11-16,479-486` |
+| G-1：headless `_draw` 可跑、helper 可呼叫 `host.draw_*` | `tools/probes/probe_draw.gd` → `DRAW_CALLED · HELPER_OK`（commit `998d95f`）；`adr/ADR-005` §8 |
 | wolf／boar 幀數實測 | `wolf_idle` 3840×768=5 幀、`wolf_hurt/death` 3072×768=4 幀、`wolf_walk` 6144×768=8 幀；boar 同構（`boar_move` 6144×768） |
 | 7 個 legacy theme id | `data/themes_combat.json` `themes[].id`、`data/scene_ambient.json` `themes[].id` |
 | `grant_fx_id` 缺 2 技能 | `theme_combat.gd:161-174` |

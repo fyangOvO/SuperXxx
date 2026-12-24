@@ -61,6 +61,8 @@ func _draw() -> void:
 **若探針否證（報 `Drawing is only allowed inside NOTIFICATION_DRAW` 或 headless 下 `_draw` 不被呼叫），採用退路方案 B**：把三個 helper 改成 `Control` 子節點（各掛一層 `CanvasItem`，各自 `_draw()` 自己的圖層，宿主只負責 `z_index` 與轉發 `queue_redraw()`）。
 **本項列為知識缺口 G-1，不臆造結論。**
 
+> **G-1 已驗（2026-12-24 · Sprint-1 `S0-12`／`tools/probes/probe_draw.gd`）**：headless（dummy renderer）下 `Control._draw()` **有被呼叫**（`_draw calls=2`），且 helper 在宿主 `_draw()` 期間呼叫 `host.draw_*` **不報錯**（`DRAW_CALLED · HELPER_OK`，helper calls=2）→ **方案 A 成立**；退路方案 B（三個 `Control` 子節點）不啟用。`S3-09` 起 `talent_chart.gd` 可按本 ADR D-2 切 4 檔，並可只對變動層 `queue_redraw()`。
+
 ### D-2 `talent_chart.gd`（1948）→ 4 檔，按「繪製圖層」而非按「函式類型」切
 
 | 新檔 | 承接 | 預估行數 | class_name |
@@ -158,7 +160,7 @@ func _draw() -> void:
 
 ## 5. 前置條件（4 項，未滿足則不開工）
 
-1. **G-1 探針先驗**：headless（dummy renderer）下 `Control._draw()` 是否被呼叫、helper 能否在宿主 `_draw()` 期間呼叫 `host.draw_*`。**這兩件事我不確定，不臆造**。驗法：寫一支 15 行探針，在 `_draw()` 內 `print("DRAW_CALLED")`，`godot --headless --path . -s` 跑一次；第二問用一個 helper 呼叫 `host.draw_rect()` 看是否報錯。
+1. **G-1 探針先驗 — ✅ 已滿足（`S0-12`，commit `998d95f`）**：`tools/probes/probe_draw.gd` headless 實跑 `DRAW_CALLED · HELPER_OK`（`_draw calls=2 · helper calls=2`，3 PASS / 0 FAIL）→ 方案 A 成立、退路方案 B 不啟用。原始問法：headless 下 `Control._draw()` 是否被呼叫、helper 能否在宿主 `_draw()` 期間呼叫 `host.draw_*`。
 2. **探針基線入庫**：步 0 的 6 支探針與 `forest_golden.json` 必須先於任何拆檔提交（沒有基線的拆分不可驗證）。
 3. **一份不受干擾的時間窗**：拆分是 9 個連續提交，中途不合併其他功能（M7／M9 一律排後，或用獨立分支）。
 4. **`ADR-004` 的 L2／L3 已落地**：`enemy.gd` 的 `MISSING_SHEETS` 計數與 `probe_enemy_sheets` 是同一個東西，別做兩次。
@@ -199,9 +201,9 @@ func _draw() -> void:
 
 | # | 缺口 | 現況 | 驗法 |
 |---|---|---|---|
-| **G-1** | headless（dummy renderer）下 `Control._draw()` 是否被呼叫；helper 能否在宿主 `_draw()` 期間呼叫 `host.draw_*` | **未驗**，本 ADR 的方案 A 建基於「可以」 | §5 前置條件 1 的 15 行探針；否證則走退路方案 B（三個 `Control` 子節點） |
+| **G-1** | headless（dummy renderer）下 `Control._draw()` 是否被呼叫；helper 能否在宿主 `_draw()` 期間呼叫 `host.draw_*` | **已驗（2026-12-24 · S0-12 · `998d95f`）**：`probe_draw` → `DRAW_CALLED · HELPER_OK`（3 PASS / 0 FAIL）→ 方案 A 成立，方案 B 不啟用 | ~~§5 前置條件 1 的探針~~（已跑，`tools/probes/probe_draw.gd`） |
 | **G-2** | `enemy_anim.gd` 合併後，`WOLF` 進 `SHEET_INFO` 的 `fw`/`base`/`world` 欄位精確值 | 狼目前只有 `WOLF_SCALE 0.20`、`WOLF_OFFSET_Y -55.0`（:34-35）常量與 `wolf_*` 路徑；換算成 `fw/base/world` 是**數值改動**，須實機比對縮放 | 步 1 必做：探針輸出合併前後狼的 `scale`／`position` 差值 < 0.5 px |
-| **G-3** | 引擎 4.7 對 `CanvasItem` 從外部呼叫 `draw_*` 的實際錯誤訊息與行為 | 依 4.x 文件推斷，未在 4.7 實測 | 同 G-1 |
+| **G-3** | 引擎 4.7 對 `CanvasItem` 從外部呼叫 `draw_*` 的實際錯誤訊息與行為 | **已驗（同 G-1）**：helper 在宿主 `_draw()` 同步期內呼叫 `host.draw_*` 成功、無錯誤訊息（`HELPER_OK`）；同步期外的呼叫行為未測（方案 A 不需要） | 同 G-1 |
 
 ---
 

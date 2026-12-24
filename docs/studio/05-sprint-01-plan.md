@@ -18,16 +18,16 @@
 |---:|---|---|---:|---|
 | — | `S0-01` `probe_boot`（35 PASS） | 探针 | 0.5 | ✅ Phase 4 |
 | — | `S0-02` `probe_forest_seed`＋`forest_golden.json`（5 PASS） | 探针 | 0.5 | ✅ Phase 4 |
-| 1 | `S0-07` 公开面快照 `face_snapshot.txt` | 探针 | 0.5 | ⬜ |
-| 2 | `S0-08` `probe_hero_anim` | 探针 | 0.5 | ⬜ |
-| 3 | `S0-09` `probe_enemy_sheets` | 探针 | 0.5 | ⬜ |
-| 4 | `S0-10` `probe_talent_panel` | 探针 | 0.5 | ⬜ |
-| 5 | `S0-11` `probe_perf` | 探针 | 0.5 | ⬜ |
-| 6 | `S0-12` `probe_draw`（G-1） | 探针 | 0.5 | ⬜ |
-| 7 | `S0-13` 50 seed 覆盖度（G-11） | 探针 | 0.25 | ⬜ |
-| 8 | `S0-06` 模态 gate 补锁（债-09 第二半 + R-UX-3） | 代码 | 0.25 | ⬜ |
-| 9 | `S0-04` E-9（dead 截可播帧数，**不改 hframes**） | 代码 | 0.25 | ⬜ |
-| 10 | `S0-05` E-10（`Fx.flash_node()` / `Fx.flash_scale`） | 代码 | 0.5 | ⬜ |
+| 1 | `S0-07` 公开面快照 `face_snapshot.txt` | 探针 | 0.5 | ✅ `0fd82bc` |
+| 2 | `S0-08` `probe_hero_anim` | 探针 | 0.5 | ✅ `8ff0d03` |
+| 3 | `S0-09` `probe_enemy_sheets` | 探针 | 0.5 | ✅ `21bca2a` |
+| 4 | `S0-10` `probe_talent_panel` | 探针 | 0.5 | ✅ `73cd0b7` |
+| 5 | `S0-11` `probe_perf` | 探针 | 0.5 | ✅ `56c75a9` |
+| 6 | `S0-12` `probe_draw`（G-1） | 探针 | 0.5 | ✅ `998d95f` |
+| 7 | `S0-13` 50 seed 覆盖度（G-11） | 探针 | 0.25 | ✅ `b86452e` |
+| 8 | `S0-06` 模态 gate 补锁（债-09 第二半 + R-UX-3） | 代码 | 0.25 | ✅ `194e60b` |
+| 9 | `S0-04` E-9（dead 截可播帧数，**不改 hframes**） | 代码 | 0.25 | ✅ `f54a7d2` |
+| 10 | `S0-05` E-10（`Fx.flash_node()` / `Fx.flash_scale`） | 代码 | 0.5 | ⏳ 工作区已改完，probe_flash 26/1 修正中 |
 | 11 | `S0-03` `main_campaign._reset_run_state()` 抽取 | 代码 | 0.5 | ⬜ |
 | 12 | `S0-14` HUD 指标守衛（`hud.is_pointer_over_ui()`，U-1） | 代码 | 0.25 | ⬜ |
 | | **合计** | | **≈ 5.0 人日** | 留 buffer 到 1 周 |
@@ -41,7 +41,7 @@
 | # | 裁定 | 结论 | 落点 |
 |---:|---|---|---|
 | R-UX-2 | 前两波金币不足最低价商品 | **A：接受 + 空状态文案引导**（不改任何数值） | `04-ux-spec.md` §6.6、`economy-shop.md`（R-UX-5 授权改 2 句措辞） |
-| R-UX-3 | L4（卡/事件/结算）期间战斗输入 | **全封**（白名单 1–4 / 空格 / = / Esc） | `04-ux-spec.md` §1.5 → `S0-06` |
+| R-UX-3 | L4（卡/事件/结算）期间战斗输入 | **全封**（白名单 6 键：`1`–`4` / 空格 / Esc；v1.1 已删去误植的 `=`，D-03） | `04-ux-spec.md` §1.5 → `S0-06` |
 | R-UX-4 | 商店单击即买 | **维持**不设二次确认 | `04-ux-spec.md` §6 |
 | R-UX-5 | `economy-shop.md` 两句模态措辞 | **授权 design-strategist 改** | 同文件 |
 | A-3 | idle 重复半幅截 4 帧 | **否决**：8 帧 md5 全同＝静帧；截帧零变化。`debt-idle-cycle` 关为「非问题」，真解 = P2 重製 4 帧呼吸 | `04-asset-spec.md` §3；工程改记债 |
