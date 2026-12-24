@@ -1,0 +1,469 @@
+{
+  "fallback_seeds": [],
+  "fields": [
+    "terrain",
+    "height",
+    "flags",
+    "zone",
+    "road_mask",
+    "blocked"
+  ],
+  "format_version": 1,
+  "generated_at": "2026-12-24T08:48:35",
+  "invalid_seeds": [],
+  "note": "50-seed coverage for ForestMap aggregate SHA-256 (G-11). Why: the 5-seed golden locks regression but cannot prove the generator does not collapse to one map.",
+  "records": [
+    {
+      "aggregate_sha256": "c7ec742e2e19ca601a597353fa4cca99d7e1aaf7f0b3758a35e8d08f31d682ce",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 20261223,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "1cd73122b7644e5fe4d46658e28dfba25fb139694967906e4e52d4b1862a0951",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "4d7e4bc88acc534d31131a2d355ebd568dfa23aa18f60b99b4343351ea78c9f8",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 7,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "1b3864b70782091c65e19f8ecb2764b670892f06eaa5b31da406178235025b14",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 42,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "3cea5f11204d25b3c519d625b1ba3ccb9a6d860a4738d195f796a67b3d5e851a",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 999,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "a9521dfcd06ffcaf34b9912fdfbc45d568e36f1c1d85334ffa1e8c13cdc1e121",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1000,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "4690103616b6458fbbd1f9579ae06dc5ffb9892118c833598f40d349da16e399",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1037,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "791a3a2be42c0eb86afbe8d6700bf9148ac4abbdeccff3d5d614376e7e295e8a",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1074,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "038d0641a1b65c8a3d02fa6915b0d2491dc84cdc2a4ff72189bd7c0026e90e92",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1111,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "b273ffd36bc6d833bb0bf4d9fb19f6c27588c3a816f5beff69d446416ef2d230",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1148,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "a15c7cb3195442537c4d2a3fb7c318478917870cb30ed9168e1fce5aae3461b0",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1185,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "b2700af9d1669e3b9e06d66cad4149b0ab470111d2c8592fb010d671c3dd6b0e",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1222,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "e4e0e15a064f8386a7e60ff36430c06ea45ce9c2385521761372ce2cdb3e1c74",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1259,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "225ef8b7c7ab2c2f15afa8aabf7b12e18bbb28da0f13979099c727947e464cdb",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1296,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "9600a425228889d7c153124fa3906f8d2edad3cf561106390eca898bd0b5e7c5",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1333,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "84e1533343d33a2ca567ec552bca0ca2eaecb8b7e72ec9e7b8d1dc073b4f9973",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1370,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "c7dba89acb158dd7dbe706b7eade4fbe4d8e9f483d24ac39c1059d94e756801f",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1407,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "c99403466f1d3b2485f171eb6781876afdce341ab89190228e39931c4e3cd820",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1444,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "e1969580193ee72132652ae72ead3abe3c05a9792363c8111dad8bfec12f89a9",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1481,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "14cb9e40d5312370b4f5be03c8585dfcc634a255138b7a7280f38e98dab3f7fc",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1518,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "0ef9fc5be99c4c773dc3296c52110283a72c397c3d62925e1327d95a77673cd7",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1555,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "cf4588b055a8e64ad6ab1cbe2af817203237a13b4e6c58fb48ea64e987dbfa49",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1592,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "e7d7ae227cc5ff1a80dc8338a2d890a7ab4d673a0fa62c2ced06d8e4505e1669",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1629,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "cd550c0959c8ed6b7e7db6742ddcb971b5d5a132cc60d66bfe4bd12416180840",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1666,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "e3076a558fd55bca3873736b9bc5745f03fee371cfb191ff4ea0614df2e3b9dc",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1703,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "0cb424b539b67bd8798c2dbe501940847985e817ff9b898cd30c819a54a85df3",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1740,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "36522c83babd8dfd772b6522d62068f54a1a110a05a269c6b38d0418ad08f9cb",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1777,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "106fd2d64ca54abe8ff48aa991b41669ef958404c6f1faccb03cea7de1b895ea",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1814,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "02bf98224e75ea17d225048f44ecb4952844732ce0c4f8c6405b0757657f6369",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1851,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "0f89a44cc772f0f47e74eaf4018a5742c6f77fe216dec43b422884641f708578",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1888,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "3c76af75f57c4474f5f7b79b9e849906c5f6a39c5d89f44f7c1ba5ad6113a83a",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1925,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "cf135e6c9ca6b52c48832ca4bf5a851bf3544a9f429658a1104a153dc224ccc4",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1962,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "92a43a45266230f12d29a6e3ff1b5ff721d4f045039b5cf569c7ab263683bc1b",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 1999,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "dd6fe03acaea476e3506f82334ed34b3bd1a222eaa1c037e71e200e9d2a121d1",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2036,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "9ddd33f3f166098281838a9cbb856a19c3e80826a43369bbdc07b82dfd030eb3",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2073,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "73eae9af73a28af0f20cc6fa18f3faeac507bff4340d517b3b7fe14e325df33a",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2110,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "a244757fe90f6cd4de12fb26731263a2d85e2519eb8e55b51ac76343cb5f6a7f",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2147,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "0167c65b1586f859d143b4a1d8c82babb2089a46811c5fd55a5ead815d1588aa",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2184,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "0d6535fbd1b2fd84dbe059511286bdaaa10dbdcf6784a437c37685d9735e5700",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2221,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "cb252c4193f06455b98ef249094f914a65c59fdeeb101f7378c542dfdc400868",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2258,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "996cbd178729f5cecb91a1aa5c2486d2e89f999bb58cf085faeba266c7557fe6",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2295,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "0c39ae56a571ce4a8a918f62d946f79215cd1e7dcbe441dea943834f7f937265",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2332,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "9961ae6fb19e6bb843ee0176e9955462d575f0b3b4dcc709d74ff4ab39860121",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2369,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "db43aed900b4545d4c4cfe459a6d7ba80b22b809c5d8e3c5ad4fbfa76d85b9fb",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2406,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "7dd073c7308c867f4861f323f7502f090103f53afad54e2bce5e994d0209a4eb",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2443,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "67fb67e632f04ceb3008def7d109c66de508c17403b86a498f51aecc8fa556d6",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2480,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "3de5ecf7fd004cb289b467dd7c79faa9b998cb95bfdfed9f4e260ace33be47db",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2517,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "74ba6391a7fc545767073952823372439f86db9d873ab89f83d92f9571cc0d4d",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2554,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "6125b081a4175bb32bbda8071c9e861ee3cf1bc4d688c6f27f6d2f9a111a5363",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2591,
+      "spawns": 8,
+      "total_bytes": 171366
+    },
+    {
+      "aggregate_sha256": "71a9aa69c52df44cb869bc3318142d1ac1c67937e035a31f4df345f69adb64f8",
+      "buildings": 19,
+      "fallback_used": false,
+      "ok": true,
+      "seed": 2628,
+      "spawns": 8,
+      "total_bytes": 171366
+    }
+  ],
+  "seed_count": 50,
+  "unique_aggregates": 50
+}
