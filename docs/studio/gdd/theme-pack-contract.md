@@ -93,16 +93,23 @@
 
 > 所有定義含穩定 `id`、所屬 `theme_id`、平衡參數、素材路徑與解鎖條件；**程式處理規則，Resource／表格提供內容**（`theme-roadmap.md` §47–59）。
 
+> **對齊（主理人 2026-12-24 §3.1 裁定，`06-sprint-02-plan.md`）**：`hero_roster` 的**單一事實源是 `data/themes/index.json` 的頂層 `"hero_roster"`**（10 對 `theme_id → hero_id` 一次寫齊，見 §4.1）。本表的 `ThemePack.hero_roster` 仍是**主題包欄位契約**——欄位名、必填、以及「一 `theme_id` 恰對 1 個 `hero_id`、禁止陣列／多英雄」的形狀**不變**，只是**值一律以頂層表為準**（主題包內的同名鏡像不得與頂層表不一致）。讀取入口為 `ThemeCatalog.hero_roster()`（返回副本，防外部改寫）與 `ThemeCatalog.hero_id_for(theme_id)`（**未知主題回落 `h0_forest_monkey`**，見 §3.3）。
+
 ### 3.3 `hero_roster` 解析公式
 
 ```text
-hero_id   = ThemePack.hero_roster.get(theme_id, "")            [字串]
+hero_id   = ThemeCatalog.hero_id_for(theme_id)                 [字串]
+            ＝ index.json 頂層 "hero_roster".get(theme_id, "h0_forest_monkey")
+               （單一事實源；10 個 theme_id 皆有值，未知 theme_id 回落 h0_forest_monkey）
 atlas_path = "res://assets/sprites/hero_%s_%s_%s.png" % [hero_id, action, DIR]
              （上限：1 個 hero_id／theme_id）
-fallback   = hero_id == "" 或檔案不存在 → "res://assets/sprites/hero_%s_%s.png" % [action, DIR]
+fallback   = hero_id 指向的檔案不存在 → "res://assets/sprites/hero_%s_%s.png" % [action, DIR]
              （僅 H0 相容別名；H1–H9 缺表時回退 H0 並記警告，不得靜默覆蓋 H0 檔案）
+             （`hero_id == ""` 分支自 `S1-01` 起不再出現：未知主題已由 `hero_id_for()` 回落 `h0_forest_monkey`）
 ```
 
+- **解析入口（`S1-01` 落地，`4087580`）**：`ThemeCatalog.hero_roster() -> Dictionary`（**合併後**的有效表：JSON 優先、缺鍵回落內建 `DEFAULT_HERO_ROSTER`；返回**副本**，防外部改寫）／`ThemeCatalog.hero_id_for(theme_id: String) -> String`（JSON → 內建表 → **未知回落 `h0_forest_monkey`**）。舊讀法 `ThemePack.hero_roster.get(theme_id, "")` 保留相容，但**不再是事實源**；JSON 與內建表逐鍵不一致時 `push_error` 並**以 JSON 為準**。
+- **與 ADR-002 D-11 的口徑變更**：原約定「`hero_id_for()` 查不到 → `""`，由呼叫端走 fallback」自 Sprint-2／`S1-01` 起改為「**由 roster 統一回落 `h0_forest_monkey`**」（`HERO_ROSTER_FALLBACK`），不再回空字串（`adr/ADR-002` D-11 對齊注）。
 - 帳號共用公式（不因英雄切換而變）：
   `最終值 = (Balance.BASE + Meta.bonus_flat × 1.1 + equipment_flat) × (1 + Meta.bonus_pct × 1.1 + Balance.run_bonus + equipment_pct)`，移速／攻速另受 `HERO_SPEED_MAX=5.2`／`HERO_FIRE_RATE_MAX=3.0` 硬上限（`scripts/balance.gd::60–73`）。
 - 池隔離規則：`通用裝備 usable_theme_ids = "all"`；`主題限定裝備 usable_theme_ids = [theme_id]`，只加入所屬主題掉落／商店池；技能／事件／塔模組同理不跨池。
@@ -168,16 +175,29 @@ fallback   = hero_id == "" 或檔案不存在 → "res://assets/sprites/hero_%s_
 {
   "format_version": 2,
   "default_theme_id": "modern_forest",
+  "hero_roster": {
+    "modern_forest": "h0_forest_monkey",
+    "modern_street": "h1_street_block_patrol",
+    "modern_corp": "h2_corp_data_reaper",
+    "ancient": "h3_ancient_halberdier",
+    "xuanhuan": "h4_xuanhuan_sect_disciple",
+    "magic": "h5_magic_arcane_magus",
+    "tech": "h6_tech_mech_tech",
+    "demon": "h7_demon_abyss_warlock",
+    "divine": "h8_divine_celestial_paladin",
+    "chaos": "h9_chaos_rift_chimera"
+  },
   "themes": [
     { "id": "modern_forest", "display_name": "現代世界 · 森林",
       "campaign_path": "res://data/themes/modern_forest/campaign.json",
       "theme_pack_path": "res://data/themes/modern_forest/theme_pack.json",
-      "hero_roster": { "modern_forest": "h0_forest_monkey" },
       "unlock_id": "default_unlock", "enabled": true }
   ]
 }
 ```
 
+- **`hero_roster` 放頂層，不掛在單條 `themes[]` 下**（主理人 2026-12-24 §3.1 裁定）：現況 `themes` 只有 1 項（`modern_forest`），若 roster 只掛在該條下，無法驗收「10 主題皆可解析」；頂層表是**單一事實源**，`ThemePack.hero_roster`（§3.2）是主題包欄位契約、值以頂層表為準。舊代碼不認識 `hero_roster`／`format_version` 不報錯（向前相容）。
+- **已落地現況（`S1-01`，`4087580`）**：`data/themes/index.json` 已升 `format_version: 2` 並寫入上述**10 對**；`themes[0]` 仍只有 `id`／`display_name`／`campaign_path`／`enabled` —— 上例的 `theme_pack_path`／`unlock_id` 屬**後續主題**欄位，`S1-01` 未加（不影響向前相容；`themes` 仍只有 1 條，10 條待各主題齊八項門檻時逐條加入）。
 - 10 個 ID 依序加入 `themes` 陣列，未齊八項者 `enabled=false`；**H0 為唯一 `default_theme_id`**。
 - 存檔：`Meta` 維持 `save_version=2`；若需持久化 `selected_theme_id`，升 v2→v3（沿用 v0/v1→v2 的自動遷移、壞檔隔離回退與彙總快取機制）；舊 `CrystalTree`（145 節點）分支相容保留，不刪。
 
@@ -236,7 +256,7 @@ fallback   = hero_id == "" 或檔案不存在 → "res://assets/sprites/hero_%s_
 ## 八、驗收清單
 
 - [ ] **T1 十界 ID 凍結**：`modern_forest`…`chaos` 10 個 `theme_id` 與 10 個 `hero_id` 寫入契約；C21 的 7 平行 ID 與 7 英雄 slug 在 `data/themes_combat.json`／`data/scene_ambient.json`／任何文件名中 0 命中。
-- [ ] **T2 `hero_roster` 落地**：`scripts/hero.gd` 解析 `hero_roster[theme_id] → hero_id`，路徑為 `hero_<hero_id>_<action>_<DIR>.png`，缺省回落 H0 別名；H1 48 表在落地前未進 `assets/sprites/`。
+- [ ] **T2 `hero_roster` 落地**：`data/themes/index.json` 頂層 `hero_roster`（10 對，單一事實源）＋ `ThemeCatalog.hero_roster()`／`hero_id_for()`（**未知主題回落 `h0_forest_monkey`**）；`scripts/hero.gd` 以 `hero_id` 拼 `hero_<hero_id>_<action>_<DIR>.png`，缺省回落 H0 別名；H1 48 表在落地前未進 `assets/sprites/`。
 - [ ] **T3 八項門檻**：`enabled=true` 前 G1–G8 逐項通過；H1 街道切片為第一個驗收對象，英雄 8 向未生成時不得啟用。
 - [ ] **T4 遷移與回退**：`index.json` 升 `format_version=2` 後舊 `ThemeCatalog` 仍可讀；v2 存檔載入不觸發壞檔隔離；`selected_theme_id` 失效時回退 `modern_forest`。
 - [ ] **T5 池隔離與帳號保留**：限定裝備／技能／事件跨主題命中率 0%；切換主題前後 `Meta` 精華／天賦點／裝備欄差異 0。

@@ -118,3 +118,27 @@
 3. **S14（見 `theme-pack-contract.md`）**：`scripts/hero.gd` 增加 `hero_roster[theme_id] → hero_id`，路徑拼 `hero_<hero_id>_<action>_<DIR>.png`，缺省回落 H0 別名 `hero_<action>_<DIR>.png`；**roster 落地前 H1 48 表禁止進 `assets/sprites/`**。ThemeCatalog 以 10 個統一 `theme_id` 遷移 `data/themes/index.json`（既有解析向前相容）；`ThemeCombat`／`SceneAmbient` 的 7 平行 ID 對齊至 10 ID 前不得設 `enabled=true`。
 
 > 三份 GDD 的「依賴與接口邊界」「驗收清單」節為工程實作與探針驗收的逐條依據。
+
+---
+
+## 六、Sprint-2 追加裁定（1 條：`U7`）
+
+> 本節是 `U1`–`U6` 之後新增的裁定，**不覆寫 §一 任何一條**。來源：**主理人 2026-12-24 夜（用戶已簽「開工 Sprint-2」）**；卡面 `04-epics-stories.md` `S7-11`、計畫 `06-sprint-02-plan.md` §2 第 4 項／§3.5。
+
+### 6.1 U7（＝`S7-11`）字體檔對齊：**不啟用像素 UI 文字、把降級寫明白**
+
+| 欄 | 內容 |
+|---|---|
+| 編號 | **U7**（裁定編號；對應 Story **`S7-11`**，Sprint-2 Wave 1 第 4 項，0.25d，engineering ＋ design） |
+| 議題 | `ui_theme.gd:10-11` 的 `FONT_FILES` 指 `FusionPixel-12px-proportional.ttf`／`ArkPixel-12px-proportional.ttf`，但 `assets/fonts/` **只有兩檔 Noto**；而 `tools/fetch_fonts.py:22-23` 落盤的是 **`.otf`** → 兩頭對不上，`UiTheme.font()` 全程靜默走 `FONT_FALLBACK`（NotoSansTC）。文件寫著像素字、跑的是 Noto |
+| 定稿 | **選項 ②：不啟用像素 UI 文字、把降級寫明白**（像素字只保留在 `pixel_label.gd` 的**位圖圖集**路徑） |
+| 否決 | **① 啟用像素字**（改抓 `.otf` 或改找 `.ttf` 發行版 ＋ 改 `FONT_FILES`）：`fs_pixel()` 會生效，但 HUD 現有 14／15／16 違反 `03-accessibility-spec.md` §4 `I-05`（**像素字只允許整數倍 12／24／36**）→ `S7-10` 的 4 處目標值須重議、全部 UI 像素字渲染改觀 → 須重錄 `probe_talent_panel` 與 `probe_face_snapshot`；**③ 分層**（`ui` 走像素字、`hud` 強制 `body`）：本波不做 |
+| 修法（本卡真正要做的） | `FONT_FILES` **不再指不存在的 `.ttf`** —— 改為指向已入庫的 `NotoSansTC-Variable.ttf`，**或** 保留現表但在 `font()` 對缺檔 `push_warning` 讓缺檔可見（**二者取一由工程定，須在提交信息註明選了哪個**）；並在註釋寫「像素 UI 文字暫不啟用（上游產物為 `.otf`，啟用會與 `I-05` 衝突，見 `S7-11`／本節 U7）」 |
+| 本期不做 | `tools/fetch_fonts.py` 的補丁（落盤用真實擴展名 `.otf` ＋ 結尾提示「同步 `FONT_FILES`」）——**屬選項 ① 的工具，非阻斷、可拖** |
+| 不變 | ① `pixel_label.gd` 的位圖圖集（`assets/ui/pixel_font_atlas.*`／`pixel_title_atlas.*`）**不受影響**、仍渲染、仍守整數倍；② `03-accessibility-spec.md` §4 `I-05` 的「像素字 12／24／36」不變（只是目前 UI 文字沒有像素字在用） |
+| 對 `S7-10` 的約束 | `S7-10` 的 4 處 HUD 字號（14／15／16 → **16**）**按 Noto 度量照走**；已量測（NotoSansTC，`Font.get_string_size`）：`_crystal_sub` 154→**176** px（容器由 `_crystal_bar` 320 決定，不擠）、「守軍 12 / 12」78→**83**、金幣 65→**69**（六位 **86** ≤ 96）、「操作說明 [F1]」82→**94**（鈕寬 168 不動、鈕高 **34 → 40**）；行高 22／23 → **24**；頂列可用 1600−48＝**1552** |
+| 驗收 | `grep -n "FusionPixel" scripts/` 與 `grep -n "ArkPixel" scripts/` **只剩註釋**（`FONT_FILES` 不再指不存在的 `.ttf`，或已改 `push_warning`）；`probe_boot` **35/0**（**autoload 仍 11，禁加第 12 個 autoload 做字體**）；`probe_face_snapshot` **2/0**，重錄**只增不改**（I-22）；`S7-10` 的 4 處 HUD 字號按 Noto 預算照走 |
+| 同口徑三處 | `03-accessibility-spec.md` **v1.2** §4 `I-05` 現況注；`02-art-bible-v2.md` **v2.3** §5.1 G-8 現況欄 ＋ §5.2 G-8 關閉標準；`04-epics-stories.md` `S7-11`（三選一表保留備查）／`S7-10` 注 ①④ |
+| 落地 | Sprint-2 Wave 1（`06-sprint-02-plan.md` §2 第 4 項）；**先於 `S7-10`**（`S7-10` 依賴本裁定） |
+
+> 記錄日期：2026-12-24 夜（Sprint-2 開卡）。本文只記「裁定是什麼、修法底線、驗收長什麼樣」；實作細節與 hash 以 `S7-11` 的提交信息為準。

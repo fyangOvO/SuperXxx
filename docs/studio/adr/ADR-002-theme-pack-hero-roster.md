@@ -72,6 +72,9 @@ func hero_id_for(theme_id: String) -> String   # 查不到 → ""（呼叫端走
 func current_hero_id() -> String          # = hero_id_for(selected_theme_id)  ← Hero 的唯一入口（D-2）
 ```
 
+> **對齊注（2026-12-24 主理人裁定；Sprint-2 `06-sprint-02-plan.md` §3.1／`S1-01` 卡面實際落地 `4087580`）**：上面 `hero_id_for` 那行的「**查不到 → `""`（呼叫端走 fallback）**」**已改由 roster 統一回落** —— 未知／空 `theme_id` 直接回 **`h0_forest_monkey`**（`const HERO_ROSTER_FALLBACK`），**不再回空字串**、不再由呼叫端各自回落；因此 `hero_id == ""` 的分支不再出現。原文保留為歷史，實作與契約（`gdd/theme-pack-contract.md` §3.3）以本注為準。
+> 其餘不變：`hero_roster()` 回**合併後的有效表**（JSON 優先）且是**副本**；JSON 與 `DEFAULT_HERO_ROSTER` 逐鍵不一致時 `push_error` **以 JSON 為準**；`current_hero_id()` 仍是 Hero 的唯一入口（D-2）。
+
 **給她的檔名確認**：`hero_h1_street_block_patrol_<action>_<DIR>.png`（action ∈ `idle/walk/attack/attack_wave/hurt/dead`，DIR ∈ 8 向，4096×576，8 幀，基線 y=518）→ **與 D-3 的模板逐字相符，可以開生成卡**。
 
 ---
