@@ -1,0 +1,33 @@
+{
+  "version": "swarm_v1_assembled",
+  "entries": [
+    {
+      "file": "swarm_move.png",
+      "action": "move",
+      "frames": 8,
+      "source": "walk_v1 seed 8002",
+      "sheet": "res://assets/sprites/swarm_move.png"
+    },
+    {
+      "file": "swarm_attack.png",
+      "action": "attack",
+      "frames": 8,
+      "source": "attack_v1 seed 8101",
+      "sheet": "res://assets/sprites/swarm_attack.png"
+    },
+    {
+      "file": "swarm_hurt.png",
+      "action": "hurt",
+      "frames": 8,
+      "source": "hurt_v1 seed 8200",
+      "sheet": "res://assets/sprites/swarm_hurt.png"
+    },
+    {
+      "file": "swarm_death.png",
+      "action": "death",
+      "frames": 8,
+      "source": "dead_v1 seed 8300",
+      "sheet": "res://assets/sprites/swarm_death.png"
+    }
+  ]
+}

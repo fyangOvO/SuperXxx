@@ -59,12 +59,17 @@ func run() -> void:
 		" scale=", sp.scale, " offset=", sp.offset, " modulate=", sp.modulate,
 		" filter=", sp.texture_filter)
 
-	# 三態表存在且尺寸 / 8 幀橫排一致
+	# 三態表存在且尺寸 / 幀數橫排一致（walk 8、attack 5、hurt 4、death 4）
+	var expected_frames := {"attack": 5, "hurt": 4, "death": 4}
 	for state in ["attack", "hurt", "death"]:
 		var tex: Texture2D = wolf.get("_wolf_%s_tex" % state) as Texture2D
 		check(tex != null, "wolf_%s.png loaded" % state)
 		if tex != null:
-			check(tex.get_width() == 6144 and tex.get_height() == 768, "wolf_%s.png 6144x768" % state)
+			var fw := int(expected_frames[state]) * 768
+			check(tex.get_width() == fw and tex.get_height() == 768,
+				"wolf_%s.png %dx768" % [state, fw])
+	check(Enemy.WOLF_ATTACK_FX == "mob_claw", "wolf attack fx = mob_claw (melee claw)")
+	check(absf(Enemy.WOLF_ATTACK_FX_SCALE - 0.55) < 0.001, "wolf attack fx scale = 0.55")
 
 	# 走動 → wolf_walk，幀推進
 	wolf._velocity = Vector2(4.0, 0.0)

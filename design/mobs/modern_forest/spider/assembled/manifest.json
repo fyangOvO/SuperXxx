@@ -1,0 +1,33 @@
+{
+  "version": "spider_v1_assembled",
+  "entries": [
+    {
+      "file": "spider_move.png",
+      "action": "move",
+      "frames": 8,
+      "source": "walk_v1 seed 9003",
+      "sheet": "res://assets/sprites/spider_move.png"
+    },
+    {
+      "file": "spider_attack.png",
+      "action": "attack",
+      "frames": 8,
+      "source": "attack_v1 seed 9103",
+      "sheet": "res://assets/sprites/spider_attack.png"
+    },
+    {
+      "file": "spider_hurt.png",
+      "action": "hurt",
+      "frames": 8,
+      "source": "hurt_v1 seed 9200",
+      "sheet": "res://assets/sprites/spider_hurt.png"
+    },
+    {
+      "file": "spider_death.png",
+      "action": "death",
+      "frames": 8,
+      "source": "dead_v1 seed 9303",
+      "sheet": "res://assets/sprites/spider_death.png"
+    }
+  ]
+}

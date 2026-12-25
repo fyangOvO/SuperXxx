@@ -1,0 +1,33 @@
+{
+  "version": "centipede_v1_assembled",
+  "entries": [
+    {
+      "file": "centipede_move.png",
+      "action": "move",
+      "frames": 8,
+      "source": "walk_v1 seed 10000",
+      "sheet": "res://assets/sprites/centipede_move.png"
+    },
+    {
+      "file": "centipede_attack.png",
+      "action": "attack",
+      "frames": 8,
+      "source": "attack_v1 seed 10102",
+      "sheet": "res://assets/sprites/centipede_attack.png"
+    },
+    {
+      "file": "centipede_hurt.png",
+      "action": "hurt",
+      "frames": 8,
+      "source": "hurt_v1 seed 10200",
+      "sheet": "res://assets/sprites/centipede_hurt.png"
+    },
+    {
+      "file": "centipede_death.png",
+      "action": "death",
+      "frames": 8,
+      "source": "dead_v1 seed 10302",
+      "sheet": "res://assets/sprites/centipede_death.png"
+    }
+  ]
+}

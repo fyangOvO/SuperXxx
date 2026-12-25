@@ -1,0 +1,429 @@
+{
+  "idle": {
+    "adjacent_mask_diff_pct": [
+      1.89,
+      1.05,
+      1.15,
+      1.78,
+      1.72,
+      0.7,
+      0.78
+    ],
+    "bbox_x": [
+      88,
+      427
+    ],
+    "bbox_y": [
+      121,
+      440
+    ],
+    "bottom_y_min": 440,
+    "bottom_y_max": 440,
+    "baseline_float_px": 0,
+    "pixel_counts": [
+      71280,
+      75408,
+      77392,
+      75392,
+      71440,
+      67712,
+      66736,
+      67856
+    ],
+    "colours": 13,
+    "adjacent_duplicate_frames": 0,
+    "per_frame_bbox": [
+      [
+        88,
+        137,
+        423,
+        440
+      ],
+      [
+        88,
+        125,
+        427,
+        440
+      ],
+      [
+        88,
+        121,
+        427,
+        440
+      ],
+      [
+        88,
+        125,
+        427,
+        440
+      ],
+      [
+        88,
+        137,
+        423,
+        440
+      ],
+      [
+        88,
+        145,
+        423,
+        440
+      ],
+      [
+        88,
+        149,
+        423,
+        440
+      ],
+      [
+        88,
+        145,
+        423,
+        440
+      ]
+    ],
+    "size": [
+      4096,
+      512
+    ],
+    "frames": 8,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "baseline_y": 440,
+    "source": "RD Flow 64 (local) / idle_v1 seed 11000 / 15-colour locked"
+  },
+  "attack": {
+    "adjacent_mask_diff_pct": [
+      12.73,
+      17.08,
+      11.96,
+      12.74,
+      11.63,
+      8.21,
+      10.99
+    ],
+    "bbox_x": [
+      56,
+      491
+    ],
+    "bbox_y": [
+      41,
+      440
+    ],
+    "bottom_y_min": 440,
+    "bottom_y_max": 440,
+    "baseline_float_px": 0,
+    "pixel_counts": [
+      85696,
+      52512,
+      97120,
+      126880,
+      95152,
+      123872,
+      104336,
+      75840
+    ],
+    "colours": 15,
+    "adjacent_duplicate_frames": 0,
+    "per_frame_bbox": [
+      [
+        80,
+        89,
+        435,
+        440
+      ],
+      [
+        116,
+        177,
+        419,
+        440
+      ],
+      [
+        72,
+        69,
+        459,
+        440
+      ],
+      [
+        56,
+        41,
+        491,
+        440
+      ],
+      [
+        72,
+        73,
+        455,
+        440
+      ],
+      [
+        56,
+        45,
+        487,
+        440
+      ],
+      [
+        68,
+        57,
+        467,
+        440
+      ],
+      [
+        88,
+        121,
+        423,
+        440
+      ]
+    ],
+    "size": [
+      4096,
+      512
+    ],
+    "frames": 8,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "baseline_y": 440,
+    "source": "RD Flow 64 (local) / attack_v1 seed 11100 / 15-colour locked"
+  },
+  "hurt": {
+    "adjacent_mask_diff_pct": [
+      7.69,
+      1.41,
+      3.87,
+      5.79,
+      4.22,
+      2.04,
+      0.21
+    ],
+    "bbox_x": [
+      88,
+      423
+    ],
+    "bbox_y": [
+      109,
+      440
+    ],
+    "bottom_y_min": 440,
+    "bottom_y_max": 440,
+    "baseline_float_px": 0,
+    "pixel_counts": [
+      65856,
+      47200,
+      49936,
+      58384,
+      72960,
+      62512,
+      67536,
+      67056
+    ],
+    "colours": 15,
+    "adjacent_duplicate_frames": 0,
+    "per_frame_bbox": [
+      [
+        88,
+        121,
+        423,
+        440
+      ],
+      [
+        88,
+        169,
+        423,
+        440
+      ],
+      [
+        88,
+        173,
+        423,
+        440
+      ],
+      [
+        88,
+        137,
+        423,
+        440
+      ],
+      [
+        88,
+        109,
+        423,
+        440
+      ],
+      [
+        88,
+        129,
+        423,
+        440
+      ],
+      [
+        88,
+        117,
+        423,
+        440
+      ],
+      [
+        88,
+        121,
+        423,
+        440
+      ]
+    ],
+    "size": [
+      4096,
+      512
+    ],
+    "frames": 8,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "baseline_y": 440,
+    "source": "RD Flow 64 (local) / hurt_v1 seed 11201 / 15-colour locked"
+  },
+  "death": {
+    "adjacent_mask_diff_pct": [
+      1.48,
+      1.61,
+      1.6,
+      7.39,
+      6.02,
+      5.67,
+      2.82
+    ],
+    "bbox_x": [
+      72,
+      435
+    ],
+    "bbox_y": [
+      169,
+      440
+    ],
+    "bottom_y_min": 440,
+    "bottom_y_max": 440,
+    "baseline_float_px": 0,
+    "pixel_counts": [
+      57600,
+      57840,
+      58672,
+      58672,
+      41232,
+      25728,
+      10960,
+      3824
+    ],
+    "colours": 14,
+    "adjacent_duplicate_frames": 0,
+    "per_frame_bbox": [
+      [
+        88,
+        169,
+        423,
+        440
+      ],
+      [
+        84,
+        177,
+        427,
+        440
+      ],
+      [
+        76,
+        185,
+        431,
+        440
+      ],
+      [
+        72,
+        189,
+        431,
+        440
+      ],
+      [
+        72,
+        193,
+        431,
+        440
+      ],
+      [
+        72,
+        197,
+        431,
+        440
+      ],
+      [
+        72,
+        201,
+        427,
+        440
+      ],
+      [
+        80,
+        209,
+        435,
+        440
+      ]
+    ],
+    "size": [
+      4096,
+      512
+    ],
+    "frames": 8,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "baseline_y": 440,
+    "source": "RD Flow 64 (local) / dead_v1 seed 11300 / 15-colour locked"
+  },
+  "attack_vs_idle_f0": {
+    "frame": "attack F3 (max gape) vs idle F0",
+    "xor_pct_of_whole_frame": 25.21,
+    "xor_pct_of_union": 50.02,
+    "iou": 0.4998
+  },
+  "existing_attack_reference": {
+    "adjacent_mask_diff_pct": [
+      4.6,
+      2.55,
+      7.98,
+      5.03,
+      4.27,
+      4.67,
+      2.84
+    ],
+    "max_diff_pct": 7.98
+  },
+  "provenance": {
+    "generator": "Retro-Diffusionrd-flow-64 generate.py (local CPU, offline pre-generation)",
+    "licence": "MODEL_LICENSE.md: outputs owned by user, commercial use permitted",
+    "palette_locked_15": [
+      "#0C101C",
+      "#24362C",
+      "#324636",
+      "#445842",
+      "#5C7050",
+      "#2C0C1A",
+      "#461022",
+      "#66162C",
+      "#8C2038",
+      "#B83048",
+      "#E05664",
+      "#E2DABE",
+      "#ECEE8C",
+      "#D898E4",
+      "#F2C8F4"
+    ],
+    "seeds": {
+      "idle": 11000,
+      "attack": 11100,
+      "hurt": 11201,
+      "death": 11300
+    },
+    "motion_field": "single continuous invertible 2D inverse-warp, baseline pinned, no per-frame recentering",
+    "assets_sprites_modified": false
+  }
+}

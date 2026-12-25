@@ -1,0 +1,896 @@
+{
+  "schema": "vine_attack_qa_report_v1",
+  "status": "ACCEPTED",
+  "verdict": "PASS",
+  "locked_palette_colours": 41,
+  "baseline_file": "D:\\超級混亂\\design\\mobs\\modern_forest\\vine\\qa_baseline.json",
+  "existing": {
+    "idle": {
+      "file": "D:\\超級混亂\\assets\\sprites\\vine_idle.png",
+      "size": [
+        4096,
+        512
+      ],
+      "frames": 8,
+      "colours": 41,
+      "palette_hex": [
+        "#0c0e1a",
+        "#0c101c",
+        "#0e1616",
+        "#101216",
+        "#121e18",
+        "#161a2a",
+        "#16221e",
+        "#1c1a1c",
+        "#1e3022",
+        "#203026",
+        "#2a2422",
+        "#2c3e2e",
+        "#2c422c",
+        "#34261c",
+        "#3a302a",
+        "#3a4e38",
+        "#3c5636",
+        "#481c3c",
+        "#4a3a28",
+        "#4c3e34",
+        "#4c6244",
+        "#506c42",
+        "#56402a",
+        "#625040",
+        "#647a54",
+        "#688452",
+        "#705a3e",
+        "#7e623e",
+        "#7e6852",
+        "#8c4888",
+        "#8ca668",
+        "#987e58",
+        "#a8c48c",
+        "#b4a082",
+        "#be70b6",
+        "#c4ac80",
+        "#e6aadc",
+        "#e8d6ac",
+        "#ec80a8",
+        "#f4d6ec",
+        "#f6c8f0"
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "alpha_binary": true,
+      "baseline_y": 440.0,
+      "baseline_drift_px": 0,
+      "baseline_stable": true,
+      "adjacent_mask_diff_pct": [
+        2.42,
+        2.53,
+        2.82,
+        2.53,
+        1.84,
+        1.07,
+        1.86
+      ],
+      "adjacent_max_pct": 2.82,
+      "adjacent_mean_pct": 2.15,
+      "unique_frames": 8,
+      "duplicate_adjacent_pairs": [],
+      "all_nonempty": true,
+      "clipped_frames": [],
+      "new_colours_vs_locked": [],
+      "new_colour_px_total": 0,
+      "new_colour_px_pct": 0.0,
+      "palette_ok": true
+    },
+    "attack": {
+      "file": "D:\\超級混亂\\assets\\sprites\\vine_attack.png",
+      "size": [
+        4096,
+        512
+      ],
+      "frames": 8,
+      "colours": 41,
+      "palette_hex": [
+        "#0c0e1a",
+        "#0c101c",
+        "#0e1616",
+        "#101216",
+        "#121e18",
+        "#161a2a",
+        "#16221e",
+        "#1c1a1c",
+        "#1e3022",
+        "#203026",
+        "#2a2422",
+        "#2c3e2e",
+        "#2c422c",
+        "#34261c",
+        "#3a302a",
+        "#3a4e38",
+        "#3c5636",
+        "#481c3c",
+        "#4a3a28",
+        "#4c3e34",
+        "#4c6244",
+        "#506c42",
+        "#56402a",
+        "#625040",
+        "#647a54",
+        "#688452",
+        "#705a3e",
+        "#7e623e",
+        "#7e6852",
+        "#8c4888",
+        "#8ca668",
+        "#987e58",
+        "#a8c48c",
+        "#b4a082",
+        "#be70b6",
+        "#c4ac80",
+        "#e6aadc",
+        "#e8d6ac",
+        "#ec80a8",
+        "#f4d6ec",
+        "#f6c8f0"
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "alpha_binary": true,
+      "baseline_y": 440.0,
+      "baseline_drift_px": 0,
+      "baseline_stable": true,
+      "adjacent_mask_diff_pct": [
+        3.45,
+        3.53,
+        8.23,
+        7.32,
+        5.07,
+        5.92,
+        3.81
+      ],
+      "adjacent_max_pct": 8.23,
+      "adjacent_mean_pct": 5.33,
+      "unique_frames": 8,
+      "duplicate_adjacent_pairs": [],
+      "all_nonempty": true,
+      "clipped_frames": [
+        3,
+        4,
+        5
+      ],
+      "new_colours_vs_locked": [],
+      "new_colour_px_total": 0,
+      "new_colour_px_pct": 0.0,
+      "palette_ok": true
+    },
+    "hurt": {
+      "file": "D:\\超級混亂\\assets\\sprites\\vine_hurt.png",
+      "size": [
+        4096,
+        512
+      ],
+      "frames": 8,
+      "colours": 41,
+      "palette_hex": [
+        "#0c0e1a",
+        "#0c101c",
+        "#0e1616",
+        "#101216",
+        "#121e18",
+        "#161a2a",
+        "#16221e",
+        "#1c1a1c",
+        "#1e3022",
+        "#203026",
+        "#2a2422",
+        "#2c3e2e",
+        "#2c422c",
+        "#34261c",
+        "#3a302a",
+        "#3a4e38",
+        "#3c5636",
+        "#481c3c",
+        "#4a3a28",
+        "#4c3e34",
+        "#4c6244",
+        "#506c42",
+        "#56402a",
+        "#625040",
+        "#647a54",
+        "#688452",
+        "#705a3e",
+        "#7e623e",
+        "#7e6852",
+        "#8c4888",
+        "#8ca668",
+        "#987e58",
+        "#a8c48c",
+        "#b4a082",
+        "#be70b6",
+        "#c4ac80",
+        "#e6aadc",
+        "#e8d6ac",
+        "#ec80a8",
+        "#f4d6ec",
+        "#f6c8f0"
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "alpha_binary": true,
+      "baseline_y": 440.0,
+      "baseline_drift_px": 0,
+      "baseline_stable": true,
+      "adjacent_mask_diff_pct": [
+        4.31,
+        2.5,
+        2.7,
+        3.09,
+        2.88,
+        2.34,
+        3.03
+      ],
+      "adjacent_max_pct": 4.31,
+      "adjacent_mean_pct": 2.98,
+      "unique_frames": 8,
+      "duplicate_adjacent_pairs": [],
+      "all_nonempty": true,
+      "clipped_frames": [],
+      "new_colours_vs_locked": [],
+      "new_colour_px_total": 0,
+      "new_colour_px_pct": 0.0,
+      "palette_ok": true
+    },
+    "death": {
+      "file": "D:\\超級混亂\\assets\\sprites\\vine_death.png",
+      "size": [
+        4096,
+        512
+      ],
+      "frames": 8,
+      "colours": 41,
+      "palette_hex": [
+        "#0c0e1a",
+        "#0c101c",
+        "#0e1616",
+        "#101216",
+        "#121e18",
+        "#161a2a",
+        "#16221e",
+        "#1c1a1c",
+        "#1e3022",
+        "#203026",
+        "#2a2422",
+        "#2c3e2e",
+        "#2c422c",
+        "#34261c",
+        "#3a302a",
+        "#3a4e38",
+        "#3c5636",
+        "#481c3c",
+        "#4a3a28",
+        "#4c3e34",
+        "#4c6244",
+        "#506c42",
+        "#56402a",
+        "#625040",
+        "#647a54",
+        "#688452",
+        "#705a3e",
+        "#7e623e",
+        "#7e6852",
+        "#8c4888",
+        "#8ca668",
+        "#987e58",
+        "#a8c48c",
+        "#b4a082",
+        "#be70b6",
+        "#c4ac80",
+        "#e6aadc",
+        "#e8d6ac",
+        "#ec80a8",
+        "#f4d6ec",
+        "#f6c8f0"
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "alpha_binary": true,
+      "baseline_y": 440.0,
+      "baseline_drift_px": 0,
+      "baseline_stable": true,
+      "adjacent_mask_diff_pct": [
+        1.23,
+        1.6,
+        1.85,
+        1.93,
+        2.05,
+        1.87,
+        0.14
+      ],
+      "adjacent_max_pct": 2.05,
+      "adjacent_mean_pct": 1.52,
+      "unique_frames": 8,
+      "duplicate_adjacent_pairs": [],
+      "all_nonempty": true,
+      "clipped_frames": [],
+      "new_colours_vs_locked": [],
+      "new_colour_px_total": 0,
+      "new_colour_px_pct": 0.0,
+      "palette_ok": true
+    }
+  },
+  "assembled_sheets_present": [
+    "idle",
+    "attack",
+    "hurt",
+    "death"
+  ],
+  "assembled": {
+    "idle": {
+      "file": "D:\\超級混亂\\design\\mobs\\modern_forest\\vine\\assembled\\vine_idle.png",
+      "size": [
+        4096,
+        512
+      ],
+      "frames": 8,
+      "colours": 14,
+      "palette_hex": [
+        "#0c101c",
+        "#0e1616",
+        "#16221e",
+        "#1c1a1c",
+        "#203026",
+        "#2c3e2e",
+        "#3a302a",
+        "#3a4e38",
+        "#4c6244",
+        "#625040",
+        "#647a54",
+        "#be70b6",
+        "#c4ac80",
+        "#e6aadc"
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "alpha_binary": true,
+      "baseline_y": 440.0,
+      "baseline_drift_px": 0,
+      "baseline_stable": true,
+      "adjacent_mask_diff_pct": [
+        4.05,
+        2.31,
+        2.12,
+        4.02,
+        3.63,
+        1.93,
+        1.72
+      ],
+      "adjacent_max_pct": 4.05,
+      "adjacent_mean_pct": 2.83,
+      "unique_frames": 8,
+      "duplicate_adjacent_pairs": [],
+      "all_nonempty": true,
+      "clipped_frames": [],
+      "new_colours_vs_locked": [],
+      "new_colour_px_total": 0,
+      "new_colour_px_pct": 0.0,
+      "palette_ok": true
+    },
+    "attack": {
+      "file": "D:\\超級混亂\\design\\mobs\\modern_forest\\vine\\assembled\\vine_attack.png",
+      "size": [
+        4096,
+        512
+      ],
+      "frames": 8,
+      "colours": 15,
+      "palette_hex": [
+        "#0c101c",
+        "#0e1616",
+        "#16221e",
+        "#1c1a1c",
+        "#203026",
+        "#2c3e2e",
+        "#3a302a",
+        "#3a4e38",
+        "#4c6244",
+        "#625040",
+        "#647a54",
+        "#be70b6",
+        "#c4ac80",
+        "#e6aadc",
+        "#f6c8f0"
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "alpha_binary": true,
+      "baseline_y": 440.0,
+      "baseline_drift_px": 0,
+      "baseline_stable": true,
+      "adjacent_mask_diff_pct": [
+        11.26,
+        14.64,
+        15.45,
+        16.32,
+        14.93,
+        11.36,
+        11.79
+      ],
+      "adjacent_max_pct": 16.32,
+      "adjacent_mean_pct": 13.68,
+      "unique_frames": 8,
+      "duplicate_adjacent_pairs": [],
+      "all_nonempty": true,
+      "clipped_frames": [],
+      "new_colours_vs_locked": [],
+      "new_colour_px_total": 0,
+      "new_colour_px_pct": 0.0,
+      "palette_ok": true
+    },
+    "hurt": {
+      "file": "D:\\超級混亂\\design\\mobs\\modern_forest\\vine\\assembled\\vine_hurt.png",
+      "size": [
+        4096,
+        512
+      ],
+      "frames": 8,
+      "colours": 14,
+      "palette_hex": [
+        "#0c101c",
+        "#0e1616",
+        "#16221e",
+        "#1c1a1c",
+        "#203026",
+        "#2c3e2e",
+        "#3a302a",
+        "#3a4e38",
+        "#4c6244",
+        "#625040",
+        "#647a54",
+        "#be70b6",
+        "#c4ac80",
+        "#e6aadc"
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "alpha_binary": true,
+      "baseline_y": 440.0,
+      "baseline_drift_px": 0,
+      "baseline_stable": true,
+      "adjacent_mask_diff_pct": [
+        8.77,
+        2.05,
+        4.64,
+        7.71,
+        5.83,
+        2.94,
+        0.38
+      ],
+      "adjacent_max_pct": 8.77,
+      "adjacent_mean_pct": 4.62,
+      "unique_frames": 8,
+      "duplicate_adjacent_pairs": [],
+      "all_nonempty": true,
+      "clipped_frames": [],
+      "new_colours_vs_locked": [],
+      "new_colour_px_total": 0,
+      "new_colour_px_pct": 0.0,
+      "palette_ok": true
+    },
+    "death": {
+      "file": "D:\\超級混亂\\design\\mobs\\modern_forest\\vine\\assembled\\vine_death.png",
+      "size": [
+        4096,
+        512
+      ],
+      "frames": 8,
+      "colours": 14,
+      "palette_hex": [
+        "#0c101c",
+        "#0e1616",
+        "#16221e",
+        "#1c1a1c",
+        "#203026",
+        "#2c3e2e",
+        "#3a302a",
+        "#3a4e38",
+        "#4c6244",
+        "#625040",
+        "#647a54",
+        "#be70b6",
+        "#c4ac80",
+        "#e6aadc"
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "alpha_binary": true,
+      "baseline_y": 440.0,
+      "baseline_drift_px": 0,
+      "baseline_stable": true,
+      "adjacent_mask_diff_pct": [
+        1.39,
+        1.75,
+        1.28,
+        5.55,
+        4.22,
+        4.08,
+        2.01
+      ],
+      "adjacent_max_pct": 5.55,
+      "adjacent_mean_pct": 2.9,
+      "unique_frames": 8,
+      "duplicate_adjacent_pairs": [],
+      "all_nonempty": true,
+      "clipped_frames": [],
+      "new_colours_vs_locked": [],
+      "new_colour_px_total": 0,
+      "new_colour_px_pct": 0.0,
+      "palette_ok": true
+    }
+  },
+  "existing_attack_amplitude": {
+    "idle_reference": "existing idle F0",
+    "idle_F0_area_px": 121649,
+    "idle_F0_centroid": {
+      "x": 244.76,
+      "y": 244.47
+    },
+    "idle_F0_bbox_area_px": 204540,
+    "idle_F0_upper_zone_area_px": 57308,
+    "frames": {
+      "F0": {
+        "centroid_displacement_px": 3.0,
+        "centroid_delta": {
+          "dx": -2.8,
+          "dy": 1.08
+        },
+        "bbox_area_change_pct": -0.88,
+        "mask_iou_vs_idle_F0": 0.9499,
+        "mask_diff_pct_vs_idle_F0": 2.38,
+        "new_silhouette_area_px": 2748,
+        "new_silhouette_area_pct_of_idle": 2.26,
+        "lost_silhouette_area_px": 3486,
+        "upper_zone_area_px": 56615,
+        "upper_zone_area_growth_pct": -1.21
+      },
+      "F2": {
+        "centroid_displacement_px": 4.19,
+        "centroid_delta": {
+          "dx": -4.1,
+          "dy": 0.84
+        },
+        "bbox_area_change_pct": -1.6,
+        "mask_iou_vs_idle_F0": 0.9225,
+        "mask_diff_pct_vs_idle_F0": 3.73,
+        "new_silhouette_area_px": 4580,
+        "new_silhouette_area_pct_of_idle": 3.76,
+        "lost_silhouette_area_px": 5197,
+        "upper_zone_area_px": 56966,
+        "upper_zone_area_growth_pct": -0.6
+      },
+      "F4": {
+        "centroid_displacement_px": 10.39,
+        "centroid_delta": {
+          "dx": 10.38,
+          "dy": -0.47
+        },
+        "bbox_area_change_pct": 9.43,
+        "mask_iou_vs_idle_F0": 0.8021,
+        "mask_diff_pct_vs_idle_F0": 10.25,
+        "new_silhouette_area_px": 14085,
+        "new_silhouette_area_pct_of_idle": 11.58,
+        "lost_silhouette_area_px": 12775,
+        "upper_zone_area_px": 57758,
+        "upper_zone_area_growth_pct": 0.79
+      }
+    },
+    "max_mask_diff_pct_vs_idle_F0": 10.25,
+    "min_mask_iou_vs_idle_F0": 0.8021,
+    "max_centroid_displacement_px": 10.39,
+    "max_bbox_area_change_pct": 9.43,
+    "max_new_silhouette_area_pct_of_idle": 11.58,
+    "max_upper_zone_area_growth_pct": 0.79,
+    "attack_adjacent_max_pct": 8.23,
+    "attack_adjacent_mean_pct": 5.33
+  },
+  "assembled_attack_amplitude": {
+    "idle_reference": "assembled idle F0",
+    "idle_F0_area_px": 57360,
+    "idle_F0_centroid": {
+      "x": 261.96,
+      "y": 283.46
+    },
+    "idle_F0_bbox_area_px": 116928,
+    "idle_F0_upper_zone_area_px": 21032,
+    "frames": {
+      "F0": {
+        "centroid_displacement_px": 26.47,
+        "centroid_delta": {
+          "dx": -25.21,
+          "dy": -8.08
+        },
+        "bbox_area_change_pct": -3.94,
+        "mask_iou_vs_idle_F0": 0.3459,
+        "mask_diff_pct_vs_idle_F0": 18.89,
+        "new_silhouette_area_px": 18352,
+        "new_silhouette_area_pct_of_idle": 31.99,
+        "lost_silhouette_area_px": 31168,
+        "upper_zone_area_px": 18996,
+        "upper_zone_area_growth_pct": -9.68
+      },
+      "F2": {
+        "centroid_displacement_px": 27.69,
+        "centroid_delta": {
+          "dx": -17.42,
+          "dy": -21.53
+        },
+        "bbox_area_change_pct": 10.17,
+        "mask_iou_vs_idle_F0": 0.3721,
+        "mask_diff_pct_vs_idle_F0": 18.9,
+        "new_silhouette_area_px": 21552,
+        "new_silhouette_area_pct_of_idle": 37.57,
+        "lost_silhouette_area_px": 28000,
+        "upper_zone_area_px": 24492,
+        "upper_zone_area_growth_pct": 16.45
+      },
+      "F4": {
+        "centroid_displacement_px": 26.87,
+        "centroid_delta": {
+          "dx": -19.49,
+          "dy": -18.5
+        },
+        "bbox_area_change_pct": 7.72,
+        "mask_iou_vs_idle_F0": 0.3638,
+        "mask_diff_pct_vs_idle_F0": 19.0,
+        "new_silhouette_area_px": 20928,
+        "new_silhouette_area_pct_of_idle": 36.49,
+        "lost_silhouette_area_px": 28880,
+        "upper_zone_area_px": 23256,
+        "upper_zone_area_growth_pct": 10.57
+      }
+    },
+    "max_mask_diff_pct_vs_idle_F0": 19.0,
+    "min_mask_iou_vs_idle_F0": 0.3459,
+    "max_centroid_displacement_px": 27.69,
+    "max_bbox_area_change_pct": 10.17,
+    "max_new_silhouette_area_pct_of_idle": 37.57,
+    "max_upper_zone_area_growth_pct": 16.45,
+    "attack_adjacent_max_pct": 16.32,
+    "attack_adjacent_mean_pct": 13.68
+  },
+  "gate": {
+    "verdict": "PASS",
+    "amplitude_multiplier": 2.567,
+    "multipliers_vs_existing": {
+      "mean_adjacent_diff": 2.567,
+      "max_adjacent_diff": 1.983,
+      "max_attack_vs_idle_diff": 1.854,
+      "max_centroid_displacement": 2.665,
+      "max_new_silhouette_area": 3.244
+    },
+    "checks": [
+      {
+        "check": "amplitude_multiplier>=1.8",
+        "ok": true,
+        "detail": "mean adjacent diff multiplier 2.567x (max 1.983x)",
+        "severity": "blocker"
+      },
+      {
+        "check": "amplitude_target_mean>=10%",
+        "ok": true,
+        "detail": "assembled mean adjacent diff 13.68% (target >=10%)",
+        "severity": "advisory"
+      },
+      {
+        "check": "amplitude_target_max>=15%",
+        "ok": true,
+        "detail": "assembled max adjacent diff 16.32% (target >=15%)",
+        "severity": "advisory"
+      },
+      {
+        "check": "attack_vs_idle_diff>=20%",
+        "ok": false,
+        "detail": "max attack vs idle F0 diff 19.0% (target >=20%)",
+        "severity": "advisory"
+      },
+      {
+        "check": "idle:sheet_spec",
+        "ok": true,
+        "detail": "size=[4096, 512] frames=8",
+        "severity": "blocker"
+      },
+      {
+        "check": "idle:alpha_binary",
+        "ok": true,
+        "detail": "alpha_values=[0, 255]",
+        "severity": "blocker"
+      },
+      {
+        "check": "idle:all_nonempty",
+        "ok": true,
+        "detail": "all 8 frames have opaque pixels",
+        "severity": "blocker"
+      },
+      {
+        "check": "idle:no_duplicate_frames",
+        "ok": true,
+        "detail": "unique_frames=8 duplicate_adjacent=[]",
+        "severity": "blocker"
+      },
+      {
+        "check": "idle:no_clipping",
+        "ok": true,
+        "detail": "clipped_frames=[]",
+        "severity": "minor"
+      },
+      {
+        "check": "idle:palette_locked",
+        "ok": true,
+        "detail": "colours=14 new_colours=0 new_px_pct=0.0%",
+        "severity": "minor"
+      },
+      {
+        "check": "idle:baseline_stable",
+        "ok": true,
+        "detail": "baseline_y=440.0 drift=0px (nominal 440)",
+        "severity": "blocker"
+      },
+      {
+        "check": "attack:sheet_spec",
+        "ok": true,
+        "detail": "size=[4096, 512] frames=8",
+        "severity": "blocker"
+      },
+      {
+        "check": "attack:alpha_binary",
+        "ok": true,
+        "detail": "alpha_values=[0, 255]",
+        "severity": "blocker"
+      },
+      {
+        "check": "attack:all_nonempty",
+        "ok": true,
+        "detail": "all 8 frames have opaque pixels",
+        "severity": "blocker"
+      },
+      {
+        "check": "attack:no_duplicate_frames",
+        "ok": true,
+        "detail": "unique_frames=8 duplicate_adjacent=[]",
+        "severity": "blocker"
+      },
+      {
+        "check": "attack:no_clipping",
+        "ok": true,
+        "detail": "clipped_frames=[]",
+        "severity": "minor"
+      },
+      {
+        "check": "attack:palette_locked",
+        "ok": true,
+        "detail": "colours=15 new_colours=0 new_px_pct=0.0%",
+        "severity": "minor"
+      },
+      {
+        "check": "attack:baseline_stable",
+        "ok": true,
+        "detail": "baseline_y=440.0 drift=0px (nominal 440)",
+        "severity": "blocker"
+      },
+      {
+        "check": "hurt:sheet_spec",
+        "ok": true,
+        "detail": "size=[4096, 512] frames=8",
+        "severity": "blocker"
+      },
+      {
+        "check": "hurt:alpha_binary",
+        "ok": true,
+        "detail": "alpha_values=[0, 255]",
+        "severity": "blocker"
+      },
+      {
+        "check": "hurt:all_nonempty",
+        "ok": true,
+        "detail": "all 8 frames have opaque pixels",
+        "severity": "blocker"
+      },
+      {
+        "check": "hurt:no_duplicate_frames",
+        "ok": true,
+        "detail": "unique_frames=8 duplicate_adjacent=[]",
+        "severity": "blocker"
+      },
+      {
+        "check": "hurt:no_clipping",
+        "ok": true,
+        "detail": "clipped_frames=[]",
+        "severity": "minor"
+      },
+      {
+        "check": "hurt:palette_locked",
+        "ok": true,
+        "detail": "colours=14 new_colours=0 new_px_pct=0.0%",
+        "severity": "minor"
+      },
+      {
+        "check": "hurt:baseline_stable",
+        "ok": true,
+        "detail": "baseline_y=440.0 drift=0px (nominal 440)",
+        "severity": "blocker"
+      },
+      {
+        "check": "death:sheet_spec",
+        "ok": true,
+        "detail": "size=[4096, 512] frames=8",
+        "severity": "blocker"
+      },
+      {
+        "check": "death:alpha_binary",
+        "ok": true,
+        "detail": "alpha_values=[0, 255]",
+        "severity": "blocker"
+      },
+      {
+        "check": "death:all_nonempty",
+        "ok": true,
+        "detail": "all 8 frames have opaque pixels",
+        "severity": "blocker"
+      },
+      {
+        "check": "death:no_duplicate_frames",
+        "ok": true,
+        "detail": "unique_frames=8 duplicate_adjacent=[]",
+        "severity": "blocker"
+      },
+      {
+        "check": "death:no_clipping",
+        "ok": true,
+        "detail": "clipped_frames=[]",
+        "severity": "minor"
+      },
+      {
+        "check": "death:palette_locked",
+        "ok": true,
+        "detail": "colours=14 new_colours=0 new_px_pct=0.0%",
+        "severity": "minor"
+      },
+      {
+        "check": "death:baseline_stable",
+        "ok": true,
+        "detail": "baseline_y=440.0 drift=0px (nominal 440)",
+        "severity": "blocker"
+      }
+    ],
+    "blocking_failures": [],
+    "minor_failures": [],
+    "gate_policy": {
+      "amplitude_multiplier_definition": "assembled attack mean(adjacent_mask_diff_pct) / existing attack mean(adjacent_mask_diff_pct)",
+      "PASS": "multiplier >= 1.8 AND no clipping AND no new colours AND no duplicate frames AND stable baseline",
+      "CONCERNS": "1.2 <= multiplier < 1.8 OR minor edge clipping (1-2 frames, <=2px) OR negligible new colours",
+      "FAIL": "multiplier < 1.2 OR structural breakage (size/frames/alpha/empty/duplicate/major clipping)",
+      "advisory_amplitude_target": {
+        "mean_adjacent_diff_pct": 10.0,
+        "max_adjacent_diff_pct": 15.0,
+        "attack_vs_idle_F0_diff_pct": 20.0,
+        "baseline_y": 440
+      },
+      "locked_palette_rule": "colours <= 15 OR opaque RGB subset of locked palette (existing 4 vine sheets)"
+    }
+  }
+}

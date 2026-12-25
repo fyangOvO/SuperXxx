@@ -1,0 +1,79 @@
+{
+  "walk": {
+    "size": [
+      6144,
+      768
+    ],
+    "frames": 8,
+    "colours": 15,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "adjacent_mask_diff_pct": [
+      2.89,
+      2.03,
+      2.03,
+      2.97,
+      3.09,
+      3.38,
+      2.3
+    ],
+    "baseline_y": 660
+  },
+  "attack": {
+    "size": [
+      3840,
+      768
+    ],
+    "frames": 5,
+    "colours": 14,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "adjacent_mask_diff_pct": [
+      5.46,
+      3.79,
+      2.28,
+      2.0
+    ],
+    "baseline_y": 660
+  },
+  "hurt": {
+    "size": [
+      3072,
+      768
+    ],
+    "frames": 4,
+    "colours": 15,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "adjacent_mask_diff_pct": [
+      2.47,
+      2.5,
+      0.95
+    ],
+    "baseline_y": 660
+  },
+  "death": {
+    "size": [
+      3072,
+      768
+    ],
+    "frames": 4,
+    "colours": 15,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "adjacent_mask_diff_pct": [
+      1.72,
+      15.53,
+      13.81
+    ],
+    "baseline_y": 660
+  }
+}

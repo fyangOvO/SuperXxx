@@ -1,0 +1,33 @@
+{
+  "version": "boar_v1_assembled",
+  "entries": [
+    {
+      "file": "boar_move.png",
+      "action": "move",
+      "frames": 8,
+      "source": "walk_v1 seed 6000",
+      "sheet": "res://assets/sprites/boar_move.png"
+    },
+    {
+      "file": "boar_attack.png",
+      "action": "attack",
+      "frames": 5,
+      "source": "attack_v1 seed 6102",
+      "sheet": "res://assets/sprites/boar_attack.png"
+    },
+    {
+      "file": "boar_hurt.png",
+      "action": "hurt",
+      "frames": 4,
+      "source": "hurt_v1 seed 6201",
+      "sheet": "res://assets/sprites/boar_hurt.png"
+    },
+    {
+      "file": "boar_death.png",
+      "action": "death",
+      "frames": 4,
+      "source": "dead_v1 seed 6300",
+      "sheet": "res://assets/sprites/boar_death.png"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+=== idle: words=176 seed=12000 ===
+palette locked: 15 colours
+loaded in 24 s: prompt reader on cpu, drawing model on cpu (float32)
+4 images in 439.0 s (prompt 70.54 s, drawing 368.47 s) -> D:\超級混亂\design\mobs\modern_forest\vine\candidates_rdflow\idle_v1
+=== attack: words=199 seed=12100 ===
+palette locked: 15 colours
+loaded in 21 s: prompt reader on cpu, drawing model on cpu (float32)
+4 images in 497.4 s (prompt 80.71 s, drawing 416.7 s) -> D:\超級混亂\design\mobs\modern_forest\vine\candidates_rdflow\attack_v1
+=== hurt: words=176 seed=12200 ===
+palette locked: 15 colours
+loaded in 22 s: prompt reader on cpu, drawing model on cpu (float32)
+4 images in 445.5 s (prompt 63.16 s, drawing 382.38 s) -> D:\超級混亂\design\mobs\modern_forest\vine\candidates_rdflow\hurt_v1
+=== dead: words=186 seed=12300 ===
+palette locked: 15 colours
+loaded in 31 s: prompt reader on cpu, drawing model on cpu (float32)
+4 images in 535.7 s (prompt 86.35 s, drawing 449.37 s) -> D:\超級混亂\design\mobs\modern_forest\vine\candidates_rdflow\dead_v1

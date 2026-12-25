@@ -28,8 +28,8 @@ const WOLF_WALK_FPS := 8.0
 const WOLF_ATTACK_FPS := 12.0
 const WOLF_HURT_FPS := 12.0
 const WOLF_DEATH_FPS := 10.0
-const WOLF_ATTACK_TIME := 8.0 / WOLF_ATTACK_FPS  ## 0.667s，完整播放 8 幀
-const WOLF_HURT_TIME := 8.0 / WOLF_HURT_FPS      ## 0.667s，完整播放 8 幀
+const WOLF_ATTACK_TIME := 8.0 / WOLF_ATTACK_FPS  ## 回退值；實際依 _wolf_attack_tex 幀數計算
+const WOLF_HURT_TIME := 8.0 / WOLF_HURT_FPS      ## 回退值；實際依 _wolf_hurt_tex 幀數計算
 const WOLF_DEATH_BUFFER := 0.15
 const WOLF_SCALE := 0.20          ## 768 幀（新 144×112 5× 像素稿）→ 約 91px 可讀身高
 const WOLF_OFFSET_Y := -55.0      ## 腳底對齊（幀高 768，基線 y=660 → 中心偏移 -276×0.20 ≈ -55）
@@ -41,6 +41,8 @@ const WOLF_ANIM_DEATH := 4
 const WOLF_ATTACK_PATH := "res://assets/sprites/wolf_attack.png"
 const WOLF_HURT_PATH := "res://assets/sprites/wolf_hurt.png"
 const WOLF_DEATH_PATH := "res://assets/sprites/wolf_death.png"
+const WOLF_ATTACK_FX := "mob_claw"  ## 近戰爪擊特效（pixelfx 庫 mob_claw，6 幀／0.375s）
+const WOLF_ATTACK_FX_SCALE := 0.55  ## 96px 原幀縮至 53px，約狼可讀高度 43%，不壓過頭部
 ## 森林敵人正式精靈表（40 張）：Manifest 對齊 spec-card-forest-enemies.md §七。
 const KIND_NAMES := ["wolf", "boar", "bison", "swarm", "spider", "centipede", "flower", "vine", "boss"]
 const SHEET_INFO := {
@@ -358,9 +360,24 @@ func _play_wolf_anim(anim: int) -> void:
 	_anim_time = 0.0
 
 
+func _wolf_fx_pos(target_world: Vector2) -> Vector2:
+	## 爪痕錨點：狼腳底螢幕正上約 48px（Iso world -1.5,-1.5）
+	## 再沿撲擊方向前推 0.4 world（約 18px），落在嘴／前爪前的胸口高度，不飄到頭上。
+	var to := target_world - world_pos
+	var forward := to.normalized() if to.length_squared() > 0.0001 else Vector2(0.707, -0.707)
+	return world_pos + forward * 0.4 + Vector2(-1.5, -1.5)
+
+
+func _wolf_tex_frames(tex: Texture2D) -> float:
+	## 狼專用表為 8/5/4/4 幀橫排，依貼圖實際比例求幀數，避免尾幀僵直。
+	if tex == null or tex.get_height() <= 0:
+		return 8.0
+	return float(tex.get_width()) / float(tex.get_height())
+
+
 func _wolf_trigger_attack() -> void:
 	if _wolf and not _dying and _wolf_attack_tex != null:
-		_attack_left = WOLF_ATTACK_TIME
+		_attack_left = _wolf_tex_frames(_wolf_attack_tex) / WOLF_ATTACK_FPS
 
 
 func _begin_wolf_death() -> void:
@@ -582,6 +599,8 @@ func _tick_hero_contact() -> void:
 		return
 	_cd = attack_interval
 	hero.take_damage(damage * 0.6)
+	if kind == WOLF:
+		_fx(WOLF_ATTACK_FX, _wolf_fx_pos(hero.world_pos), Color.WHITE, WOLF_ATTACK_FX_SCALE)
 	_wolf_trigger_attack()
 	_trigger_sheet_attack()
 
@@ -619,7 +638,7 @@ func _hit_target(target: Node2D) -> void:
 	if kind == SWARM or kind == SPIDER or kind == CENTIPEDE:
 		_fx("mob_claw_upgrade", world_pos, Color.WHITE, 1.0)
 	elif kind == WOLF:
-		_fx("mob_dagger_flurry", world_pos, Color.WHITE, 0.8)
+		_fx(WOLF_ATTACK_FX, _wolf_fx_pos(target.world_pos), Color.WHITE, WOLF_ATTACK_FX_SCALE)
 	_wolf_trigger_attack()
 	_trigger_sheet_attack()
 
@@ -854,7 +873,7 @@ func take_damage(amount: float, element_name := "") -> void:
 	hp -= final_damage
 	var has_hurt := (_wolf and _wolf_hurt_tex != null) or (_use_sheet and _sheet_states.get("hurt", null) != null)
 	if hp > 0.0 and final_damage >= 1.0 and _hurt_left <= 0.0 and has_hurt:
-		_hurt_left = 8.0 / SHEET_FPS["hurt"] if _use_sheet else WOLF_HURT_TIME
+		_hurt_left = 8.0 / SHEET_FPS["hurt"] if _use_sheet else _wolf_tex_frames(_wolf_hurt_tex) / WOLF_HURT_FPS
 		_attack_left = 0.0
 	if _fx_cd <= 0.0:
 		_fx_cd = 0.12

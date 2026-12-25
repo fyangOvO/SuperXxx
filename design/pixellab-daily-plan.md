@@ -62,7 +62,7 @@
 | # | 角色／敵人 | 類型 | 對應專案缺口 | 建議規格 | 狀態 |
 |---|---|---|---|---|---|
 | **A0** | **赤瞳戰猴／暗影猴王（Shadow Monkey King）** | **英雄（主題限定候選，用戶 2026-12-24 提供参考圖）** | 新英雄候選；造型見 `design/reference/hero_concepts/08_shadow_monkey_king.jpg` | v3 128px 8dir，3 次＋walk 1 次／方向；爆發日可用 `mode="pro", concept_image_url` 做概念轉譯 | **已入庫並接入遊戲**（ID `91079600-206e-472a-a4ce-df09cc9e82c2`；8/8 向 walk，其中 SW 為本地運動場派生臨時幀，待額度恢復換 PixelLab 原生幀；`tools/build_pixellab_hero_a0.py` 生成 6 動作×8 向，`hero.gd` `PIXELLAB_HERO_SKIN=true` 停用舊裝扮覆蓋層；舊圖備份 `assets/sprites/_backup_hero_v1/`） |
-| A1 | 守軍弓手（Forest Guard Archer） | 英雄／友軍 | `art-asset-register.md` P1 守軍職業 | v3 128px 8dir，3 次＋walk 1 次 | 待辦 |
+| A1 | 守軍弓手（Forest Guard Archer） | 英雄／友軍 | `art-asset-register.md` P1 守軍職業 | v3 128px 8dir，3 次＋walk 1 次 | **候選已生成（2026-12-25）**：ID `02458423-f0cd-4078-93c8-18894c21b211`，8 向 128px 全原畫＋`A1_walk_south`（合格候選）＋`A1_idle_south`（不合格：重繪噪點無呼吸）；路徑 `design/reference/pixellab_daily/2026-12-25_forest_guard_archer_a1/`；**待人工驗收**，精修項：弓改木質長弓且握把居中（D-05）、描邊偏純黑（近黑 12–21%）、idle 重抽；未寫入 `assets/` |
 | A2 | 守軍槍兵（Forest Guard Spearman） | 英雄／友軍 | 同上 | v3 128px 8dir，3 次＋idle 1 次 | 待辦 |
 | A3 | 森林限定英雄：藤弓遊俠（Vinebow Ranger） | 英雄 | 主題限定英雄候選 | v3 128px 8dir，3 次 | 待辦 |
 | A4 | 森林限定英雄：苔甲守衛（Mossguard Warden） | 英雄 | 主題限定英雄候選 | v3 128px 8dir，3 次 | 待辦 |

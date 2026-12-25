@@ -1,0 +1,33 @@
+{
+  "version": "vine_v1_assembled",
+  "entries": [
+    {
+      "file": "vine_idle.png",
+      "action": "idle",
+      "frames": 8,
+      "source": "RD Flow 64 (local), idle_v1 seed 12000, 15-colour locked",
+      "sheet": "res://assets/sprites/vine_idle.png"
+    },
+    {
+      "file": "vine_attack.png",
+      "action": "attack",
+      "frames": 8,
+      "source": "RD Flow 64 (local), attack_v1 seed 12102, 15-colour locked",
+      "sheet": "res://assets/sprites/vine_attack.png"
+    },
+    {
+      "file": "vine_hurt.png",
+      "action": "hurt",
+      "frames": 8,
+      "source": "RD Flow 64 (local), hurt_v1 seed 12200, 15-colour locked",
+      "sheet": "res://assets/sprites/vine_hurt.png"
+    },
+    {
+      "file": "vine_death.png",
+      "action": "death",
+      "frames": 8,
+      "source": "RD Flow 64 (local), dead_v1 seed 12300, 15-colour locked",
+      "sheet": "res://assets/sprites/vine_death.png"
+    }
+  ]
+}

@@ -40,3 +40,16 @@
 - 舊英雄 v1 與 8 槽裝扮／武器覆蓋層退役歸檔：`_archive/2026-12-24_hero_v1_retire/`（2,067 PNG / 43.20 MiB，含 `.import` 4,086 檔 / 45.12 MiB），附 `.gdignore` 與 `MANIFEST.md`；`tools/audit_project.py` 重跑、`godot --headless --quit` 匯入零錯誤。
 - 建立 `design/theme-hero-asset-plan.md`：10 主題各 1 英雄名冊（H0–H9）、統一交付規格、工具路由與額度排程、優先佇列；同步 `design/README.md`、`README.md`、`design/assets-inventory.md`、`design/art-asset-register.md`、`design/pixellab-daily-plan.md`。
 - H1 街道「街區巡防員／霓虹盾衛」概念設定圖完成：`design/heroes/modern_street/block_patrol/H1_block_patrol.png`（ImageGen 2K，單張，PASS），附 `prompt.md`、`metadata.json` 與本地 `_pixel_preview_*.png`（僅剪影參考、不入 `assets/`）。下一步待 PixelLab 或 retrodiffusion 額度恢復後轉譯為 8 向 128px 原畫。
+
+## 2026-12-25 · A1 守軍弓手（Forest Guard Archer，09:47 定時任務）
+
+- 額度（前）：`credits=$0.00`、`generations_remaining=0`、`generations_used=64/40`、`generations_today=5`、`concurrent_jobs=0 of 1`。常態日（5 <12，上限 5 次）。
+- 額度（後）：`generations_used=69`、`generations_remaining=0`、`generations_today` 欄位消失（池歸零＝0）；本輪花費 5 次（`create_character` v3 128px = 3、`animate_character` walk south = 1、idle south = 1），無超支。
+- 輪替佇列：A0 已入庫 → 取第一個待辦 **A1 守軍弓手**（3 次可負擔）。`list_characters(limit=100)` 回傳 **0 個角色**（帳號層無既有角色可對照，A0 應已清除或不在本 key 名下），無重複風險。
+- 提示詞：讀 `art-prompt-guardrails.md`＋`art-gen-defect-ledger.md`（D-08~D-16）＋`art-direction.md` 後組裝，`tools/pixellab_a1_prompt.py` 產出 **1988 字符**（≤2000）：壓縮版通用正向護欄＋NEGATIVE＋GUARD/HERO 附加禁止＋SUBJECT（苔綠兜帽斗篷、石板藍皮甲、夜幕藍褲靴、水晶冰藍／冷青陣營徽記、舊金扣具、暖棕紅圍巾、右腰箭筒、左手握木質反曲弓）。
+- 角色 ID：`02458423-f0cd-4078-93c8-18894c21b211`（`ForestGuardArcher_A1`，state group `23336eff-db01-4f95-bd5d-243eaeea5710`），create 39s 完成；動畫組 `A1_walk_south` = `5659c194-3bda-4076-95a7-ed3488e2e9af`、`A1_idle_south` = `2e924466-5d35-4c0b-b579-0ab7d372e20f`（pixminimax 各 9 幀＝1 參考＋8 動畫，168×168，僅 south）。
+- 產出：`design/reference/pixellab_daily/2026-12-25_forest_guard_archer_a1/`（`rotations/*.png` 8 向 128×128、`contact_8dir.png`、`_zoom4_check.png`、`walk_strip_south.png`、`idle_strip_south.png`、`_zoom_walk_legs.png`、`_zoom_idle_check.png`、`anim/A1_walk_south/f0..f8.png`、`anim/A1_idle_south/f0..f8.png`、`metadata.json`）；新增工具 `tools/review_pixellab_daily.py`（8 向量化）、`tools/review_pixellab_anim.py`（幀組對齊比較）。
+- 量化（8 向）：色數全部 64（＝工具上限，≤72 PASS）；真透明 RGBA 65.7%–70.2%、半透明像素 0、畫布邊緣 2px 無殘留、無角標水印；同色相鄰率 32.5%–59.2%（S 38.8／SE 32.5／SW 35.3 偏低）、孤立像素 9.9%–23.1%、近黑（≤12）占主體 11.7%–21.2%；bbox 底邊 y=117–124（7px 跨向差）、高 114–120。
+- 目視：8 向皆獨立原畫、朝向姿態各異；兜帽斗篷、冷藍鋼甲、肩部舊金／冷青圓徽、腰帶皮囊、綁腿、箭筒箭羽可讀，友軍識別清楚；S/SE/E 臉部與眼睛可辨（約 3–4 層，6 層未達，D-12 分級口徑待人工確認）。
+- 缺陷（候選待精修，**未寫入 `assets/`**）：① **弓（D-05 風險）**：畫成短小冰藍色彎刃而非木質長弓，S 向握點偏弓臂下端、SE 向半數被身軀遮、W 向似短鐮；walk 幀中弓形較清楚但顏色仍冰藍。② **描邊偏純黑（D-02/D-20 相關）**：近黑像素 12–21%，非選擇性深藍灰；色板打滿 64 色、局部單像素高光抖動。③ **idle 動畫不合格（新 D-20）**：`A1_idle_south` 9 幀目視近乎靜止（f0 與 rotation south 逐像素相同），但幀間 41.1% 主體像素改變、差異均勻分佈全身 → 全身重繪噪點／像素閃爍、無可辨呼吸動作，不建議作 idle。④ **walk 動畫合格候選**：質心對齊後改變 10.8%–59.6%、IoU 81.2%–99.9%，底邊恆 143、質心漂移 x 2.9px／y 0.3px；但步幅偏小、伴隨重繪抖動、寬度 82–87（5.7% >3%），且僅 south 1 向。
+- 下一步：A1 待人工驗收（弓改木質長弓＋握把居中、描邊轉深藍灰、idle 重抽或改靜態幀；建表時逐向對齊腳底）；2026-12-26 08:00 補 +5 後由定時任務接 **A2 守軍槍兵**（3 次＋idle 1 次）；未改動 `assets/`、Godot 場景或戰鬥數值。

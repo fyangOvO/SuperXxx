@@ -1,0 +1,12 @@
+=== attack: words=194 seed=11100 ===
+palette locked: 15 colours
+loaded in 22 s: prompt reader on cpu, drawing model on cpu (float32)
+4 images in 381.2 s (prompt 18.09 s, drawing 363.12 s) -> D:\超級混亂\design\mobs\modern_forest\flower\candidates_rdflow\attack_v1
+=== hurt: words=193 seed=11200 ===
+palette locked: 15 colours
+loaded in 23 s: prompt reader on cpu, drawing model on cpu (float32)
+4 images in 519.0 s (prompt 75.88 s, drawing 443.1 s) -> D:\超級混亂\design\mobs\modern_forest\flower\candidates_rdflow\hurt_v1
+=== dead: words=200 seed=11300 ===
+palette locked: 15 colours
+loaded in 26 s: prompt reader on cpu, drawing model on cpu (float32)
+4 images in 595.6 s (prompt 78.78 s, drawing 516.87 s) -> D:\超級混亂\design\mobs\modern_forest\flower\candidates_rdflow\dead_v1

@@ -1,0 +1,5 @@
+=== idle: words=198 seed=11000 ===
+palette locked: 15 colours
+loaded in 24 s: prompt reader on cpu, drawing model on cpu (float32)
+4 images in 523.0 s (prompt 89.49 s, drawing 433.47 s) -> D:\超級混亂\design\mobs\modern_forest\flower\candidates_rdflow\idle_v1
+=== attack: words=194 seed=11100 ===

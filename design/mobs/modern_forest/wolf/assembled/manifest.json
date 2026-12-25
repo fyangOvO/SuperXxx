@@ -1,0 +1,33 @@
+{
+  "version": "wolf_v2_assembled",
+  "entries": [
+    {
+      "file": "wolf_walk.png",
+      "action": "walk",
+      "frames": 8,
+      "source": "walk_v2 seed 5000",
+      "sheet": "res://assets/sprites/wolf_walk.png"
+    },
+    {
+      "file": "wolf_attack.png",
+      "action": "attack",
+      "frames": 5,
+      "source": "attack_v2 seed 5100",
+      "sheet": "res://assets/sprites/wolf_attack.png"
+    },
+    {
+      "file": "wolf_hurt.png",
+      "action": "hurt",
+      "frames": 4,
+      "source": "hurt_v2 seed 5202",
+      "sheet": "res://assets/sprites/wolf_hurt.png"
+    },
+    {
+      "file": "wolf_death.png",
+      "action": "death",
+      "frames": 4,
+      "source": "dead_v2 seed 5300",
+      "sheet": "res://assets/sprites/wolf_death.png"
+    }
+  ]
+}
