@@ -149,6 +149,15 @@
     "soldier_attack": ["melee/claw-swipe", "poison_acid"],
     "soldier_elite": ["melee/dagger-flurry", "poison_violet"]
    }
+  },
+  {
+   "id": "modern_street", "display_name": "現代世界 · 街道", "enabled": false,
+   "palette": "fire", "accent": "lightning_azure",
+   "hero": {"id": "h1_street_block_patrol", "name": "街區巡防員／霓虹盾衛", "implemented": false, "lines": []},
+   "slots": {
+    "mob_bolt": ["projectiles/bullet-tracer", "fire"],
+    "mob_special": ["fire/flame-pillar", "fire_ember"]
+   }
   }
  ]
 }

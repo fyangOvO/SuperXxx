@@ -38,6 +38,9 @@
 | `frost_ice` | `unit_frost_ice_mob_bolt` | `unit_frost_ice_mob_special` | ice |
 | `blood_moon` | `unit_blood_moon_mob_bolt` | `unit_blood_moon_mob_special` | blood |
 | `venom_forest` | `unit_venom_forest_mob_bolt` | `unit_venom_forest_mob_special` | poison_acid |
+| `modern_street`（1.1，2 彈道槽） | `unit_modern_street_mob_bolt` | `unit_modern_street_mob_special` | fire |
+
+> 街道 1.1 已先補齊 2 個彈道槽（`projectiles/bullet-tracer` + `fire` 琥珀曳光／`fire/flame-pillar` + `fire_ember` 燃燒瓶火柱），其餘 9 槽待 G6 全槽註冊；`data/themes_combat.json` 中 `modern_street.enabled=false`，`ThemeCombat` 未註冊槽位回空字串並保留原程序特效。
 
 命中可疊 `mob_bullet_impact`（冰白彈著）／`mob_ricochet`（雷電跳彈）；酸液／孢子／毒網類可用 `mob_spore_burst`、`mob_acid_puddle`、`mob_web_upgrade`。
 
@@ -53,6 +56,13 @@
 | `centipede` | 近戰撕咬 | `mob_claw_upgrade` | 現役 |
 | `flower` | 遠程孢子弹 | `mob_spore_burst` + `unit_modern_forest_mob_bolt` | 現役 |
 | `vine` | 近戰藤鞭 | `mob_vine_whip` | 現役 |
+
+### 街道 1.1（2 隻已入庫，詳見 `design/mobs/modern_street/street_roster.md`）
+
+| 怪物 | 攻擊類型 | 特效 ID | 狀態 |
+|---|---|---|---|
+| `barricade_bruiser`（打手） | 近戰路障重砸 | `mob_hammer_smash`（scale 0.6） | ✅ `enemy.gd` 已接入 |
+| `rooftop_thrower`（槍手） | 遠程投擲／射擊 | `mob_spore_burst` 起手 + `unit_modern_street_mob_bolt`（`ThemeCombat` 自動帶入） | ✅ 彈道槽已註冊；待 `enemy.gd` 指定街道起手特效 |
 
 ## 五、新小怪交付檢查清單
 

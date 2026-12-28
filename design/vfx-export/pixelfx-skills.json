@@ -1,917 +1,19 @@
 [
  {
-  "id": "amb_modern_forest_sky",
-  "name": "現代世界 · 森林·全屏天候",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "weather/falling-leaves",
-  "palette": "wind",
-  "frame_size": [
-   320,
-   180
-  ],
-  "frame_count": 20,
-  "source_frame_start": 40,
-  "fps": 8,
-  "pivot": [
-   160,
-   170
-  ],
-  "anchor": [
-   0.5,
-   0.9444
-  ],
-  "bytes": 146959,
-  "theme": "modern_forest",
-  "slot": "sky",
-  "slot_kind": "fullscreen",
-  "layer": "sky",
-  "blend": "add"
- },
- {
-  "id": "amb_modern_forest_landmark",
-  "name": "現代世界 · 森林·场景地标",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "fire/campfire",
-  "palette": "fire",
-  "frame_size": [
-   128,
-   128
-  ],
-  "frame_count": 16,
-  "source_frame_start": 31,
-  "fps": 16,
-  "pivot": [
-   64,
-   112
-  ],
-  "anchor": [
-   0.5,
-   0.875
-  ],
-  "bytes": 180752,
-  "theme": "modern_forest",
-  "slot": "landmark",
-  "slot_kind": "prop",
-  "layer": "focus",
-  "blend": "normal"
- },
- {
-  "id": "amb_modern_forest_portal",
-  "name": "現代世界 · 森林·出生/传送门",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "spawn/spawn-portal",
-  "palette": "poison",
-  "frame_size": [
-   208,
-   150
-  ],
-  "frame_count": 16,
-  "source_frame_start": 9,
-  "fps": 16,
-  "pivot": [
-   104,
-   122
-  ],
-  "anchor": [
-   0.5,
-   0.8133
-  ],
-  "bytes": 240241,
-  "theme": "modern_forest",
-  "slot": "portal",
-  "slot_kind": "prop",
-  "layer": "focus",
-  "blend": "normal"
- },
- {
-  "id": "amb_modern_forest_rune",
-  "name": "現代世界 · 森林·符文圈",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "arcane/rune-circle",
-  "palette": "poison",
-  "frame_size": [
-   136,
-   100
-  ],
-  "frame_count": 16,
-  "source_frame_start": 20,
-  "fps": 12,
-  "pivot": [
-   68,
-   80
-  ],
-  "anchor": [
-   0.5,
-   0.8
-  ],
-  "bytes": 181503,
-  "theme": "modern_forest",
-  "slot": "rune",
-  "slot_kind": "ground",
-  "layer": "ground",
-  "blend": "normal"
- },
- {
-  "id": "amb_modern_forest_ground",
-  "name": "現代世界 · 森林·地面氛围",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "water/rain-splash",
-  "palette": "water_tide",
-  "frame_size": [
-   176,
-   80
-  ],
-  "frame_count": 16,
-  "source_frame_start": 1,
-  "fps": 12,
-  "pivot": [
-   88,
-   50
-  ],
-  "anchor": [
-   0.5,
-   0.625
-  ],
-  "bytes": 107959,
-  "theme": "modern_forest",
-  "slot": "ground",
-  "slot_kind": "ground",
-  "layer": "ground",
-  "blend": "normal"
- },
- {
-  "id": "amb_ember_candle_sky",
-  "name": "焰燭騎團·全屏天候",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "weather/god-rays",
-  "palette": "fire_ember",
-  "frame_size": [
-   320,
-   180
-  ],
-  "frame_count": 20,
-  "source_frame_start": 27,
-  "fps": 8,
-  "pivot": [
-   160,
-   170
-  ],
-  "anchor": [
-   0.5,
-   0.9444
-  ],
-  "bytes": 859207,
-  "theme": "ember_candle",
-  "slot": "sky",
-  "slot_kind": "fullscreen",
-  "layer": "sky",
-  "blend": "add"
- },
- {
-  "id": "amb_ember_candle_landmark",
-  "name": "焰燭騎團·场景地标",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "fire/brazier",
-  "palette": "fire",
-  "frame_size": [
-   112,
-   148
-  ],
-  "frame_count": 16,
-  "source_frame_start": 0,
-  "fps": 16,
-  "pivot": [
-   56,
-   136
-  ],
-  "anchor": [
-   0.5,
-   0.9189
-  ],
-  "bytes": 217782,
-  "theme": "ember_candle",
-  "slot": "landmark",
-  "slot_kind": "prop",
-  "layer": "focus",
-  "blend": "normal"
- },
- {
-  "id": "amb_ember_candle_portal",
-  "name": "焰燭騎團·出生/传送门",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "spawn/spawn-portal",
-  "palette": "fire_ember",
-  "frame_size": [
-   208,
-   150
-  ],
-  "frame_count": 16,
-  "source_frame_start": 9,
-  "fps": 16,
-  "pivot": [
-   104,
-   122
-  ],
-  "anchor": [
-   0.5,
-   0.8133
-  ],
-  "bytes": 241682,
-  "theme": "ember_candle",
-  "slot": "portal",
-  "slot_kind": "prop",
-  "layer": "focus",
-  "blend": "normal"
- },
- {
-  "id": "amb_ember_candle_rune",
-  "name": "焰燭騎團·符文圈",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "arcane/rune-circle",
-  "palette": "fire",
-  "frame_size": [
-   136,
-   100
-  ],
-  "frame_count": 16,
-  "source_frame_start": 20,
-  "fps": 12,
-  "pivot": [
-   68,
-   80
-  ],
-  "anchor": [
-   0.5,
-   0.8
-  ],
-  "bytes": 190429,
-  "theme": "ember_candle",
-  "slot": "rune",
-  "slot_kind": "ground",
-  "layer": "ground",
-  "blend": "normal"
- },
- {
-  "id": "amb_ember_candle_ground",
-  "name": "焰燭騎團·地面氛围",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "fire/campfire",
-  "palette": "fire_ember",
-  "frame_size": [
-   128,
-   128
-  ],
-  "frame_count": 16,
-  "source_frame_start": 18,
-  "fps": 12,
-  "pivot": [
-   64,
-   112
-  ],
-  "anchor": [
-   0.5,
-   0.875
-  ],
-  "bytes": 177127,
-  "theme": "ember_candle",
-  "slot": "ground",
-  "slot_kind": "ground",
-  "layer": "ground",
-  "blend": "normal"
- },
- {
-  "id": "amb_void_cult_sky",
-  "name": "虛空教團·全屏天候",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "weather/aurora",
-  "palette": "shadow_void",
-  "frame_size": [
-   320,
-   180
-  ],
-  "frame_count": 20,
-  "source_frame_start": 42,
-  "fps": 8,
-  "pivot": [
-   160,
-   180
-  ],
-  "anchor": [
-   0.5,
-   1
-  ],
-  "bytes": 1196644,
-  "theme": "void_cult",
-  "slot": "sky",
-  "slot_kind": "fullscreen",
-  "layer": "sky",
-  "blend": "add"
- },
- {
-  "id": "amb_void_cult_landmark",
-  "name": "虛空教團·场景地标",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "shadow/shadow-flames",
-  "palette": "shadow_abyss",
-  "frame_size": [
-   104,
-   112
-  ],
-  "frame_count": 16,
-  "source_frame_start": 0,
-  "fps": 16,
-  "pivot": [
-   52,
-   102
-  ],
-  "anchor": [
-   0.5,
-   0.9107
-  ],
-  "bytes": 110721,
-  "theme": "void_cult",
-  "slot": "landmark",
-  "slot_kind": "prop",
-  "layer": "focus",
-  "blend": "normal"
- },
- {
-  "id": "amb_void_cult_portal",
-  "name": "虛空教團·出生/传送门",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "arcane/portal",
-  "palette": "shadow_void",
-  "frame_size": [
-   152,
-   116
-  ],
-  "frame_count": 16,
-  "source_frame_start": 16,
-  "fps": 16,
-  "pivot": [
-   76,
-   106
-  ],
-  "anchor": [
-   0.5,
-   0.9138
-  ],
-  "bytes": 214435,
-  "theme": "void_cult",
-  "slot": "portal",
-  "slot_kind": "prop",
-  "layer": "focus",
-  "blend": "normal"
- },
- {
-  "id": "amb_void_cult_rune",
-  "name": "虛空教團·符文圈",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "shadow/hex-sigil",
-  "palette": "shadow",
-  "frame_size": [
-   168,
-   128
-  ],
-  "frame_count": 16,
-  "source_frame_start": 24,
-  "fps": 12,
-  "pivot": [
-   84,
-   112
-  ],
-  "anchor": [
-   0.5,
-   0.875
-  ],
-  "bytes": 111697,
-  "theme": "void_cult",
-  "slot": "rune",
-  "slot_kind": "ground",
-  "layer": "ground",
-  "blend": "normal"
- },
- {
-  "id": "amb_void_cult_ground",
-  "name": "虛空教團·地面氛围",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "nature/poison-cloud",
-  "palette": "shadow_abyss",
-  "frame_size": [
-   256,
-   100
-  ],
-  "frame_count": 16,
-  "source_frame_start": 0,
-  "fps": 12,
-  "pivot": [
-   128,
-   86
-  ],
-  "anchor": [
-   0.5,
-   0.86
-  ],
-  "bytes": 216392,
-  "theme": "void_cult",
-  "slot": "ground",
-  "slot_kind": "ground",
-  "layer": "ground",
-  "blend": "normal"
- },
- {
-  "id": "amb_sunfire_host_sky",
-  "name": "日輪血金·全屏天候",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "weather/god-rays",
-  "palette": "holy_radiant",
-  "frame_size": [
-   320,
-   180
-  ],
-  "frame_count": 20,
-  "source_frame_start": 27,
-  "fps": 8,
-  "pivot": [
-   160,
-   170
-  ],
-  "anchor": [
-   0.5,
-   0.9444
-  ],
-  "bytes": 872059,
-  "theme": "sunfire_host",
-  "slot": "sky",
-  "slot_kind": "fullscreen",
-  "layer": "sky",
-  "blend": "add"
- },
- {
-  "id": "amb_sunfire_host_landmark",
-  "name": "日輪血金·场景地标",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "holy/sunburst",
-  "palette": "holy_radiant",
-  "frame_size": [
-   128,
-   128
-  ],
-  "frame_count": 16,
-  "source_frame_start": 4,
-  "fps": 16,
-  "pivot": [
-   64,
-   64
-  ],
-  "anchor": [
-   0.5,
-   0.5
-  ],
-  "bytes": 148843,
-  "theme": "sunfire_host",
-  "slot": "landmark",
-  "slot_kind": "prop",
-  "layer": "focus",
-  "blend": "normal"
- },
- {
-  "id": "amb_sunfire_host_portal",
-  "name": "日輪血金·出生/传送门",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "holy/holy-pillar",
-  "palette": "holy",
-  "frame_size": [
-   192,
-   232
-  ],
-  "frame_count": 16,
-  "source_frame_start": 3,
-  "fps": 16,
-  "pivot": [
-   96,
-   204
-  ],
-  "anchor": [
-   0.5,
-   0.8793
-  ],
-  "bytes": 259759,
-  "theme": "sunfire_host",
-  "slot": "portal",
-  "slot_kind": "prop",
-  "layer": "focus",
-  "blend": "normal"
- },
- {
-  "id": "amb_sunfire_host_rune",
-  "name": "日輪血金·符文圈",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "arcane/rune-circle",
-  "palette": "holy",
-  "frame_size": [
-   136,
-   100
-  ],
-  "frame_count": 16,
-  "source_frame_start": 20,
-  "fps": 12,
-  "pivot": [
-   68,
-   80
-  ],
-  "anchor": [
-   0.5,
-   0.8
-  ],
-  "bytes": 190074,
-  "theme": "sunfire_host",
-  "slot": "rune",
-  "slot_kind": "ground",
-  "layer": "ground",
-  "blend": "normal"
- },
- {
-  "id": "amb_sunfire_host_ground",
-  "name": "日輪血金·地面氛围",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "holy/heal-aoe",
-  "palette": "holy_radiant",
-  "frame_size": [
-   256,
-   136
-  ],
-  "frame_count": 16,
-  "source_frame_start": 1,
-  "fps": 12,
-  "pivot": [
-   128,
-   104
-  ],
-  "anchor": [
-   0.5,
-   0.7647
-  ],
-  "bytes": 213472,
-  "theme": "sunfire_host",
-  "slot": "ground",
-  "slot_kind": "ground",
-  "layer": "ground",
-  "blend": "normal"
- },
- {
-  "id": "amb_frost_ice_sky",
-  "name": "霜寒冰原·全屏天候",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "weather/blizzard",
-  "palette": "ice_glacial",
-  "frame_size": [
-   320,
-   180
-  ],
-  "frame_count": 20,
-  "source_frame_start": 28,
-  "fps": 8,
-  "pivot": [
-   160,
-   170
-  ],
-  "anchor": [
-   0.5,
-   0.9444
-  ],
-  "bytes": 459740,
-  "theme": "frost_ice",
-  "slot": "sky",
-  "slot_kind": "fullscreen",
-  "layer": "sky",
-  "blend": "add"
- },
- {
-  "id": "amb_frost_ice_landmark",
-  "name": "霜寒冰原·场景地标",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "ice/frost-nova",
-  "palette": "ice",
-  "frame_size": [
-   288,
-   192
-  ],
-  "frame_count": 16,
-  "source_frame_start": 0,
-  "fps": 16,
-  "pivot": [
-   144,
-   150
-  ],
-  "anchor": [
-   0.5,
-   0.7813
-  ],
-  "bytes": 183438,
-  "theme": "frost_ice",
-  "slot": "landmark",
-  "slot_kind": "prop",
-  "layer": "focus",
-  "blend": "normal"
- },
- {
-  "id": "amb_frost_ice_portal",
-  "name": "霜寒冰原·出生/传送门",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "spawn/spawn-portal",
-  "palette": "ice_glacial",
-  "frame_size": [
-   208,
-   150
-  ],
-  "frame_count": 16,
-  "source_frame_start": 9,
-  "fps": 16,
-  "pivot": [
-   104,
-   122
-  ],
-  "anchor": [
-   0.5,
-   0.8133
-  ],
-  "bytes": 223520,
-  "theme": "frost_ice",
-  "slot": "portal",
-  "slot_kind": "prop",
-  "layer": "focus",
-  "blend": "normal"
- },
- {
-  "id": "amb_frost_ice_rune",
-  "name": "霜寒冰原·符文圈",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "arcane/rune-circle",
-  "palette": "ice",
-  "frame_size": [
-   136,
-   100
-  ],
-  "frame_count": 16,
-  "source_frame_start": 20,
-  "fps": 12,
-  "pivot": [
-   68,
-   80
-  ],
-  "anchor": [
-   0.5,
-   0.8
-  ],
-  "bytes": 186753,
-  "theme": "frost_ice",
-  "slot": "rune",
-  "slot_kind": "ground",
-  "layer": "ground",
-  "blend": "normal"
- },
- {
-  "id": "amb_frost_ice_ground",
-  "name": "霜寒冰原·地面氛围",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "ice/snowflake-burst",
-  "palette": "ice_frost",
-  "frame_size": [
-   140,
-   120
-  ],
-  "frame_count": 16,
-  "source_frame_start": 0,
-  "fps": 12,
-  "pivot": [
-   70,
-   106
-  ],
-  "anchor": [
-   0.5,
-   0.8833
-  ],
-  "bytes": 123435,
-  "theme": "frost_ice",
-  "slot": "ground",
-  "slot_kind": "ground",
-  "layer": "ground",
-  "blend": "normal"
- },
- {
-  "id": "amb_blood_moon_sky",
-  "name": "血月緋紅·全屏天候",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "weather/storm",
-  "palette": "blood",
-  "frame_size": [
-   320,
-   180
-  ],
-  "frame_count": 20,
-  "source_frame_start": 14,
-  "fps": 8,
-  "pivot": [
-   160,
-   170
-  ],
-  "anchor": [
-   0.5,
-   0.9444
-  ],
-  "bytes": 684529,
-  "theme": "blood_moon",
-  "slot": "sky",
-  "slot_kind": "fullscreen",
-  "layer": "sky",
-  "blend": "add"
- },
- {
-  "id": "amb_blood_moon_landmark",
-  "name": "血月緋紅·场景地标",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "shadow/eclipse",
-  "palette": "blood",
-  "frame_size": [
-   160,
-   144
-  ],
-  "frame_count": 16,
-  "source_frame_start": 0,
-  "fps": 16,
-  "pivot": [
-   80,
-   72
-  ],
-  "anchor": [
-   0.5,
-   0.5
-  ],
-  "bytes": 182724,
-  "theme": "blood_moon",
-  "slot": "landmark",
-  "slot_kind": "prop",
-  "layer": "focus",
-  "blend": "normal"
- },
- {
-  "id": "amb_blood_moon_portal",
-  "name": "血月緋紅·出生/传送门",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "spawn/spawn-portal",
-  "palette": "blood",
-  "frame_size": [
-   208,
-   150
-  ],
-  "frame_count": 16,
-  "source_frame_start": 9,
-  "fps": 16,
-  "pivot": [
-   104,
-   122
-  ],
-  "anchor": [
-   0.5,
-   0.8133
-  ],
-  "bytes": 243725,
-  "theme": "blood_moon",
-  "slot": "portal",
-  "slot_kind": "prop",
-  "layer": "focus",
-  "blend": "normal"
- },
- {
-  "id": "amb_blood_moon_rune",
-  "name": "血月緋紅·符文圈",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "shadow/hex-sigil",
-  "palette": "blood",
-  "frame_size": [
-   168,
-   128
-  ],
-  "frame_count": 16,
-  "source_frame_start": 24,
-  "fps": 12,
-  "pivot": [
-   84,
-   112
-  ],
-  "anchor": [
-   0.5,
-   0.875
-  ],
-  "bytes": 114249,
-  "theme": "blood_moon",
-  "slot": "rune",
-  "slot_kind": "ground",
-  "layer": "ground",
-  "blend": "normal"
- },
- {
-  "id": "amb_blood_moon_ground",
-  "name": "血月緋紅·地面氛围",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "shadow/shadow-flames",
-  "palette": "blood",
-  "frame_size": [
-   104,
-   112
-  ],
-  "frame_count": 16,
-  "source_frame_start": 0,
-  "fps": 12,
-  "pivot": [
-   52,
-   102
-  ],
-  "anchor": [
-   0.5,
-   0.9107
-  ],
-  "bytes": 119353,
-  "theme": "blood_moon",
-  "slot": "ground",
-  "slot_kind": "ground",
-  "layer": "ground",
-  "blend": "normal"
- },
- {
-  "id": "amb_venom_forest_sky",
-  "name": "毒林秘境·全屏天候",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "weather/fireflies",
-  "palette": "poison",
-  "frame_size": [
-   320,
-   180
-  ],
-  "frame_count": 20,
-  "source_frame_start": 0,
-  "fps": 8,
-  "pivot": [
-   160,
-   170
-  ],
-  "anchor": [
-   0.5,
-   0.9444
-  ],
-  "bytes": 181897,
-  "theme": "venom_forest",
-  "slot": "sky",
-  "slot_kind": "fullscreen",
-  "layer": "sky",
-  "blend": "add"
- },
- {
-  "id": "amb_venom_forest_landmark",
-  "name": "毒林秘境·场景地标",
-  "group": "ambient",
-  "owner": "scene",
+  "id": "unit_modern_forest_mob_bolt",
+  "name": "現代世界 · 森林·普通怪物弹道",
+  "group": "theme_units",
+  "owner": "mob",
+  "element": "poison",
   "source": "nature/spore-burst",
-  "palette": "poison_acid",
+  "palette": "poison",
   "frame_size": [
    212,
    132
   ],
-  "frame_count": 16,
-  "source_frame_start": 19,
-  "fps": 16,
+  "frame_count": 6,
+  "source_frame_start": 38,
+  "fps": 24,
   "pivot": [
    106,
    118
@@ -920,55 +22,109 @@
    0.5,
    0.8939
   ],
-  "bytes": 202178,
-  "theme": "venom_forest",
-  "slot": "landmark",
-  "slot_kind": "prop",
-  "layer": "focus",
-  "blend": "normal"
+  "bytes": 76446,
+  "theme": "modern_forest",
+  "slot": "mob_bolt",
+  "slot_kind": "projectile"
  },
  {
-  "id": "amb_venom_forest_portal",
-  "name": "毒林秘境·出生/传送门",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "spawn/spawn-portal",
-  "palette": "poison_acid",
+  "id": "unit_modern_forest_mob_special",
+  "name": "現代世界 · 森林·怪物特殊攻击弹道",
+  "group": "theme_units",
+  "owner": "mob",
+  "element": "poison",
+  "source": "nature/root-snare",
+  "palette": "poison",
   "frame_size": [
-   208,
-   150
+   128,
+   96
   ],
-  "frame_count": 16,
-  "source_frame_start": 9,
-  "fps": 16,
+  "frame_count": 8,
+  "source_frame_start": 43,
+  "fps": 24,
   "pivot": [
-   104,
-   122
+   64,
+   78
   ],
   "anchor": [
    0.5,
-   0.8133
+   0.8125
   ],
-  "bytes": 242567,
-  "theme": "venom_forest",
-  "slot": "portal",
-  "slot_kind": "prop",
-  "layer": "focus",
-  "blend": "normal"
+  "bytes": 24821,
+  "theme": "modern_forest",
+  "slot": "mob_special",
+  "slot_kind": "projectile"
  },
  {
-  "id": "amb_venom_forest_rune",
-  "name": "毒林秘境·符文圈",
-  "group": "ambient",
-  "owner": "scene",
+  "id": "unit_modern_forest_boss_bolt",
+  "name": "現代世界 · 森林·Boss 技能弹道",
+  "group": "theme_units",
+  "owner": "boss",
+  "element": "poison",
+  "source": "nature/tornado",
+  "palette": "wind",
+  "frame_size": [
+   196,
+   168
+  ],
+  "frame_count": 8,
+  "source_frame_start": 26,
+  "fps": 24,
+  "pivot": [
+   98,
+   152
+  ],
+  "anchor": [
+   0.5,
+   0.9048
+  ],
+  "bytes": 131809,
+  "theme": "modern_forest",
+  "slot": "boss_bolt",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_modern_forest_boss_nova",
+  "name": "現代世界 · 森林·Boss 大招范围",
+  "group": "theme_units",
+  "owner": "boss",
+  "element": "poison",
+  "source": "nature/quake",
+  "palette": "earth",
+  "frame_size": [
+   288,
+   104
+  ],
+  "frame_count": 8,
+  "source_frame_start": 20,
+  "fps": 24,
+  "pivot": [
+   144,
+   88
+  ],
+  "anchor": [
+   0.5,
+   0.8462
+  ],
+  "bytes": 99171,
+  "theme": "modern_forest",
+  "slot": "boss_nova",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_modern_forest_crystal_aura",
+  "name": "現代世界 · 森林·水晶光环",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "poison",
   "source": "arcane/rune-circle",
   "palette": "poison",
   "frame_size": [
    136,
    100
   ],
-  "frame_count": 16,
-  "source_frame_start": 20,
+  "frame_count": 8,
+  "source_frame_start": 24,
   "fps": 12,
   "pivot": [
    68,
@@ -978,27 +134,1818 @@
    0.5,
    0.8
   ],
-  "bytes": 181503,
-  "theme": "venom_forest",
-  "slot": "rune",
-  "slot_kind": "ground",
-  "layer": "ground",
-  "blend": "normal"
+  "bytes": 96386,
+  "theme": "modern_forest",
+  "slot": "crystal_aura",
+  "slot_kind": "aura"
  },
  {
-  "id": "amb_venom_forest_ground",
-  "name": "毒林秘境·地面氛围",
-  "group": "ambient",
-  "owner": "scene",
-  "source": "nature/toxic-puddle",
+  "id": "unit_modern_forest_crystal_attack",
+  "name": "現代世界 · 森林·水晶自动攻击",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "poison",
+  "source": "arcane/arcane-beam",
+  "palette": "wind",
+  "frame_size": [
+   264,
+   100
+  ],
+  "frame_count": 6,
+  "source_frame_start": 4,
+  "fps": 24,
+  "pivot": [
+   26,
+   84
+  ],
+  "anchor": [
+   0.0985,
+   0.84
+  ],
+  "bytes": 83015,
+  "theme": "modern_forest",
+  "slot": "crystal_attack",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_modern_forest_crystal_active",
+  "name": "現代世界 · 森林·水晶主动技能",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "poison",
+  "source": "holy/heal-aoe",
+  "palette": "poison",
+  "frame_size": [
+   256,
+   136
+  ],
+  "frame_count": 8,
+  "source_frame_start": 13,
+  "fps": 24,
+  "pivot": [
+   128,
+   104
+  ],
+  "anchor": [
+   0.5,
+   0.7647
+  ],
+  "bytes": 133612,
+  "theme": "modern_forest",
+  "slot": "crystal_active",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_modern_forest_tower_attack",
+  "name": "現代世界 · 森林·箭塔攻击弹道",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "poison",
+  "source": "projectiles/arrow",
+  "palette": "wind",
+  "frame_size": [
+   112,
+   32
+  ],
+  "frame_count": 6,
+  "source_frame_start": 5,
+  "fps": 24,
+  "pivot": [
+   92,
+   16
+  ],
+  "anchor": [
+   0.8214,
+   0.5
+  ],
+  "bytes": 1375,
+  "theme": "modern_forest",
+  "slot": "tower_attack",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_modern_forest_tower_revive",
+  "name": "現代世界 · 森林·复苏箭塔修复特效",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "poison",
+  "source": "spawn/respawn-beam",
+  "palette": "holy",
+  "frame_size": [
+   128,
+   150
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   64,
+   136
+  ],
+  "anchor": [
+   0.5,
+   0.9067
+  ],
+  "bytes": 71127,
+  "theme": "modern_forest",
+  "slot": "tower_revive",
+  "slot_kind": "aura"
+ },
+ {
+  "id": "unit_modern_forest_soldier_attack",
+  "name": "現代世界 · 森林·小士兵攻击",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "poison",
+  "source": "melee/sword-slash",
+  "palette": "wind",
+  "frame_size": [
+   136,
+   104
+  ],
+  "frame_count": 6,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   44,
+   92
+  ],
+  "anchor": [
+   0.3235,
+   0.8846
+  ],
+  "bytes": 36928,
+  "theme": "modern_forest",
+  "slot": "soldier_attack",
+  "slot_kind": "melee"
+ },
+ {
+  "id": "unit_modern_forest_soldier_elite",
+  "name": "現代世界 · 森林·精英士兵技能",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "poison",
+  "source": "melee/dagger-flurry",
+  "palette": "wind",
+  "frame_size": [
+   148,
+   104
+  ],
+  "frame_count": 8,
+  "source_frame_start": 7,
+  "fps": 24,
+  "pivot": [
+   36,
+   86
+  ],
+  "anchor": [
+   0.2432,
+   0.8269
+  ],
+  "bytes": 49396,
+  "theme": "modern_forest",
+  "slot": "soldier_elite",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_ember_candle_mob_bolt",
+  "name": "焰燭騎團·普通怪物弹道",
+  "group": "theme_units",
+  "owner": "mob",
+  "element": "fire",
+  "source": "fire/fireball",
+  "palette": "fire",
+  "frame_size": [
+   136,
+   56
+  ],
+  "frame_count": 6,
+  "source_frame_start": 18,
+  "fps": 24,
+  "pivot": [
+   112,
+   28
+  ],
+  "anchor": [
+   0.8235,
+   0.5
+  ],
+  "bytes": 32759,
+  "theme": "ember_candle",
+  "slot": "mob_bolt",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_ember_candle_mob_special",
+  "name": "焰燭騎團·怪物特殊攻击弹道",
+  "group": "theme_units",
+  "owner": "mob",
+  "element": "fire",
+  "source": "fire/flame-pillar",
+  "palette": "fire_ember",
+  "frame_size": [
+   184,
+   256
+  ],
+  "frame_count": 8,
+  "source_frame_start": 11,
+  "fps": 24,
+  "pivot": [
+   92,
+   232
+  ],
+  "anchor": [
+   0.5,
+   0.9063
+  ],
+  "bytes": 167306,
+  "theme": "ember_candle",
+  "slot": "mob_special",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_ember_candle_boss_bolt",
+  "name": "焰燭騎團·Boss 技能弹道",
+  "group": "theme_units",
+  "owner": "boss",
+  "element": "fire",
+  "source": "fire/meteor",
+  "palette": "fire_ember",
+  "frame_size": [
+   272,
+   232
+  ],
+  "frame_count": 8,
+  "source_frame_start": 11,
+  "fps": 24,
+  "pivot": [
+   150,
+   208
+  ],
+  "anchor": [
+   0.5515,
+   0.8966
+  ],
+  "bytes": 125214,
+  "theme": "ember_candle",
+  "slot": "boss_bolt",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_ember_candle_boss_nova",
+  "name": "焰燭騎團·Boss 大招范围",
+  "group": "theme_units",
+  "owner": "boss",
+  "element": "fire",
+  "source": "fire/fire-ring",
+  "palette": "fire_white",
+  "frame_size": [
+   224,
+   128
+  ],
+  "frame_count": 8,
+  "source_frame_start": 19,
+  "fps": 24,
+  "pivot": [
+   112,
+   92
+  ],
+  "anchor": [
+   0.5,
+   0.7188
+  ],
+  "bytes": 197635,
+  "theme": "ember_candle",
+  "slot": "boss_nova",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_ember_candle_crystal_aura",
+  "name": "焰燭騎團·水晶光环",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "fire",
+  "source": "fire/brazier",
+  "palette": "fire",
+  "frame_size": [
+   112,
+   148
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   56,
+   136
+  ],
+  "anchor": [
+   0.5,
+   0.9189
+  ],
+  "bytes": 109233,
+  "theme": "ember_candle",
+  "slot": "crystal_aura",
+  "slot_kind": "aura"
+ },
+ {
+  "id": "unit_ember_candle_crystal_attack",
+  "name": "焰燭騎團·水晶自动攻击",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "fire",
+  "source": "fire/fireball",
+  "palette": "fire_ember",
+  "frame_size": [
+   136,
+   56
+  ],
+  "frame_count": 6,
+  "source_frame_start": 18,
+  "fps": 24,
+  "pivot": [
+   112,
+   28
+  ],
+  "anchor": [
+   0.8235,
+   0.5
+  ],
+  "bytes": 32206,
+  "theme": "ember_candle",
+  "slot": "crystal_attack",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_ember_candle_crystal_active",
+  "name": "焰燭騎團·水晶主动技能",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "fire",
+  "source": "fire/fire-ring",
+  "palette": "fire_white",
+  "frame_size": [
+   224,
+   128
+  ],
+  "frame_count": 8,
+  "source_frame_start": 19,
+  "fps": 24,
+  "pivot": [
+   112,
+   92
+  ],
+  "anchor": [
+   0.5,
+   0.7188
+  ],
+  "bytes": 197635,
+  "theme": "ember_candle",
+  "slot": "crystal_active",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_ember_candle_tower_attack",
+  "name": "焰燭騎團·箭塔攻击弹道",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "fire",
+  "source": "projectiles/laser-bolt",
+  "palette": "fire",
+  "frame_size": [
+   128,
+   32
+  ],
+  "frame_count": 6,
+  "source_frame_start": 4,
+  "fps": 24,
+  "pivot": [
+   108,
+   16
+  ],
+  "anchor": [
+   0.8438,
+   0.5
+  ],
+  "bytes": 7331,
+  "theme": "ember_candle",
+  "slot": "tower_attack",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_ember_candle_tower_revive",
+  "name": "焰燭騎團·复苏箭塔修复特效",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "fire",
+  "source": "spawn/respawn-beam",
+  "palette": "fire_ember",
+  "frame_size": [
+   128,
+   150
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   64,
+   136
+  ],
+  "anchor": [
+   0.5,
+   0.9067
+  ],
+  "bytes": 78927,
+  "theme": "ember_candle",
+  "slot": "tower_revive",
+  "slot_kind": "aura"
+ },
+ {
+  "id": "unit_ember_candle_soldier_attack",
+  "name": "焰燭騎團·小士兵攻击",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "fire",
+  "source": "melee/heavy-cleave",
+  "palette": "fire",
+  "frame_size": [
+   208,
+   116
+  ],
+  "frame_count": 6,
+  "source_frame_start": 6,
+  "fps": 24,
+  "pivot": [
+   68,
+   96
+  ],
+  "anchor": [
+   0.3269,
+   0.8276
+  ],
+  "bytes": 47318,
+  "theme": "ember_candle",
+  "slot": "soldier_attack",
+  "slot_kind": "melee"
+ },
+ {
+  "id": "unit_ember_candle_soldier_elite",
+  "name": "焰燭騎團·精英士兵技能",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "fire",
+  "source": "impacts/crit-hit",
+  "palette": "fire_ember",
+  "frame_size": [
+   216,
+   136
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   84,
+   106
+  ],
+  "anchor": [
+   0.3889,
+   0.7794
+  ],
+  "bytes": 99822,
+  "theme": "ember_candle",
+  "slot": "soldier_elite",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_void_cult_mob_bolt",
+  "name": "虛空教團·普通怪物弹道",
+  "group": "theme_units",
+  "owner": "mob",
+  "element": "shadow",
+  "source": "shadow/void-orb",
+  "palette": "shadow",
+  "frame_size": [
+   168,
+   160
+  ],
+  "frame_count": 6,
+  "source_frame_start": 13,
+  "fps": 24,
+  "pivot": [
+   84,
+   150
+  ],
+  "anchor": [
+   0.5,
+   0.9375
+  ],
+  "bytes": 107084,
+  "theme": "void_cult",
+  "slot": "mob_bolt",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_void_cult_mob_special",
+  "name": "虛空教團·怪物特殊攻击弹道",
+  "group": "theme_units",
+  "owner": "mob",
+  "element": "shadow",
+  "source": "shadow/soul-drain",
+  "palette": "shadow_abyss",
+  "frame_size": [
+   208,
+   120
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   40,
+   110
+  ],
+  "anchor": [
+   0.1923,
+   0.9167
+  ],
+  "bytes": 65834,
+  "theme": "void_cult",
+  "slot": "mob_special",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_void_cult_boss_bolt",
+  "name": "虛空教團·Boss 技能弹道",
+  "group": "theme_units",
+  "owner": "boss",
+  "element": "shadow",
+  "source": "shadow/necro-skulls",
+  "palette": "shadow_void",
+  "frame_size": [
+   136,
+   116
+  ],
+  "frame_count": 8,
+  "source_frame_start": 64,
+  "fps": 24,
+  "pivot": [
+   68,
+   108
+  ],
+  "anchor": [
+   0.5,
+   0.931
+  ],
+  "bytes": 59284,
+  "theme": "void_cult",
+  "slot": "boss_bolt",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_void_cult_boss_nova",
+  "name": "虛空教團·Boss 大招范围",
+  "group": "theme_units",
+  "owner": "boss",
+  "element": "shadow",
+  "source": "shadow/black-hole",
+  "palette": "shadow_void",
+  "frame_size": [
+   184,
+   132
+  ],
+  "frame_count": 8,
+  "source_frame_start": 43,
+  "fps": 24,
+  "pivot": [
+   92,
+   124
+  ],
+  "anchor": [
+   0.5,
+   0.9394
+  ],
+  "bytes": 107414,
+  "theme": "void_cult",
+  "slot": "boss_nova",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_void_cult_crystal_aura",
+  "name": "虛空教團·水晶光环",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "shadow",
+  "source": "shadow/hex-sigil",
+  "palette": "shadow",
+  "frame_size": [
+   168,
+   128
+  ],
+  "frame_count": 8,
+  "source_frame_start": 28,
+  "fps": 12,
+  "pivot": [
+   84,
+   112
+  ],
+  "anchor": [
+   0.5,
+   0.875
+  ],
+  "bytes": 73541,
+  "theme": "void_cult",
+  "slot": "crystal_aura",
+  "slot_kind": "aura"
+ },
+ {
+  "id": "unit_void_cult_crystal_attack",
+  "name": "虛空教團·水晶自动攻击",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "shadow",
+  "source": "shadow/void-orb",
+  "palette": "shadow_abyss",
+  "frame_size": [
+   168,
+   160
+  ],
+  "frame_count": 6,
+  "source_frame_start": 13,
+  "fps": 24,
+  "pivot": [
+   84,
+   150
+  ],
+  "anchor": [
+   0.5,
+   0.9375
+  ],
+  "bytes": 106059,
+  "theme": "void_cult",
+  "slot": "crystal_attack",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_void_cult_crystal_active",
+  "name": "虛空教團·水晶主动技能",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "shadow",
+  "source": "shadow/dark-explosion",
+  "palette": "shadow_void",
+  "frame_size": [
+   280,
+   248
+  ],
+  "frame_count": 8,
+  "source_frame_start": 41,
+  "fps": 24,
+  "pivot": [
+   140,
+   206
+  ],
+  "anchor": [
+   0.5,
+   0.8306
+  ],
+  "bytes": 270642,
+  "theme": "void_cult",
+  "slot": "crystal_active",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_void_cult_tower_attack",
+  "name": "虛空教團·箭塔攻击弹道",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "shadow",
+  "source": "projectiles/laser-bolt",
+  "palette": "shadow",
+  "frame_size": [
+   128,
+   32
+  ],
+  "frame_count": 6,
+  "source_frame_start": 4,
+  "fps": 24,
+  "pivot": [
+   108,
+   16
+  ],
+  "anchor": [
+   0.8438,
+   0.5
+  ],
+  "bytes": 6572,
+  "theme": "void_cult",
+  "slot": "tower_attack",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_void_cult_tower_revive",
+  "name": "虛空教團·复苏箭塔修复特效",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "shadow",
+  "source": "spawn/spawn-portal",
+  "palette": "shadow",
+  "frame_size": [
+   208,
+   150
+  ],
+  "frame_count": 8,
+  "source_frame_start": 9,
+  "fps": 12,
+  "pivot": [
+   104,
+   122
+  ],
+  "anchor": [
+   0.5,
+   0.8133
+  ],
+  "bytes": 119537,
+  "theme": "void_cult",
+  "slot": "tower_revive",
+  "slot_kind": "aura"
+ },
+ {
+  "id": "unit_void_cult_soldier_attack",
+  "name": "虛空教團·小士兵攻击",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "shadow",
+  "source": "melee/dagger-flurry",
+  "palette": "shadow",
+  "frame_size": [
+   148,
+   104
+  ],
+  "frame_count": 6,
+  "source_frame_start": 8,
+  "fps": 24,
+  "pivot": [
+   36,
+   86
+  ],
+  "anchor": [
+   0.2432,
+   0.8269
+  ],
+  "bytes": 36488,
+  "theme": "void_cult",
+  "slot": "soldier_attack",
+  "slot_kind": "melee"
+ },
+ {
+  "id": "unit_void_cult_soldier_elite",
+  "name": "虛空教團·精英士兵技能",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "shadow",
+  "source": "melee/scythe-reap",
+  "palette": "shadow_void",
+  "frame_size": [
+   184,
+   116
+  ],
+  "frame_count": 8,
+  "source_frame_start": 13,
+  "fps": 24,
+  "pivot": [
+   84,
+   98
+  ],
+  "anchor": [
+   0.4565,
+   0.8448
+  ],
+  "bytes": 44196,
+  "theme": "void_cult",
+  "slot": "soldier_elite",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_sunfire_host_mob_bolt",
+  "name": "日輪血金·普通怪物弹道",
+  "group": "theme_units",
+  "owner": "mob",
+  "element": "holy",
+  "source": "projectiles/energy-disc",
+  "palette": "holy",
+  "frame_size": [
+   120,
+   52
+  ],
+  "frame_count": 6,
+  "source_frame_start": 6,
+  "fps": 24,
+  "pivot": [
+   92,
+   26
+  ],
+  "anchor": [
+   0.7667,
+   0.5
+  ],
+  "bytes": 11543,
+  "theme": "sunfire_host",
+  "slot": "mob_bolt",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_sunfire_host_mob_special",
+  "name": "日輪血金·怪物特殊攻击弹道",
+  "group": "theme_units",
+  "owner": "mob",
+  "element": "holy",
+  "source": "holy/smite",
+  "palette": "holy_radiant",
+  "frame_size": [
+   224,
+   176
+  ],
+  "frame_count": 8,
+  "source_frame_start": 9,
+  "fps": 24,
+  "pivot": [
+   112,
+   148
+  ],
+  "anchor": [
+   0.5,
+   0.8409
+  ],
+  "bytes": 75669,
+  "theme": "sunfire_host",
+  "slot": "mob_special",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_sunfire_host_boss_bolt",
+  "name": "日輪血金·Boss 技能弹道",
+  "group": "theme_units",
+  "owner": "boss",
+  "element": "holy",
+  "source": "holy/sunburst",
+  "palette": "holy",
+  "frame_size": [
+   128,
+   128
+  ],
+  "frame_count": 8,
+  "source_frame_start": 14,
+  "fps": 24,
+  "pivot": [
+   64,
+   64
+  ],
+  "anchor": [
+   0.5,
+   0.5
+  ],
+  "bytes": 78461,
+  "theme": "sunfire_host",
+  "slot": "boss_bolt",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_sunfire_host_boss_nova",
+  "name": "日輪血金·Boss 大招范围",
+  "group": "theme_units",
+  "owner": "boss",
+  "element": "holy",
+  "source": "explosions/big-explosion",
+  "palette": "blood",
+  "frame_size": [
+   360,
+   300
+  ],
+  "frame_count": 8,
+  "source_frame_start": 33,
+  "fps": 24,
+  "pivot": [
+   180,
+   262
+  ],
+  "anchor": [
+   0.5,
+   0.8733
+  ],
+  "bytes": 360524,
+  "theme": "sunfire_host",
+  "slot": "boss_nova",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_sunfire_host_crystal_aura",
+  "name": "日輪血金·水晶光环",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "holy",
+  "source": "holy/halo",
+  "palette": "holy_radiant",
+  "frame_size": [
+   56,
+   80
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   28,
+   70
+  ],
+  "anchor": [
+   0.5,
+   0.875
+  ],
+  "bytes": 11949,
+  "theme": "sunfire_host",
+  "slot": "crystal_aura",
+  "slot_kind": "aura"
+ },
+ {
+  "id": "unit_sunfire_host_crystal_attack",
+  "name": "日輪血金·水晶自动攻击",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "holy",
+  "source": "arcane/arcane-beam",
+  "palette": "holy",
+  "frame_size": [
+   264,
+   100
+  ],
+  "frame_count": 6,
+  "source_frame_start": 4,
+  "fps": 24,
+  "pivot": [
+   26,
+   84
+  ],
+  "anchor": [
+   0.0985,
+   0.84
+  ],
+  "bytes": 80029,
+  "theme": "sunfire_host",
+  "slot": "crystal_attack",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_sunfire_host_crystal_active",
+  "name": "日輪血金·水晶主动技能",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "holy",
+  "source": "holy/heal-aoe",
+  "palette": "holy_radiant",
+  "frame_size": [
+   256,
+   136
+  ],
+  "frame_count": 8,
+  "source_frame_start": 13,
+  "fps": 24,
+  "pivot": [
+   128,
+   104
+  ],
+  "anchor": [
+   0.5,
+   0.7647
+  ],
+  "bytes": 124612,
+  "theme": "sunfire_host",
+  "slot": "crystal_active",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_sunfire_host_tower_attack",
+  "name": "日輪血金·箭塔攻击弹道",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "holy",
+  "source": "projectiles/arrow",
+  "palette": "holy",
+  "frame_size": [
+   112,
+   32
+  ],
+  "frame_count": 6,
+  "source_frame_start": 5,
+  "fps": 24,
+  "pivot": [
+   92,
+   16
+  ],
+  "anchor": [
+   0.8214,
+   0.5
+  ],
+  "bytes": 1374,
+  "theme": "sunfire_host",
+  "slot": "tower_attack",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_sunfire_host_tower_revive",
+  "name": "日輪血金·复苏箭塔修复特效",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "holy",
+  "source": "spawn/respawn-beam",
+  "palette": "holy_radiant",
+  "frame_size": [
+   128,
+   150
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   64,
+   136
+  ],
+  "anchor": [
+   0.5,
+   0.9067
+  ],
+  "bytes": 69411,
+  "theme": "sunfire_host",
+  "slot": "tower_revive",
+  "slot_kind": "aura"
+ },
+ {
+  "id": "unit_sunfire_host_soldier_attack",
+  "name": "日輪血金·小士兵攻击",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "holy",
+  "source": "melee/thrust",
+  "palette": "holy",
+  "frame_size": [
+   196,
+   76
+  ],
+  "frame_count": 6,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   34,
+   62
+  ],
+  "anchor": [
+   0.1735,
+   0.8158
+  ],
+  "bytes": 21527,
+  "theme": "sunfire_host",
+  "slot": "soldier_attack",
+  "slot_kind": "melee"
+ },
+ {
+  "id": "unit_sunfire_host_soldier_elite",
+  "name": "日輪血金·精英士兵技能",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "holy",
+  "source": "impacts/parry",
+  "palette": "holy_radiant",
+  "frame_size": [
+   200,
+   112
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   100,
+   96
+  ],
+  "anchor": [
+   0.5,
+   0.8571
+  ],
+  "bytes": 52221,
+  "theme": "sunfire_host",
+  "slot": "soldier_elite",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_frost_ice_mob_bolt",
+  "name": "霜寒冰原·普通怪物弹道",
+  "group": "theme_units",
+  "owner": "mob",
+  "element": "ice",
+  "source": "ice/ice-lance",
+  "palette": "ice",
+  "frame_size": [
+   176,
+   64
+  ],
+  "frame_count": 6,
+  "source_frame_start": 2,
+  "fps": 24,
+  "pivot": [
+   146,
+   32
+  ],
+  "anchor": [
+   0.8295,
+   0.5
+  ],
+  "bytes": 16313,
+  "theme": "frost_ice",
+  "slot": "mob_bolt",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_frost_ice_mob_special",
+  "name": "霜寒冰原·怪物特殊攻击弹道",
+  "group": "theme_units",
+  "owner": "mob",
+  "element": "ice",
+  "source": "ice/frost-nova",
+  "palette": "ice_frost",
+  "frame_size": [
+   288,
+   192
+  ],
+  "frame_count": 8,
+  "source_frame_start": 15,
+  "fps": 24,
+  "pivot": [
+   144,
+   150
+  ],
+  "anchor": [
+   0.5,
+   0.7813
+  ],
+  "bytes": 136513,
+  "theme": "frost_ice",
+  "slot": "mob_special",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_frost_ice_boss_bolt",
+  "name": "霜寒冰原·Boss 技能弹道",
+  "group": "theme_units",
+  "owner": "boss",
+  "element": "ice",
+  "source": "ice/blizzard-vortex",
+  "palette": "ice_glacial",
+  "frame_size": [
+   128,
+   116
+  ],
+  "frame_count": 8,
+  "source_frame_start": 6,
+  "fps": 24,
+  "pivot": [
+   64,
+   102
+  ],
+  "anchor": [
+   0.5,
+   0.8793
+  ],
+  "bytes": 54924,
+  "theme": "frost_ice",
+  "slot": "boss_bolt",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_frost_ice_boss_nova",
+  "name": "霜寒冰原·Boss 大招范围",
+  "group": "theme_units",
+  "owner": "boss",
+  "element": "ice",
+  "source": "ice/frost-nova",
+  "palette": "ice_glacial",
+  "frame_size": [
+   288,
+   192
+  ],
+  "frame_count": 8,
+  "source_frame_start": 15,
+  "fps": 24,
+  "pivot": [
+   144,
+   150
+  ],
+  "anchor": [
+   0.5,
+   0.7813
+  ],
+  "bytes": 124861,
+  "theme": "frost_ice",
+  "slot": "boss_nova",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_frost_ice_crystal_aura",
+  "name": "霜寒冰原·水晶光环",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "ice",
+  "source": "arcane/rune-circle",
+  "palette": "ice",
+  "frame_size": [
+   136,
+   100
+  ],
+  "frame_count": 8,
+  "source_frame_start": 24,
+  "fps": 12,
+  "pivot": [
+   68,
+   80
+  ],
+  "anchor": [
+   0.5,
+   0.8
+  ],
+  "bytes": 99281,
+  "theme": "frost_ice",
+  "slot": "crystal_aura",
+  "slot_kind": "aura"
+ },
+ {
+  "id": "unit_frost_ice_crystal_attack",
+  "name": "霜寒冰原·水晶自动攻击",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "ice",
+  "source": "ice/ice-lance",
+  "palette": "ice_glacial",
+  "frame_size": [
+   176,
+   64
+  ],
+  "frame_count": 6,
+  "source_frame_start": 2,
+  "fps": 24,
+  "pivot": [
+   146,
+   32
+  ],
+  "anchor": [
+   0.8295,
+   0.5
+  ],
+  "bytes": 15263,
+  "theme": "frost_ice",
+  "slot": "crystal_attack",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_frost_ice_crystal_active",
+  "name": "霜寒冰原·水晶主动技能",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "ice",
+  "source": "ice/frost-nova",
+  "palette": "ice_glacial",
+  "frame_size": [
+   288,
+   192
+  ],
+  "frame_count": 8,
+  "source_frame_start": 15,
+  "fps": 24,
+  "pivot": [
+   144,
+   150
+  ],
+  "anchor": [
+   0.5,
+   0.7813
+  ],
+  "bytes": 124861,
+  "theme": "frost_ice",
+  "slot": "crystal_active",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_frost_ice_tower_attack",
+  "name": "霜寒冰原·箭塔攻击弹道",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "ice",
+  "source": "projectiles/arrow",
+  "palette": "ice",
+  "frame_size": [
+   112,
+   32
+  ],
+  "frame_count": 6,
+  "source_frame_start": 5,
+  "fps": 24,
+  "pivot": [
+   92,
+   16
+  ],
+  "anchor": [
+   0.8214,
+   0.5
+  ],
+  "bytes": 1371,
+  "theme": "frost_ice",
+  "slot": "tower_attack",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_frost_ice_tower_revive",
+  "name": "霜寒冰原·复苏箭塔修复特效",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "ice",
+  "source": "spawn/respawn-beam",
+  "palette": "ice",
+  "frame_size": [
+   128,
+   150
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   64,
+   136
+  ],
+  "anchor": [
+   0.5,
+   0.9067
+  ],
+  "bytes": 70156,
+  "theme": "frost_ice",
+  "slot": "tower_revive",
+  "slot_kind": "aura"
+ },
+ {
+  "id": "unit_frost_ice_soldier_attack",
+  "name": "霜寒冰原·小士兵攻击",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "ice",
+  "source": "melee/thrust",
+  "palette": "ice",
+  "frame_size": [
+   196,
+   76
+  ],
+  "frame_count": 6,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   34,
+   62
+  ],
+  "anchor": [
+   0.1735,
+   0.8158
+  ],
+  "bytes": 21407,
+  "theme": "frost_ice",
+  "slot": "soldier_attack",
+  "slot_kind": "melee"
+ },
+ {
+  "id": "unit_frost_ice_soldier_elite",
+  "name": "霜寒冰原·精英士兵技能",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "ice",
+  "source": "impacts/crit-hit",
+  "palette": "ice_glacial",
+  "frame_size": [
+   216,
+   136
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   84,
+   106
+  ],
+  "anchor": [
+   0.3889,
+   0.7794
+  ],
+  "bytes": 79689,
+  "theme": "frost_ice",
+  "slot": "soldier_elite",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_blood_moon_mob_bolt",
+  "name": "血月緋紅·普通怪物弹道",
+  "group": "theme_units",
+  "owner": "mob",
+  "element": "blood",
+  "source": "projectiles/bullet-tracer",
+  "palette": "blood",
+  "frame_size": [
+   200,
+   40
+  ],
+  "frame_count": 6,
+  "source_frame_start": 7,
+  "fps": 24,
+  "pivot": [
+   184,
+   18
+  ],
+  "anchor": [
+   0.92,
+   0.45
+  ],
+  "bytes": 9543,
+  "theme": "blood_moon",
+  "slot": "mob_bolt",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_blood_moon_mob_special",
+  "name": "血月緋紅·怪物特殊攻击弹道",
+  "group": "theme_units",
+  "owner": "mob",
+  "element": "blood",
+  "source": "shadow/life-steal",
+  "palette": "blood",
+  "frame_size": [
+   184,
+   100
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   36,
+   92
+  ],
+  "anchor": [
+   0.1957,
+   0.92
+  ],
+  "bytes": 44713,
+  "theme": "blood_moon",
+  "slot": "mob_special",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_blood_moon_boss_bolt",
+  "name": "血月緋紅·Boss 技能弹道",
+  "group": "theme_units",
+  "owner": "boss",
+  "element": "blood",
+  "source": "shadow/life-steal",
+  "palette": "blood",
+  "frame_size": [
+   184,
+   100
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   36,
+   92
+  ],
+  "anchor": [
+   0.1957,
+   0.92
+  ],
+  "bytes": 44713,
+  "theme": "blood_moon",
+  "slot": "boss_bolt",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_blood_moon_boss_nova",
+  "name": "血月緋紅·Boss 大招范围",
+  "group": "theme_units",
+  "owner": "boss",
+  "element": "blood",
+  "source": "explosions/plasma-explosion",
+  "palette": "blood",
+  "frame_size": [
+   224,
+   200
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   112,
+   100
+  ],
+  "anchor": [
+   0.5,
+   0.5
+  ],
+  "bytes": 198264,
+  "theme": "blood_moon",
+  "slot": "boss_nova",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_blood_moon_crystal_aura",
+  "name": "血月緋紅·水晶光环",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "blood",
+  "source": "shadow/hex-sigil",
+  "palette": "blood",
+  "frame_size": [
+   168,
+   128
+  ],
+  "frame_count": 8,
+  "source_frame_start": 28,
+  "fps": 12,
+  "pivot": [
+   84,
+   112
+  ],
+  "anchor": [
+   0.5,
+   0.875
+  ],
+  "bytes": 75564,
+  "theme": "blood_moon",
+  "slot": "crystal_aura",
+  "slot_kind": "aura"
+ },
+ {
+  "id": "unit_blood_moon_crystal_attack",
+  "name": "血月緋紅·水晶自动攻击",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "blood",
+  "source": "projectiles/energy-disc",
+  "palette": "blood",
+  "frame_size": [
+   120,
+   52
+  ],
+  "frame_count": 6,
+  "source_frame_start": 6,
+  "fps": 24,
+  "pivot": [
+   92,
+   26
+  ],
+  "anchor": [
+   0.7667,
+   0.5
+  ],
+  "bytes": 12866,
+  "theme": "blood_moon",
+  "slot": "crystal_attack",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_blood_moon_crystal_active",
+  "name": "血月緋紅·水晶主动技能",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "blood",
+  "source": "explosions/small-explosion",
+  "palette": "blood",
+  "frame_size": [
+   300,
+   240
+  ],
+  "frame_count": 8,
+  "source_frame_start": 19,
+  "fps": 24,
+  "pivot": [
+   150,
+   196
+  ],
+  "anchor": [
+   0.5,
+   0.8167
+  ],
+  "bytes": 118580,
+  "theme": "blood_moon",
+  "slot": "crystal_active",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_blood_moon_tower_attack",
+  "name": "血月緋紅·箭塔攻击弹道",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "blood",
+  "source": "projectiles/laser-bolt",
+  "palette": "blood",
+  "frame_size": [
+   128,
+   32
+  ],
+  "frame_count": 6,
+  "source_frame_start": 4,
+  "fps": 24,
+  "pivot": [
+   108,
+   16
+  ],
+  "anchor": [
+   0.8438,
+   0.5
+  ],
+  "bytes": 7068,
+  "theme": "blood_moon",
+  "slot": "tower_attack",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_blood_moon_tower_revive",
+  "name": "血月緋紅·复苏箭塔修复特效",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "blood",
+  "source": "spawn/soul-rise",
+  "palette": "blood",
+  "frame_size": [
+   96,
+   140
+  ],
+  "frame_count": 8,
+  "source_frame_start": 1,
+  "fps": 12,
+  "pivot": [
+   48,
+   126
+  ],
+  "anchor": [
+   0.5,
+   0.9
+  ],
+  "bytes": 34732,
+  "theme": "blood_moon",
+  "slot": "tower_revive",
+  "slot_kind": "aura"
+ },
+ {
+  "id": "unit_blood_moon_soldier_attack",
+  "name": "血月緋紅·小士兵攻击",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "blood",
+  "source": "melee/claw-swipe",
+  "palette": "blood",
+  "frame_size": [
+   128,
+   96
+  ],
+  "frame_count": 6,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   36,
+   84
+  ],
+  "anchor": [
+   0.2813,
+   0.875
+  ],
+  "bytes": 27648,
+  "theme": "blood_moon",
+  "slot": "soldier_attack",
+  "slot_kind": "melee"
+ },
+ {
+  "id": "unit_blood_moon_soldier_elite",
+  "name": "血月緋紅·精英士兵技能",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "blood",
+  "source": "melee/heavy-cleave",
+  "palette": "blood",
+  "frame_size": [
+   208,
+   116
+  ],
+  "frame_count": 8,
+  "source_frame_start": 5,
+  "fps": 24,
+  "pivot": [
+   68,
+   96
+  ],
+  "anchor": [
+   0.3269,
+   0.8276
+  ],
+  "bytes": 63584,
+  "theme": "blood_moon",
+  "slot": "soldier_elite",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_venom_forest_mob_bolt",
+  "name": "毒林秘境·普通怪物弹道",
+  "group": "theme_units",
+  "owner": "mob",
+  "element": "poison_acid",
+  "source": "nature/spore-burst",
   "palette": "poison_acid",
+  "frame_size": [
+   212,
+   132
+  ],
+  "frame_count": 6,
+  "source_frame_start": 38,
+  "fps": 24,
+  "pivot": [
+   106,
+   118
+  ],
+  "anchor": [
+   0.5,
+   0.8939
+  ],
+  "bytes": 78453,
+  "theme": "venom_forest",
+  "slot": "mob_bolt",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_venom_forest_mob_special",
+  "name": "毒林秘境·怪物特殊攻击弹道",
+  "group": "theme_units",
+  "owner": "mob",
+  "element": "poison_acid",
+  "source": "nature/vine-whip",
+  "palette": "poison_acid",
+  "frame_size": [
+   216,
+   128
+  ],
+  "frame_count": 8,
+  "source_frame_start": 10,
+  "fps": 24,
+  "pivot": [
+   60,
+   114
+  ],
+  "anchor": [
+   0.2778,
+   0.8906
+  ],
+  "bytes": 43386,
+  "theme": "venom_forest",
+  "slot": "mob_special",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_venom_forest_boss_bolt",
+  "name": "毒林秘境·Boss 技能弹道",
+  "group": "theme_units",
+  "owner": "boss",
+  "element": "poison_acid",
+  "source": "nature/poison-cloud",
+  "palette": "poison_violet",
+  "frame_size": [
+   256,
+   100
+  ],
+  "frame_count": 8,
+  "source_frame_start": 4,
+  "fps": 24,
+  "pivot": [
+   128,
+   86
+  ],
+  "anchor": [
+   0.5,
+   0.86
+  ],
+  "bytes": 109808,
+  "theme": "venom_forest",
+  "slot": "boss_bolt",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_venom_forest_boss_nova",
+  "name": "毒林秘境·Boss 大招范围",
+  "group": "theme_units",
+  "owner": "boss",
+  "element": "poison_acid",
+  "source": "nature/toxic-puddle",
+  "palette": "poison_violet",
   "frame_size": [
    176,
    100
   ],
-  "frame_count": 16,
-  "source_frame_start": 23,
-  "fps": 12,
+  "frame_count": 8,
+  "source_frame_start": 58,
+  "fps": 24,
   "pivot": [
    88,
    86
@@ -1007,11 +1954,457 @@
    0.5,
    0.86
   ],
-  "bytes": 107938,
+  "bytes": 52219,
   "theme": "venom_forest",
-  "slot": "ground",
-  "slot_kind": "ground",
-  "layer": "ground",
-  "blend": "normal"
+  "slot": "boss_nova",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_venom_forest_crystal_aura",
+  "name": "毒林秘境·水晶光环",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "poison_acid",
+  "source": "nature/healing-bloom",
+  "palette": "poison_acid",
+  "frame_size": [
+   124,
+   120
+  ],
+  "frame_count": 8,
+  "source_frame_start": 8,
+  "fps": 12,
+  "pivot": [
+   62,
+   108
+  ],
+  "anchor": [
+   0.5,
+   0.9
+  ],
+  "bytes": 47410,
+  "theme": "venom_forest",
+  "slot": "crystal_aura",
+  "slot_kind": "aura"
+ },
+ {
+  "id": "unit_venom_forest_crystal_attack",
+  "name": "毒林秘境·水晶自动攻击",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "poison_acid",
+  "source": "nature/acid-splash",
+  "palette": "poison_acid",
+  "frame_size": [
+   184,
+   116
+  ],
+  "frame_count": 6,
+  "source_frame_start": 7,
+  "fps": 24,
+  "pivot": [
+   92,
+   100
+  ],
+  "anchor": [
+   0.5,
+   0.8621
+  ],
+  "bytes": 33676,
+  "theme": "venom_forest",
+  "slot": "crystal_attack",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_venom_forest_crystal_active",
+  "name": "毒林秘境·水晶主动技能",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "poison_acid",
+  "source": "nature/spore-burst",
+  "palette": "poison_violet",
+  "frame_size": [
+   212,
+   132
+  ],
+  "frame_count": 8,
+  "source_frame_start": 37,
+  "fps": 24,
+  "pivot": [
+   106,
+   118
+  ],
+  "anchor": [
+   0.5,
+   0.8939
+  ],
+  "bytes": 105455,
+  "theme": "venom_forest",
+  "slot": "crystal_active",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_venom_forest_tower_attack",
+  "name": "毒林秘境·箭塔攻击弹道",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "poison_acid",
+  "source": "projectiles/arrow",
+  "palette": "poison_acid",
+  "frame_size": [
+   112,
+   32
+  ],
+  "frame_count": 6,
+  "source_frame_start": 5,
+  "fps": 24,
+  "pivot": [
+   92,
+   16
+  ],
+  "anchor": [
+   0.8214,
+   0.5
+  ],
+  "bytes": 1374,
+  "theme": "venom_forest",
+  "slot": "tower_attack",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_venom_forest_tower_revive",
+  "name": "毒林秘境·复苏箭塔修复特效",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "poison_acid",
+  "source": "spawn/respawn-beam",
+  "palette": "poison_acid",
+  "frame_size": [
+   128,
+   150
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   64,
+   136
+  ],
+  "anchor": [
+   0.5,
+   0.9067
+  ],
+  "bytes": 74185,
+  "theme": "venom_forest",
+  "slot": "tower_revive",
+  "slot_kind": "aura"
+ },
+ {
+  "id": "unit_venom_forest_soldier_attack",
+  "name": "毒林秘境·小士兵攻击",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "poison_acid",
+  "source": "melee/claw-swipe",
+  "palette": "poison_acid",
+  "frame_size": [
+   128,
+   96
+  ],
+  "frame_count": 6,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   36,
+   84
+  ],
+  "anchor": [
+   0.2813,
+   0.875
+  ],
+  "bytes": 27729,
+  "theme": "venom_forest",
+  "slot": "soldier_attack",
+  "slot_kind": "melee"
+ },
+ {
+  "id": "unit_venom_forest_soldier_elite",
+  "name": "毒林秘境·精英士兵技能",
+  "group": "theme_units",
+  "owner": "theme",
+  "element": "poison_acid",
+  "source": "melee/dagger-flurry",
+  "palette": "poison_violet",
+  "frame_size": [
+   148,
+   104
+  ],
+  "frame_count": 8,
+  "source_frame_start": 7,
+  "fps": 24,
+  "pivot": [
+   36,
+   86
+  ],
+  "anchor": [
+   0.2432,
+   0.8269
+  ],
+  "bytes": 48603,
+  "theme": "venom_forest",
+  "slot": "soldier_elite",
+  "slot_kind": "aoe"
+ },
+ {
+  "id": "unit_modern_street_mob_bolt",
+  "name": "現代世界 · 街道·普通怪物弹道",
+  "group": "theme_units",
+  "owner": "mob",
+  "element": "fire",
+  "source": "projectiles/bullet-tracer",
+  "palette": "fire",
+  "frame_size": [
+   200,
+   40
+  ],
+  "frame_count": 6,
+  "source_frame_start": 7,
+  "fps": 24,
+  "pivot": [
+   184,
+   18
+  ],
+  "anchor": [
+   0.92,
+   0.45
+  ],
+  "bytes": 9720,
+  "theme": "modern_street",
+  "slot": "mob_bolt",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "unit_modern_street_mob_special",
+  "name": "現代世界 · 街道·怪物特殊攻击弹道",
+  "group": "theme_units",
+  "owner": "mob",
+  "element": "fire",
+  "source": "fire/flame-pillar",
+  "palette": "fire_ember",
+  "frame_size": [
+   184,
+   256
+  ],
+  "frame_count": 8,
+  "source_frame_start": 11,
+  "fps": 24,
+  "pivot": [
+   92,
+   232
+  ],
+  "anchor": [
+   0.5,
+   0.9063
+  ],
+  "bytes": 167306,
+  "theme": "modern_street",
+  "slot": "mob_special",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "element_attack_火",
+  "name": "元素攻擊·火",
+  "group": "theme_units",
+  "owner": "hero",
+  "element": "火",
+  "source": "fire/fireball",
+  "palette": "fire",
+  "frame_size": [
+   136,
+   56
+  ],
+  "frame_count": 8,
+  "source_frame_start": 17,
+  "fps": 24,
+  "pivot": [
+   112,
+   28
+  ],
+  "anchor": [
+   0.8235,
+   0.5
+  ],
+  "bytes": 42985,
+  "theme": "global",
+  "slot": "element_attack_火",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "element_attack_冰",
+  "name": "元素攻擊·冰",
+  "group": "theme_units",
+  "owner": "hero",
+  "element": "冰",
+  "source": "ice/ice-lance",
+  "palette": "ice",
+  "frame_size": [
+   176,
+   64
+  ],
+  "frame_count": 8,
+  "source_frame_start": 1,
+  "fps": 24,
+  "pivot": [
+   146,
+   32
+  ],
+  "anchor": [
+   0.8295,
+   0.5
+  ],
+  "bytes": 21979,
+  "theme": "global",
+  "slot": "element_attack_冰",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "element_attack_雷",
+  "name": "元素攻擊·雷",
+  "group": "theme_units",
+  "owner": "hero",
+  "element": "雷",
+  "source": "lightning/ball-lightning",
+  "palette": "lightning",
+  "frame_size": [
+   136,
+   104
+  ],
+  "frame_count": 8,
+  "source_frame_start": 46,
+  "fps": 24,
+  "pivot": [
+   68,
+   92
+  ],
+  "anchor": [
+   0.5,
+   0.8846
+  ],
+  "bytes": 39176,
+  "theme": "global",
+  "slot": "element_attack_雷",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "element_attack_毒",
+  "name": "元素攻擊·毒",
+  "group": "theme_units",
+  "owner": "hero",
+  "element": "毒",
+  "source": "nature/poison-cloud",
+  "palette": "poison",
+  "frame_size": [
+   256,
+   100
+  ],
+  "frame_count": 8,
+  "source_frame_start": 4,
+  "fps": 24,
+  "pivot": [
+   128,
+   86
+  ],
+  "anchor": [
+   0.5,
+   0.86
+  ],
+  "bytes": 107409,
+  "theme": "global",
+  "slot": "element_attack_毒",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "element_attack_光",
+  "name": "元素攻擊·光",
+  "group": "theme_units",
+  "owner": "hero",
+  "element": "光",
+  "source": "projectiles/magic-missile",
+  "palette": "holy",
+  "frame_size": [
+   208,
+   112
+  ],
+  "frame_count": 8,
+  "source_frame_start": 16,
+  "fps": 24,
+  "pivot": [
+   24,
+   104
+  ],
+  "anchor": [
+   0.1154,
+   0.9286
+  ],
+  "bytes": 38577,
+  "theme": "global",
+  "slot": "element_attack_光",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "element_attack_暗",
+  "name": "元素攻擊·暗",
+  "group": "theme_units",
+  "owner": "hero",
+  "element": "暗",
+  "source": "shadow/void-orb",
+  "palette": "shadow",
+  "frame_size": [
+   168,
+   160
+  ],
+  "frame_count": 8,
+  "source_frame_start": 12,
+  "fps": 24,
+  "pivot": [
+   84,
+   150
+  ],
+  "anchor": [
+   0.5,
+   0.9375
+  ],
+  "bytes": 141963,
+  "theme": "global",
+  "slot": "element_attack_暗",
+  "slot_kind": "projectile"
+ },
+ {
+  "id": "element_attack_風",
+  "name": "元素攻擊·風",
+  "group": "theme_units",
+  "owner": "hero",
+  "element": "風",
+  "source": "nature/tornado",
+  "palette": "wind",
+  "frame_size": [
+   196,
+   168
+  ],
+  "frame_count": 8,
+  "source_frame_start": 26,
+  "fps": 24,
+  "pivot": [
+   98,
+   152
+  ],
+  "anchor": [
+   0.5,
+   0.9048
+  ],
+  "bytes": 131809,
+  "theme": "global",
+  "slot": "element_attack_風",
+  "slot_kind": "projectile"
  }
 ]
