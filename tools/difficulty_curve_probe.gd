@@ -24,8 +24,11 @@ const BASE_STATS := {
 	"flower": [150.0, 14.0, 12.0],
 	"vine": [130.0, 7.0, 10.0],
 	"boss": [1400.0, 45.0, 150.0],
+	"barricade_bruiser": [180.0, 18.0, 18.0],
+	"rooftop_thrower": [90.0, 12.0, 14.0],
 }
-const KIND_NAMES := ["wolf", "boar", "bison", "swarm", "spider", "centipede", "flower", "vine", "boss"]
+const KIND_NAMES := ["wolf", "boar", "bison", "swarm", "spider", "centipede", "flower", "vine", "boss",
+                     "barricade_bruiser", "rooftop_thrower"]
 
 var _mode := "active"
 var _out := "res://design/difficulty-curve-active.json"

@@ -15,6 +15,9 @@ const CENTIPEDE := 5
 const FLOWER := 6
 const VINE := 7
 const BOSS := 8
+## 街道 1.1 小怪（B2/B3）；常數值必須等於 KIND_NAMES 陣列索引（probe_enemy_sheets 以索引查 SHEET_INFO）
+const BARRICADE_BRUISER := 9
+const ROOFTOP_THROWER := 10
 
 const WEB_SLOW := 0.55
 const WEB_SLOW_TIME := 3.0
@@ -44,7 +47,8 @@ const WOLF_DEATH_PATH := "res://assets/sprites/wolf_death.png"
 const WOLF_ATTACK_FX := "mob_claw"  ## 近戰爪擊特效（pixelfx 庫 mob_claw，6 幀／0.375s）
 const WOLF_ATTACK_FX_SCALE := 0.55  ## 96px 原幀縮至 53px，約狼可讀高度 43%，不壓過頭部
 ## 森林敵人正式精靈表（40 張）：Manifest 對齊 spec-card-forest-enemies.md §七。
-const KIND_NAMES := ["wolf", "boar", "bison", "swarm", "spider", "centipede", "flower", "vine", "boss"]
+const KIND_NAMES := ["wolf", "boar", "bison", "swarm", "spider", "centipede", "flower", "vine", "boss",
+                     "barricade_bruiser", "rooftop_thrower"]
 const SHEET_INFO := {
 	BOAR: {"name": "boar", "fw": 768, "base": 660, "world": 200,
 	       "states": ["idle", "move", "attack", "hurt", "death"]},
@@ -62,6 +66,10 @@ const SHEET_INFO := {
 	       "states": ["idle", "attack", "hurt", "death"]},
 	BOSS: {"name": "boss", "fw": 1536, "base": 1320, "world": 550,
 	       "states": ["idle", "move", "attack", "hurt", "death", "spawn", "phase2"]},
+	BARRICADE_BRUISER: {"name": "barricade_bruiser", "fw": 512, "base": 440, "world": 120,
+	                    "states": ["idle", "attack", "hurt", "death"]},
+	ROOFTOP_THROWER: {"name": "rooftop_thrower", "fw": 512, "base": 440, "world": 120,
+	                  "states": ["idle", "attack", "hurt", "death"]},
 }
 const SHEET_FPS := {"idle": 5.0, "move": 8.0, "attack": 12.0, "hurt": 12.0,
                     "death": 10.0, "spawn": 8.0, "phase2": 8.0}
@@ -182,6 +190,14 @@ func setup(enemy_kind: int, hp_mult: float) -> void:
 			_stats(1400.0, 2.1, 45.0, 2.6, 1.3, 150.0)
 			_look(Art.ELITE, Color(1.0, 0.86, 0.55), 1.1)
 			resistances = {"毒": "weak", "暗": "weak", "火": "resist", "冰": "resist"}
+		BARRICADE_BRUISER:
+			_stats(180.0, 2.4, 18.0, 2.0, 1.2, 18.0)
+			_look(Art.SAPPER, Color(0.72, 0.80, 0.86), 0.6)
+			resistances = {"雷": "weak", "冰": "resist"}
+		ROOFTOP_THROWER:
+			_stats(90.0, 3.0, 12.0, 8.0, 1.8, 14.0)
+			_look(Art.GRUNT, Color(0.88, 0.68, 0.42), 0.48)
+			resistances = {"火": "weak", "毒": "resist"}
 	max_hp *= hp_mult
 	hp = max_hp
 	_setup_sheet(kind)
@@ -441,7 +457,7 @@ func _physics_process(delta: float) -> void:
 		_animate_wolf(delta)
 		return
 	match kind:
-		FLOWER, VINE:
+		FLOWER, VINE, ROOFTOP_THROWER:
 			_tick_siege(delta)
 		BOAR, BOSS:
 			_tick_charger(delta)
@@ -639,6 +655,8 @@ func _hit_target(target: Node2D) -> void:
 		_fx("mob_claw_upgrade", world_pos, Color.WHITE, 1.0)
 	elif kind == WOLF:
 		_fx(WOLF_ATTACK_FX, _wolf_fx_pos(target.world_pos), Color.WHITE, WOLF_ATTACK_FX_SCALE)
+	elif kind == BARRICADE_BRUISER:
+		_fx("mob_hammer_smash", world_pos, Color.WHITE, 0.6)
 	_wolf_trigger_attack()
 	_trigger_sheet_attack()
 

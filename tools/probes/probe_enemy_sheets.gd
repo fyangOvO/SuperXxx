@@ -1,19 +1,23 @@
 extends SceneTree
-## probe_enemy_sheets.gd — 9 個敵種的 sheet 路徑與幀數探針（headless）
+## probe_enemy_sheets.gd — 森林 9 種 + 街道已接線小怪的 sheet 路徑與幀數探針（headless）
 ##
 ## 用途：
-##   1. 對 `Enemy.KIND_NAMES` 的 9 個敵種，逐 state 檢查 `assets/sprites/<name>_<state>.png` 存在；
+##   1. 對 `Enemy.KIND_NAMES` 的全部敵種，逐 state 檢查 `assets/sprites/<name>_<state>.png` 存在；
 ##      缺任一張就 FAIL（ADR-004 D-1／D-2：缺表目前是「靜默 return」，探針就是那隻眼睛）。
 ##   2. 釘住幀數：`frames = width / height`（`enemy.gd:266`／`:354` 的推導方式），
 ##      並驗證身高＝幀寬（單列圖集）→ 推導是自洽的。
 ##   3. 釘住實測值：wolf／boar 是 **5/8/5/4/4**（不是 8），其餘 8 幀；boss 另有 spawn／phase2。
-##   4. 誠實記錄 `WOLF_ATTACK_TIME := 8.0/12` 這兩個常數仍寫死 8 幀的漂移（debt-05，屬 EPIC-3／ADR-004，不在本 Story 修）。
+##   4. 釘住「KIND_NAMES 索引 == Enemy 常數值」與 WaveManager 主題分區映射（B 分區）。
+##   5. 誠實記錄 `WOLF_ATTACK_TIME := 8.0/12` 這兩個常數仍寫死 8 幀的漂移（debt-05，屬 EPIC-3／ADR-004，不在本 Story 修）。
 ##
 ## 跑法：godot --headless --path . -s tools/probes/probe_enemy_sheets.gd
 ## 退出碼：0 = 全部 PASS；1 = 有 FAIL。
 
 const ENEMY_SCRIPT := "res://scripts/enemy.gd"
+const WAVE_SCRIPT := "res://scripts/wave_manager.gd"
 const SHEET_DIR := "res://assets/sprites/%s_%s.png"
+const FOREST_KINDS := ["wolf", "boar", "bison", "swarm", "spider", "centipede", "flower", "vine", "boss"]
+const EXTRA_KINDS := ["barricade_bruiser", "rooftop_thrower"]
 ## 實測基準（2026-12-24；art-asset-register 記「8 幀」是漂移，以磁碟實測為準，見 ADR-004 §1.3）
 const EXPECT_WOLF_LIKE := {"idle": 5, "move": 8, "attack": 5, "hurt": 4, "death": 4}
 const EXPECT_DEFAULT_FRAMES := 8
@@ -35,15 +39,39 @@ func _run() -> void:
 	var consts: Dictionary = scr.get_script_constant_map()
 	var kinds: Array = consts.get("KIND_NAMES", [])
 	var sheet_info: Dictionary = consts.get("SHEET_INFO", {})
-	_check("KIND_NAMES 有 9 個敵種", kinds.size() == 9, "實際 %d: %s" % [kinds.size(), str(kinds)])
-	_check("KIND_NAMES 與探針清單一致",
-		kinds == ["wolf", "boar", "bison", "swarm", "spider", "centipede", "flower", "vine", "boss"],
-		str(kinds))
-	_check("SHEET_INFO 有 8 個條目（含 wolf 之外的 8 種）", sheet_info.size() == 8, "實際 %d" % sheet_info.size())
+	_check("KIND_NAMES 保留森林 9 種並擴充街道 %d 種" % EXTRA_KINDS.size(),
+		kinds.size() == FOREST_KINDS.size() + EXTRA_KINDS.size() and kinds.slice(0, FOREST_KINDS.size()) == FOREST_KINDS,
+		"實際 %d: %s" % [kinds.size(), str(kinds)])
+	_check("KIND_NAMES 與探針清單一致", kinds == FOREST_KINDS + EXTRA_KINDS, str(kinds))
+	_check("SHEET_INFO 有 %d 個條目（森林 8 + 街道 %d）" % [8 + EXTRA_KINDS.size(), EXTRA_KINDS.size()],
+		sheet_info.size() == 8 + EXTRA_KINDS.size(), "實際 %d" % sheet_info.size())
 	_check("SHEET_INFO 不含 WOLF（狼走專用路徑）", not sheet_info.has(int(consts.get("WOLF", -1))), "")
 	_check("SHEET_FPS 覆蓋 7 個 state（idle/move/attack/hurt/death/spawn/phase2）",
 		_has_all(consts.get("SHEET_FPS", {}), ["idle", "move", "attack", "hurt", "death", "spawn", "phase2"]),
 		str(consts.get("SHEET_FPS", {}).keys()))
+	# 街道擴充：KIND_NAMES 索引必須等於 Enemy 常數值，且 SHEET_INFO 規格對齊既有的 512²/440/120
+	for i in range(EXTRA_KINDS.size()):
+		var name: String = EXTRA_KINDS[i]
+		var const_name: String = name.to_upper()
+		var idx := FOREST_KINDS.size() + i
+		_check("街道常數 %s == KIND_NAMES 索引 %d" % [const_name, idx],
+			int(consts.get(const_name, -1)) == idx, "實得 %s" % str(consts.get(const_name, -1)))
+		var info: Dictionary = sheet_info.get(idx, {})
+		_check("SHEET_INFO[%s] 規格 fw=512/base=440/world=120" % const_name,
+			not info.is_empty() and int(info.get("fw", 0)) == 512
+			and int(info.get("base", 0)) == 440 and int(info.get("world", 0)) == 120,
+			str(info))
+	# WaveManager B 分區映射
+	var wave_consts: Dictionary = (load(WAVE_SCRIPT) as Script).get_script_constant_map()
+	var by_theme: Dictionary = wave_consts.get("ENEMY_KIND_BY_THEME", {})
+	var forest_map: Dictionary = by_theme.get("modern_forest", {})
+	var street_map: Dictionary = by_theme.get("modern_street", {})
+	_check("WaveManager ENEMY_KIND_BY_ID 保留森林 9 個 ID", forest_map.size() == 9, "實得 %d" % forest_map.size())
+	_check("WaveManager modern_street 映射含街道 2 怪且指向正確常數",
+		street_map.size() == 3
+		and int(street_map.get("barricade_bruiser", -1)) == int(consts.get("BARRICADE_BRUISER", -1))
+		and int(street_map.get("rooftop_thrower", -1)) == int(consts.get("ROOFTOP_THROWER", -1)),
+		str(street_map))
 
 	# ---- 逐敵種組出 (state → path) ----
 	var missing: Array = []
@@ -94,7 +122,7 @@ func _run() -> void:
 		if not ("idle" in states):
 			_check("%s 的 states 含 idle" % kind_name, false, str(states))
 
-	_check("9 個敵種共 %d 張 sheet 全部存在於磁碟" % sheets_checked, missing.is_empty(),
+	_check("%d 個敵種共 %d 張 sheet 全部存在於磁碟" % [kinds.size(), sheets_checked], missing.is_empty(),
 		"缺 %d 張：%s" % [missing.size(), str(missing.slice(0, 6))])
 	_check("SHEET_INFO 的 name 與 KIND_NAMES 逐字一致", unnamed.is_empty(), str(unnamed))
 	_check("全部 sheet 為單列圖集（高 == 幀寬，frames = width / height 自洽）", tall.is_empty(),

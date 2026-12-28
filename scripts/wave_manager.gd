@@ -10,6 +10,7 @@ signal all_cleared()
 signal ambush_requested()
 
 const DEFAULT_CAMPAIGN_PATH := "res://data/themes/modern_forest/campaign.json"
+## Forest 為向後相容別名；各主題 enemy_ids 逐字對齊 theme-pack-contract.md §3.2。
 const ENEMY_KIND_BY_ID := {
 	"wolf": Enemy.WOLF,
 	"boar": Enemy.BOAR,
@@ -20,6 +21,15 @@ const ENEMY_KIND_BY_ID := {
 	"flower": Enemy.FLOWER,
 	"vine": Enemy.VINE,
 	"boss": Enemy.BOSS,
+}
+const ENEMY_KIND_BY_THEME := {
+	"modern_forest": ENEMY_KIND_BY_ID,
+	"modern_street": {
+		"barricade_bruiser": Enemy.BARRICADE_BRUISER,
+		"rooftop_thrower": Enemy.ROOFTOP_THROWER,
+		## 街道其餘 6 怪與首領尚未就緒，boss 暫沿用森林 BOSS（不啟用主題）
+		"boss": Enemy.BOSS,
+	},
 }
 
 @export_file("*.json") var campaign_path := DEFAULT_CAMPAIGN_PATH
@@ -84,6 +94,7 @@ func _load_campaign() -> bool:
 	_display_name = String(data.get("display_name", ""))
 	if theme_id.is_empty() or _display_name.is_empty():
 		return _campaign_error("戰役資料缺少 theme_id 或 display_name：%s" % campaign_path)
+	var kind_by_id := _kind_by_id(theme_id)
 
 	var raw_runs: Variant = data.get("runs", [])
 	if not raw_runs is Array or raw_runs.is_empty():
@@ -101,12 +112,12 @@ func _load_campaign() -> bool:
 				if not group_data is Array or group_data.size() != 2:
 					return _campaign_error("敵群格式需為 [enemy_id, count]：%s" % campaign_path)
 				var enemy_id := String(group_data[0])
-				if not ENEMY_KIND_BY_ID.has(enemy_id):
-					return _campaign_error("未知的敵人 ID：%s" % enemy_id)
+				if not kind_by_id.has(enemy_id):
+					return _campaign_error("未知的敵人 ID（%s）：%s" % [theme_id, enemy_id])
 				var count := int(group_data[1])
 				if count < 1:
 					return _campaign_error("敵群數量必須大於 0：%s" % enemy_id)
-				normalized_wave.append([ENEMY_KIND_BY_ID[enemy_id], count])
+				normalized_wave.append([kind_by_id[enemy_id], count])
 			normalized_run.append(normalized_wave)
 		_campaign.append(normalized_run)
 
@@ -143,12 +154,17 @@ func _load_campaign() -> bool:
 		_ambush_wave = int(raw_ambush.get("wave", -1))
 		var ambush_enemy_id := String(raw_ambush.get("enemy", "boss"))
 		_ambush_label = String(raw_ambush.get("label", "首領"))
-		if _ambush_run >= 0 and _ambush_wave >= 0 and ENEMY_KIND_BY_ID.has(ambush_enemy_id):
-			_ambush_kind = int(ENEMY_KIND_BY_ID[ambush_enemy_id])
+		if _ambush_run >= 0 and _ambush_wave >= 0 and kind_by_id.has(ambush_enemy_id):
+			_ambush_kind = int(kind_by_id[ambush_enemy_id])
 		else:
 			_ambush_run = -1
 			_ambush_wave = -1
 	return true
+
+
+func _kind_by_id(theme: String) -> Dictionary:
+	## 主題分區映射；未知主題回落森林表，維持既有戰役相容。
+	return ENEMY_KIND_BY_THEME.get(theme, ENEMY_KIND_BY_ID)
 
 
 func _campaign_error(message: String) -> bool:

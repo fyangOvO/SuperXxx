@@ -193,6 +193,7 @@
   class_name Enemy
   signal died(enemy: Enemy)
   signal summon_requested(kind: int, position: Vector2, hp_mult: float)
+  const BARRICADE_BRUISER
   const BISON
   const BOAR
   const BOSS
@@ -203,6 +204,7 @@
   const KIND_NAMES
   const REACTION_BASE
   const REACTION_LOCK
+  const ROOFTOP_THROWER
   const SHEET_FPS
   const SHEET_INFO
   const SPEED_SCALE
@@ -218,6 +220,8 @@
   const WOLF_ANIM_IDLE
   const WOLF_ANIM_WALK
   const WOLF_ATTACK_FPS
+  const WOLF_ATTACK_FX
+  const WOLF_ATTACK_FX_SCALE
   const WOLF_ATTACK_PATH
   const WOLF_ATTACK_TIME
   const WOLF_DEATH_BUFFER
@@ -1287,6 +1291,7 @@
   signal wave_started(index: int, act: int, total: int)
   const DEFAULT_CAMPAIGN_PATH
   const ENEMY_KIND_BY_ID
+  const ENEMY_KIND_BY_THEME
   @export var theme_id
   var act
   var alive
