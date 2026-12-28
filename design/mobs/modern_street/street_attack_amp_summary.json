@@ -1,0 +1,65 @@
+{
+  "barricade_bruiser": {
+    "idle_mean_diff_pct": 1.42,
+    "attack_mean_diff_pct": 14.51,
+    "attack_max_diff_pct": 17.88,
+    "attack_gain_vs_idle": 10.22,
+    "attack_vs_idle_f0": {
+      "frame": "attack F3 (max lunge) vs idle F0",
+      "xor_pct_of_whole_frame": 20.17,
+      "xor_pct_of_union": 47.12,
+      "iou": 0.5288
+    },
+    "attack_bbox_x": [
+      16,
+      487
+    ],
+    "baseline_float_px": 0,
+    "max_colours": 15,
+    "duplicate_frames": 0,
+    "seeds": {
+      "idle": 21000,
+      "attack": 21101,
+      "hurt": 21201,
+      "dead": 21301
+    }
+  },
+  "rooftop_thrower": {
+    "idle_mean_diff_pct": 1.17,
+    "attack_mean_diff_pct": 13.24,
+    "attack_max_diff_pct": 14.7,
+    "attack_gain_vs_idle": 11.32,
+    "attack_vs_idle_f0": {
+      "frame": "attack F3 (max lunge) vs idle F0",
+      "xor_pct_of_whole_frame": 21.48,
+      "xor_pct_of_union": 60.1,
+      "iou": 0.399
+    },
+    "attack_bbox_x": [
+      28,
+      487
+    ],
+    "baseline_float_px": 0,
+    "max_colours": 15,
+    "duplicate_frames": 0,
+    "seeds": {
+      "idle": 22000,
+      "attack": 22100,
+      "hurt": 22200,
+      "dead": 22303
+    }
+  },
+  "installed_files": {
+    "barricade_bruiser_idle.png": "6554775100d0f8ce96da66e1f1c264b4",
+    "barricade_bruiser_attack.png": "0ddc5689ffe2f8d4933dd90d0aa44e9b",
+    "barricade_bruiser_hurt.png": "1297718e8cf3c7be845a4c469279c831",
+    "barricade_bruiser_death.png": "c5c0ccc2a2792579b589b41f688d4c40",
+    "rooftop_thrower_idle.png": "c7f9b3d8d7c6e158e1eeaec2f1d1bb53",
+    "rooftop_thrower_attack.png": "c0d244bb69a72632dbd6aa81a06d3cf2",
+    "rooftop_thrower_hurt.png": "6d8a6c18cd74aaf952c37ffa3de406bd",
+    "rooftop_thrower_death.png": "347cb15e4c70229691c4b6194c6cf6b7"
+  },
+  "scripts_enemy_gd_modified": false,
+  "data_themes_index_modified": false,
+  "hero_files_modified": false
+}

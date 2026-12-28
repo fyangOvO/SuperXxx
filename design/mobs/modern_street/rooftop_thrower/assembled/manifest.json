@@ -1,0 +1,33 @@
+{
+  "version": "rooftop_thrower_v1_assembled",
+  "entries": [
+    {
+      "file": "rooftop_thrower_idle.png",
+      "action": "idle",
+      "frames": 8,
+      "source": "RD Flow 64 (local), idle_v1 seed 22000, 15-colour locked",
+      "proposed_sheet": "res://assets/sprites/rooftop_thrower_idle.png"
+    },
+    {
+      "file": "rooftop_thrower_attack.png",
+      "action": "attack",
+      "frames": 8,
+      "source": "RD Flow 64 (local), attack_v1 seed 22100, 15-colour locked",
+      "proposed_sheet": "res://assets/sprites/rooftop_thrower_attack.png"
+    },
+    {
+      "file": "rooftop_thrower_hurt.png",
+      "action": "hurt",
+      "frames": 8,
+      "source": "RD Flow 64 (local), hurt_v1 seed 22200, 15-colour locked",
+      "proposed_sheet": "res://assets/sprites/rooftop_thrower_hurt.png"
+    },
+    {
+      "file": "rooftop_thrower_death.png",
+      "action": "death",
+      "frames": 8,
+      "source": "RD Flow 64 (local), dead_v1 seed 22303, 15-colour locked",
+      "proposed_sheet": "res://assets/sprites/rooftop_thrower_death.png"
+    }
+  ]
+}
