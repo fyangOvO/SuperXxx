@@ -1,0 +1,133 @@
+{
+  "mob": "boar",
+  "source": "existing RD Flow 64 key attack_v1 seed 6102",
+  "existing": {
+    "frames": 5,
+    "frame_size": 768,
+    "adjacent_mask_diff_pct": [
+      9.36,
+      6.74,
+      11.82,
+      9.33
+    ],
+    "mean_diff_pct": 9.31,
+    "max_diff_pct": 11.82,
+    "bbox_x": [
+      0,
+      767
+    ],
+    "bbox_y": [
+      64,
+      675
+    ],
+    "baseline_float_px": 15,
+    "colours": 15,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "clipped_frames": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "adjacent_duplicate_frames": [],
+    "per_frame_bbox": [
+      [
+        0,
+        82,
+        725,
+        669
+      ],
+      [
+        0,
+        64,
+        743,
+        651
+      ],
+      [
+        12,
+        76,
+        755,
+        663
+      ],
+      [
+        42,
+        70,
+        767,
+        657
+      ],
+      [
+        24,
+        88,
+        767,
+        675
+      ]
+    ]
+  },
+  "assembled_amp": {
+    "frames": 5,
+    "frame_size": 768,
+    "adjacent_mask_diff_pct": [
+      9.94,
+      25.68,
+      13.01,
+      7.65
+    ],
+    "mean_diff_pct": 14.07,
+    "max_diff_pct": 25.68,
+    "bbox_x": [
+      32,
+      699
+    ],
+    "bbox_y": [
+      148,
+      659
+    ],
+    "baseline_float_px": 1,
+    "colours": 15,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "clipped_frames": [],
+    "adjacent_duplicate_frames": [],
+    "per_frame_bbox": [
+      [
+        116,
+        256,
+        615,
+        659
+      ],
+      [
+        156,
+        364,
+        539,
+        659
+      ],
+      [
+        32,
+        148,
+        699,
+        659
+      ],
+      [
+        100,
+        224,
+        643,
+        659
+      ],
+      [
+        140,
+        308,
+        583,
+        659
+      ]
+    ]
+  },
+  "amplitude_multiplier": 1.511,
+  "new_colours_vs_existing": 0,
+  "blockers": [],
+  "verdict": "PASS"
+}

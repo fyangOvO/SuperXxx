@@ -1,0 +1,86 @@
+{
+  "wolf": {
+    "old_mean": 3.38,
+    "new_mean": 6.91,
+    "multiplier": 2.044,
+    "new_max": 11.62,
+    "bbox_x": [
+      40,
+      707
+    ],
+    "baseline_float": 1,
+    "new_colours": 0,
+    "verdict": "PASS",
+    "blockers": []
+  },
+  "boar": {
+    "old_mean": 9.31,
+    "new_mean": 14.07,
+    "multiplier": 1.511,
+    "new_max": 25.68,
+    "bbox_x": [
+      32,
+      699
+    ],
+    "baseline_float": 1,
+    "new_colours": 0,
+    "verdict": "PASS",
+    "blockers": []
+  },
+  "bison": {
+    "old_mean": 4.0,
+    "new_mean": 10.72,
+    "multiplier": 2.68,
+    "new_max": 12.63,
+    "bbox_x": [
+      52,
+      703
+    ],
+    "baseline_float": 1,
+    "new_colours": 0,
+    "verdict": "PASS",
+    "blockers": []
+  },
+  "swarm": {
+    "old_mean": 2.77,
+    "new_mean": 8.98,
+    "multiplier": 3.242,
+    "new_max": 12.34,
+    "bbox_x": [
+      52,
+      471
+    ],
+    "baseline_float": 1,
+    "new_colours": 0,
+    "verdict": "PASS",
+    "blockers": []
+  },
+  "spider": {
+    "old_mean": 5.07,
+    "new_mean": 10.78,
+    "multiplier": 2.126,
+    "new_max": 14.45,
+    "bbox_x": [
+      44,
+      463
+    ],
+    "baseline_float": 1,
+    "new_colours": 0,
+    "verdict": "PASS",
+    "blockers": []
+  },
+  "centipede": {
+    "old_mean": 4.0,
+    "new_mean": 10.1,
+    "multiplier": 2.525,
+    "new_max": 12.59,
+    "bbox_x": [
+      32,
+      455
+    ],
+    "baseline_float": 1,
+    "new_colours": 0,
+    "verdict": "PASS",
+    "blockers": []
+  }
+}

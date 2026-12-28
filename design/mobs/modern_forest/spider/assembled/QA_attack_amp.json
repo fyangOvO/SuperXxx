@@ -1,0 +1,170 @@
+{
+  "mob": "spider",
+  "source": "existing RD Flow 64 key attack_v1 seed 9103",
+  "existing": {
+    "frames": 8,
+    "frame_size": 512,
+    "adjacent_mask_diff_pct": [
+      4.17,
+      5.29,
+      6.05,
+      6.1,
+      1.97,
+      5.36,
+      6.54
+    ],
+    "mean_diff_pct": 5.07,
+    "max_diff_pct": 6.54,
+    "bbox_x": [
+      20,
+      491
+    ],
+    "bbox_y": [
+      108,
+      443
+    ],
+    "baseline_float_px": 5,
+    "colours": 13,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "clipped_frames": [],
+    "adjacent_duplicate_frames": [],
+    "per_frame_bbox": [
+      [
+        20,
+        116,
+        467,
+        443
+      ],
+      [
+        24,
+        112,
+        471,
+        439
+      ],
+      [
+        28,
+        108,
+        475,
+        435
+      ],
+      [
+        36,
+        108,
+        483,
+        435
+      ],
+      [
+        44,
+        108,
+        491,
+        435
+      ],
+      [
+        44,
+        112,
+        491,
+        439
+      ],
+      [
+        40,
+        116,
+        487,
+        443
+      ],
+      [
+        32,
+        112,
+        479,
+        439
+      ]
+    ]
+  },
+  "assembled_amp": {
+    "frames": 8,
+    "frame_size": 512,
+    "adjacent_mask_diff_pct": [
+      6.21,
+      8.2,
+      14.43,
+      14.45,
+      13.3,
+      11.4,
+      7.48
+    ],
+    "mean_diff_pct": 10.78,
+    "max_diff_pct": 14.45,
+    "bbox_x": [
+      44,
+      463
+    ],
+    "bbox_y": [
+      124,
+      439
+    ],
+    "baseline_float_px": 1,
+    "colours": 13,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "clipped_frames": [],
+    "adjacent_duplicate_frames": [],
+    "per_frame_bbox": [
+      [
+        84,
+        208,
+        403,
+        439
+      ],
+      [
+        100,
+        260,
+        387,
+        439
+      ],
+      [
+        76,
+        188,
+        423,
+        439
+      ],
+      [
+        44,
+        124,
+        463,
+        439
+      ],
+      [
+        76,
+        196,
+        419,
+        439
+      ],
+      [
+        44,
+        132,
+        459,
+        439
+      ],
+      [
+        68,
+        176,
+        435,
+        439
+      ],
+      [
+        92,
+        228,
+        387,
+        439
+      ]
+    ]
+  },
+  "amplitude_multiplier": 2.126,
+  "new_colours_vs_existing": 0,
+  "blockers": [],
+  "verdict": "PASS"
+}
