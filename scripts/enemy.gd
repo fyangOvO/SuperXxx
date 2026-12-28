@@ -206,6 +206,31 @@ func setup(enemy_kind: int, hp_mult: float) -> void:
 			_stats(90.0, 3.0, 12.0, 8.0, 1.8, 14.0)
 			_look(Art.GRUNT, Color(0.88, 0.68, 0.42), 0.48)
 			resistances = {"火": "weak", "毒": "resist"}
+		## 街道其餘 6 種尚無貼圖：先用 crystal-tree 建議數值與佔位外觀，避免campaign 生成 0 血敵人
+		STREET_PUNK:
+			_stats(45.0, 4.2, 8.0, 1.6, 0.9, 6.0)
+			_look(Art.GRUNT, Color(0.72, 0.80, 0.86), 0.42)
+			resistances = {"光": "weak", "毒": "resist"}
+		STREET_RACER:
+			_stats(110.0, 4.8, 16.0, 2.0, 1.4, 14.0)
+			_look(Art.SAPPER, Color(0.82, 0.64, 0.42), 0.55)
+			resistances = {"雷": "weak", "暗": "resist"}
+		STREET_BOMBER:
+			_stats(60.0, 4.0, 28.0, 1.4, 2.0, 12.0)
+			_look(Art.GRUNT, Color(0.94, 0.58, 0.34), 0.46)
+			resistances = {"冰": "weak", "火": "resist"}
+		STREET_SNIPER:
+			_stats(70.0, 2.0, 22.0, 11.0, 2.6, 16.0)
+			_look(Art.SAPPER, Color(0.56, 0.78, 0.82), 0.46)
+			resistances = {"暗": "weak", "光": "resist"}
+		STREET_LIEUTENANT:
+			_stats(320.0, 2.4, 20.0, 2.2, 1.3, 45.0)
+			_look(Art.ELITE, Color(0.88, 0.70, 0.36), 0.85)
+			resistances = {"毒": "weak", "雷": "resist"}
+		STREET_RIOT_MOB:
+			_stats(14.0, 5.2, 4.0, 1.4, 0.8, 3.0)
+			_look(Art.GRUNT, Color(0.86, 0.52, 0.44), 0.34)
+			resistances = {"風": "weak", "毒": "immune"}
 	max_hp *= hp_mult
 	hp = max_hp
 	_setup_sheet(kind)
@@ -465,9 +490,9 @@ func _physics_process(delta: float) -> void:
 		_animate_wolf(delta)
 		return
 	match kind:
-		FLOWER, VINE, ROOFTOP_THROWER:
+		FLOWER, VINE, ROOFTOP_THROWER, STREET_SNIPER:
 			_tick_siege(delta)
-		BOAR, BOSS:
+		BOAR, BOSS, STREET_RACER:
 			_tick_charger(delta)
 		SPIDER:
 			_tick_spider(delta)

@@ -32,14 +32,15 @@
 
 ## 三、程式落地狀態（B 分區）
 
-- `scripts/enemy.gd`：`BARRICADE_BRUISER=9`、`ROOFTOP_THROWER=10` 已進 `KIND_NAMES`／`SHEET_INFO`／`setup()`；`STREET_PUNK=11` … `STREET_RIOT_MOB=16` 為**預留常數**，刻意不進 `KIND_NAMES`／`SHEET_INFO`（無貼圖時進表會讓 `probe_enemy_sheets` 立刻抓到缺表）。
+- `scripts/enemy.gd`：`BARRICADE_BRUISER=9`、`ROOFTOP_THROWER=10` 已進 `KIND_NAMES`／`SHEET_INFO`／`setup()`；`STREET_PUNK=11` … `STREET_RIOT_MOB=16` 為**預留常數**，刻意不進 `KIND_NAMES`／`SHEET_INFO`（無貼圖時進表會讓 `probe_enemy_sheets` 立刻抓到缺表）。6 隻已在 `setup()` 補佔位數值／抗性／`_look()`，`street_sniper` 走 `_tick_siege`、`street_racer` 走 `_tick_charger`，其餘走 `_tick_walker`，避免街道戰役生成 0 血敵人。
 - `scripts/wave_manager.gd`：`ENEMY_KIND_BY_THEME["modern_street"]` 一次寫齊 8 敵 + `boss`，未知主題回落森林表。
-- `tools/probes/probe_enemy_sheets.gd`：釘住「預留常數不得誤入 `KIND_NAMES`／`SHEET_INFO`」與街道映射 9 筆指向正確常數。
+- `data/themes/modern_street/campaign.json`：4 局 × 12 波已成，逐波對齊 `crystal-tree.md`；「全 8 種混合（約 45／55）」展開為 45／55 隻显式組成，終局「全 7 種大量 + 黑幫老大」除 `street_lieutenant` 外 7 種 + `boss`×1；首領突襲 `run=1, wave=5`（第 2 局第 6 波）。
+- `tools/probes/probe_street_campaign.gd` + `.tscn`：G1 探針（`WaveManager.reload_campaign()` 零錯誤、4×12、解鎖順序、還原森林）；`tools/probes/probe_enemy_sheets.gd`：釘住「預留常數不得誤入 `KIND_NAMES`／`SHEET_INFO`」與街道映射 9 筆指向正確常數。
 - `data/themes/index.json`：`modern_street` 仍 `enabled=false`；G2 需 8 敵 + 首領表與 5 態動作全齊後才可解禁。
 
 ## 四、待辦（依優先序）
 
 1. 補 6 隻 RD Flow 64 四動作大幅度 attack 表（沿用 `design/mobs/modern_street/assemble_street_mob.py`），完成一隻就把該 kind 移入 `KIND_NAMES`／`SHEET_INFO`／`setup()`。
 2. 補街道 `mob_bolt`／`mob_special` 彈道（`data/theme_units.json` + `data/themes_combat.json`），供 `rooftop_thrower`／`street_sniper` 走 `ThemeCombat`。
-3. 補街道自爆／衝撞／光環等特殊行為分支（`street_bomber`／`street_racer`／`street_lieutenant`），以及街道 `campaign.json`（4 局 × 12 波）。
+3. 補街道自爆／光環等特殊行為分支（`street_bomber` 自爆、`street_lieutenant` 光環；`street_racer` 已暫走 `_tick_charger`）。
 4. 黑幫老大首領表與 48 張 H1 英雄表完成後，才評估 G1–G8 與 `enabled=true`。

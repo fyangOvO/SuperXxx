@@ -1,0 +1,67 @@
+{
+ "theme_id": "modern_street",
+ "display_name": "街道",
+ "run_names": ["第一局", "第二局", "第三局", "第四局"],
+ "act_names": ["第一幕 · 巷戰", "第二幕 · 封鎖", "第三幕 · 清場"],
+ "waves_per_act": 4,
+ "run_hp_multipliers": [1.0, 1.35, 1.7, 2.1],
+ "boss_ambush": {"run": 1, "wave": 5, "enemy": "boss", "label": "黑幫老大"},
+ "runs": [
+  [
+   [["street_punk", 5]],
+   [["street_punk", 6], ["street_riot_mob", 6]],
+   [["rooftop_thrower", 3], ["street_punk", 8]],
+   [["barricade_bruiser", 2], ["street_punk", 6]],
+   [["street_riot_mob", 12], ["rooftop_thrower", 3]],
+   [["barricade_bruiser", 3], ["street_punk", 10], ["rooftop_thrower", 4]],
+   [["street_punk", 12], ["street_riot_mob", 10]],
+   [["barricade_bruiser", 4], ["rooftop_thrower", 5]],
+   [["street_riot_mob", 20], ["barricade_bruiser", 3], ["rooftop_thrower", 5]],
+   [["street_punk", 14], ["barricade_bruiser", 5]],
+   [["street_punk", 10], ["rooftop_thrower", 6], ["street_riot_mob", 14]],
+   [["barricade_bruiser", 6], ["street_punk", 16], ["rooftop_thrower", 8], ["street_riot_mob", 20]]
+  ],
+  [
+   [["street_punk", 6], ["street_racer", 1]],
+   [["rooftop_thrower", 4], ["street_riot_mob", 10]],
+   [["street_racer", 3], ["barricade_bruiser", 3], ["street_punk", 8]],
+   [["street_bomber", 3], ["street_punk", 8]],
+   [["rooftop_thrower", 6], ["street_riot_mob", 14]],
+   [["street_racer", 4], ["street_bomber", 4], ["barricade_bruiser", 4]],
+   [["street_punk", 14], ["rooftop_thrower", 5]],
+   [["barricade_bruiser", 5], ["street_bomber", 3]],
+   [["street_racer", 6], ["street_riot_mob", 18], ["rooftop_thrower", 6]],
+   [["street_punk", 16], ["barricade_bruiser", 6]],
+   [["rooftop_thrower", 8], ["street_bomber", 5], ["street_racer", 4]],
+   [["barricade_bruiser", 7], ["street_punk", 18], ["rooftop_thrower", 10], ["street_bomber", 6], ["street_racer", 4]]
+  ],
+  [
+   [["street_punk", 8], ["street_sniper", 1]],
+   [["barricade_bruiser", 3], ["street_riot_mob", 14]],
+   [["street_racer", 4], ["street_sniper", 2], ["street_punk", 10]],
+   [["street_lieutenant", 1], ["street_punk", 10], ["rooftop_thrower", 4]],
+   [["street_bomber", 4], ["barricade_bruiser", 4], ["street_riot_mob", 16]],
+   [["street_lieutenant", 2], ["street_sniper", 3], ["street_racer", 4]],
+   [["street_punk", 18], ["rooftop_thrower", 6]],
+   [["barricade_bruiser", 6], ["street_bomber", 5]],
+   [["street_racer", 6], ["street_sniper", 4], ["street_riot_mob", 22]],
+   [["street_lieutenant", 2], ["street_punk", 16], ["barricade_bruiser", 5]],
+   [["street_sniper", 5], ["rooftop_thrower", 8], ["street_bomber", 5]],
+   [["barricade_bruiser", 8], ["street_punk", 20], ["rooftop_thrower", 12], ["street_racer", 6], ["street_lieutenant", 2]]
+  ],
+  [
+   [["street_punk", 10], ["street_riot_mob", 16]],
+   [["barricade_bruiser", 4], ["street_sniper", 2]],
+   [["street_racer", 6], ["street_bomber", 4], ["street_punk", 12]],
+   [["street_lieutenant", 2], ["rooftop_thrower", 8], ["street_riot_mob", 18]],
+   [["barricade_bruiser", 6], ["street_sniper", 3], ["street_racer", 4]],
+   [["street_punk", 14], ["street_riot_mob", 10], ["rooftop_thrower", 5], ["barricade_bruiser", 4], ["street_racer", 4], ["street_bomber", 4], ["street_sniper", 3], ["street_lieutenant", 1]],
+   [["street_punk", 22], ["street_bomber", 5]],
+   [["barricade_bruiser", 7], ["street_sniper", 4], ["street_riot_mob", 20]],
+   [["street_racer", 8], ["street_lieutenant", 3], ["rooftop_thrower", 10]],
+   [["street_punk", 16], ["street_riot_mob", 14], ["rooftop_thrower", 7], ["barricade_bruiser", 6], ["street_racer", 5], ["street_bomber", 4], ["street_sniper", 2], ["street_lieutenant", 1]],
+   [["barricade_bruiser", 9], ["street_punk", 24], ["street_bomber", 6]],
+   [["street_punk", 20], ["street_riot_mob", 20], ["rooftop_thrower", 10], ["barricade_bruiser", 7], ["street_racer", 6], ["street_bomber", 6], ["street_sniper", 4], ["boss", 1]]
+  ]
+ ]
+}
