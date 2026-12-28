@@ -27,7 +27,13 @@ const ENEMY_KIND_BY_THEME := {
 	"modern_street": {
 		"barricade_bruiser": Enemy.BARRICADE_BRUISER,
 		"rooftop_thrower": Enemy.ROOFTOP_THROWER,
-		## 街道其餘 6 怪與首領尚未就緒，boss 暫沿用森林 BOSS（不啟用主題）
+		"street_punk": Enemy.STREET_PUNK,
+		"street_racer": Enemy.STREET_RACER,
+		"street_bomber": Enemy.STREET_BOMBER,
+		"street_sniper": Enemy.STREET_SNIPER,
+		"street_lieutenant": Enemy.STREET_LIEUTENANT,
+		"street_riot_mob": Enemy.STREET_RIOT_MOB,
+		## 街道首領素材尚未就緒，boss 暫沿用森林 BOSS（不啟用主題）
 		"boss": Enemy.BOSS,
 	},
 }

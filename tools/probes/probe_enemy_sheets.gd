@@ -18,6 +18,9 @@ const WAVE_SCRIPT := "res://scripts/wave_manager.gd"
 const SHEET_DIR := "res://assets/sprites/%s_%s.png"
 const FOREST_KINDS := ["wolf", "boar", "bison", "swarm", "spider", "centipede", "flower", "vine", "boss"]
 const EXTRA_KINDS := ["barricade_bruiser", "rooftop_thrower"]
+## 街道名冊預留 6 種（無貼圖，不得進 KIND_NAMES／SHEET_INFO）
+const RESERVED_STREET_KINDS := ["street_punk", "street_racer", "street_bomber",
+                                "street_sniper", "street_lieutenant", "street_riot_mob"]
 ## 實測基準（2026-12-24；art-asset-register 記「8 幀」是漂移，以磁碟實測為準，見 ADR-004 §1.3）
 const EXPECT_WOLF_LIKE := {"idle": 5, "move": 8, "attack": 5, "hurt": 4, "death": 4}
 const EXPECT_DEFAULT_FRAMES := 8
@@ -67,11 +70,23 @@ func _run() -> void:
 	var forest_map: Dictionary = by_theme.get("modern_forest", {})
 	var street_map: Dictionary = by_theme.get("modern_street", {})
 	_check("WaveManager ENEMY_KIND_BY_ID 保留森林 9 個 ID", forest_map.size() == 9, "實得 %d" % forest_map.size())
-	_check("WaveManager modern_street 映射含街道 2 怪且指向正確常數",
-		street_map.size() == 3
-		and int(street_map.get("barricade_bruiser", -1)) == int(consts.get("BARRICADE_BRUISER", -1))
-		and int(street_map.get("rooftop_thrower", -1)) == int(consts.get("ROOFTOP_THROWER", -1)),
-		str(street_map))
+	# 街道名冊 8 敵 + boss 全數映射，且已入庫 2 怪指向正確常數
+	var street_ok := street_map.size() == 9 and int(street_map.get("boss", -1)) == int(consts.get("BOSS", -1))
+	for i in range(EXTRA_KINDS.size() + RESERVED_STREET_KINDS.size()):
+		var id: String = (EXTRA_KINDS + RESERVED_STREET_KINDS)[i]
+		var const_name: String = id.to_upper()
+		var expect_idx := FOREST_KINDS.size() + i
+		street_ok = street_ok and int(street_map.get(id, -1)) == expect_idx \
+			and int(consts.get(const_name, -1)) == expect_idx
+	_check("WaveManager modern_street 映射含 8 敵 + boss 且常數逐一對齊", street_ok, str(street_map))
+	# 預留 kind 不得誤入 KIND_NAMES／SHEET_INFO（無貼圖會被缺表探針攔下）
+	var reserved_ok := true
+	for i in range(RESERVED_STREET_KINDS.size()):
+		var idx := FOREST_KINDS.size() + EXTRA_KINDS.size() + i
+		var const_name: String = RESERVED_STREET_KINDS[i].to_upper()
+		reserved_ok = reserved_ok and int(consts.get(const_name, -1)) == idx \
+			and idx >= kinds.size() and not sheet_info.has(idx)
+	_check("6 個預留街道常數（11–16）未誤入 KIND_NAMES／SHEET_INFO", reserved_ok, "")
 
 	# ---- 逐敵種組出 (state → path) ----
 	var missing: Array = []

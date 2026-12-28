@@ -26,9 +26,16 @@ const BASE_STATS := {
 	"boss": [1400.0, 45.0, 150.0],
 	"barricade_bruiser": [180.0, 18.0, 18.0],
 	"rooftop_thrower": [90.0, 12.0, 14.0],
+	"street_punk": [45.0, 8.0, 6.0],
+	"street_racer": [110.0, 16.0, 14.0],
+	"street_bomber": [60.0, 28.0, 12.0],
+	"street_sniper": [70.0, 22.0, 16.0],
+	"street_lieutenant": [320.0, 20.0, 45.0],
+	"street_riot_mob": [14.0, 4.0, 3.0],
 }
 const KIND_NAMES := ["wolf", "boar", "bison", "swarm", "spider", "centipede", "flower", "vine", "boss",
-                     "barricade_bruiser", "rooftop_thrower"]
+                     "barricade_bruiser", "rooftop_thrower", "street_punk", "street_racer",
+                     "street_bomber", "street_sniper", "street_lieutenant", "street_riot_mob"]
 
 var _mode := "active"
 var _out := "res://design/difficulty-curve-active.json"

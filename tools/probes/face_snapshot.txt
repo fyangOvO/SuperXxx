@@ -209,6 +209,12 @@
   const SHEET_INFO
   const SPEED_SCALE
   const SPIDER
+  const STREET_BOMBER
+  const STREET_LIEUTENANT
+  const STREET_PUNK
+  const STREET_RACER
+  const STREET_RIOT_MOB
+  const STREET_SNIPER
   const SWARM
   const VINE
   const WEB_SLOW

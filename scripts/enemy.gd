@@ -18,6 +18,14 @@ const BOSS := 8
 ## 街道 1.1 小怪（B2/B3）；常數值必須等於 KIND_NAMES 陣列索引（probe_enemy_sheets 以索引查 SHEET_INFO）
 const BARRICADE_BRUISER := 9
 const ROOFTOP_THROWER := 10
+## 街道其餘 6 種正典名冊預留 kind（design/mobs/modern_street/street_roster.md）；
+## 尚無貼圖，刻意不進 KIND_NAMES／SHEET_INFO，等四動作表入庫後再啟用
+const STREET_PUNK := 11
+const STREET_RACER := 12
+const STREET_BOMBER := 13
+const STREET_SNIPER := 14
+const STREET_LIEUTENANT := 15
+const STREET_RIOT_MOB := 16
 
 const WEB_SLOW := 0.55
 const WEB_SLOW_TIME := 3.0

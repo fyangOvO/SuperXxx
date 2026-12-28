@@ -1,0 +1,45 @@
+# 街道 1.1（`modern_street`）小怪名冊
+
+> 正典來源：`design/crystal-tree.md` §「現代世界 · 小主題 2：街道」（8 種敵人 + 1 首領、 Weak/Resist、12 波編排）。
+> 對齊合約：`docs/studio/gdd/theme-pack-contract.md` §3.2 `enemy_ids`（8 種）＋`boss_ids`（1 種）、§3.4 G2。
+> 命名裁定（2026-12-28）：`design/pixellab-daily-plan.md` 批次 B2／B3 為候選称呼，正式 ID 以本表為準；既有兩套已生成貼圖直接對應正典原型，不重做。
+
+## 一、8 種小怪 + 首領
+
+| kind | ID | 中文名／原型 | 行為 | 弱／抗（`crystal-tree.md`） | 建議基礎數值 `[hp, dmg, xp]` | 素材狀態 |
+|---:|---|---|---|---|---|---|
+| 9 | `barricade_bruiser` | **打手**（原 B2 路障暴徒） | 坦・高血慢速拆塔、路障重砸 | 冰 1.5×／火 0.6× | `[180, 18, 18]` | ✅ 4 表已入庫（大幅度 attack 14.51%） |
+| 10 | `rooftop_thrower` | **槍手**（原 B3 幫派投擲手） | 遠程・站遠處點名英雄與塔 | 雷 1.5×／風 0.6× | `[90, 12, 14]` | ✅ 4 表已入庫（大幅度 attack 13.24%） |
+| 11 | `street_punk` | **混混** | 近戰群・低血成群從巷子湧出 | 光 1.5×／毒 0.6× | `[45, 8, 6]` | ⏳ 預留 kind，待生成 |
+| 12 | `street_racer` | **飙车党** | 衝撞・直線高速撞飛小兵 | 雷 1.5×／暗 0.6× | `[110, 16, 14]` | ⏳ 預留 kind，待生成 |
+| 13 | `street_bomber` | **炸彈客** | 特殊・貼近後自爆範圍傷害 | 冰 1.5×／火 0.6× | `[60, 28, 12]` | ⏳ 預留 kind，待生成 |
+| 14 | `street_sniper` | **狙擊手** | 遠程・超遠單體高傷，有瞄準線 | 暗 1.5×／光 0.6× | `[70, 22, 16]` | ⏳ 預留 kind，待生成 |
+| 15 | `street_lieutenant` | **小頭目** | 精英・中型血量，光環強化周圍小兵 | 毒 1.5×／雷 0.6× | `[320, 20, 45]` | ⏳ 預留 kind，待生成 |
+| 16 | `street_riot_mob` | **街頭暴民** | 蟲群・極多極弱，靠數量淹沒 | 風 1.5×／毒免疫 | `[14, 4, 3]` | ⏳ 預留 kind，待生成 |
+| 8 | `boss` | **黑幫老大**（街道首領） | 800 血，帶 4 名持槍保鑣，週期呼叫增援 | 待填充 | `[800, 45, 150]` | ⏳ 暫沿用 `Enemy.BOSS` 森林表，待街道首領素材 |
+
+> 建議數值為接入 `enemy.gd setup()` 前的平衡起點，尚須實機曲線覆核；弱／抗逐字取自 `crystal-tree.md`。
+> `boss` 維持跨主題共用 ID `boss`（`art-bible-v2.md` 禁自造 ID，且 `ENEMY_KIND_BY_ID` 森林正典即用 `boss`），街道顯示名由 campaign／ThemePack 提供「黑幫老大」。
+
+## 二、波次解鎖順序（`crystal-tree.md`）
+
+| 局 | 登場敵人 |
+|---|---|
+| 1 | 混混、槍手、打手、街頭暴民 |
+| 2 | +飙车党、炸彈客（首領突襲） |
+| 3 | +狙擊手、小頭目 |
+| 4 | 全 8 種（黑幫老大終局） |
+
+## 三、程式落地狀態（B 分區）
+
+- `scripts/enemy.gd`：`BARRICADE_BRUISER=9`、`ROOFTOP_THROWER=10` 已進 `KIND_NAMES`／`SHEET_INFO`／`setup()`；`STREET_PUNK=11` … `STREET_RIOT_MOB=16` 為**預留常數**，刻意不進 `KIND_NAMES`／`SHEET_INFO`（無貼圖時進表會讓 `probe_enemy_sheets` 立刻抓到缺表）。
+- `scripts/wave_manager.gd`：`ENEMY_KIND_BY_THEME["modern_street"]` 一次寫齊 8 敵 + `boss`，未知主題回落森林表。
+- `tools/probes/probe_enemy_sheets.gd`：釘住「預留常數不得誤入 `KIND_NAMES`／`SHEET_INFO`」與街道映射 9 筆指向正確常數。
+- `data/themes/index.json`：`modern_street` 仍 `enabled=false`；G2 需 8 敵 + 首領表與 5 態動作全齊後才可解禁。
+
+## 四、待辦（依優先序）
+
+1. 補 6 隻 RD Flow 64 四動作大幅度 attack 表（沿用 `design/mobs/modern_street/assemble_street_mob.py`），完成一隻就把該 kind 移入 `KIND_NAMES`／`SHEET_INFO`／`setup()`。
+2. 補街道 `mob_bolt`／`mob_special` 彈道（`data/theme_units.json` + `data/themes_combat.json`），供 `rooftop_thrower`／`street_sniper` 走 `ThemeCombat`。
+3. 補街道自爆／衝撞／光環等特殊行為分支（`street_bomber`／`street_racer`／`street_lieutenant`），以及街道 `campaign.json`（4 局 × 12 波）。
+4. 黑幫老大首領表與 48 張 H1 英雄表完成後，才評估 G1–G8 與 `enabled=true`。
