@@ -1,5 +1,2814 @@
 [
  {
+  "id": "skill_slash_crescent",
+  "name": "新月劍斬",
+  "group": "hero_melee",
+  "owner": "hero",
+  "element": "none",
+  "source": "melee/sword-slash",
+  "palette": "ice",
+  "frame_size": [
+   136,
+   104
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   44,
+   92
+  ],
+  "anchor": [
+   0.3235,
+   0.8846
+  ],
+  "bytes": 43623
+ },
+ {
+  "id": "skill_slash_double",
+  "name": "交錯雙斬",
+  "group": "hero_melee",
+  "owner": "hero",
+  "element": "wind",
+  "source": "melee/double-slash",
+  "palette": "wind",
+  "frame_size": [
+   164,
+   108
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   44,
+   92
+  ],
+  "anchor": [
+   0.2683,
+   0.8519
+  ],
+  "bytes": 49249
+ },
+ {
+  "id": "skill_slash_spin",
+  "name": "旋身劍環",
+  "group": "hero_melee",
+  "owner": "hero",
+  "element": "wind",
+  "source": "melee/spin-slash",
+  "palette": "wind",
+  "frame_size": [
+   208,
+   104
+  ],
+  "frame_count": 8,
+  "source_frame_start": 1,
+  "fps": 24,
+  "pivot": [
+   104,
+   84
+  ],
+  "anchor": [
+   0.5,
+   0.8077
+  ],
+  "bytes": 73706
+ },
+ {
+  "id": "skill_cleave_heavy",
+  "name": "烈焰重斬",
+  "group": "hero_melee",
+  "owner": "hero",
+  "element": "fire",
+  "source": "melee/heavy-cleave",
+  "palette": "fire",
+  "frame_size": [
+   208,
+   116
+  ],
+  "frame_count": 8,
+  "source_frame_start": 5,
+  "fps": 24,
+  "pivot": [
+   68,
+   96
+  ],
+  "anchor": [
+   0.3269,
+   0.8276
+  ],
+  "bytes": 63835
+ },
+ {
+  "id": "skill_thrust_spear",
+  "name": "貫穿突刺",
+  "group": "hero_melee",
+  "owner": "hero",
+  "element": "none",
+  "source": "melee/thrust",
+  "palette": "ice",
+  "frame_size": [
+   196,
+   76
+  ],
+  "frame_count": 6,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   34,
+   62
+  ],
+  "anchor": [
+   0.1735,
+   0.8158
+  ],
+  "bytes": 21407
+ },
+ {
+  "id": "skill_scythe_reap",
+  "name": "幽影鐮割",
+  "group": "hero_melee",
+  "owner": "hero",
+  "element": "dark",
+  "source": "melee/scythe-reap",
+  "palette": "shadow",
+  "frame_size": [
+   184,
+   116
+  ],
+  "frame_count": 8,
+  "source_frame_start": 13,
+  "fps": 24,
+  "pivot": [
+   84,
+   98
+  ],
+  "anchor": [
+   0.4565,
+   0.8448
+  ],
+  "bytes": 44413
+ },
+ {
+  "id": "skill_parry_flash",
+  "name": "格擋反震",
+  "group": "hero_melee",
+  "owner": "hero",
+  "element": "holy",
+  "source": "impacts/parry",
+  "palette": "holy",
+  "frame_size": [
+   200,
+   112
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   100,
+   96
+  ],
+  "anchor": [
+   0.5,
+   0.8571
+  ],
+  "bytes": 50852
+ },
+ {
+  "id": "skill_dash_strike",
+  "name": "疾影斬",
+  "group": "hero_melee",
+  "owner": "hero",
+  "element": "wind",
+  "source": "moves/dash-strike",
+  "palette": "wind",
+  "frame_size": [
+   372,
+   156
+  ],
+  "frame_count": 8,
+  "source_frame_start": 3,
+  "fps": 24,
+  "pivot": [
+   66,
+   136
+  ],
+  "anchor": [
+   0.1774,
+   0.8718
+  ],
+  "bytes": 99608
+ },
+ {
+  "id": "skill_fireball",
+  "name": "火球術",
+  "group": "element",
+  "owner": "hero",
+  "element": "fire",
+  "source": "fire/fireball",
+  "palette": "fire",
+  "frame_size": [
+   136,
+   56
+  ],
+  "frame_count": 8,
+  "source_frame_start": 17,
+  "fps": 24,
+  "pivot": [
+   112,
+   28
+  ],
+  "anchor": [
+   0.8235,
+   0.5
+  ],
+  "bytes": 42985
+ },
+ {
+  "id": "skill_fire_impact",
+  "name": "爆燃命中",
+  "group": "element",
+  "owner": "hero",
+  "element": "fire",
+  "source": "explosions/small-explosion",
+  "palette": "fire",
+  "frame_size": [
+   300,
+   240
+  ],
+  "frame_count": 8,
+  "source_frame_start": 19,
+  "fps": 24,
+  "pivot": [
+   150,
+   196
+  ],
+  "anchor": [
+   0.5,
+   0.8167
+  ],
+  "bytes": 118880
+ },
+ {
+  "id": "skill_water_orb",
+  "name": "水球術",
+  "group": "element",
+  "owner": "hero",
+  "element": "ice",
+  "source": "water/water-orb",
+  "palette": "ice",
+  "frame_size": [
+   100,
+   108
+  ],
+  "frame_count": 8,
+  "source_frame_start": 41,
+  "fps": 24,
+  "pivot": [
+   50,
+   100
+  ],
+  "anchor": [
+   0.5,
+   0.9259
+  ],
+  "bytes": 50800
+ },
+ {
+  "id": "skill_water_burst",
+  "name": "水花爆散",
+  "group": "element",
+  "owner": "hero",
+  "element": "ice",
+  "source": "water/splash",
+  "palette": "ice",
+  "frame_size": [
+   176,
+   100
+  ],
+  "frame_count": 8,
+  "source_frame_start": 3,
+  "fps": 24,
+  "pivot": [
+   88,
+   78
+  ],
+  "anchor": [
+   0.5,
+   0.78
+  ],
+  "bytes": 52610
+ },
+ {
+  "id": "skill_ice_lance",
+  "name": "寒冰長槍",
+  "group": "element",
+  "owner": "hero",
+  "element": "ice",
+  "source": "ice/ice-lance",
+  "palette": "ice",
+  "frame_size": [
+   176,
+   64
+  ],
+  "frame_count": 8,
+  "source_frame_start": 1,
+  "fps": 24,
+  "pivot": [
+   146,
+   32
+  ],
+  "anchor": [
+   0.8295,
+   0.5
+  ],
+  "bytes": 21979
+ },
+ {
+  "id": "skill_frost_nova",
+  "name": "霜之新星",
+  "group": "element",
+  "owner": "hero",
+  "element": "ice",
+  "source": "ice/frost-nova",
+  "palette": "ice",
+  "frame_size": [
+   288,
+   192
+  ],
+  "frame_count": 8,
+  "source_frame_start": 15,
+  "fps": 24,
+  "pivot": [
+   144,
+   150
+  ],
+  "anchor": [
+   0.5,
+   0.7813
+  ],
+  "bytes": 138359
+ },
+ {
+  "id": "skill_lightning_bolt",
+  "name": "雷球",
+  "group": "element",
+  "owner": "hero",
+  "element": "lightning",
+  "source": "lightning/ball-lightning",
+  "palette": "lightning",
+  "frame_size": [
+   136,
+   104
+  ],
+  "frame_count": 8,
+  "source_frame_start": 46,
+  "fps": 24,
+  "pivot": [
+   68,
+   92
+  ],
+  "anchor": [
+   0.5,
+   0.8846
+  ],
+  "bytes": 39176
+ },
+ {
+  "id": "skill_thunderclap",
+  "name": "雷暴",
+  "group": "element",
+  "owner": "hero",
+  "element": "lightning",
+  "source": "lightning/thunderclap",
+  "palette": "lightning",
+  "frame_size": [
+   288,
+   156
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   144,
+   124
+  ],
+  "anchor": [
+   0.5,
+   0.7949
+  ],
+  "bytes": 140638
+ },
+ {
+  "id": "skill_poison_orb",
+  "name": "毒霧球",
+  "group": "element",
+  "owner": "hero",
+  "element": "poison",
+  "source": "nature/poison-cloud",
+  "palette": "poison",
+  "frame_size": [
+   256,
+   100
+  ],
+  "frame_count": 8,
+  "source_frame_start": 4,
+  "fps": 24,
+  "pivot": [
+   128,
+   86
+  ],
+  "anchor": [
+   0.5,
+   0.86
+  ],
+  "bytes": 107409
+ },
+ {
+  "id": "skill_toxic_burst",
+  "name": "腐蝕濺射",
+  "group": "element",
+  "owner": "hero",
+  "element": "poison",
+  "source": "nature/acid-splash",
+  "palette": "poison",
+  "frame_size": [
+   184,
+   116
+  ],
+  "frame_count": 8,
+  "source_frame_start": 6,
+  "fps": 24,
+  "pivot": [
+   92,
+   100
+  ],
+  "anchor": [
+   0.5,
+   0.8621
+  ],
+  "bytes": 43623
+ },
+ {
+  "id": "skill_holy_bolt",
+  "name": "聖光彈",
+  "group": "element",
+  "owner": "hero",
+  "element": "holy",
+  "source": "projectiles/magic-missile",
+  "palette": "holy",
+  "frame_size": [
+   208,
+   112
+  ],
+  "frame_count": 8,
+  "source_frame_start": 16,
+  "fps": 24,
+  "pivot": [
+   24,
+   104
+  ],
+  "anchor": [
+   0.1154,
+   0.9286
+  ],
+  "bytes": 38577
+ },
+ {
+  "id": "skill_holy_smite",
+  "name": "神聖裁決",
+  "group": "element",
+  "owner": "hero",
+  "element": "holy",
+  "source": "holy/smite",
+  "palette": "holy",
+  "frame_size": [
+   224,
+   176
+  ],
+  "frame_count": 8,
+  "source_frame_start": 9,
+  "fps": 24,
+  "pivot": [
+   112,
+   148
+  ],
+  "anchor": [
+   0.5,
+   0.8409
+  ],
+  "bytes": 80319
+ },
+ {
+  "id": "skill_shadow_orb",
+  "name": "虛空球",
+  "group": "element",
+  "owner": "hero",
+  "element": "dark",
+  "source": "shadow/void-orb",
+  "palette": "shadow",
+  "frame_size": [
+   168,
+   160
+  ],
+  "frame_count": 8,
+  "source_frame_start": 12,
+  "fps": 24,
+  "pivot": [
+   84,
+   150
+  ],
+  "anchor": [
+   0.5,
+   0.9375
+  ],
+  "bytes": 141963
+ },
+ {
+  "id": "skill_shadow_burst",
+  "name": "暗影爆裂",
+  "group": "element",
+  "owner": "hero",
+  "element": "dark",
+  "source": "shadow/dark-explosion",
+  "palette": "shadow",
+  "frame_size": [
+   280,
+   248
+  ],
+  "frame_count": 8,
+  "source_frame_start": 41,
+  "fps": 24,
+  "pivot": [
+   140,
+   206
+  ],
+  "anchor": [
+   0.5,
+   0.8306
+  ],
+  "bytes": 267248
+ },
+ {
+  "id": "skill_shield_divine",
+  "name": "神聖屏障",
+  "group": "defense",
+  "owner": "hero",
+  "element": "holy",
+  "source": "holy/divine-shield",
+  "palette": "holy",
+  "frame_size": [
+   88,
+   84
+  ],
+  "frame_count": 8,
+  "source_frame_start": 8,
+  "fps": 24,
+  "pivot": [
+   44,
+   68
+  ],
+  "anchor": [
+   0.5,
+   0.8095
+  ],
+  "bytes": 46672
+ },
+ {
+  "id": "skill_shield_force",
+  "name": "力場護盾",
+  "group": "defense",
+  "owner": "hero",
+  "element": "ice",
+  "source": "scifi/force-field",
+  "palette": "ice",
+  "frame_size": [
+   184,
+   104
+  ],
+  "frame_count": 8,
+  "source_frame_start": 10,
+  "fps": 24,
+  "pivot": [
+   76,
+   84
+  ],
+  "anchor": [
+   0.413,
+   0.8077
+  ],
+  "bytes": 114150
+ },
+ {
+  "id": "skill_shield_block",
+  "name": "盾擊反震",
+  "group": "defense",
+  "owner": "hero",
+  "element": "none",
+  "source": "impacts/shield-block",
+  "palette": "ice",
+  "frame_size": [
+   148,
+   104
+  ],
+  "frame_count": 6,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   40,
+   88
+  ],
+  "anchor": [
+   0.2703,
+   0.8462
+  ],
+  "bytes": 36838
+ },
+ {
+  "id": "skill_barrier_hex",
+  "name": "咒印結界",
+  "group": "defense",
+  "owner": "hero",
+  "element": "dark",
+  "source": "shadow/hex-sigil",
+  "palette": "shadow",
+  "frame_size": [
+   168,
+   128
+  ],
+  "frame_count": 8,
+  "source_frame_start": 59,
+  "fps": 24,
+  "pivot": [
+   84,
+   112
+  ],
+  "anchor": [
+   0.5,
+   0.875
+  ],
+  "bytes": 78901
+ },
+ {
+  "id": "skill_ward_rune",
+  "name": "符文守衛",
+  "group": "defense",
+  "owner": "crystal",
+  "element": "arcane",
+  "source": "arcane/rune-circle",
+  "palette": "arcane",
+  "frame_size": [
+   136,
+   100
+  ],
+  "frame_count": 8,
+  "source_frame_start": 52,
+  "fps": 24,
+  "pivot": [
+   68,
+   80
+  ],
+  "anchor": [
+   0.5,
+   0.8
+  ],
+  "bytes": 96055
+ },
+ {
+  "id": "skill_absorb_emp",
+  "name": "吸收脈衝",
+  "group": "defense",
+  "owner": "crystal",
+  "element": "lightning",
+  "source": "scifi/emp-blast",
+  "palette": "lightning",
+  "frame_size": [
+   152,
+   116
+  ],
+  "frame_count": 8,
+  "source_frame_start": 8,
+  "fps": 24,
+  "pivot": [
+   76,
+   84
+  ],
+  "anchor": [
+   0.5,
+   0.7241
+  ],
+  "bytes": 70704
+ },
+ {
+  "id": "skill_tide_fire",
+  "name": "焰潮",
+  "group": "ultimate",
+  "owner": "hero",
+  "element": "fire",
+  "source": "fire/fire-ring",
+  "palette": "fire",
+  "frame_size": [
+   224,
+   128
+  ],
+  "frame_count": 8,
+  "source_frame_start": 19,
+  "fps": 24,
+  "pivot": [
+   112,
+   92
+  ],
+  "anchor": [
+   0.5,
+   0.7188
+  ],
+  "bytes": 194895
+ },
+ {
+  "id": "skill_tide_ice",
+  "name": "冰潮",
+  "group": "ultimate",
+  "owner": "hero",
+  "element": "ice",
+  "source": "ice/blizzard-vortex",
+  "palette": "ice",
+  "frame_size": [
+   128,
+   116
+  ],
+  "frame_count": 8,
+  "source_frame_start": 6,
+  "fps": 24,
+  "pivot": [
+   64,
+   102
+  ],
+  "anchor": [
+   0.5,
+   0.8793
+  ],
+  "bytes": 66673
+ },
+ {
+  "id": "skill_tide_storm",
+  "name": "雷潮",
+  "group": "ultimate",
+  "owner": "hero",
+  "element": "lightning",
+  "source": "lightning/storm-cloud",
+  "palette": "lightning",
+  "frame_size": [
+   168,
+   176
+  ],
+  "frame_count": 8,
+  "source_frame_start": 38,
+  "fps": 24,
+  "pivot": [
+   84,
+   164
+  ],
+  "anchor": [
+   0.5,
+   0.9318
+  ],
+  "bytes": 110112
+ },
+ {
+  "id": "skill_tide_shadow",
+  "name": "暗潮",
+  "group": "ultimate",
+  "owner": "hero",
+  "element": "dark",
+  "source": "shadow/black-hole",
+  "palette": "shadow",
+  "frame_size": [
+   184,
+   132
+  ],
+  "frame_count": 8,
+  "source_frame_start": 43,
+  "fps": 24,
+  "pivot": [
+   92,
+   124
+  ],
+  "anchor": [
+   0.5,
+   0.9394
+  ],
+  "bytes": 105774
+ },
+ {
+  "id": "skill_meteor_fall",
+  "name": "隕石術",
+  "group": "ultimate",
+  "owner": "hero",
+  "element": "fire",
+  "source": "fire/meteor",
+  "palette": "fire",
+  "frame_size": [
+   272,
+   232
+  ],
+  "frame_count": 8,
+  "source_frame_start": 11,
+  "fps": 24,
+  "pivot": [
+   150,
+   208
+  ],
+  "anchor": [
+   0.5515,
+   0.8966
+  ],
+  "bytes": 124904
+ },
+ {
+  "id": "skill_star_fall",
+  "name": "星隕",
+  "group": "ultimate",
+  "owner": "hero",
+  "element": "arcane",
+  "source": "arcane/star-fall",
+  "palette": "arcane",
+  "frame_size": [
+   232,
+   172
+  ],
+  "frame_count": 8,
+  "source_frame_start": 21,
+  "fps": 24,
+  "pivot": [
+   124,
+   150
+  ],
+  "anchor": [
+   0.5345,
+   0.8721
+  ],
+  "bytes": 146078
+ },
+ {
+  "id": "skill_quake",
+  "name": "地裂",
+  "group": "ultimate",
+  "owner": "hero",
+  "element": "earth",
+  "source": "nature/quake",
+  "palette": "earth",
+  "frame_size": [
+   288,
+   104
+  ],
+  "frame_count": 8,
+  "source_frame_start": 20,
+  "fps": 24,
+  "pivot": [
+   144,
+   88
+  ],
+  "anchor": [
+   0.5,
+   0.8462
+  ],
+  "bytes": 99171
+ },
+ {
+  "id": "skill_tornado",
+  "name": "旋風",
+  "group": "ultimate",
+  "owner": "hero",
+  "element": "wind",
+  "source": "nature/tornado",
+  "palette": "wind",
+  "frame_size": [
+   196,
+   168
+  ],
+  "frame_count": 8,
+  "source_frame_start": 26,
+  "fps": 24,
+  "pivot": [
+   98,
+   152
+  ],
+  "anchor": [
+   0.5,
+   0.9048
+  ],
+  "bytes": 131809
+ },
+ {
+  "id": "boss_ground_pound",
+  "name": "首領·碎地",
+  "group": "boss",
+  "owner": "boss",
+  "element": "earth",
+  "source": "moves/ground-pound",
+  "palette": "earth",
+  "frame_size": [
+   304,
+   204
+  ],
+  "frame_count": 8,
+  "source_frame_start": 40,
+  "fps": 24,
+  "pivot": [
+   152,
+   168
+  ],
+  "anchor": [
+   0.5,
+   0.8235
+  ],
+  "bytes": 107098
+ },
+ {
+  "id": "boss_earth_stomp",
+  "name": "首領·踏地",
+  "group": "boss",
+  "owner": "boss",
+  "element": "earth",
+  "source": "moves/earth-stomp",
+  "palette": "earth",
+  "frame_size": [
+   290,
+   142
+  ],
+  "frame_count": 8,
+  "source_frame_start": 24,
+  "fps": 24,
+  "pivot": [
+   50,
+   128
+  ],
+  "anchor": [
+   0.1724,
+   0.9014
+  ],
+  "bytes": 56554
+ },
+ {
+  "id": "boss_meteor_call",
+  "name": "首領·喚星",
+  "group": "boss",
+  "owner": "boss",
+  "element": "fire",
+  "source": "moves/meteor-call",
+  "palette": "fire",
+  "frame_size": [
+   380,
+   240
+  ],
+  "frame_count": 8,
+  "source_frame_start": 46,
+  "fps": 24,
+  "pivot": [
+   92,
+   212
+  ],
+  "anchor": [
+   0.2421,
+   0.8833
+  ],
+  "bytes": 325887
+ },
+ {
+  "id": "boss_lightning_call",
+  "name": "首領·雷罰",
+  "group": "boss",
+  "owner": "boss",
+  "element": "lightning",
+  "source": "moves/lightning-call",
+  "palette": "lightning",
+  "frame_size": [
+   290,
+   266
+  ],
+  "frame_count": 8,
+  "source_frame_start": 14,
+  "fps": 24,
+  "pivot": [
+   42,
+   231
+  ],
+  "anchor": [
+   0.1448,
+   0.8684
+  ],
+  "bytes": 240444
+ },
+ {
+  "id": "boss_holy_smite",
+  "name": "首領·審判",
+  "group": "boss",
+  "owner": "boss",
+  "element": "holy",
+  "source": "moves/holy-smite",
+  "palette": "holy",
+  "frame_size": [
+   252,
+   182
+  ],
+  "frame_count": 8,
+  "source_frame_start": 11,
+  "fps": 24,
+  "pivot": [
+   42,
+   151
+  ],
+  "anchor": [
+   0.1667,
+   0.8297
+  ],
+  "bytes": 99770
+ },
+ {
+  "id": "boss_shadow_nova",
+  "name": "首領·亡靈潮",
+  "group": "boss",
+  "owner": "boss",
+  "element": "dark",
+  "source": "shadow/necro-skulls",
+  "palette": "shadow",
+  "frame_size": [
+   136,
+   116
+  ],
+  "frame_count": 8,
+  "source_frame_start": 64,
+  "fps": 24,
+  "pivot": [
+   68,
+   108
+  ],
+  "anchor": [
+   0.5,
+   0.931
+  ],
+  "bytes": 58196
+ },
+ {
+  "id": "boss_soul_drain",
+  "name": "首領·汲魂",
+  "group": "boss",
+  "owner": "boss",
+  "element": "dark",
+  "source": "shadow/soul-drain",
+  "palette": "shadow",
+  "frame_size": [
+   208,
+   120
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   40,
+   110
+  ],
+  "anchor": [
+   0.1923,
+   0.9167
+  ],
+  "bytes": 66192
+ },
+ {
+  "id": "boss_life_steal",
+  "name": "首領·血契",
+  "group": "boss",
+  "owner": "boss",
+  "element": "blood",
+  "source": "shadow/life-steal",
+  "palette": "blood",
+  "frame_size": [
+   184,
+   100
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   36,
+   92
+  ],
+  "anchor": [
+   0.1957,
+   0.92
+  ],
+  "bytes": 44713
+ },
+ {
+  "id": "boss_sunburst",
+  "name": "首領·日冕",
+  "group": "boss",
+  "owner": "boss",
+  "element": "holy",
+  "source": "holy/sunburst",
+  "palette": "holy",
+  "frame_size": [
+   128,
+   128
+  ],
+  "frame_count": 8,
+  "source_frame_start": 14,
+  "fps": 24,
+  "pivot": [
+   64,
+   64
+  ],
+  "anchor": [
+   0.5,
+   0.5
+  ],
+  "bytes": 78461
+ },
+ {
+  "id": "boss_big_explosion",
+  "name": "首領·終末爆",
+  "group": "boss",
+  "owner": "boss",
+  "element": "fire",
+  "source": "explosions/big-explosion",
+  "palette": "fire",
+  "frame_size": [
+   360,
+   300
+  ],
+  "frame_count": 8,
+  "source_frame_start": 33,
+  "fps": 24,
+  "pivot": [
+   180,
+   262
+  ],
+  "anchor": [
+   0.5,
+   0.8733
+  ],
+  "bytes": 363508
+ },
+ {
+  "id": "mob_claw_upgrade",
+  "name": "野獸·利爪",
+  "group": "monster",
+  "owner": "mob",
+  "element": "blood",
+  "source": "melee/claw-swipe",
+  "palette": "blood",
+  "frame_size": [
+   128,
+   96
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   36,
+   84
+  ],
+  "anchor": [
+   0.2813,
+   0.875
+  ],
+  "bytes": 35433
+ },
+ {
+  "id": "mob_dagger_flurry",
+  "name": "刺客·連刃",
+  "group": "monster",
+  "owner": "mob",
+  "element": "dark",
+  "source": "melee/dagger-flurry",
+  "palette": "shadow",
+  "frame_size": [
+   148,
+   104
+  ],
+  "frame_count": 8,
+  "source_frame_start": 7,
+  "fps": 24,
+  "pivot": [
+   36,
+   86
+  ],
+  "anchor": [
+   0.2432,
+   0.8269
+  ],
+  "bytes": 46321
+ },
+ {
+  "id": "mob_hammer_smash",
+  "name": "重甲·錘擊",
+  "group": "monster",
+  "owner": "mob",
+  "element": "earth",
+  "source": "melee/hammer-smash",
+  "palette": "earth",
+  "frame_size": [
+   208,
+   112
+  ],
+  "frame_count": 8,
+  "source_frame_start": 20,
+  "fps": 24,
+  "pivot": [
+   80,
+   92
+  ],
+  "anchor": [
+   0.3846,
+   0.8214
+  ],
+  "bytes": 46755
+ },
+ {
+  "id": "mob_web_upgrade",
+  "name": "蛛后·纏網",
+  "group": "monster",
+  "owner": "mob",
+  "element": "poison",
+  "source": "nature/root-snare",
+  "palette": "poison",
+  "frame_size": [
+   128,
+   96
+  ],
+  "frame_count": 8,
+  "source_frame_start": 43,
+  "fps": 24,
+  "pivot": [
+   64,
+   78
+  ],
+  "anchor": [
+   0.5,
+   0.8125
+  ],
+  "bytes": 24821
+ },
+ {
+  "id": "mob_vine_whip",
+  "name": "藤妖·鞭擊",
+  "group": "monster",
+  "owner": "mob",
+  "element": "poison",
+  "source": "nature/vine-whip",
+  "palette": "poison",
+  "frame_size": [
+   216,
+   128
+  ],
+  "frame_count": 8,
+  "source_frame_start": 10,
+  "fps": 24,
+  "pivot": [
+   60,
+   114
+  ],
+  "anchor": [
+   0.2778,
+   0.8906
+  ],
+  "bytes": 42987
+ },
+ {
+  "id": "mob_spore_burst",
+  "name": "孢子·爆散",
+  "group": "monster",
+  "owner": "mob",
+  "element": "poison",
+  "source": "nature/spore-burst",
+  "palette": "poison",
+  "frame_size": [
+   212,
+   132
+  ],
+  "frame_count": 8,
+  "source_frame_start": 37,
+  "fps": 24,
+  "pivot": [
+   106,
+   118
+  ],
+  "anchor": [
+   0.5,
+   0.8939
+  ],
+  "bytes": 101673
+ },
+ {
+  "id": "mob_acid_puddle",
+  "name": "毒物·腐蝕潭",
+  "group": "monster",
+  "owner": "mob",
+  "element": "poison",
+  "source": "nature/toxic-puddle",
+  "palette": "poison",
+  "frame_size": [
+   176,
+   100
+  ],
+  "frame_count": 8,
+  "source_frame_start": 58,
+  "fps": 24,
+  "pivot": [
+   88,
+   86
+  ],
+  "anchor": [
+   0.5,
+   0.86
+  ],
+  "bytes": 53431
+ },
+ {
+  "id": "mob_ground_slam",
+  "name": "野豬·震撼",
+  "group": "monster",
+  "owner": "mob",
+  "element": "earth",
+  "source": "impacts/ground-slam",
+  "palette": "earth",
+  "frame_size": [
+   288,
+   208
+  ],
+  "frame_count": 8,
+  "source_frame_start": 25,
+  "fps": 24,
+  "pivot": [
+   144,
+   164
+  ],
+  "anchor": [
+   0.5,
+   0.7885
+  ],
+  "bytes": 103701
+ },
+ {
+  "id": "mob_bullet_impact",
+  "name": "遠程·彈著",
+  "group": "monster",
+  "owner": "mob",
+  "element": "ice",
+  "source": "impacts/bullet-impact",
+  "palette": "ice",
+  "frame_size": [
+   152,
+   100
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   116,
+   84
+  ],
+  "anchor": [
+   0.7632,
+   0.84
+  ],
+  "bytes": 22744
+ },
+ {
+  "id": "mob_ricochet",
+  "name": "遠程·跳彈",
+  "group": "monster",
+  "owner": "mob",
+  "element": "lightning",
+  "source": "impacts/ricochet",
+  "palette": "lightning",
+  "frame_size": [
+   232,
+   84
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   64,
+   60
+  ],
+  "anchor": [
+   0.2759,
+   0.7143
+  ],
+  "bytes": 21192
+ },
+ {
+  "id": "skill_haste",
+  "name": "疾行",
+  "group": "utility",
+  "owner": "hero",
+  "element": "wind",
+  "source": "status/haste",
+  "palette": "wind",
+  "frame_size": [
+   100,
+   56
+  ],
+  "frame_count": 6,
+  "source_frame_start": 7,
+  "fps": 12,
+  "pivot": [
+   64,
+   48
+  ],
+  "anchor": [
+   0.64,
+   0.8571
+  ],
+  "bytes": 19919
+ },
+ {
+  "id": "skill_rage",
+  "name": "狂戰",
+  "group": "utility",
+  "owner": "hero",
+  "element": "fire",
+  "source": "status/rage",
+  "palette": "fire",
+  "frame_size": [
+   80,
+   80
+  ],
+  "frame_count": 6,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   40,
+   70
+  ],
+  "anchor": [
+   0.5,
+   0.875
+  ],
+  "bytes": 28021
+ },
+ {
+  "id": "skill_frozen",
+  "name": "冰封",
+  "group": "utility",
+  "owner": "mob",
+  "element": "ice",
+  "source": "status/frozen",
+  "palette": "ice",
+  "frame_size": [
+   72,
+   64
+  ],
+  "frame_count": 6,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   36,
+   54
+  ],
+  "anchor": [
+   0.5,
+   0.8438
+  ],
+  "bytes": 18383
+ },
+ {
+  "id": "skill_burning",
+  "name": "燃燒",
+  "group": "utility",
+  "owner": "mob",
+  "element": "fire",
+  "source": "status/burning",
+  "palette": "fire",
+  "frame_size": [
+   72,
+   80
+  ],
+  "frame_count": 6,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   36,
+   70
+  ],
+  "anchor": [
+   0.5,
+   0.875
+  ],
+  "bytes": 13838
+ },
+ {
+  "id": "pickup_crystal_shard",
+  "name": "水晶碎片",
+  "group": "pickup",
+  "owner": "pickup",
+  "element": "ice",
+  "source": "pickups/crystal-shard",
+  "palette": "ice",
+  "frame_size": [
+   64,
+   76
+  ],
+  "frame_count": 6,
+  "source_frame_start": 12,
+  "fps": 12,
+  "pivot": [
+   32,
+   68
+  ],
+  "anchor": [
+   0.5,
+   0.8947
+  ],
+  "bytes": 15727
+ },
+ {
+  "id": "pickup_power_star",
+  "name": "強化星芒",
+  "group": "pickup",
+  "owner": "pickup",
+  "element": "holy",
+  "source": "pickups/power-star",
+  "palette": "holy",
+  "frame_size": [
+   88,
+   84
+  ],
+  "frame_count": 6,
+  "source_frame_start": 2,
+  "fps": 12,
+  "pivot": [
+   44,
+   76
+  ],
+  "anchor": [
+   0.5,
+   0.9048
+  ],
+  "bytes": 33346
+ },
+ {
+  "id": "ui_level_up",
+  "name": "升級提示",
+  "group": "ui",
+  "owner": "hud",
+  "element": "holy",
+  "source": "ui/level-up",
+  "palette": "holy",
+  "frame_size": [
+   176,
+   138
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   88,
+   114
+  ],
+  "anchor": [
+   0.5,
+   0.8261
+  ],
+  "bytes": 83302
+ },
+ {
+  "id": "ui_crit_number",
+  "name": "暴擊數字",
+  "group": "ui",
+  "owner": "hud",
+  "element": "blood",
+  "source": "ui/crit-number",
+  "palette": "blood",
+  "frame_size": [
+   152,
+   120
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   76,
+   60
+  ],
+  "anchor": [
+   0.5,
+   0.5
+  ],
+  "bytes": 63815
+ },
+ {
+  "id": "tier_slash_1",
+  "name": "劍斬·新月劍斬",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "風",
+  "source": "melee/sword-slash",
+  "palette": "ice",
+  "frame_size": [
+   136,
+   104
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   44,
+   92
+  ],
+  "anchor": [
+   0.3235,
+   0.8846
+  ],
+  "bytes": 43623,
+  "line": "slash",
+  "tier": 1,
+  "count": 1,
+  "scale": 1,
+  "damage": 1,
+  "palette_name": "ice"
+ },
+ {
+  "id": "tier_slash_2",
+  "name": "劍斬·交錯雙斬",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "風",
+  "source": "melee/sword-slash",
+  "palette": "wind_storm",
+  "frame_size": [
+   136,
+   104
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   44,
+   92
+  ],
+  "anchor": [
+   0.3235,
+   0.8846
+  ],
+  "bytes": 43996,
+  "line": "slash",
+  "tier": 2,
+  "count": 2,
+  "scale": 1.26,
+  "damage": 1.25,
+  "palette_name": "wind_storm"
+ },
+ {
+  "id": "tier_slash_3",
+  "name": "劍斬·烈焰重斬",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "風",
+  "source": "melee/sword-slash",
+  "palette": "fire_white",
+  "frame_size": [
+   136,
+   104
+  ],
+  "frame_count": 8,
+  "source_frame_start": 0,
+  "fps": 24,
+  "pivot": [
+   44,
+   92
+  ],
+  "anchor": [
+   0.3235,
+   0.8846
+  ],
+  "bytes": 44305,
+  "line": "slash",
+  "tier": 3,
+  "count": 3,
+  "scale": 1.56,
+  "damage": 1.55,
+  "palette_name": "fire_white"
+ },
+ {
+  "id": "tier_fire_1",
+  "name": "火球術·火球術",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "火",
+  "source": "fire/fireball",
+  "palette": "fire",
+  "frame_size": [
+   136,
+   56
+  ],
+  "frame_count": 8,
+  "source_frame_start": 17,
+  "fps": 24,
+  "pivot": [
+   112,
+   28
+  ],
+  "anchor": [
+   0.8235,
+   0.5
+  ],
+  "bytes": 42985,
+  "line": "fire",
+  "tier": 1,
+  "count": 1,
+  "scale": 1,
+  "damage": 1,
+  "palette_name": "fire"
+ },
+ {
+  "id": "tier_fire_2",
+  "name": "火球術·烈焰連珠",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "火",
+  "source": "fire/fireball",
+  "palette": "fire_ember",
+  "frame_size": [
+   136,
+   56
+  ],
+  "frame_count": 8,
+  "source_frame_start": 17,
+  "fps": 24,
+  "pivot": [
+   112,
+   28
+  ],
+  "anchor": [
+   0.8235,
+   0.5
+  ],
+  "bytes": 42331,
+  "line": "fire",
+  "tier": 2,
+  "count": 2,
+  "scale": 1.2,
+  "damage": 1.18,
+  "palette_name": "fire_ember"
+ },
+ {
+  "id": "tier_fire_3",
+  "name": "火球術·流星火雨",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "火",
+  "source": "fire/fireball",
+  "palette": "fire_white",
+  "frame_size": [
+   136,
+   56
+  ],
+  "frame_count": 8,
+  "source_frame_start": 17,
+  "fps": 24,
+  "pivot": [
+   112,
+   28
+  ],
+  "anchor": [
+   0.8235,
+   0.5
+  ],
+  "bytes": 43272,
+  "line": "fire",
+  "tier": 3,
+  "count": 3,
+  "scale": 1.42,
+  "damage": 1.42,
+  "palette_name": "fire_white"
+ },
+ {
+  "id": "tier_water_1",
+  "name": "水球術·水球術",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "冰",
+  "source": "water/water-orb",
+  "palette": "ice",
+  "frame_size": [
+   100,
+   108
+  ],
+  "frame_count": 8,
+  "source_frame_start": 41,
+  "fps": 24,
+  "pivot": [
+   50,
+   100
+  ],
+  "anchor": [
+   0.5,
+   0.9259
+  ],
+  "bytes": 50800,
+  "line": "water",
+  "tier": 1,
+  "count": 1,
+  "scale": 1,
+  "damage": 1,
+  "palette_name": "ice"
+ },
+ {
+  "id": "tier_water_2",
+  "name": "水球術·潮汐水球",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "冰",
+  "source": "water/water-orb",
+  "palette": "water_tide",
+  "frame_size": [
+   100,
+   108
+  ],
+  "frame_count": 8,
+  "source_frame_start": 43,
+  "fps": 24,
+  "pivot": [
+   50,
+   100
+  ],
+  "anchor": [
+   0.5,
+   0.9259
+  ],
+  "bytes": 50016,
+  "line": "water",
+  "tier": 2,
+  "count": 2,
+  "scale": 1.22,
+  "damage": 1.18,
+  "palette_name": "water_tide"
+ },
+ {
+  "id": "tier_water_3",
+  "name": "水球術·深淵水球",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "冰",
+  "source": "water/water-orb",
+  "palette": "water_abyss",
+  "frame_size": [
+   100,
+   108
+  ],
+  "frame_count": 8,
+  "source_frame_start": 43,
+  "fps": 24,
+  "pivot": [
+   50,
+   100
+  ],
+  "anchor": [
+   0.5,
+   0.9259
+  ],
+  "bytes": 47176,
+  "line": "water",
+  "tier": 3,
+  "count": 3,
+  "scale": 1.46,
+  "damage": 1.44,
+  "palette_name": "water_abyss"
+ },
+ {
+  "id": "tier_ice_1",
+  "name": "寒冰槍·寒冰槍",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "冰",
+  "source": "ice/ice-lance",
+  "palette": "ice",
+  "frame_size": [
+   176,
+   64
+  ],
+  "frame_count": 8,
+  "source_frame_start": 1,
+  "fps": 24,
+  "pivot": [
+   146,
+   32
+  ],
+  "anchor": [
+   0.8295,
+   0.5
+  ],
+  "bytes": 21979,
+  "line": "ice",
+  "tier": 1,
+  "count": 1,
+  "scale": 1,
+  "damage": 1,
+  "palette_name": "ice"
+ },
+ {
+  "id": "tier_ice_2",
+  "name": "寒冰槍·霜稜槍",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "冰",
+  "source": "ice/ice-lance",
+  "palette": "ice_frost",
+  "frame_size": [
+   176,
+   64
+  ],
+  "frame_count": 8,
+  "source_frame_start": 1,
+  "fps": 24,
+  "pivot": [
+   146,
+   32
+  ],
+  "anchor": [
+   0.8295,
+   0.5
+  ],
+  "bytes": 21488,
+  "line": "ice",
+  "tier": 2,
+  "count": 2,
+  "scale": 1.18,
+  "damage": 1.16,
+  "palette_name": "ice_frost"
+ },
+ {
+  "id": "tier_ice_3",
+  "name": "寒冰槍·極寒冰矛",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "冰",
+  "source": "ice/ice-lance",
+  "palette": "ice_glacial",
+  "frame_size": [
+   176,
+   64
+  ],
+  "frame_count": 8,
+  "source_frame_start": 1,
+  "fps": 24,
+  "pivot": [
+   146,
+   32
+  ],
+  "anchor": [
+   0.8295,
+   0.5
+  ],
+  "bytes": 20487,
+  "line": "ice",
+  "tier": 3,
+  "count": 3,
+  "scale": 1.38,
+  "damage": 1.4,
+  "palette_name": "ice_glacial"
+ },
+ {
+  "id": "tier_lightning_1",
+  "name": "雷球·雷球",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "雷",
+  "source": "lightning/ball-lightning",
+  "palette": "lightning",
+  "frame_size": [
+   136,
+   104
+  ],
+  "frame_count": 8,
+  "source_frame_start": 46,
+  "fps": 24,
+  "pivot": [
+   68,
+   92
+  ],
+  "anchor": [
+   0.5,
+   0.8846
+  ],
+  "bytes": 39176,
+  "line": "lightning",
+  "tier": 1,
+  "count": 1,
+  "scale": 1,
+  "damage": 1,
+  "palette_name": "lightning"
+ },
+ {
+  "id": "tier_lightning_2",
+  "name": "雷球·蒼雷球",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "雷",
+  "source": "lightning/ball-lightning",
+  "palette": "lightning_azure",
+  "frame_size": [
+   136,
+   104
+  ],
+  "frame_count": 8,
+  "source_frame_start": 46,
+  "fps": 24,
+  "pivot": [
+   68,
+   92
+  ],
+  "anchor": [
+   0.5,
+   0.8846
+  ],
+  "bytes": 37453,
+  "line": "lightning",
+  "tier": 2,
+  "count": 2,
+  "scale": 1.2,
+  "damage": 1.18,
+  "palette_name": "lightning_azure"
+ },
+ {
+  "id": "tier_lightning_3",
+  "name": "雷球·天罰雷球",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "雷",
+  "source": "lightning/ball-lightning",
+  "palette": "lightning_white",
+  "frame_size": [
+   136,
+   104
+  ],
+  "frame_count": 8,
+  "source_frame_start": 46,
+  "fps": 24,
+  "pivot": [
+   68,
+   92
+  ],
+  "anchor": [
+   0.5,
+   0.8846
+  ],
+  "bytes": 37243,
+  "line": "lightning",
+  "tier": 3,
+  "count": 3,
+  "scale": 1.42,
+  "damage": 1.45,
+  "palette_name": "lightning_white"
+ },
+ {
+  "id": "tier_poison_1",
+  "name": "毒霧球·毒霧球",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "毒",
+  "source": "nature/poison-cloud",
+  "palette": "poison",
+  "frame_size": [
+   256,
+   100
+  ],
+  "frame_count": 8,
+  "source_frame_start": 4,
+  "fps": 24,
+  "pivot": [
+   128,
+   86
+  ],
+  "anchor": [
+   0.5,
+   0.86
+  ],
+  "bytes": 107409,
+  "line": "poison",
+  "tier": 1,
+  "count": 1,
+  "scale": 1,
+  "damage": 1,
+  "palette_name": "poison"
+ },
+ {
+  "id": "tier_poison_2",
+  "name": "毒霧球·腐蝕毒球",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "毒",
+  "source": "nature/poison-cloud",
+  "palette": "poison_acid",
+  "frame_size": [
+   256,
+   100
+  ],
+  "frame_count": 8,
+  "source_frame_start": 4,
+  "fps": 24,
+  "pivot": [
+   128,
+   86
+  ],
+  "anchor": [
+   0.5,
+   0.86
+  ],
+  "bytes": 108757,
+  "line": "poison",
+  "tier": 2,
+  "count": 2,
+  "scale": 1.22,
+  "damage": 1.18,
+  "palette_name": "poison_acid"
+ },
+ {
+  "id": "tier_poison_3",
+  "name": "毒霧球·瘴氣毒球",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "毒",
+  "source": "nature/poison-cloud",
+  "palette": "poison_violet",
+  "frame_size": [
+   256,
+   100
+  ],
+  "frame_count": 8,
+  "source_frame_start": 4,
+  "fps": 24,
+  "pivot": [
+   128,
+   86
+  ],
+  "anchor": [
+   0.5,
+   0.86
+  ],
+  "bytes": 109808,
+  "line": "poison",
+  "tier": 3,
+  "count": 3,
+  "scale": 1.44,
+  "damage": 1.42,
+  "palette_name": "poison_violet"
+ },
+ {
+  "id": "tier_holy_1",
+  "name": "聖光彈·聖光彈",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "光",
+  "source": "projectiles/magic-missile",
+  "palette": "holy",
+  "frame_size": [
+   208,
+   112
+  ],
+  "frame_count": 8,
+  "source_frame_start": 16,
+  "fps": 24,
+  "pivot": [
+   24,
+   104
+  ],
+  "anchor": [
+   0.1154,
+   0.9286
+  ],
+  "bytes": 38577,
+  "line": "holy",
+  "tier": 1,
+  "count": 1,
+  "scale": 1,
+  "damage": 1,
+  "palette_name": "holy"
+ },
+ {
+  "id": "tier_holy_2",
+  "name": "聖光彈·審判光彈",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "光",
+  "source": "projectiles/magic-missile",
+  "palette": "holy_pure",
+  "frame_size": [
+   208,
+   112
+  ],
+  "frame_count": 8,
+  "source_frame_start": 16,
+  "fps": 24,
+  "pivot": [
+   24,
+   104
+  ],
+  "anchor": [
+   0.1154,
+   0.9286
+  ],
+  "bytes": 38926,
+  "line": "holy",
+  "tier": 2,
+  "count": 2,
+  "scale": 1.2,
+  "damage": 1.18,
+  "palette_name": "holy_pure"
+ },
+ {
+  "id": "tier_holy_3",
+  "name": "聖光彈·聖裁光彈",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "光",
+  "source": "projectiles/magic-missile",
+  "palette": "holy_radiant",
+  "frame_size": [
+   208,
+   112
+  ],
+  "frame_count": 8,
+  "source_frame_start": 16,
+  "fps": 24,
+  "pivot": [
+   24,
+   104
+  ],
+  "anchor": [
+   0.1154,
+   0.9286
+  ],
+  "bytes": 39223,
+  "line": "holy",
+  "tier": 3,
+  "count": 3,
+  "scale": 1.42,
+  "damage": 1.44,
+  "palette_name": "holy_radiant"
+ },
+ {
+  "id": "tier_shadow_1",
+  "name": "虛空球·虛空球",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "暗",
+  "source": "shadow/void-orb",
+  "palette": "shadow",
+  "frame_size": [
+   168,
+   160
+  ],
+  "frame_count": 8,
+  "source_frame_start": 12,
+  "fps": 24,
+  "pivot": [
+   84,
+   150
+  ],
+  "anchor": [
+   0.5,
+   0.9375
+  ],
+  "bytes": 141963,
+  "line": "shadow",
+  "tier": 1,
+  "count": 1,
+  "scale": 1,
+  "damage": 1,
+  "palette_name": "shadow"
+ },
+ {
+  "id": "tier_shadow_2",
+  "name": "虛空球·深淵暗球",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "暗",
+  "source": "shadow/void-orb",
+  "palette": "shadow_abyss",
+  "frame_size": [
+   168,
+   160
+  ],
+  "frame_count": 8,
+  "source_frame_start": 12,
+  "fps": 24,
+  "pivot": [
+   84,
+   150
+  ],
+  "anchor": [
+   0.5,
+   0.9375
+  ],
+  "bytes": 140523,
+  "line": "shadow",
+  "tier": 2,
+  "count": 2,
+  "scale": 1.22,
+  "damage": 1.18,
+  "palette_name": "shadow_abyss"
+ },
+ {
+  "id": "tier_shadow_3",
+  "name": "虛空球·虛空吞噬",
+  "group": "shot_tiers",
+  "owner": "hero",
+  "element": "暗",
+  "source": "shadow/void-orb",
+  "palette": "shadow_void",
+  "frame_size": [
+   168,
+   160
+  ],
+  "frame_count": 8,
+  "source_frame_start": 12,
+  "fps": 24,
+  "pivot": [
+   84,
+   150
+  ],
+  "anchor": [
+   0.5,
+   0.9375
+  ],
+  "bytes": 144342,
+  "line": "shadow",
+  "tier": 3,
+  "count": 3,
+  "scale": 1.46,
+  "damage": 1.46,
+  "palette_name": "shadow_void"
+ },
+ {
+  "id": "tier_tornado_1",
+  "name": "旋風·旋風",
+  "group": "ultimate_tiers",
+  "owner": "hero",
+  "element": "風",
+  "source": "nature/tornado",
+  "palette": "wind",
+  "frame_size": [
+   196,
+   168
+  ],
+  "frame_count": 8,
+  "source_frame_start": 26,
+  "fps": 24,
+  "pivot": [
+   98,
+   152
+  ],
+  "anchor": [
+   0.5,
+   0.9048
+  ],
+  "bytes": 131809,
+  "line": "tornado",
+  "tier": 1,
+  "count": 1,
+  "scale": 1,
+  "damage": 1,
+  "palette_name": "wind"
+ },
+ {
+  "id": "tier_tornado_2",
+  "name": "旋風·暴風龍卷",
+  "group": "ultimate_tiers",
+  "owner": "hero",
+  "element": "風",
+  "source": "nature/tornado",
+  "palette": "wind_storm",
+  "frame_size": [
+   196,
+   168
+  ],
+  "frame_count": 8,
+  "source_frame_start": 26,
+  "fps": 24,
+  "pivot": [
+   98,
+   152
+  ],
+  "anchor": [
+   0.5,
+   0.9048
+  ],
+  "bytes": 130559,
+  "line": "tornado",
+  "tier": 2,
+  "count": 2,
+  "scale": 1.3,
+  "damage": 1.25,
+  "palette_name": "wind_storm"
+ },
+ {
+  "id": "tier_tornado_3",
+  "name": "旋風·虛空龍卷",
+  "group": "ultimate_tiers",
+  "owner": "hero",
+  "element": "風",
+  "source": "nature/tornado",
+  "palette": "wind_void",
+  "frame_size": [
+   196,
+   168
+  ],
+  "frame_count": 8,
+  "source_frame_start": 26,
+  "fps": 24,
+  "pivot": [
+   98,
+   152
+  ],
+  "anchor": [
+   0.5,
+   0.9048
+  ],
+  "bytes": 131346,
+  "line": "tornado",
+  "tier": 3,
+  "count": 3,
+  "scale": 1.62,
+  "damage": 1.55,
+  "palette_name": "wind_void"
+ },
+ {
+  "id": "tier_tide_fire_1",
+  "name": "焰潮·焰潮",
+  "group": "ultimate_tiers",
+  "owner": "hero",
+  "element": "火",
+  "source": "fire/fire-ring",
+  "palette": "fire",
+  "frame_size": [
+   224,
+   128
+  ],
+  "frame_count": 8,
+  "source_frame_start": 19,
+  "fps": 24,
+  "pivot": [
+   112,
+   92
+  ],
+  "anchor": [
+   0.5,
+   0.7188
+  ],
+  "bytes": 194895,
+  "line": "tide_fire",
+  "tier": 1,
+  "count": 1,
+  "scale": 1,
+  "damage": 1,
+  "palette_name": "fire"
+ },
+ {
+  "id": "tier_tide_fire_2",
+  "name": "焰潮·烈焰潮",
+  "group": "ultimate_tiers",
+  "owner": "hero",
+  "element": "火",
+  "source": "fire/fire-ring",
+  "palette": "fire_ember",
+  "frame_size": [
+   224,
+   128
+  ],
+  "frame_count": 8,
+  "source_frame_start": 19,
+  "fps": 24,
+  "pivot": [
+   112,
+   92
+  ],
+  "anchor": [
+   0.5,
+   0.7188
+  ],
+  "bytes": 192390,
+  "line": "tide_fire",
+  "tier": 2,
+  "count": 2,
+  "scale": 1.3,
+  "damage": 1.25,
+  "palette_name": "fire_ember"
+ },
+ {
+  "id": "tier_tide_fire_3",
+  "name": "焰潮·末日焰潮",
+  "group": "ultimate_tiers",
+  "owner": "hero",
+  "element": "火",
+  "source": "fire/fire-ring",
+  "palette": "fire_white",
+  "frame_size": [
+   224,
+   128
+  ],
+  "frame_count": 8,
+  "source_frame_start": 19,
+  "fps": 24,
+  "pivot": [
+   112,
+   92
+  ],
+  "anchor": [
+   0.5,
+   0.7188
+  ],
+  "bytes": 197635,
+  "line": "tide_fire",
+  "tier": 3,
+  "count": 3,
+  "scale": 1.62,
+  "damage": 1.55,
+  "palette_name": "fire_white"
+ },
+ {
+  "id": "tier_tide_ice_1",
+  "name": "冰潮·冰潮",
+  "group": "ultimate_tiers",
+  "owner": "hero",
+  "element": "冰",
+  "source": "ice/blizzard-vortex",
+  "palette": "ice",
+  "frame_size": [
+   128,
+   116
+  ],
+  "frame_count": 8,
+  "source_frame_start": 6,
+  "fps": 24,
+  "pivot": [
+   64,
+   102
+  ],
+  "anchor": [
+   0.5,
+   0.8793
+  ],
+  "bytes": 66673,
+  "line": "tide_ice",
+  "tier": 1,
+  "count": 1,
+  "scale": 1,
+  "damage": 1,
+  "palette_name": "ice"
+ },
+ {
+  "id": "tier_tide_ice_2",
+  "name": "冰潮·極寒冰潮",
+  "group": "ultimate_tiers",
+  "owner": "hero",
+  "element": "冰",
+  "source": "ice/blizzard-vortex",
+  "palette": "ice_frost",
+  "frame_size": [
+   128,
+   116
+  ],
+  "frame_count": 8,
+  "source_frame_start": 6,
+  "fps": 24,
+  "pivot": [
+   64,
+   102
+  ],
+  "anchor": [
+   0.5,
+   0.8793
+  ],
+  "bytes": 61777,
+  "line": "tide_ice",
+  "tier": 2,
+  "count": 2,
+  "scale": 1.3,
+  "damage": 1.25,
+  "palette_name": "ice_frost"
+ },
+ {
+  "id": "tier_tide_ice_3",
+  "name": "冰潮·永凍冰潮",
+  "group": "ultimate_tiers",
+  "owner": "hero",
+  "element": "冰",
+  "source": "ice/blizzard-vortex",
+  "palette": "ice_glacial",
+  "frame_size": [
+   128,
+   116
+  ],
+  "frame_count": 8,
+  "source_frame_start": 6,
+  "fps": 24,
+  "pivot": [
+   64,
+   102
+  ],
+  "anchor": [
+   0.5,
+   0.8793
+  ],
+  "bytes": 54924,
+  "line": "tide_ice",
+  "tier": 3,
+  "count": 3,
+  "scale": 1.62,
+  "damage": 1.55,
+  "palette_name": "ice_glacial"
+ },
+ {
+  "id": "tier_tide_storm_1",
+  "name": "雷潮·雷潮",
+  "group": "ultimate_tiers",
+  "owner": "hero",
+  "element": "雷",
+  "source": "lightning/storm-cloud",
+  "palette": "lightning",
+  "frame_size": [
+   168,
+   176
+  ],
+  "frame_count": 8,
+  "source_frame_start": 38,
+  "fps": 24,
+  "pivot": [
+   84,
+   164
+  ],
+  "anchor": [
+   0.5,
+   0.9318
+  ],
+  "bytes": 110112,
+  "line": "tide_storm",
+  "tier": 1,
+  "count": 1,
+  "scale": 1,
+  "damage": 1,
+  "palette_name": "lightning"
+ },
+ {
+  "id": "tier_tide_storm_2",
+  "name": "雷潮·雷暴潮",
+  "group": "ultimate_tiers",
+  "owner": "hero",
+  "element": "雷",
+  "source": "lightning/storm-cloud",
+  "palette": "lightning_azure",
+  "frame_size": [
+   168,
+   176
+  ],
+  "frame_count": 8,
+  "source_frame_start": 38,
+  "fps": 24,
+  "pivot": [
+   84,
+   164
+  ],
+  "anchor": [
+   0.5,
+   0.9318
+  ],
+  "bytes": 108030,
+  "line": "tide_storm",
+  "tier": 2,
+  "count": 2,
+  "scale": 1.3,
+  "damage": 1.25,
+  "palette_name": "lightning_azure"
+ },
+ {
+  "id": "tier_tide_storm_3",
+  "name": "雷潮·天罰雷潮",
+  "group": "ultimate_tiers",
+  "owner": "hero",
+  "element": "雷",
+  "source": "lightning/storm-cloud",
+  "palette": "lightning_white",
+  "frame_size": [
+   168,
+   176
+  ],
+  "frame_count": 8,
+  "source_frame_start": 38,
+  "fps": 24,
+  "pivot": [
+   84,
+   164
+  ],
+  "anchor": [
+   0.5,
+   0.9318
+  ],
+  "bytes": 109615,
+  "line": "tide_storm",
+  "tier": 3,
+  "count": 3,
+  "scale": 1.62,
+  "damage": 1.55,
+  "palette_name": "lightning_white"
+ },
+ {
+  "id": "tier_tide_shadow_1",
+  "name": "暗潮·暗潮",
+  "group": "ultimate_tiers",
+  "owner": "hero",
+  "element": "暗",
+  "source": "shadow/black-hole",
+  "palette": "shadow",
+  "frame_size": [
+   184,
+   132
+  ],
+  "frame_count": 8,
+  "source_frame_start": 43,
+  "fps": 24,
+  "pivot": [
+   92,
+   124
+  ],
+  "anchor": [
+   0.5,
+   0.9394
+  ],
+  "bytes": 105774,
+  "line": "tide_shadow",
+  "tier": 1,
+  "count": 1,
+  "scale": 1,
+  "damage": 1,
+  "palette_name": "shadow"
+ },
+ {
+  "id": "tier_tide_shadow_2",
+  "name": "暗潮·深淵暗潮",
+  "group": "ultimate_tiers",
+  "owner": "hero",
+  "element": "暗",
+  "source": "shadow/black-hole",
+  "palette": "shadow_abyss",
+  "frame_size": [
+   184,
+   132
+  ],
+  "frame_count": 8,
+  "source_frame_start": 42,
+  "fps": 24,
+  "pivot": [
+   92,
+   124
+  ],
+  "anchor": [
+   0.5,
+   0.9394
+  ],
+  "bytes": 107103,
+  "line": "tide_shadow",
+  "tier": 2,
+  "count": 2,
+  "scale": 1.3,
+  "damage": 1.25,
+  "palette_name": "shadow_abyss"
+ },
+ {
+  "id": "tier_tide_shadow_3",
+  "name": "暗潮·虛空暗潮",
+  "group": "ultimate_tiers",
+  "owner": "hero",
+  "element": "暗",
+  "source": "shadow/black-hole",
+  "palette": "shadow_void",
+  "frame_size": [
+   184,
+   132
+  ],
+  "frame_count": 8,
+  "source_frame_start": 43,
+  "fps": 24,
+  "pivot": [
+   92,
+   124
+  ],
+  "anchor": [
+   0.5,
+   0.9394
+  ],
+  "bytes": 107414,
+  "line": "tide_shadow",
+  "tier": 3,
+  "count": 3,
+  "scale": 1.62,
+  "damage": 1.55,
+  "palette_name": "shadow_void"
+ },
+ {
   "id": "unit_modern_forest_mob_bolt",
   "name": "現代世界 · 森林·普通怪物弹道",
   "group": "theme_units",
@@ -2406,5 +5215,1020 @@
   "theme": "global",
   "slot": "element_attack_風",
   "slot_kind": "projectile"
+ },
+ {
+  "id": "amb_modern_forest_sky",
+  "name": "現代世界 · 森林·全屏天候",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "weather/falling-leaves",
+  "palette": "wind",
+  "frame_size": [
+   320,
+   180
+  ],
+  "frame_count": 20,
+  "source_frame_start": 40,
+  "fps": 8,
+  "pivot": [
+   160,
+   170
+  ],
+  "anchor": [
+   0.5,
+   0.9444
+  ],
+  "bytes": 146959,
+  "theme": "modern_forest",
+  "slot": "sky",
+  "slot_kind": "fullscreen",
+  "layer": "sky",
+  "blend": "add"
+ },
+ {
+  "id": "amb_modern_forest_landmark",
+  "name": "現代世界 · 森林·场景地标",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "fire/campfire",
+  "palette": "fire",
+  "frame_size": [
+   128,
+   128
+  ],
+  "frame_count": 16,
+  "source_frame_start": 31,
+  "fps": 16,
+  "pivot": [
+   64,
+   112
+  ],
+  "anchor": [
+   0.5,
+   0.875
+  ],
+  "bytes": 180752,
+  "theme": "modern_forest",
+  "slot": "landmark",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_modern_forest_portal",
+  "name": "現代世界 · 森林·出生/传送门",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "spawn/spawn-portal",
+  "palette": "poison",
+  "frame_size": [
+   208,
+   150
+  ],
+  "frame_count": 16,
+  "source_frame_start": 9,
+  "fps": 16,
+  "pivot": [
+   104,
+   122
+  ],
+  "anchor": [
+   0.5,
+   0.8133
+  ],
+  "bytes": 240241,
+  "theme": "modern_forest",
+  "slot": "portal",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_modern_forest_rune",
+  "name": "現代世界 · 森林·符文圈",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "arcane/rune-circle",
+  "palette": "poison",
+  "frame_size": [
+   136,
+   100
+  ],
+  "frame_count": 16,
+  "source_frame_start": 20,
+  "fps": 12,
+  "pivot": [
+   68,
+   80
+  ],
+  "anchor": [
+   0.5,
+   0.8
+  ],
+  "bytes": 181503,
+  "theme": "modern_forest",
+  "slot": "rune",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_modern_forest_ground",
+  "name": "現代世界 · 森林·地面氛围",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "water/rain-splash",
+  "palette": "water_tide",
+  "frame_size": [
+   176,
+   80
+  ],
+  "frame_count": 16,
+  "source_frame_start": 1,
+  "fps": 12,
+  "pivot": [
+   88,
+   50
+  ],
+  "anchor": [
+   0.5,
+   0.625
+  ],
+  "bytes": 107959,
+  "theme": "modern_forest",
+  "slot": "ground",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_ember_candle_sky",
+  "name": "焰燭騎團·全屏天候",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "weather/god-rays",
+  "palette": "fire_ember",
+  "frame_size": [
+   320,
+   180
+  ],
+  "frame_count": 20,
+  "source_frame_start": 27,
+  "fps": 8,
+  "pivot": [
+   160,
+   170
+  ],
+  "anchor": [
+   0.5,
+   0.9444
+  ],
+  "bytes": 859207,
+  "theme": "ember_candle",
+  "slot": "sky",
+  "slot_kind": "fullscreen",
+  "layer": "sky",
+  "blend": "add"
+ },
+ {
+  "id": "amb_ember_candle_landmark",
+  "name": "焰燭騎團·场景地标",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "fire/brazier",
+  "palette": "fire",
+  "frame_size": [
+   112,
+   148
+  ],
+  "frame_count": 16,
+  "source_frame_start": 0,
+  "fps": 16,
+  "pivot": [
+   56,
+   136
+  ],
+  "anchor": [
+   0.5,
+   0.9189
+  ],
+  "bytes": 217782,
+  "theme": "ember_candle",
+  "slot": "landmark",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_ember_candle_portal",
+  "name": "焰燭騎團·出生/传送门",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "spawn/spawn-portal",
+  "palette": "fire_ember",
+  "frame_size": [
+   208,
+   150
+  ],
+  "frame_count": 16,
+  "source_frame_start": 9,
+  "fps": 16,
+  "pivot": [
+   104,
+   122
+  ],
+  "anchor": [
+   0.5,
+   0.8133
+  ],
+  "bytes": 241682,
+  "theme": "ember_candle",
+  "slot": "portal",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_ember_candle_rune",
+  "name": "焰燭騎團·符文圈",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "arcane/rune-circle",
+  "palette": "fire",
+  "frame_size": [
+   136,
+   100
+  ],
+  "frame_count": 16,
+  "source_frame_start": 20,
+  "fps": 12,
+  "pivot": [
+   68,
+   80
+  ],
+  "anchor": [
+   0.5,
+   0.8
+  ],
+  "bytes": 190429,
+  "theme": "ember_candle",
+  "slot": "rune",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_ember_candle_ground",
+  "name": "焰燭騎團·地面氛围",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "fire/campfire",
+  "palette": "fire_ember",
+  "frame_size": [
+   128,
+   128
+  ],
+  "frame_count": 16,
+  "source_frame_start": 18,
+  "fps": 12,
+  "pivot": [
+   64,
+   112
+  ],
+  "anchor": [
+   0.5,
+   0.875
+  ],
+  "bytes": 177127,
+  "theme": "ember_candle",
+  "slot": "ground",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_void_cult_sky",
+  "name": "虛空教團·全屏天候",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "weather/aurora",
+  "palette": "shadow_void",
+  "frame_size": [
+   320,
+   180
+  ],
+  "frame_count": 20,
+  "source_frame_start": 42,
+  "fps": 8,
+  "pivot": [
+   160,
+   180
+  ],
+  "anchor": [
+   0.5,
+   1
+  ],
+  "bytes": 1196644,
+  "theme": "void_cult",
+  "slot": "sky",
+  "slot_kind": "fullscreen",
+  "layer": "sky",
+  "blend": "add"
+ },
+ {
+  "id": "amb_void_cult_landmark",
+  "name": "虛空教團·场景地标",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "shadow/shadow-flames",
+  "palette": "shadow_abyss",
+  "frame_size": [
+   104,
+   112
+  ],
+  "frame_count": 16,
+  "source_frame_start": 0,
+  "fps": 16,
+  "pivot": [
+   52,
+   102
+  ],
+  "anchor": [
+   0.5,
+   0.9107
+  ],
+  "bytes": 110721,
+  "theme": "void_cult",
+  "slot": "landmark",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_void_cult_portal",
+  "name": "虛空教團·出生/传送门",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "arcane/portal",
+  "palette": "shadow_void",
+  "frame_size": [
+   152,
+   116
+  ],
+  "frame_count": 16,
+  "source_frame_start": 16,
+  "fps": 16,
+  "pivot": [
+   76,
+   106
+  ],
+  "anchor": [
+   0.5,
+   0.9138
+  ],
+  "bytes": 214435,
+  "theme": "void_cult",
+  "slot": "portal",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_void_cult_rune",
+  "name": "虛空教團·符文圈",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "shadow/hex-sigil",
+  "palette": "shadow",
+  "frame_size": [
+   168,
+   128
+  ],
+  "frame_count": 16,
+  "source_frame_start": 24,
+  "fps": 12,
+  "pivot": [
+   84,
+   112
+  ],
+  "anchor": [
+   0.5,
+   0.875
+  ],
+  "bytes": 111697,
+  "theme": "void_cult",
+  "slot": "rune",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_void_cult_ground",
+  "name": "虛空教團·地面氛围",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "nature/poison-cloud",
+  "palette": "shadow_abyss",
+  "frame_size": [
+   256,
+   100
+  ],
+  "frame_count": 16,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   128,
+   86
+  ],
+  "anchor": [
+   0.5,
+   0.86
+  ],
+  "bytes": 216392,
+  "theme": "void_cult",
+  "slot": "ground",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_sunfire_host_sky",
+  "name": "日輪血金·全屏天候",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "weather/god-rays",
+  "palette": "holy_radiant",
+  "frame_size": [
+   320,
+   180
+  ],
+  "frame_count": 20,
+  "source_frame_start": 27,
+  "fps": 8,
+  "pivot": [
+   160,
+   170
+  ],
+  "anchor": [
+   0.5,
+   0.9444
+  ],
+  "bytes": 872059,
+  "theme": "sunfire_host",
+  "slot": "sky",
+  "slot_kind": "fullscreen",
+  "layer": "sky",
+  "blend": "add"
+ },
+ {
+  "id": "amb_sunfire_host_landmark",
+  "name": "日輪血金·场景地标",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "holy/sunburst",
+  "palette": "holy_radiant",
+  "frame_size": [
+   128,
+   128
+  ],
+  "frame_count": 16,
+  "source_frame_start": 4,
+  "fps": 16,
+  "pivot": [
+   64,
+   64
+  ],
+  "anchor": [
+   0.5,
+   0.5
+  ],
+  "bytes": 148843,
+  "theme": "sunfire_host",
+  "slot": "landmark",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_sunfire_host_portal",
+  "name": "日輪血金·出生/传送门",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "holy/holy-pillar",
+  "palette": "holy",
+  "frame_size": [
+   192,
+   232
+  ],
+  "frame_count": 16,
+  "source_frame_start": 3,
+  "fps": 16,
+  "pivot": [
+   96,
+   204
+  ],
+  "anchor": [
+   0.5,
+   0.8793
+  ],
+  "bytes": 259759,
+  "theme": "sunfire_host",
+  "slot": "portal",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_sunfire_host_rune",
+  "name": "日輪血金·符文圈",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "arcane/rune-circle",
+  "palette": "holy",
+  "frame_size": [
+   136,
+   100
+  ],
+  "frame_count": 16,
+  "source_frame_start": 20,
+  "fps": 12,
+  "pivot": [
+   68,
+   80
+  ],
+  "anchor": [
+   0.5,
+   0.8
+  ],
+  "bytes": 190074,
+  "theme": "sunfire_host",
+  "slot": "rune",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_sunfire_host_ground",
+  "name": "日輪血金·地面氛围",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "holy/heal-aoe",
+  "palette": "holy_radiant",
+  "frame_size": [
+   256,
+   136
+  ],
+  "frame_count": 16,
+  "source_frame_start": 1,
+  "fps": 12,
+  "pivot": [
+   128,
+   104
+  ],
+  "anchor": [
+   0.5,
+   0.7647
+  ],
+  "bytes": 213472,
+  "theme": "sunfire_host",
+  "slot": "ground",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_frost_ice_sky",
+  "name": "霜寒冰原·全屏天候",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "weather/blizzard",
+  "palette": "ice_glacial",
+  "frame_size": [
+   320,
+   180
+  ],
+  "frame_count": 20,
+  "source_frame_start": 28,
+  "fps": 8,
+  "pivot": [
+   160,
+   170
+  ],
+  "anchor": [
+   0.5,
+   0.9444
+  ],
+  "bytes": 459740,
+  "theme": "frost_ice",
+  "slot": "sky",
+  "slot_kind": "fullscreen",
+  "layer": "sky",
+  "blend": "add"
+ },
+ {
+  "id": "amb_frost_ice_landmark",
+  "name": "霜寒冰原·场景地标",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "ice/frost-nova",
+  "palette": "ice",
+  "frame_size": [
+   288,
+   192
+  ],
+  "frame_count": 16,
+  "source_frame_start": 0,
+  "fps": 16,
+  "pivot": [
+   144,
+   150
+  ],
+  "anchor": [
+   0.5,
+   0.7813
+  ],
+  "bytes": 183438,
+  "theme": "frost_ice",
+  "slot": "landmark",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_frost_ice_portal",
+  "name": "霜寒冰原·出生/传送门",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "spawn/spawn-portal",
+  "palette": "ice_glacial",
+  "frame_size": [
+   208,
+   150
+  ],
+  "frame_count": 16,
+  "source_frame_start": 9,
+  "fps": 16,
+  "pivot": [
+   104,
+   122
+  ],
+  "anchor": [
+   0.5,
+   0.8133
+  ],
+  "bytes": 223520,
+  "theme": "frost_ice",
+  "slot": "portal",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_frost_ice_rune",
+  "name": "霜寒冰原·符文圈",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "arcane/rune-circle",
+  "palette": "ice",
+  "frame_size": [
+   136,
+   100
+  ],
+  "frame_count": 16,
+  "source_frame_start": 20,
+  "fps": 12,
+  "pivot": [
+   68,
+   80
+  ],
+  "anchor": [
+   0.5,
+   0.8
+  ],
+  "bytes": 186753,
+  "theme": "frost_ice",
+  "slot": "rune",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_frost_ice_ground",
+  "name": "霜寒冰原·地面氛围",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "ice/snowflake-burst",
+  "palette": "ice_frost",
+  "frame_size": [
+   140,
+   120
+  ],
+  "frame_count": 16,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   70,
+   106
+  ],
+  "anchor": [
+   0.5,
+   0.8833
+  ],
+  "bytes": 123435,
+  "theme": "frost_ice",
+  "slot": "ground",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_blood_moon_sky",
+  "name": "血月緋紅·全屏天候",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "weather/storm",
+  "palette": "blood",
+  "frame_size": [
+   320,
+   180
+  ],
+  "frame_count": 20,
+  "source_frame_start": 14,
+  "fps": 8,
+  "pivot": [
+   160,
+   170
+  ],
+  "anchor": [
+   0.5,
+   0.9444
+  ],
+  "bytes": 684529,
+  "theme": "blood_moon",
+  "slot": "sky",
+  "slot_kind": "fullscreen",
+  "layer": "sky",
+  "blend": "add"
+ },
+ {
+  "id": "amb_blood_moon_landmark",
+  "name": "血月緋紅·场景地标",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "shadow/eclipse",
+  "palette": "blood",
+  "frame_size": [
+   160,
+   144
+  ],
+  "frame_count": 16,
+  "source_frame_start": 0,
+  "fps": 16,
+  "pivot": [
+   80,
+   72
+  ],
+  "anchor": [
+   0.5,
+   0.5
+  ],
+  "bytes": 182724,
+  "theme": "blood_moon",
+  "slot": "landmark",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_blood_moon_portal",
+  "name": "血月緋紅·出生/传送门",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "spawn/spawn-portal",
+  "palette": "blood",
+  "frame_size": [
+   208,
+   150
+  ],
+  "frame_count": 16,
+  "source_frame_start": 9,
+  "fps": 16,
+  "pivot": [
+   104,
+   122
+  ],
+  "anchor": [
+   0.5,
+   0.8133
+  ],
+  "bytes": 243725,
+  "theme": "blood_moon",
+  "slot": "portal",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_blood_moon_rune",
+  "name": "血月緋紅·符文圈",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "shadow/hex-sigil",
+  "palette": "blood",
+  "frame_size": [
+   168,
+   128
+  ],
+  "frame_count": 16,
+  "source_frame_start": 24,
+  "fps": 12,
+  "pivot": [
+   84,
+   112
+  ],
+  "anchor": [
+   0.5,
+   0.875
+  ],
+  "bytes": 114249,
+  "theme": "blood_moon",
+  "slot": "rune",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_blood_moon_ground",
+  "name": "血月緋紅·地面氛围",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "shadow/shadow-flames",
+  "palette": "blood",
+  "frame_size": [
+   104,
+   112
+  ],
+  "frame_count": 16,
+  "source_frame_start": 0,
+  "fps": 12,
+  "pivot": [
+   52,
+   102
+  ],
+  "anchor": [
+   0.5,
+   0.9107
+  ],
+  "bytes": 119353,
+  "theme": "blood_moon",
+  "slot": "ground",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_venom_forest_sky",
+  "name": "毒林秘境·全屏天候",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "weather/fireflies",
+  "palette": "poison",
+  "frame_size": [
+   320,
+   180
+  ],
+  "frame_count": 20,
+  "source_frame_start": 0,
+  "fps": 8,
+  "pivot": [
+   160,
+   170
+  ],
+  "anchor": [
+   0.5,
+   0.9444
+  ],
+  "bytes": 181897,
+  "theme": "venom_forest",
+  "slot": "sky",
+  "slot_kind": "fullscreen",
+  "layer": "sky",
+  "blend": "add"
+ },
+ {
+  "id": "amb_venom_forest_landmark",
+  "name": "毒林秘境·场景地标",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "nature/spore-burst",
+  "palette": "poison_acid",
+  "frame_size": [
+   212,
+   132
+  ],
+  "frame_count": 16,
+  "source_frame_start": 19,
+  "fps": 16,
+  "pivot": [
+   106,
+   118
+  ],
+  "anchor": [
+   0.5,
+   0.8939
+  ],
+  "bytes": 202178,
+  "theme": "venom_forest",
+  "slot": "landmark",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_venom_forest_portal",
+  "name": "毒林秘境·出生/传送门",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "spawn/spawn-portal",
+  "palette": "poison_acid",
+  "frame_size": [
+   208,
+   150
+  ],
+  "frame_count": 16,
+  "source_frame_start": 9,
+  "fps": 16,
+  "pivot": [
+   104,
+   122
+  ],
+  "anchor": [
+   0.5,
+   0.8133
+  ],
+  "bytes": 242567,
+  "theme": "venom_forest",
+  "slot": "portal",
+  "slot_kind": "prop",
+  "layer": "focus",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_venom_forest_rune",
+  "name": "毒林秘境·符文圈",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "arcane/rune-circle",
+  "palette": "poison",
+  "frame_size": [
+   136,
+   100
+  ],
+  "frame_count": 16,
+  "source_frame_start": 20,
+  "fps": 12,
+  "pivot": [
+   68,
+   80
+  ],
+  "anchor": [
+   0.5,
+   0.8
+  ],
+  "bytes": 181503,
+  "theme": "venom_forest",
+  "slot": "rune",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
+ },
+ {
+  "id": "amb_venom_forest_ground",
+  "name": "毒林秘境·地面氛围",
+  "group": "ambient",
+  "owner": "scene",
+  "source": "nature/toxic-puddle",
+  "palette": "poison_acid",
+  "frame_size": [
+   176,
+   100
+  ],
+  "frame_count": 16,
+  "source_frame_start": 23,
+  "fps": 12,
+  "pivot": [
+   88,
+   86
+  ],
+  "anchor": [
+   0.5,
+   0.86
+  ],
+  "bytes": 107938,
+  "theme": "venom_forest",
+  "slot": "ground",
+  "slot_kind": "ground",
+  "layer": "ground",
+  "blend": "normal"
  }
 ]
