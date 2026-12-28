@@ -6884,6 +6884,313 @@
    "theme": "modern_street",
    "slot": "mob_special",
    "slot_kind": "projectile"
+  },
+  "ayue_q_recovery": {
+   "enabled": true,
+   "path": "res://assets/fx/ayue_q_recovery.png",
+   "frame_size": [
+    128,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.024,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.72
+   ]
+  },
+  "ayue_e_sprint": {
+   "enabled": true,
+   "path": "res://assets/fx/ayue_e_sprint.png",
+   "frame_size": [
+    128,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 16,
+   "pixel_size": 0.022,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.72
+   ]
+  },
+  "ayue_r_surge_burst": {
+   "enabled": true,
+   "path": "res://assets/fx/ayue_r_surge_burst.png",
+   "frame_size": [
+    128,
+    128
+   ],
+   "frame_count": 12,
+   "fps": 14,
+   "pixel_size": 0.026,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.72
+   ]
+  },
+  "ayue_r_surge_aura": {
+   "enabled": true,
+   "path": "res://assets/fx/ayue_r_surge_aura.png",
+   "frame_size": [
+    128,
+    128
+   ],
+   "frame_count": 8,
+   "fps": 10,
+   "pixel_size": 0.024,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.72
+   ]
+  },
+  "unit_modern_street_boss_bolt": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_street_boss_bolt.png",
+   "frame_size": [
+    128,
+    32
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8438,
+    0.5
+   ],
+   "source": "pixelfx projectiles/laser-bolt",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "boss",
+   "element": "fire",
+   "name": "現代世界 · 街道·Boss 技能弹道",
+   "palette": "lightning_azure",
+   "duration_s": 0.333,
+   "theme": "modern_street",
+   "slot": "boss_bolt",
+   "slot_kind": "projectile"
+  },
+  "unit_modern_street_boss_nova": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_street_boss_nova.png",
+   "frame_size": [
+    224,
+    200
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "source": "pixelfx explosions/plasma-explosion",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "boss",
+   "element": "fire",
+   "name": "現代世界 · 街道·Boss 大招范围",
+   "palette": "fire_ember",
+   "duration_s": 0.333,
+   "theme": "modern_street",
+   "slot": "boss_nova",
+   "slot_kind": "aoe"
+  },
+  "unit_modern_street_crystal_aura": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_street_crystal_aura.png",
+   "frame_size": [
+    136,
+    100
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "source": "pixelfx arcane/rune-circle",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "fire",
+   "name": "現代世界 · 街道·水晶光环",
+   "palette": "lightning_azure",
+   "duration_s": 0.667,
+   "theme": "modern_street",
+   "slot": "crystal_aura",
+   "slot_kind": "aura"
+  },
+  "unit_modern_street_crystal_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_street_crystal_attack.png",
+   "frame_size": [
+    264,
+    100
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.0985,
+    0.84
+   ],
+   "source": "pixelfx arcane/arcane-beam",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "fire",
+   "name": "現代世界 · 街道·水晶自动攻击",
+   "palette": "lightning_azure",
+   "duration_s": 0.25,
+   "theme": "modern_street",
+   "slot": "crystal_attack",
+   "slot_kind": "projectile"
+  },
+  "unit_modern_street_crystal_active": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_street_crystal_active.png",
+   "frame_size": [
+    256,
+    136
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7647
+   ],
+   "source": "pixelfx holy/heal-aoe",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "fire",
+   "name": "現代世界 · 街道·水晶主动技能",
+   "palette": "lightning_azure",
+   "duration_s": 0.333,
+   "theme": "modern_street",
+   "slot": "crystal_active",
+   "slot_kind": "aoe"
+  },
+  "unit_modern_street_tower_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_street_tower_attack.png",
+   "frame_size": [
+    128,
+    32
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.8438,
+    0.5
+   ],
+   "source": "pixelfx projectiles/laser-bolt",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "fire",
+   "name": "現代世界 · 街道·箭塔攻击弹道",
+   "palette": "lightning_azure",
+   "duration_s": 0.25,
+   "theme": "modern_street",
+   "slot": "tower_attack",
+   "slot_kind": "projectile"
+  },
+  "unit_modern_street_tower_revive": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_street_tower_revive.png",
+   "frame_size": [
+    128,
+    150
+   ],
+   "frame_count": 8,
+   "fps": 12,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9067
+   ],
+   "source": "pixelfx spawn/respawn-beam",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "fire",
+   "name": "現代世界 · 街道·复苏箭塔修复特效",
+   "palette": "lightning_azure",
+   "duration_s": 0.667,
+   "theme": "modern_street",
+   "slot": "tower_revive",
+   "slot_kind": "aura"
+  },
+  "unit_modern_street_soldier_attack": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_street_soldier_attack.png",
+   "frame_size": [
+    136,
+    104
+   ],
+   "frame_count": 6,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.3235,
+    0.8846
+   ],
+   "source": "pixelfx melee/sword-slash",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "fire",
+   "name": "現代世界 · 街道·小士兵攻击",
+   "palette": "fire",
+   "duration_s": 0.25,
+   "theme": "modern_street",
+   "slot": "soldier_attack",
+   "slot_kind": "melee"
+  },
+  "unit_modern_street_soldier_elite": {
+   "enabled": true,
+   "path": "res://assets/fx/skills/unit_modern_street_soldier_elite.png",
+   "frame_size": [
+    148,
+    104
+   ],
+   "frame_count": 8,
+   "fps": 24,
+   "pixel_size": 0.018,
+   "loop": false,
+   "anchor": [
+    0.2432,
+    0.8269
+   ],
+   "source": "pixelfx melee/dagger-flurry",
+   "library": "pixelfx v0.3.1 (MIT)",
+   "group": "theme_units",
+   "owner": "theme",
+   "element": "fire",
+   "name": "現代世界 · 街道·精英士兵技能",
+   "palette": "fire_ember",
+   "duration_s": 0.333,
+   "theme": "modern_street",
+   "slot": "soldier_elite",
+   "slot_kind": "aoe"
   }
  },
  "notes": [

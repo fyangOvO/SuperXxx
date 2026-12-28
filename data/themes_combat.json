@@ -156,7 +156,16 @@
    "hero": {"id": "h1_street_block_patrol", "name": "街區巡防員／霓虹盾衛", "implemented": false, "lines": []},
    "slots": {
     "mob_bolt": ["projectiles/bullet-tracer", "fire"],
-    "mob_special": ["fire/flame-pillar", "fire_ember"]
+    "mob_special": ["fire/flame-pillar", "fire_ember"],
+    "boss_bolt": ["projectiles/laser-bolt", "lightning_azure"],
+    "boss_nova": ["explosions/plasma-explosion", "fire_ember"],
+    "crystal_aura": ["arcane/rune-circle", "lightning_azure"],
+    "crystal_attack": ["arcane/arcane-beam", "lightning_azure"],
+    "crystal_active": ["holy/heal-aoe", "lightning_azure"],
+    "tower_attack": ["projectiles/laser-bolt", "lightning_azure"],
+    "tower_revive": ["spawn/respawn-beam", "lightning_azure"],
+    "soldier_attack": ["melee/sword-slash", "fire"],
+    "soldier_elite": ["melee/dagger-flurry", "fire_ember"]
    }
   }
  ]

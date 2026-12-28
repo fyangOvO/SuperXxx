@@ -38,9 +38,9 @@
 | `frost_ice` | `unit_frost_ice_mob_bolt` | `unit_frost_ice_mob_special` | ice |
 | `blood_moon` | `unit_blood_moon_mob_bolt` | `unit_blood_moon_mob_special` | blood |
 | `venom_forest` | `unit_venom_forest_mob_bolt` | `unit_venom_forest_mob_special` | poison_acid |
-| `modern_street`（1.1，2 彈道槽） | `unit_modern_street_mob_bolt` | `unit_modern_street_mob_special` | fire |
+| `modern_street`（1.1，11 槽全註冊） | `unit_modern_street_mob_bolt` | `unit_modern_street_mob_special` | fire |
 
-> 街道 1.1 已先補齊 2 個彈道槽（`projectiles/bullet-tracer` + `fire` 琥珀曳光／`fire/flame-pillar` + `fire_ember` 燃燒瓶火柱），其餘 9 槽待 G6 全槽註冊；`data/themes_combat.json` 中 `modern_street.enabled=false`，`ThemeCombat` 未註冊槽位回空字串並保留原程序特效。
+> 街道 1.1 已補齊全 11 槽（`data/themes_combat.json`／`data/theme_units.json`／`data/vfx/manifest.json`）：`mob_bolt` 琥珀曳光、`mob_special` 燃燒瓶火柱、`boss_bolt`／`crystal_*`／`tower_*` 冷青電脈衝、`soldier_*` 琥珀警棍連擊；`data/themes_combat.json` 中 `modern_street.enabled=false`（尚未解禁），`ThemeCatalog` 亦未把街道設為可選。
 
 命中可疊 `mob_bullet_impact`（冰白彈著）／`mob_ricochet`（雷電跳彈）；酸液／孢子／毒網類可用 `mob_spore_burst`、`mob_acid_puddle`、`mob_web_upgrade`。
 

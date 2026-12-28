@@ -36,11 +36,13 @@
 - `scripts/wave_manager.gd`：`ENEMY_KIND_BY_THEME["modern_street"]` 一次寫齊 8 敵 + `boss`，未知主題回落森林表。
 - `data/themes/modern_street/campaign.json`：4 局 × 12 波已成，逐波對齊 `crystal-tree.md`；「全 8 種混合（約 45／55）」展開為 45／55 隻显式組成，終局「全 7 種大量 + 黑幫老大」除 `street_lieutenant` 外 7 種 + `boss`×1；首領突襲 `run=1, wave=5`（第 2 局第 6 波）。
 - `tools/probes/probe_street_campaign.gd` + `.tscn`：G1 探針（`WaveManager.reload_campaign()` 零錯誤、4×12、解鎖順序、還原森林）；`tools/probes/probe_enemy_sheets.gd`：釘住「預留常數不得誤入 `KIND_NAMES`／`SHEET_INFO`」與街道映射 9 筆指向正確常數。
-- `data/themes/index.json`：`modern_street` 仍 `enabled=false`；G2 需 8 敵 + 首領表與 5 態動作全齊後才可解禁。
+- `data/themes_combat.json`／`data/theme_units.json`／`data/vfx/manifest.json`：G6 全 11 槽已註冊並產出貼圖；`tools/theme_combat_probe.gd` 驗證 8 主題 × 11 槽零缺失。
+- `data/themes/modern_street/theme_pack.json`：G3 技能池 4 項（含 mastery／cooldown／vfx_slot）、G4 限定裝備 7 件（`usable_theme_ids=["modern_street"]`）、G7 事件池 3 則（不撞通用 8 則）、塔模組 2 項；`tools/probes/probe_street_theme_pack.gd` + `.tscn` 驗證 13 項全過。
+- `data/themes/index.json`：`modern_street` 仍 `enabled=false`；G2 需 8 敵 + 首領表與 5 態動作全齊、G5 場景／音樂槽就位、G8 H1 英雄 48 表完成後才可解禁。
 
 ## 四、待辦（依優先序）
 
 1. 補 6 隻 RD Flow 64 四動作大幅度 attack 表（沿用 `design/mobs/modern_street/assemble_street_mob.py`），完成一隻就把該 kind 移入 `KIND_NAMES`／`SHEET_INFO`／`setup()`。
-2. 補街道 `mob_bolt`／`mob_special` 彈道（`data/theme_units.json` + `data/themes_combat.json`），供 `rooftop_thrower`／`street_sniper` 走 `ThemeCombat`。
-3. 補街道自爆／光環等特殊行為分支（`street_bomber` 自爆、`street_lieutenant` 光環；`street_racer` 已暫走 `_tick_charger`）。
+2. ✅ 已完成 G6 全 11 槽特效（`rooftop_thrower`／`street_sniper` 走 `ThemeCombat.current_fx("mob_bolt")`）。
+3. 補街道自爆／光環等特殊行為分支（`street_bomber` 自爆、`street_lieutenant` 光環；`street_racer` 已暫走 `_tick_charger`），以及 G5 場景／音樂／地圖資產。
 4. 黑幫老大首領表與 48 張 H1 英雄表完成後，才評估 G1–G8 與 `enabled=true`。

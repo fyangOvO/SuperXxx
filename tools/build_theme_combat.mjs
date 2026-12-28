@@ -55,7 +55,7 @@ for (const [element, pair] of Object.entries(src.element_attacks)) {
 
 const output = {
   format_version: 1,
-  note: "由 data/themes_combat.json 展開；7 個完整主題各 11 槽位 + 街道 2 彈道槽 + 7 元素攻擊。",
+  note: "由 data/themes_combat.json 展開；8 個主題各 11 槽位 + 7 元素攻擊。",
   units,
 };
 writeFileSync(join(ROOT, "data", "theme_units.json"), `${JSON.stringify(output, null, 1)}\n`);

@@ -1,0 +1,1014 @@
+{
+ "format_version": 1,
+ "theme_id": "modern_street",
+ "version": "1.1",
+ "display_name": "現代世界 · 街道",
+ "unlock_id": "modern_forest_run4_clear",
+ "hero_roster": {
+  "modern_street": "h1_street_block_patrol"
+ },
+ "palette": {
+  "night_navy": "#17212B",
+  "slate_blue": "#34434B",
+  "moss_green": "#52624E",
+  "cold_teal": "#4D8280",
+  "ice_cyan": "#A5D7D8",
+  "old_gold": "#B79A60",
+  "warning_amber": "#E0A458",
+  "brick_red": "#A9654E"
+ },
+ "background": "",
+ "music": "",
+ "crystal_scene": "",
+ "barracks_scene": "",
+ "map_ids": [
+  "street_block_1_1"
+ ],
+ "campaign_path": "res://data/themes/modern_street/campaign.json",
+ "enemy_ids": [
+  "barricade_bruiser",
+  "rooftop_thrower",
+  "street_punk",
+  "street_racer",
+  "street_bomber",
+  "street_sniper",
+  "street_lieutenant",
+  "street_riot_mob"
+ ],
+ "boss_ids": [
+  "boss"
+ ],
+ "wave_data": {
+  "theme_id": "modern_street",
+  "display_name": "街道",
+  "run_names": [
+   "第一局",
+   "第二局",
+   "第三局",
+   "第四局"
+  ],
+  "act_names": [
+   "第一幕 · 巷戰",
+   "第二幕 · 封鎖",
+   "第三幕 · 清場"
+  ],
+  "waves_per_act": 4,
+  "run_hp_multipliers": [
+   1.0,
+   1.35,
+   1.7,
+   2.1
+  ],
+  "boss_ambush": {
+   "run": 1,
+   "wave": 5,
+   "enemy": "boss",
+   "label": "黑幫老大"
+  },
+  "runs": [
+   [
+    [
+     [
+      "street_punk",
+      5
+     ]
+    ],
+    [
+     [
+      "street_punk",
+      6
+     ],
+     [
+      "street_riot_mob",
+      6
+     ]
+    ],
+    [
+     [
+      "rooftop_thrower",
+      3
+     ],
+     [
+      "street_punk",
+      8
+     ]
+    ],
+    [
+     [
+      "barricade_bruiser",
+      2
+     ],
+     [
+      "street_punk",
+      6
+     ]
+    ],
+    [
+     [
+      "street_riot_mob",
+      12
+     ],
+     [
+      "rooftop_thrower",
+      3
+     ]
+    ],
+    [
+     [
+      "barricade_bruiser",
+      3
+     ],
+     [
+      "street_punk",
+      10
+     ],
+     [
+      "rooftop_thrower",
+      4
+     ]
+    ],
+    [
+     [
+      "street_punk",
+      12
+     ],
+     [
+      "street_riot_mob",
+      10
+     ]
+    ],
+    [
+     [
+      "barricade_bruiser",
+      4
+     ],
+     [
+      "rooftop_thrower",
+      5
+     ]
+    ],
+    [
+     [
+      "street_riot_mob",
+      20
+     ],
+     [
+      "barricade_bruiser",
+      3
+     ],
+     [
+      "rooftop_thrower",
+      5
+     ]
+    ],
+    [
+     [
+      "street_punk",
+      14
+     ],
+     [
+      "barricade_bruiser",
+      5
+     ]
+    ],
+    [
+     [
+      "street_punk",
+      10
+     ],
+     [
+      "rooftop_thrower",
+      6
+     ],
+     [
+      "street_riot_mob",
+      14
+     ]
+    ],
+    [
+     [
+      "barricade_bruiser",
+      6
+     ],
+     [
+      "street_punk",
+      16
+     ],
+     [
+      "rooftop_thrower",
+      8
+     ],
+     [
+      "street_riot_mob",
+      20
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "street_punk",
+      6
+     ],
+     [
+      "street_racer",
+      1
+     ]
+    ],
+    [
+     [
+      "rooftop_thrower",
+      4
+     ],
+     [
+      "street_riot_mob",
+      10
+     ]
+    ],
+    [
+     [
+      "street_racer",
+      3
+     ],
+     [
+      "barricade_bruiser",
+      3
+     ],
+     [
+      "street_punk",
+      8
+     ]
+    ],
+    [
+     [
+      "street_bomber",
+      3
+     ],
+     [
+      "street_punk",
+      8
+     ]
+    ],
+    [
+     [
+      "rooftop_thrower",
+      6
+     ],
+     [
+      "street_riot_mob",
+      14
+     ]
+    ],
+    [
+     [
+      "street_racer",
+      4
+     ],
+     [
+      "street_bomber",
+      4
+     ],
+     [
+      "barricade_bruiser",
+      4
+     ]
+    ],
+    [
+     [
+      "street_punk",
+      14
+     ],
+     [
+      "rooftop_thrower",
+      5
+     ]
+    ],
+    [
+     [
+      "barricade_bruiser",
+      5
+     ],
+     [
+      "street_bomber",
+      3
+     ]
+    ],
+    [
+     [
+      "street_racer",
+      6
+     ],
+     [
+      "street_riot_mob",
+      18
+     ],
+     [
+      "rooftop_thrower",
+      6
+     ]
+    ],
+    [
+     [
+      "street_punk",
+      16
+     ],
+     [
+      "barricade_bruiser",
+      6
+     ]
+    ],
+    [
+     [
+      "rooftop_thrower",
+      8
+     ],
+     [
+      "street_bomber",
+      5
+     ],
+     [
+      "street_racer",
+      4
+     ]
+    ],
+    [
+     [
+      "barricade_bruiser",
+      7
+     ],
+     [
+      "street_punk",
+      18
+     ],
+     [
+      "rooftop_thrower",
+      10
+     ],
+     [
+      "street_bomber",
+      6
+     ],
+     [
+      "street_racer",
+      4
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "street_punk",
+      8
+     ],
+     [
+      "street_sniper",
+      1
+     ]
+    ],
+    [
+     [
+      "barricade_bruiser",
+      3
+     ],
+     [
+      "street_riot_mob",
+      14
+     ]
+    ],
+    [
+     [
+      "street_racer",
+      4
+     ],
+     [
+      "street_sniper",
+      2
+     ],
+     [
+      "street_punk",
+      10
+     ]
+    ],
+    [
+     [
+      "street_lieutenant",
+      1
+     ],
+     [
+      "street_punk",
+      10
+     ],
+     [
+      "rooftop_thrower",
+      4
+     ]
+    ],
+    [
+     [
+      "street_bomber",
+      4
+     ],
+     [
+      "barricade_bruiser",
+      4
+     ],
+     [
+      "street_riot_mob",
+      16
+     ]
+    ],
+    [
+     [
+      "street_lieutenant",
+      2
+     ],
+     [
+      "street_sniper",
+      3
+     ],
+     [
+      "street_racer",
+      4
+     ]
+    ],
+    [
+     [
+      "street_punk",
+      18
+     ],
+     [
+      "rooftop_thrower",
+      6
+     ]
+    ],
+    [
+     [
+      "barricade_bruiser",
+      6
+     ],
+     [
+      "street_bomber",
+      5
+     ]
+    ],
+    [
+     [
+      "street_racer",
+      6
+     ],
+     [
+      "street_sniper",
+      4
+     ],
+     [
+      "street_riot_mob",
+      22
+     ]
+    ],
+    [
+     [
+      "street_lieutenant",
+      2
+     ],
+     [
+      "street_punk",
+      16
+     ],
+     [
+      "barricade_bruiser",
+      5
+     ]
+    ],
+    [
+     [
+      "street_sniper",
+      5
+     ],
+     [
+      "rooftop_thrower",
+      8
+     ],
+     [
+      "street_bomber",
+      5
+     ]
+    ],
+    [
+     [
+      "barricade_bruiser",
+      8
+     ],
+     [
+      "street_punk",
+      20
+     ],
+     [
+      "rooftop_thrower",
+      12
+     ],
+     [
+      "street_racer",
+      6
+     ],
+     [
+      "street_lieutenant",
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      "street_punk",
+      10
+     ],
+     [
+      "street_riot_mob",
+      16
+     ]
+    ],
+    [
+     [
+      "barricade_bruiser",
+      4
+     ],
+     [
+      "street_sniper",
+      2
+     ]
+    ],
+    [
+     [
+      "street_racer",
+      6
+     ],
+     [
+      "street_bomber",
+      4
+     ],
+     [
+      "street_punk",
+      12
+     ]
+    ],
+    [
+     [
+      "street_lieutenant",
+      2
+     ],
+     [
+      "rooftop_thrower",
+      8
+     ],
+     [
+      "street_riot_mob",
+      18
+     ]
+    ],
+    [
+     [
+      "barricade_bruiser",
+      6
+     ],
+     [
+      "street_sniper",
+      3
+     ],
+     [
+      "street_racer",
+      4
+     ]
+    ],
+    [
+     [
+      "street_punk",
+      14
+     ],
+     [
+      "street_riot_mob",
+      10
+     ],
+     [
+      "rooftop_thrower",
+      5
+     ],
+     [
+      "barricade_bruiser",
+      4
+     ],
+     [
+      "street_racer",
+      4
+     ],
+     [
+      "street_bomber",
+      4
+     ],
+     [
+      "street_sniper",
+      3
+     ],
+     [
+      "street_lieutenant",
+      1
+     ]
+    ],
+    [
+     [
+      "street_punk",
+      22
+     ],
+     [
+      "street_bomber",
+      5
+     ]
+    ],
+    [
+     [
+      "barricade_bruiser",
+      7
+     ],
+     [
+      "street_sniper",
+      4
+     ],
+     [
+      "street_riot_mob",
+      20
+     ]
+    ],
+    [
+     [
+      "street_racer",
+      8
+     ],
+     [
+      "street_lieutenant",
+      3
+     ],
+     [
+      "rooftop_thrower",
+      10
+     ]
+    ],
+    [
+     [
+      "street_punk",
+      16
+     ],
+     [
+      "street_riot_mob",
+      14
+     ],
+     [
+      "rooftop_thrower",
+      7
+     ],
+     [
+      "barricade_bruiser",
+      6
+     ],
+     [
+      "street_racer",
+      5
+     ],
+     [
+      "street_bomber",
+      4
+     ],
+     [
+      "street_sniper",
+      2
+     ],
+     [
+      "street_lieutenant",
+      1
+     ]
+    ],
+    [
+     [
+      "barricade_bruiser",
+      9
+     ],
+     [
+      "street_punk",
+      24
+     ],
+     [
+      "street_bomber",
+      6
+     ]
+    ],
+    [
+     [
+      "street_punk",
+      20
+     ],
+     [
+      "street_riot_mob",
+      20
+     ],
+     [
+      "rooftop_thrower",
+      10
+     ],
+     [
+      "barricade_bruiser",
+      7
+     ],
+     [
+      "street_racer",
+      6
+     ],
+     [
+      "street_bomber",
+      6
+     ],
+     [
+      "street_sniper",
+      4
+     ],
+     [
+      "boss",
+      1
+     ]
+    ]
+   ]
+  ]
+ },
+ "skill_pool": [
+  {
+   "id": "street_shock_baton",
+   "theme_id": "modern_street",
+   "name": "電擊警棍連擊",
+   "mastery": "stun_chain",
+   "cooldown_s": 4.5,
+   "element": "雷",
+   "vfx_slot": "soldier_attack",
+   "rarity": "common",
+   "desc": "近戰三段劈擊，第三段附短暫麻痺；對應 H1 電擊警棍。"
+  },
+  {
+   "id": "street_riot_shield",
+   "theme_id": "modern_street",
+   "name": "防暴盾牆",
+   "mastery": "guard_push",
+   "cooldown_s": 8.0,
+   "element": "冰",
+   "vfx_slot": "crystal_active",
+   "rarity": "rare",
+   "desc": "舉盾減傷並推開身前敵群，為水晶爭取輸出窗口。"
+  },
+  {
+   "id": "street_tear_gas",
+   "theme_id": "modern_street",
+   "name": "催淚瓦斯",
+   "mastery": "aoe_slow",
+   "cooldown_s": 10.0,
+   "element": "風",
+   "vfx_slot": "mob_special",
+   "rarity": "rare",
+   "desc": "投擲瓦斯罐，範圍內敵人移速下降並短暫失明。"
+  },
+  {
+   "id": "street_energy_pulse",
+   "theme_id": "modern_street",
+   "name": "街區晶核脈衝",
+   "mastery": "crystal_burst",
+   "cooldown_s": 14.0,
+   "element": "光",
+   "vfx_slot": "crystal_aura",
+   "rarity": "epic",
+   "desc": "啟動街區能源晶核，脈衝傷害並強化周圍守衛。"
+  }
+ ],
+ "equipment_pool": [
+  {
+   "id": "eq_street_riot_helmet",
+   "theme_id": "modern_street",
+   "usable_theme_ids": [
+    "modern_street"
+   ],
+   "slot": "head",
+   "rarity": "common",
+   "stat_flat": {
+    "hp": 35.0
+   },
+   "stat_pct": {},
+   "desc": "防暴頭盔：提高英雄生命上限，抵抗投擲物。"
+  },
+  {
+   "id": "eq_street_amber_vest",
+   "theme_id": "modern_street",
+   "usable_theme_ids": [
+    "modern_street"
+   ],
+   "slot": "body",
+   "rarity": "common",
+   "stat_flat": {
+    "armor": 4.0
+   },
+   "stat_pct": {
+    "move_speed": -0.03
+   },
+   "desc": "警示反光背心：輕甲，兼顧辨識度與機動。"
+  },
+  {
+   "id": "eq_street_shock_baton",
+   "theme_id": "modern_street",
+   "usable_theme_ids": [
+    "modern_street"
+   ],
+   "slot": "weapon",
+   "rarity": "rare",
+   "stat_flat": {
+    "damage": 6.0
+   },
+   "stat_pct": {
+    "attack_speed": 0.08
+   },
+   "desc": "電擊警棍：提升近戰傷害與攻速。"
+  },
+  {
+   "id": "eq_street_ballistic_shield",
+   "theme_id": "modern_street",
+   "usable_theme_ids": [
+    "modern_street"
+   ],
+   "slot": "offhand",
+   "rarity": "rare",
+   "stat_flat": {
+    "armor": 8.0,
+    "hp": 25.0
+   },
+   "stat_pct": {
+    "move_speed": -0.08
+   },
+   "desc": "重型防彈盾：正面減傷，代價是移速。"
+  },
+  {
+   "id": "eq_street_neon_visor",
+   "theme_id": "modern_street",
+   "usable_theme_ids": [
+    "modern_street"
+   ],
+   "slot": "head",
+   "rarity": "rare",
+   "stat_flat": {},
+   "stat_pct": {
+    "crit_rate": 0.1
+   },
+   "desc": "冷青霓虹護目鏡：提升暴擊率。"
+  },
+  {
+   "id": "eq_street_barricade_plate",
+   "theme_id": "modern_street",
+   "usable_theme_ids": [
+    "modern_street"
+   ],
+   "slot": "body",
+   "rarity": "epic",
+   "stat_flat": {
+    "armor": 12.0
+   },
+   "stat_pct": {
+    "hp": 0.15
+   },
+   "desc": "路障鋼板：高護甲，適合堵住巷口。"
+  },
+  {
+   "id": "eq_street_crystal_badge",
+   "theme_id": "modern_street",
+   "usable_theme_ids": [
+    "modern_street"
+   ],
+   "slot": "trinket",
+   "rarity": "epic",
+   "stat_flat": {},
+   "stat_pct": {
+    "crystal_heal": 0.12,
+    "xp_gain": 0.1
+   },
+   "desc": "街區晶核徽章：強化水晶修復與經驗取得。"
+  }
+ ],
+ "event_pool": [
+  {
+   "id": "event_street_police_support",
+   "theme_id": "modern_street",
+   "name": "警察支援",
+   "desc": "巡防隊派遣一小隊支援street_block，代價是下波敵人血量上升。",
+   "choices": [
+    {
+     "id": "accept",
+     "label": "接受支援",
+     "effect": {
+      "guard_bonus": 2,
+      "next_wave_hp_mult": 1.15
+     }
+    },
+    {
+     "id": "decline",
+     "label": "獨自堅守",
+     "effect": {
+      "crystal_heal_pct": 0.08
+     }
+    }
+   ]
+  },
+  {
+   "id": "event_street_car_barricade",
+   "theme_id": "modern_street",
+   "name": "路邊車輛掩體",
+   "desc": "推翻廢棄車輛作為路障，可炸開清出通道。",
+   "choices": [
+    {
+     "id": "barricade",
+     "label": "推倒成掩體",
+     "effect": {
+      "tower_attack_pct": 0.12,
+      "duration_waves": 2
+     }
+    },
+    {
+     "id": "detonate",
+     "label": "引爆清路",
+     "effect": {
+      "instant_damage": 60.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "event_street_neon_blackout",
+   "theme_id": "modern_street",
+   "name": "霓虹招牌斷電",
+   "desc": "打掉搖搖欲墜的霓虹牌，砸傷周圍暴徒或保留供照明。",
+   "choices": [
+    {
+     "id": "drop_sign",
+     "label": "砸落招牌",
+     "effect": {
+      "instant_damage": 45.0,
+      "crystal_damage": 15.0
+     }
+    },
+    {
+     "id": "keep_light",
+     "label": "保留照明",
+     "effect": {
+      "hero_attack_speed_pct": 0.08,
+      "duration_waves": 3
+     }
+    }
+   ]
+  }
+ ],
+ "tower_modules": [
+  {
+   "id": "tower_street_taser",
+   "theme_id": "modern_street",
+   "name": "電擊崗哨",
+   "vfx_slot": "tower_attack",
+   "element": "雷",
+   "desc": "治安站前哨，快速單體電擊並附短暫減速。"
+  },
+  {
+   "id": "tower_street_barricade",
+   "theme_id": "modern_street",
+   "name": "路障機槍壘",
+   "vfx_slot": "tower_attack",
+   "element": "火",
+   "desc": "路障後方機槍，範圍压制但射速較慢。"
+  }
+ ],
+ "vfx_palette": {
+  "theme_combat_id": "modern_street",
+  "slots_registered": 11,
+  "palette": "fire",
+  "accent": "lightning_azure",
+  "note": "11 槽已全註冊於 data/themes_combat.json 與 data/vfx/manifest.json"
+ },
+ "asset_manifest": {
+  "campaign": "res://data/themes/modern_street/campaign.json",
+  "enemy_sprites_installed": [
+   "barricade_bruiser",
+   "rooftop_thrower"
+  ],
+  "enemy_sprites_pending": [
+   "street_punk",
+   "street_racer",
+   "street_bomber",
+   "street_sniper",
+   "street_lieutenant",
+   "street_riot_mob",
+   "boss"
+  ],
+  "hero_concept": "design/heroes/modern_street/block_patrol/H1_block_patrol.png",
+  "roster_doc": "design/mobs/modern_street/street_roster.md",
+  "fx_policy_doc": "design/mobs/mob_attack_fx_policy.md",
+  "generator_licence": "design/mobs/modern_street/*/prompts_rdflow.md (RD Flow 64, outputs owned by user)",
+  "scene_and_music_pending": true
+ },
+ "seed": 1101
+}
