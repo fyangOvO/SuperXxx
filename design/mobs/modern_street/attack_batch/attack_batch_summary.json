@@ -1,0 +1,566 @@
+{
+  "street_punk": {
+    "adjacent_mask_diff_pct": [
+      8.92,
+      12.59,
+      15.77,
+      16.38,
+      15.32,
+      13.29,
+      10.88
+    ],
+    "mean_diff_pct": 13.31,
+    "max_diff_pct": 16.38,
+    "bbox_x": [
+      44,
+      475
+    ],
+    "bbox_y": [
+      37,
+      440
+    ],
+    "bottom_y_min": 440,
+    "bottom_y_max": 440,
+    "baseline_float_px": 0,
+    "colours": 15,
+    "adjacent_duplicate_frames": 0,
+    "per_frame_bbox": [
+      [
+        76,
+        125,
+        403,
+        440
+      ],
+      [
+        104,
+        205,
+        323,
+        440
+      ],
+      [
+        68,
+        93,
+        431,
+        440
+      ],
+      [
+        44,
+        37,
+        475,
+        440
+      ],
+      [
+        72,
+        97,
+        427,
+        440
+      ],
+      [
+        48,
+        41,
+        471,
+        440
+      ],
+      [
+        64,
+        73,
+        443,
+        440
+      ],
+      [
+        84,
+        153,
+        379,
+        440
+      ]
+    ],
+    "size": [
+      4096,
+      512
+    ],
+    "frames": 8,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "baseline_y": 440,
+    "seed": 23003,
+    "source": "RD Flow 64 (local) / street_punk_attack_v1 seed 23003 / 15-colour locked",
+    "blockers": []
+  },
+  "street_racer": {
+    "adjacent_mask_diff_pct": [
+      11.11,
+      15.2,
+      17.68,
+      18.32,
+      16.93,
+      13.32,
+      12.6
+    ],
+    "mean_diff_pct": 15.02,
+    "max_diff_pct": 18.32,
+    "bbox_x": [
+      40,
+      475
+    ],
+    "bbox_y": [
+      45,
+      440
+    ],
+    "bottom_y_min": 440,
+    "bottom_y_max": 440,
+    "baseline_float_px": 0,
+    "colours": 15,
+    "adjacent_duplicate_frames": 0,
+    "per_frame_bbox": [
+      [
+        76,
+        113,
+        399,
+        440
+      ],
+      [
+        96,
+        209,
+        359,
+        440
+      ],
+      [
+        68,
+        81,
+        431,
+        440
+      ],
+      [
+        40,
+        45,
+        475,
+        440
+      ],
+      [
+        68,
+        89,
+        423,
+        440
+      ],
+      [
+        44,
+        53,
+        471,
+        440
+      ],
+      [
+        60,
+        65,
+        443,
+        440
+      ],
+      [
+        88,
+        153,
+        375,
+        440
+      ]
+    ],
+    "size": [
+      4096,
+      512
+    ],
+    "frames": 8,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "baseline_y": 440,
+    "seed": 24002,
+    "source": "RD Flow 64 (local) / street_racer_attack_v1 seed 24002 / 15-colour locked",
+    "blockers": []
+  },
+  "street_bomber": {
+    "adjacent_mask_diff_pct": [
+      11.28,
+      15.72,
+      16.84,
+      17.72,
+      16.17,
+      12.29,
+      13.13
+    ],
+    "mean_diff_pct": 14.74,
+    "max_diff_pct": 17.72,
+    "bbox_x": [
+      44,
+      475
+    ],
+    "bbox_y": [
+      33,
+      440
+    ],
+    "bottom_y_min": 440,
+    "bottom_y_max": 440,
+    "baseline_float_px": 0,
+    "colours": 14,
+    "adjacent_duplicate_frames": 0,
+    "per_frame_bbox": [
+      [
+        68,
+        129,
+        407,
+        440
+      ],
+      [
+        84,
+        205,
+        331,
+        440
+      ],
+      [
+        60,
+        97,
+        435,
+        440
+      ],
+      [
+        44,
+        33,
+        475,
+        440
+      ],
+      [
+        60,
+        105,
+        431,
+        440
+      ],
+      [
+        44,
+        41,
+        471,
+        440
+      ],
+      [
+        56,
+        77,
+        447,
+        440
+      ],
+      [
+        80,
+        153,
+        383,
+        440
+      ]
+    ],
+    "size": [
+      4096,
+      512
+    ],
+    "frames": 8,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "baseline_y": 440,
+    "seed": 25003,
+    "source": "RD Flow 64 (local) / street_bomber_attack_v1 seed 25003 / 15-colour locked",
+    "blockers": []
+  },
+  "street_sniper": {
+    "adjacent_mask_diff_pct": [
+      9.54,
+      13.3,
+      15.89,
+      16.74,
+      15.41,
+      12.21,
+      11.91
+    ],
+    "mean_diff_pct": 13.57,
+    "max_diff_pct": 16.74,
+    "bbox_x": [
+      40,
+      487
+    ],
+    "bbox_y": [
+      21,
+      440
+    ],
+    "bottom_y_min": 440,
+    "bottom_y_max": 440,
+    "baseline_float_px": 0,
+    "colours": 14,
+    "adjacent_duplicate_frames": 0,
+    "per_frame_bbox": [
+      [
+        64,
+        133,
+        415,
+        440
+      ],
+      [
+        84,
+        205,
+        331,
+        440
+      ],
+      [
+        56,
+        101,
+        443,
+        440
+      ],
+      [
+        40,
+        21,
+        487,
+        440
+      ],
+      [
+        56,
+        109,
+        439,
+        440
+      ],
+      [
+        40,
+        29,
+        483,
+        440
+      ],
+      [
+        52,
+        85,
+        455,
+        440
+      ],
+      [
+        76,
+        153,
+        387,
+        440
+      ]
+    ],
+    "size": [
+      4096,
+      512
+    ],
+    "frames": 8,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "baseline_y": 440,
+    "seed": 26001,
+    "source": "RD Flow 64 (local) / street_sniper_attack_v1 seed 26001 / 15-colour locked",
+    "blockers": []
+  },
+  "street_lieutenant": {
+    "adjacent_mask_diff_pct": [
+      10.6,
+      14.89,
+      16.63,
+      17.06,
+      16.19,
+      12.38,
+      13.15
+    ],
+    "mean_diff_pct": 14.41,
+    "max_diff_pct": 17.06,
+    "bbox_x": [
+      64,
+      463
+    ],
+    "bbox_y": [
+      21,
+      440
+    ],
+    "bottom_y_min": 440,
+    "bottom_y_max": 440,
+    "baseline_float_px": 0,
+    "colours": 15,
+    "adjacent_duplicate_frames": 0,
+    "per_frame_bbox": [
+      [
+        88,
+        141,
+        387,
+        440
+      ],
+      [
+        108,
+        205,
+        323,
+        440
+      ],
+      [
+        80,
+        109,
+        419,
+        440
+      ],
+      [
+        64,
+        21,
+        463,
+        440
+      ],
+      [
+        80,
+        117,
+        411,
+        440
+      ],
+      [
+        64,
+        29,
+        459,
+        440
+      ],
+      [
+        76,
+        89,
+        431,
+        440
+      ],
+      [
+        100,
+        153,
+        363,
+        440
+      ]
+    ],
+    "size": [
+      4096,
+      512
+    ],
+    "frames": 8,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "baseline_y": 440,
+    "seed": 27001,
+    "source": "RD Flow 64 (local) / street_lieutenant_attack_v1 seed 27001 / 15-colour locked",
+    "blockers": []
+  },
+  "street_riot_mob": {
+    "adjacent_mask_diff_pct": [
+      10.49,
+      14.57,
+      16.72,
+      17.49,
+      16.61,
+      14.52,
+      12.61
+    ],
+    "mean_diff_pct": 14.72,
+    "max_diff_pct": 17.49,
+    "bbox_x": [
+      52,
+      475
+    ],
+    "bbox_y": [
+      45,
+      440
+    ],
+    "bottom_y_min": 440,
+    "bottom_y_max": 440,
+    "baseline_float_px": 0,
+    "colours": 14,
+    "adjacent_duplicate_frames": 0,
+    "per_frame_bbox": [
+      [
+        84,
+        109,
+        403,
+        440
+      ],
+      [
+        88,
+        213,
+        319,
+        440
+      ],
+      [
+        76,
+        81,
+        431,
+        440
+      ],
+      [
+        52,
+        45,
+        475,
+        440
+      ],
+      [
+        76,
+        89,
+        427,
+        440
+      ],
+      [
+        52,
+        49,
+        471,
+        440
+      ],
+      [
+        72,
+        65,
+        443,
+        440
+      ],
+      [
+        88,
+        153,
+        375,
+        440
+      ]
+    ],
+    "size": [
+      4096,
+      512
+    ],
+    "frames": 8,
+    "alpha_values": [
+      0,
+      255
+    ],
+    "baseline_y": 440,
+    "seed": 28000,
+    "source": "RD Flow 64 (local) / street_riot_mob_attack_v1 seed 28000 / 15-colour locked",
+    "blockers": []
+  },
+  "_meta": {
+    "generator": "Retro-Diffusionrd-flow-64 generate.py (local CPU, offline pre-generation)",
+    "licence": "MODEL_LICENSE.md: outputs owned by user, commercial use permitted",
+    "palette_locked_15": [
+      "#0C101C",
+      "#17212B",
+      "#24323C",
+      "#34434B",
+      "#4A5C66",
+      "#52624E",
+      "#4D8280",
+      "#A5D7D8",
+      "#1C2A36",
+      "#3A2E2C",
+      "#5C4438",
+      "#A9654E",
+      "#B79A60",
+      "#E0A458",
+      "#DCE4E6"
+    ],
+    "motion_field": "single continuous invertible 2D inverse-warp, baseline pinned, ATTACK_GAIN=1.35, ANCHOR_X_SHIFT=-24",
+    "installed_files": {
+      "street_punk_attack.png": "2fc61d93cc3736c863d0727d946694b6",
+      "street_racer_attack.png": "9a5de9f7797361dd023476b53b888e65",
+      "street_bomber_attack.png": "c9c7b30505472dd8dc68b8c3748c11f6",
+      "street_sniper_attack.png": "23ebf0a91cc57fc48c8a24671a2bf1a0",
+      "street_lieutenant_attack.png": "c805aed77468acbde2893e4cd8b1ac8d",
+      "street_riot_mob_attack.png": "6d68c49c3154742c7a257cac177d5b8f"
+    }
+  }
+}
